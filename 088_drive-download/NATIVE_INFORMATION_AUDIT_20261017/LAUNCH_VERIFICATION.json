@@ -1,0 +1,60 @@
+{
+  "state": "RUNNING",
+  "controller_pid": 633259,
+  "jobs": [
+    {
+      "id": "data_audit",
+      "pid": 633268,
+      "state": "COMPLETE",
+      "started": 1792231756.7786493,
+      "result": "/home/ubuntu/DCDLP-main/NATIVE_INFORMATION_AUDIT_20261017/runtime/INFORMATION_AUDIT.json",
+      "budget_seconds": 180,
+      "log": "/home/ubuntu/DCDLP-main/NATIVE_INFORMATION_AUDIT_20261017/runtime/data_audit.log",
+      "returncode": 0,
+      "finished": 1792231757.7800457
+    },
+    {
+      "id": "projection_trade",
+      "pid": 633269,
+      "state": "RUNNING",
+      "started": 1792231756.7790632,
+      "result": "/home/ubuntu/DCDLP-main/NATIVE_INFORMATION_AUDIT_20261017/runtime/TRADE_SEARCH_RESULT.json",
+      "budget_seconds": 1260,
+      "log": "/home/ubuntu/DCDLP-main/NATIVE_INFORMATION_AUDIT_20261017/runtime/projection_trade.log"
+    },
+    {
+      "id": "timestamp_collision",
+      "pid": 633270,
+      "state": "COMPLETE",
+      "started": 1792231756.7794962,
+      "result": "/home/ubuntu/DCDLP-main/NATIVE_INFORMATION_AUDIT_20261017/runtime/COLLISION_RECONSTRUCTION.json",
+      "budget_seconds": 660,
+      "log": "/home/ubuntu/DCDLP-main/NATIVE_INFORMATION_AUDIT_20261017/runtime/timestamp_collision.log",
+      "returncode": 0,
+      "finished": 1792231757.7801363
+    }
+  ],
+  "live_cpu_jobs": [
+    633269
+  ],
+  "trade_progress": {
+    "elapsed_seconds": 180.04385691974312,
+    "pid": 633269,
+    "training": false,
+    "sealed_accessed": false,
+    "state": "SEARCHING",
+    "mode": "event_multiset",
+    "attempts": 6021398,
+    "verified_trades": 7,
+    "tested_missing_roots": 1885,
+    "changed_missing_roots": 153,
+    "missing_root_population": 8323
+  },
+  "source_hashes_match": true,
+  "gpu_training": false,
+  "gpu_usage": "14 MiB, 0 %",
+  "test_opened": false,
+  "sealed_suffix_scored": false,
+  "new_training": false,
+  "verified_at_unix": 1792231937.4150295
+}

@@ -1,0 +1,2242 @@
+{
+  "state": "FROZEN_BEFORE_TRAINING",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "workspace": "DCDLP-main",
+  "server_checkout": "/home/ubuntu/lchr_v2",
+  "historical_states": {
+    "V18": "CHRI_KILL / CHRI_TRANSFER_WEAK",
+    "V18.1": "V18_1_REPRODUCTION_MISMATCH",
+    "V18.1R": "HISTORICAL_ROOT_CAUSE_IDENTIFIED"
+  },
+  "historical_artifacts_modified": false,
+  "innovation1_status": "FINAL_FROZEN",
+  "test_accessed": false,
+  "arm_mapping": {
+    "A0": "V18 implementation A1: Z only",
+    "A1": "V18 implementation A2: Z + RAW R_CAT",
+    "A2": "V18 implementation A3: Z + matched SHUFFLE R_CAT",
+    "A3": "V18 implementation A4: Z + parameter-matched NULL"
+  },
+  "epochs": 5,
+  "datasets": [
+    "cora",
+    "pubmed"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "duplicate_executions_per_cell": 2,
+  "paired_training_trace": "V18 B_READY_5 trace and epoch candidate/negative/permutation cache are shared across arms; arm-specific initialization streams are frozen in V18 code.",
+  "deterministic_implementation": {
+    "file": "HYPERGRAPH_RESEARCH/CHRI_V18_1R/scripts/deterministic_aggregation.py",
+    "sha256": "831570b9a4b9ebbb1d52096d832d99033d17c2853dfe812d4738d9e7a5e6adc1",
+    "matches_V18_1R_verified_hash": true,
+    "functions": {
+      "endpoint": "600d78553bf264e057fa7943f3be3e9268cfc47eb3020f740d45491231eaab10",
+      "representation": "2b11b0ae6ec66ef2a8147753e741f9305d9ae05c2bd7724899447add0c2937a0",
+      "install": "0939af59e6a37135eb8e98565fed558dcda18b895549b9001df0064a3d19a9be"
+    }
+  },
+  "source_sha256": {
+    "HYPERGRAPH_RESEARCH/CHRI_V18/scripts/chri_v18.py": "31ef3c7c2f1e0b56a056faca020f68848e36c1cf112409247dab121fc991a0e0",
+    "HYPERGRAPH_RESEARCH/CHRI_V18/scripts/chri_features.py": "10ffec88cf9835f8c247bf69c2779d005f2843408adb210f856b6a9adab715e0",
+    "HYPERGRAPH_RESEARCH/CHRI_V18_1R/scripts/deterministic_aggregation.py": "831570b9a4b9ebbb1d52096d832d99033d17c2853dfe812d4738d9e7a5e6adc1",
+    "HYPERGRAPH_RESEARCH/CHRI_V18_1R/scripts/corrected_run.py": "f14d841268aa14415b07b71cf73aa9de7cd6d9f75d0dd2110157ec1b169a4b7d",
+    "HYPERGRAPH_RESEARCH/CHRI_V18_1C/scripts/canonical_run.py": "c48384525c04da77fd4a3190c6c52b33402d0d13600834d853fbff0d8ca4608a",
+    "HYPERGRAPH_RESEARCH/CHRI_V18_1C/scripts/supervise.py": "7956051ce19a687ecd9cf0e0c64b78a2a7cdb9689e37ed2fddaa4a6f90838b84",
+    "HYPERGRAPH_RESEARCH/CHRI_V18_1C/scripts/preflight.py": "254e3a6365d2b9a5af977f82bd349fd8a158ed27d5d1da8f0a38b78aedc3b4b1",
+    "HYPERGRAPH_RESEARCH/CHRI_V18_1C/scripts/finalize.py": "529f6134d53a72509fca962635e53e168271ce030f29d5ecaa6043310fd04e26",
+    "HYPERGRAPH_RESEARCH/CHRI_V18_1C/00_PROTOCOL.md": "a189ef3fdbf391cab6b276cf08b073fc44d2b74ea0db27b4ff97dc86862e0315"
+  },
+  "function_sha256": {
+    "chri_v18.make_net": "48bed8593ae3f883de39594288d3d485720ade4ff4ed2ab2bec0cb3516cc24b9",
+    "chri_v18.run": "e752cc7ff9cd874949bc9e14b5cfe8cd59a461776fdfd842cbae54b4028d867e",
+    "chri_v18.evaluate": "2a51025f0e8894eea5edb7e071f61ffba9e1c90138b39d8427a30245a3e89d87",
+    "RelationPredictor.endpoint": "46bee02f95e4707b074a1b8b0d1f3e082ca08b69faaca880ddd42267c0f2c2ec",
+    "RelationPredictor.representation": "2c7174ed1a1016e239d9697fe191e60c3cef1ad247ab8f88687bf25d0975fd14",
+    "RelationPredictor.forward": "a6915f07800f28d1ae11132ae730ecca556b725a3f7a8fa1fd78dc92f6ad5bf8",
+    "deterministic_aggregation.endpoint": "600d78553bf264e057fa7943f3be3e9268cfc47eb3020f740d45491231eaab10",
+    "deterministic_aggregation.representation": "2b11b0ae6ec66ef2a8147753e741f9305d9ae05c2bd7724899447add0c2937a0",
+    "deterministic_aggregation.install": "0939af59e6a37135eb8e98565fed558dcda18b895549b9001df0064a3d19a9be"
+  },
+  "runtime": {
+    "python": "3.11.11 (main, Dec 11 2024, 16:28:39) [GCC 11.2.0]",
+    "pytorch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "gpu": "Tesla V100-PCIE-16GB, GPU-e97dd03a-26ca-6db8-b2f5-4e60f60bc3c6, 16384 MiB, 550.163.01",
+    "deterministic_algorithms": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cuda_matmul_tf32": false,
+    "cudnn_tf32": false,
+    "float32_matmul_precision": "highest",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2"
+  },
+  "training_config": {
+    "cora": {
+      "learning_rate": 0.0024,
+      "batch_size": 1152,
+      "optimizer": "Adam",
+      "weight_decay": 0,
+      "epochs": 5
+    },
+    "pubmed": {
+      "learning_rate": 0.002,
+      "batch_size": 2048,
+      "optimizer": "Adam",
+      "weight_decay": 0,
+      "epochs": 5
+    }
+  },
+  "frozen_backbone_checkpoint_sha256": {
+    "cora/seed_0": {
+      "checkpoint_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_0/C0/final.pt",
+      "sha256": "846612c9424e2a29c89ae7b8f9ec206fcf2e06f511b293e465df1a3f98823903",
+      "checkpoint_record": {
+        "state": "COMPLETE",
+        "phase": "B",
+        "dataset": "cora",
+        "seed": 0,
+        "arm": "C0",
+        "method": "NCNC",
+        "epochs": 10,
+        "validation": {
+          "mrr": 0.6598461161213518,
+          "hits10": 0.8897338403041825,
+          "hits20": 0.9809885931558935,
+          "hits50": 1.0,
+          "hits100": 1.0,
+          "mean_positive_rank": 3.802281368821293
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.7030919392903645,
+            "validation": {
+              "mrr": 0.6400005545954881,
+              "hits10": 0.7984790874524715,
+              "hits20": 0.9657794676806084,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 4.984790874524715
+            }
+          },
+          {
+            "epoch": 2,
+            "loss": 1.6754342317581177,
+            "validation": {
+              "mrr": 0.7021184203408244,
+              "hits10": 0.8593155893536122,
+              "hits20": 0.9771863117870723,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.844106463878327
+            }
+          },
+          {
+            "epoch": 3,
+            "loss": 1.3483397165934246,
+            "validation": {
+              "mrr": 0.6799040432695627,
+              "hits10": 0.8631178707224335,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.870722433460076
+            }
+          },
+          {
+            "epoch": 4,
+            "loss": 1.3173058032989502,
+            "validation": {
+              "mrr": 0.678942084306038,
+              "hits10": 0.8631178707224335,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.96958174904943
+            }
+          },
+          {
+            "epoch": 5,
+            "loss": 1.2552283604939778,
+            "validation": {
+              "mrr": 0.669198634728688,
+              "hits10": 0.8555133079847909,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 4.030418250950571
+            }
+          },
+          {
+            "epoch": 6,
+            "loss": 1.2406171162923176,
+            "validation": {
+              "mrr": 0.6659422127292555,
+              "hits10": 0.8555133079847909,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.96958174904943
+            }
+          },
+          {
+            "epoch": 7,
+            "loss": 1.203385591506958,
+            "validation": {
+              "mrr": 0.6045607082733772,
+              "hits10": 0.8250950570342205,
+              "hits20": 0.973384030418251,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 4.741444866920152
+            }
+          },
+          {
+            "epoch": 8,
+            "loss": 1.1711543401082356,
+            "validation": {
+              "mrr": 0.6273420490137286,
+              "hits10": 0.844106463878327,
+              "hits20": 0.973384030418251,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 4.5437262357414445
+            }
+          },
+          {
+            "epoch": 9,
+            "loss": 1.1675271193186443,
+            "validation": {
+              "mrr": 0.612320628797721,
+              "hits10": 0.8326996197718631,
+              "hits20": 0.973384030418251,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 4.61596958174905
+            }
+          },
+          {
+            "epoch": 10,
+            "loss": 1.1487900813420613,
+            "validation": {
+              "mrr": 0.6598461161213518,
+              "hits10": 0.8897338403041825,
+              "hits20": 0.9809885931558935,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.802281368821293
+            }
+          }
+        ],
+        "checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_0/C0/final.pt",
+        "checkpoint_sha256": "846612c9424e2a29c89ae7b8f9ec206fcf2e06f511b293e465df1a3f98823903",
+        "base_initial_state_sha256": "b616d12054c2944b5ea63c30ac60c74678fc986f19ae87051d787ca03c0e3ecf",
+        "rng_and_sample_trace": [
+          {
+            "epoch": 1,
+            "negative_hash": "b27896fb8c66733466c537ae43adbf7f89da6a9177389016cf1abe09485e3462",
+            "permutation_hash": "2c00abc4de82a3b89aef858bf3fdefb4ab974dbf95114973e0f625d8732fe197",
+            "torch_cuda_rng_sha256": "32d592a9def391543245f7f21eaee15195c382e52d073a7c2a547ff753ed369f"
+          },
+          {
+            "epoch": 2,
+            "negative_hash": "84a78b1f91cb72cdf0bf22ef047802ec4d51f64a92e460c86332e163f844db77",
+            "permutation_hash": "094bfb1f64867d2aac2e854a0c86c5e0736dffc230ba4168aa72011a34fe3f80",
+            "torch_cuda_rng_sha256": "d14ae48675c696c0dbf888c5da6ba83d35a2879ae4938f82755a1aabbbe6c002"
+          },
+          {
+            "epoch": 3,
+            "negative_hash": "3a8b0c2ac502a38cbf2f5b20595003813fc731829fc2bd7380e611a62c1a772d",
+            "permutation_hash": "d6f24ec7aaa646b3023c2f7edf9ffdcf08506b5ffa6463179bc7bcbe5a85489c",
+            "torch_cuda_rng_sha256": "d6c230ec7df45da412fb4ea20dd9d36bd8839015a51b4931b36e9f836d3e5de1"
+          },
+          {
+            "epoch": 4,
+            "negative_hash": "78cd11bb3c17be96f5074e7251ea93fa6b9077c7589b402b4c1e648ae82618e1",
+            "permutation_hash": "b3a5d0a80969a92f54c598551def000aca9162774daddee016007966bb735d06",
+            "torch_cuda_rng_sha256": "b4e0c8e3dbad94c090bab60455eb9a58e98d53782db345974f1ca60f5a30cf76"
+          },
+          {
+            "epoch": 5,
+            "negative_hash": "02d52b5371477ad7a69df5bdc2c9a1477168062e0a029de9128b1787808a4390",
+            "permutation_hash": "c2e9b0cb5490877efc2868289efd5c7a5f726588d013a93c0d499b1fadc37506",
+            "torch_cuda_rng_sha256": "613f6a7e501d996b246d663aefbb5c90c9081c6924d475f05b45d1f4d3fdfc4e"
+          },
+          {
+            "epoch": 6,
+            "negative_hash": "ecb723906d804bec98d0d26a342eb477981c767796faa87b112253af37bc0a09",
+            "permutation_hash": "799a8822c55a33758159648800887579eb77bcd4aedcb9b6b342472c701c9e7c",
+            "torch_cuda_rng_sha256": "fcb0c91b8634d74e8f4d475eb950e93f8d92c467f1e065dca9ebf91adaa4c0cc"
+          },
+          {
+            "epoch": 7,
+            "negative_hash": "ed436a6db5849b1b9b84fcec2f3f1dbdb8c3e0795c42ad38fc136e4ad45ae3f4",
+            "permutation_hash": "e68aaaf4a76830cf46cc84a4c2cd98c72e659770ce723e20808250771ed86756",
+            "torch_cuda_rng_sha256": "f84cdefaace8ba488f0ab67841d46784e906a62503a0c05db6da410d582cd4a7"
+          },
+          {
+            "epoch": 8,
+            "negative_hash": "eab463efc330de7a1f449ead253302202e69217510b0410173a5860dd2916fba",
+            "permutation_hash": "8faf736c046b11e26ea78c892fc3147b03a594fcc2a3f2a4913cd82a856b5a09",
+            "torch_cuda_rng_sha256": "c1074df5600953c063ff7932328bc39d96cbdf93a51c94ac55aa99fc7f1e87a3"
+          },
+          {
+            "epoch": 9,
+            "negative_hash": "c26fe2ec824e924a6055ef577a7f38c241d85cfc83e501933690a2e8acc60286",
+            "permutation_hash": "30ca9a02cf2b631d0e0cacf7cb000b94c20049be456da87b3a21d15f2e9f5977",
+            "torch_cuda_rng_sha256": "a2892761f5174ce96e870d99013ff25c84acd108b58fa41f527d569399031b4f"
+          },
+          {
+            "epoch": 10,
+            "negative_hash": "ff5a7e565a494699220e66c40aa225cdbe005f0a423e6088103a6adc61de194e",
+            "permutation_hash": "d52a7a515867645f16795f5968a78841e459c259251d244de3a7bca8efe1f2a6",
+            "torch_cuda_rng_sha256": "5c4fc8907109988e2b1311314eb36901c80402f147481be673eccb9fde17c52c"
+          }
+        ],
+        "train_seconds": 1.9641096754930913,
+        "validation_seconds": 1.7689972752705216,
+        "wall_seconds": 3.7625583852641284,
+        "parameters": 830212,
+        "base_parameters": 830212,
+        "added_parameters": 0,
+        "percentage_overhead": 0.0,
+        "peak_gpu_mb": 141.814453125,
+        "selection": "fixed final epoch, as V17.4 final integration requirement",
+        "test_accessed": false,
+        "sources": {
+          "frozen": {
+            "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+            "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+            "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+            "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+            "qths_v71": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+            "negative_v61": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+            "codns_engine": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+            "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+            "baseline_config": "9a5f4c2fb7cc8fab5179dca99e13b45445e1e17a2d23bae8ad3a924d1c47a76a"
+          },
+          "backbone_adapter": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+          "integration_adapter": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2"
+        },
+        "config": {
+          "xdp": 0.7,
+          "tdp": 0.3,
+          "pt": 0.75,
+          "preedp": 0.4,
+          "predp": 0.05,
+          "gnndp": 0.05,
+          "scale": 4.3,
+          "offset": 2.8,
+          "alpha": 1.0,
+          "gnnlr": 0.0043,
+          "prelr": 0.0024,
+          "batch": 1152,
+          "twolayerlin": false,
+          "epochs": 10,
+          "backbone_hidden": 256,
+          "residual_encoder": null,
+          "residual_hidden": null,
+          "residual_head": null,
+          "optimizer": "same two-group Adam; residual in predictor LR group",
+          "negative_sampler": "unchanged official sampler, checked against deterministic cache"
+        }
+      }
+    },
+    "cora/seed_1": {
+      "checkpoint_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_1/C0/final.pt",
+      "sha256": "25003e892cb3890afaa7bb2f915237e5891b16da41aafbb597e0b9ce259c0d18",
+      "checkpoint_record": {
+        "state": "COMPLETE",
+        "phase": "B",
+        "dataset": "cora",
+        "seed": 1,
+        "arm": "C0",
+        "method": "NCNC",
+        "epochs": 10,
+        "validation": {
+          "mrr": 0.7548883817469969,
+          "hits10": 0.9695817490494296,
+          "hits20": 1.0,
+          "hits50": 1.0,
+          "hits100": 1.0,
+          "mean_positive_rank": 2.2623574144486693
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.6787105798721313,
+            "validation": {
+              "mrr": 0.6661555112633113,
+              "hits10": 0.8517110266159695,
+              "hits20": 0.9657794676806084,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 4.068441064638783
+            }
+          },
+          {
+            "epoch": 2,
+            "loss": 1.3698774178822835,
+            "validation": {
+              "mrr": 0.7079962085855328,
+              "hits10": 0.8859315589353612,
+              "hits20": 0.9923954372623575,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.4904942965779466
+            }
+          },
+          {
+            "epoch": 3,
+            "loss": 1.2816698948542278,
+            "validation": {
+              "mrr": 0.6772220079711927,
+              "hits10": 0.8973384030418251,
+              "hits20": 0.9809885931558935,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.6159695817490496
+            }
+          },
+          {
+            "epoch": 4,
+            "loss": 1.2049530744552612,
+            "validation": {
+              "mrr": 0.6880164176316867,
+              "hits10": 0.8973384030418251,
+              "hits20": 0.9657794676806084,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.593155893536122
+            }
+          },
+          {
+            "epoch": 5,
+            "loss": 1.155950705210368,
+            "validation": {
+              "mrr": 0.6660593220668971,
+              "hits10": 0.8859315589353612,
+              "hits20": 0.9923954372623575,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.6425855513307983
+            }
+          },
+          {
+            "epoch": 6,
+            "loss": 1.159157633781433,
+            "validation": {
+              "mrr": 0.7212730442650748,
+              "hits10": 0.9315589353612167,
+              "hits20": 0.9961977186311787,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.9163498098859315
+            }
+          },
+          {
+            "epoch": 7,
+            "loss": 1.0259714523951213,
+            "validation": {
+              "mrr": 0.7144106943686691,
+              "hits10": 0.9277566539923955,
+              "hits20": 0.9847908745247148,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.96958174904943
+            }
+          },
+          {
+            "epoch": 8,
+            "loss": 0.9618244965871176,
+            "validation": {
+              "mrr": 0.7596285910074183,
+              "hits10": 0.973384030418251,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.2699619771863118
+            }
+          },
+          {
+            "epoch": 9,
+            "loss": 0.9032678206761678,
+            "validation": {
+              "mrr": 0.7467290910088941,
+              "hits10": 0.9657794676806084,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.4106463878326996
+            }
+          },
+          {
+            "epoch": 10,
+            "loss": 0.9012062350908915,
+            "validation": {
+              "mrr": 0.7548883817469969,
+              "hits10": 0.9695817490494296,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.2623574144486693
+            }
+          }
+        ],
+        "checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_1/C0/final.pt",
+        "checkpoint_sha256": "25003e892cb3890afaa7bb2f915237e5891b16da41aafbb597e0b9ce259c0d18",
+        "base_initial_state_sha256": "2f2462588b3f17e6fa96a9e33f5ef20d00ae06c766c9ed60dbc02702ab5fbc74",
+        "rng_and_sample_trace": [
+          {
+            "epoch": 1,
+            "negative_hash": "fd2dfca4ecadbda559654d2fc82c221e6917481c5075627ab65bdfc0193ee5fd",
+            "permutation_hash": "ab5738dc603796d4a6c2b5e9826d75be36941e005f386b96e3c2a74ea59f41f2",
+            "torch_cuda_rng_sha256": "53dff779d20b58917453e21389cc4742a2701c0415d776017f820f606cacd3b3"
+          },
+          {
+            "epoch": 2,
+            "negative_hash": "cc2b6012de72c1674ced4180dba938cbe7d45595cef9420ae2a74ee096853526",
+            "permutation_hash": "a914dcae3443862e660f8b8a9639d79041c31a192b480ca0e12b16801fb8f25b",
+            "torch_cuda_rng_sha256": "61d57ddaa09d9955bd90001917598f761d402837f3fbf52005950aeb81f41615"
+          },
+          {
+            "epoch": 3,
+            "negative_hash": "a1ca9ec6d793ec74e90f884d39a8455d357b9a7d4583950db80e2049e748810d",
+            "permutation_hash": "624e749322bf6544abdc7c081636a73777c4f74cadea3ee3d075ea8391f2545f",
+            "torch_cuda_rng_sha256": "11b96f2566ea6a882e654818b46c8df93e5efa2d49fb0971c303ea6cddf2ea45"
+          },
+          {
+            "epoch": 4,
+            "negative_hash": "edfda1fd9778b8506d4d89fa1c4aff4f3b2d0dba792c1189494107eac3cba232",
+            "permutation_hash": "c5b2a867eabd741a5812d5043cc1093cbc28172deb09c66eb1d4927a387e89fc",
+            "torch_cuda_rng_sha256": "0b968fc83a016654a14de1a097a8e2d47add8108e38583ca7d6e90eabf7232ad"
+          },
+          {
+            "epoch": 5,
+            "negative_hash": "817d97cadec2cda5aef33c9b287ea06ec5454aca7b665d71f578cc6b49c39969",
+            "permutation_hash": "ce3a306b591481f8509c7a7b40a119e77b6ac474bcbee28ea8351a3fbf7dcc3b",
+            "torch_cuda_rng_sha256": "218136d566cb39bd729887a59808153f2d9c6c40fa01354e98ac7a69d99efead"
+          },
+          {
+            "epoch": 6,
+            "negative_hash": "2ae4a92d59f8131677111d3619e5c02f7e73eb7bc65d2293b1d66d7225eb2c08",
+            "permutation_hash": "afe8cb05beabe1f8a930ce60661e700eb0320345106e7d3e50b0ea565c5841d3",
+            "torch_cuda_rng_sha256": "fa21ff5154c123befe2dd8930980957979a7a4cccc33c489c60fdeb0cd018a8d"
+          },
+          {
+            "epoch": 7,
+            "negative_hash": "5d8a9a4290ee511f9d8de0e723c30b7d543a34726384924d63a462a5ca062090",
+            "permutation_hash": "7f1757b52ea0444dc6b677be44b6c1afd7650e7812e06e61ad741c58e3997a80",
+            "torch_cuda_rng_sha256": "4c0b5fc4f8b3ff0fb0a78158017dd8c67a760ab613af560f58912403862ccec0"
+          },
+          {
+            "epoch": 8,
+            "negative_hash": "478aa904d7f69c2953ea23f2a79969d5e38b00f7ae8622a27882b77383b02b0c",
+            "permutation_hash": "64a298d01e2acaee6fd48bdabe285d1792b007caf42336fed8d366f9f560e6cb",
+            "torch_cuda_rng_sha256": "703593a774be76a675b79dc6556fb6e1f251e555a3b20c23275c8692d43ef8b6"
+          },
+          {
+            "epoch": 9,
+            "negative_hash": "78e4c225fcaed657b58ae38eacd23c0fea6701e702e20aba4a7d5e3bf06ed9ef",
+            "permutation_hash": "103bec472995216e6c0be34a8806d173cb26e3de17f044a652d1bdf48311671e",
+            "torch_cuda_rng_sha256": "6069dadf718c6a1bd44c8ae30f15851063f5348003ddb0134f533ea9ee85e0c5"
+          },
+          {
+            "epoch": 10,
+            "negative_hash": "096ac61eb3377f2f25d2df8c3b689d9bf33c0c8586902530e1e1b8dfa883427e",
+            "permutation_hash": "2dcac7736bc3e5418e5b1d5ea1536c7c8570e7e52c9979ad8be6d6bbf8f96d4c",
+            "torch_cuda_rng_sha256": "f6bc1f635119b4d4b4c6d7cf92a8612fcc19d064b9148fbc30bbfe880e312653"
+          }
+        ],
+        "train_seconds": 2.036554971244186,
+        "validation_seconds": 1.4605359146371484,
+        "wall_seconds": 3.5261781718581915,
+        "parameters": 830212,
+        "base_parameters": 830212,
+        "added_parameters": 0,
+        "percentage_overhead": 0.0,
+        "peak_gpu_mb": 141.52197265625,
+        "selection": "fixed final epoch, as V17.4 final integration requirement",
+        "test_accessed": false,
+        "sources": {
+          "frozen": {
+            "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+            "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+            "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+            "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+            "qths_v71": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+            "negative_v61": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+            "codns_engine": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+            "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+            "baseline_config": "9a5f4c2fb7cc8fab5179dca99e13b45445e1e17a2d23bae8ad3a924d1c47a76a"
+          },
+          "backbone_adapter": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+          "integration_adapter": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2"
+        },
+        "config": {
+          "xdp": 0.7,
+          "tdp": 0.3,
+          "pt": 0.75,
+          "preedp": 0.4,
+          "predp": 0.05,
+          "gnndp": 0.05,
+          "scale": 4.3,
+          "offset": 2.8,
+          "alpha": 1.0,
+          "gnnlr": 0.0043,
+          "prelr": 0.0024,
+          "batch": 1152,
+          "twolayerlin": false,
+          "epochs": 10,
+          "backbone_hidden": 256,
+          "residual_encoder": null,
+          "residual_hidden": null,
+          "residual_head": null,
+          "optimizer": "same two-group Adam; residual in predictor LR group",
+          "negative_sampler": "unchanged official sampler, checked against deterministic cache"
+        }
+      }
+    },
+    "cora/seed_2": {
+      "checkpoint_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_2/C0/final.pt",
+      "sha256": "f8c85f111dc2cab4fa23a279c409c1ef13817a77c84a9eaf9f840c65b8459c49",
+      "checkpoint_record": {
+        "state": "COMPLETE",
+        "phase": "B",
+        "dataset": "cora",
+        "seed": 2,
+        "arm": "C0",
+        "method": "NCNC",
+        "epochs": 10,
+        "validation": {
+          "mrr": 0.6188522953278867,
+          "hits10": 0.908745247148289,
+          "hits20": 0.9923954372623575,
+          "hits50": 1.0,
+          "hits100": 1.0,
+          "mean_positive_rank": 3.5133079847908744
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.573207418123881,
+            "validation": {
+              "mrr": 0.6887726207022197,
+              "hits10": 0.8555133079847909,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.96958174904943
+            }
+          },
+          {
+            "epoch": 2,
+            "loss": 1.42276664574941,
+            "validation": {
+              "mrr": 0.687989914213884,
+              "hits10": 0.8479087452471483,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.9847908745247147
+            }
+          },
+          {
+            "epoch": 3,
+            "loss": 1.2906483014424641,
+            "validation": {
+              "mrr": 0.6859798784110724,
+              "hits10": 0.8669201520912547,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.840304182509506
+            }
+          },
+          {
+            "epoch": 4,
+            "loss": 1.2904370228449504,
+            "validation": {
+              "mrr": 0.6919015481327869,
+              "hits10": 0.8745247148288974,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.821292775665399
+            }
+          },
+          {
+            "epoch": 5,
+            "loss": 1.2678258021672566,
+            "validation": {
+              "mrr": 0.7035538654717516,
+              "hits10": 0.8631178707224335,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.840304182509506
+            }
+          },
+          {
+            "epoch": 6,
+            "loss": 1.2532600561777751,
+            "validation": {
+              "mrr": 0.7043258158802486,
+              "hits10": 0.8821292775665399,
+              "hits20": 0.9619771863117871,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.779467680608365
+            }
+          },
+          {
+            "epoch": 7,
+            "loss": 1.2336615324020386,
+            "validation": {
+              "mrr": 0.7065003626930489,
+              "hits10": 0.8783269961977186,
+              "hits20": 0.9657794676806084,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.6577946768060836
+            }
+          },
+          {
+            "epoch": 8,
+            "loss": 1.1832596063613892,
+            "validation": {
+              "mrr": 0.6457300323531828,
+              "hits10": 0.8631178707224335,
+              "hits20": 0.973384030418251,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 4.262357414448669
+            }
+          },
+          {
+            "epoch": 9,
+            "loss": 1.1616847515106201,
+            "validation": {
+              "mrr": 0.7006723409114844,
+              "hits10": 0.9011406844106464,
+              "hits20": 0.9885931558935361,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.4714828897338403
+            }
+          },
+          {
+            "epoch": 10,
+            "loss": 1.093158523241679,
+            "validation": {
+              "mrr": 0.6188522953278867,
+              "hits10": 0.908745247148289,
+              "hits20": 0.9923954372623575,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 3.5133079847908744
+            }
+          }
+        ],
+        "checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_2/C0/final.pt",
+        "checkpoint_sha256": "f8c85f111dc2cab4fa23a279c409c1ef13817a77c84a9eaf9f840c65b8459c49",
+        "base_initial_state_sha256": "5cae0fb60e23c685db02adb0190237a568b493480a0bd6da92b5d5af8ecfc3d1",
+        "rng_and_sample_trace": [
+          {
+            "epoch": 1,
+            "negative_hash": "b9397bee65686f80243116b7f3556004dd2f419909196a8a11b9edaa93ede1e0",
+            "permutation_hash": "6a77632b3f71922fae1f4b087a2160053db92015c27853ee27996cb0515575f3",
+            "torch_cuda_rng_sha256": "676a88d3145323cc3be20dad11ebe7707cc9a5ec9eca45ef32abf12812f47a20"
+          },
+          {
+            "epoch": 2,
+            "negative_hash": "95d67277ea8bf3b29ec0abcd00cabac51ad530e6c8751a2b4b1a8ea4c5944349",
+            "permutation_hash": "900a77c0d9ec59c0e59c079758c131023d26de873b394ec8e22a07ca47a23a35",
+            "torch_cuda_rng_sha256": "503867a63f498f6ab931b3026b739e7547c66fc03ad821be4ef2fc63c82f987c"
+          },
+          {
+            "epoch": 3,
+            "negative_hash": "3ae5009c8051c91ac1235eac3ae2b5568a04730b9ae7773f028d5a3e6f26ba2f",
+            "permutation_hash": "799c4fe973a1388678e99e2c66e85a726fcc51c73cdbd5eafaff247a43fdf63d",
+            "torch_cuda_rng_sha256": "793177e88b9b2b09883f5da39100bd88c60727945c07df60aae8ab66b0cb3c0c"
+          },
+          {
+            "epoch": 4,
+            "negative_hash": "5636666f2f4e17269e6ff9fc9ed52ef21eef2e468edee00c0c51b869b0fcf2fa",
+            "permutation_hash": "cafdcfd57c342e6f78b108ae45bdebf2b447634010b6adddfe956a9e968a54be",
+            "torch_cuda_rng_sha256": "b0f806680f87058ebc8ee710d629e4fef90770652a0000a3d3dcfcf7fbc9a581"
+          },
+          {
+            "epoch": 5,
+            "negative_hash": "a52526e9802cf9f4435c24ecb7ae9da78452a50d24834ecad31ccf51905b4419",
+            "permutation_hash": "a738ec5e16251601ddcae69b847479a278ded8d12102eea6b5e5f230001f640e",
+            "torch_cuda_rng_sha256": "66477706d97a59cc95bc21007b3331b886022d895c542d5c8d330ec1ccc1754d"
+          },
+          {
+            "epoch": 6,
+            "negative_hash": "06771ce46137de2fea0fab61e551d3e054662d708fe7688af731e62d74a9e6f3",
+            "permutation_hash": "3cb0f7153cfe245168214c97cad5237a01c31b88e98f508bce83478f809f4639",
+            "torch_cuda_rng_sha256": "a421b82a1355e9e8f3adb05fd14d9ece537d1f7913d569e9977c0693ce9a896d"
+          },
+          {
+            "epoch": 7,
+            "negative_hash": "b71a1a4fa26b1fb99f632e7f4ef814d2b26ab201a7ac295218a3fd6eff019985",
+            "permutation_hash": "cd3575a69fe7f4b9cb0731e1be1040ddcd92f7267d0299594ad62da9490a2676",
+            "torch_cuda_rng_sha256": "c49ff71587fb50dc41b7d60f49face1eb8b634ac561ce25d08aa06e570a18d0a"
+          },
+          {
+            "epoch": 8,
+            "negative_hash": "e54159cbb64e321937187f86cfc5fd70e3e3ce8a3d9a6d79d97aed637b92058c",
+            "permutation_hash": "c12485acc47004a65a1b9416b210ce5c9ffe4b8738f4707dddf7b03728eecf07",
+            "torch_cuda_rng_sha256": "c887994fcd8345205d116c7e84395769b3355b7cb6d80883ee86b5e3bde68d0c"
+          },
+          {
+            "epoch": 9,
+            "negative_hash": "3b379f770b13f6ac829f6e635504253bd2655b64166530c6059b03910bfaa061",
+            "permutation_hash": "52514b145ade0c94c0ac6f5058674f7e54e6437e58af23e06fbf76ca5dc0f4e8",
+            "torch_cuda_rng_sha256": "856f717c010e9102bfaa312ae6c53f0be71e9fc0e4bc201284128ee9f025cb06"
+          },
+          {
+            "epoch": 10,
+            "negative_hash": "78f864945dfb12a18b47c2408aa313fb6e093c2016ca3d3b4054e38298007fb4",
+            "permutation_hash": "5e7e10e4f0cd7bc04686a38abe666e52c64f9e5fe7289f4e20ba8104ba8db972",
+            "torch_cuda_rng_sha256": "e9ffd8257289531ce974d73929c5bb43505aa91bd80fbcd3212c0c064f581748"
+          }
+        ],
+        "train_seconds": 1.6695037446916103,
+        "validation_seconds": 1.3720237584784627,
+        "wall_seconds": 3.0700375069864094,
+        "parameters": 830212,
+        "base_parameters": 830212,
+        "added_parameters": 0,
+        "percentage_overhead": 0.0,
+        "peak_gpu_mb": 141.5751953125,
+        "selection": "fixed final epoch, as V17.4 final integration requirement",
+        "test_accessed": false,
+        "sources": {
+          "frozen": {
+            "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+            "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+            "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+            "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+            "qths_v71": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+            "negative_v61": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+            "codns_engine": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+            "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+            "baseline_config": "9a5f4c2fb7cc8fab5179dca99e13b45445e1e17a2d23bae8ad3a924d1c47a76a"
+          },
+          "backbone_adapter": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+          "integration_adapter": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2"
+        },
+        "config": {
+          "xdp": 0.7,
+          "tdp": 0.3,
+          "pt": 0.75,
+          "preedp": 0.4,
+          "predp": 0.05,
+          "gnndp": 0.05,
+          "scale": 4.3,
+          "offset": 2.8,
+          "alpha": 1.0,
+          "gnnlr": 0.0043,
+          "prelr": 0.0024,
+          "batch": 1152,
+          "twolayerlin": false,
+          "epochs": 10,
+          "backbone_hidden": 256,
+          "residual_encoder": null,
+          "residual_hidden": null,
+          "residual_head": null,
+          "optimizer": "same two-group Adam; residual in predictor LR group",
+          "negative_sampler": "unchanged official sampler, checked against deterministic cache"
+        }
+      }
+    },
+    "pubmed/seed_0": {
+      "checkpoint_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_0/C0/final.pt",
+      "sha256": "80de9b501a7678c090a9991cd2052ac2b09385cdcab9415ff984304a894eeadb",
+      "checkpoint_record": {
+        "state": "COMPLETE",
+        "phase": "B",
+        "dataset": "pubmed",
+        "seed": 0,
+        "arm": "C0",
+        "method": "NCNC",
+        "epochs": 10,
+        "validation": {
+          "mrr": 0.9064724572960131,
+          "hits10": 0.9986462093862816,
+          "hits20": 1.0,
+          "hits50": 1.0,
+          "hits100": 1.0,
+          "mean_positive_rank": 1.2585740072202165
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.08303964138031,
+            "validation": {
+              "mrr": 0.7010789419916226,
+              "hits10": 0.9918772563176895,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.32942238267148
+            }
+          },
+          {
+            "epoch": 2,
+            "loss": 0.7173806296454536,
+            "validation": {
+              "mrr": 0.7102634324748892,
+              "hits10": 0.9959386281588448,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.124548736462094
+            }
+          },
+          {
+            "epoch": 3,
+            "loss": 0.5702728629112244,
+            "validation": {
+              "mrr": 0.7738923205755335,
+              "hits10": 0.9959386281588448,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.7495487364620939
+            }
+          },
+          {
+            "epoch": 4,
+            "loss": 0.47277913159794277,
+            "validation": {
+              "mrr": 0.8334713984871926,
+              "hits10": 0.9977436823104693,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.516245487364621
+            }
+          },
+          {
+            "epoch": 5,
+            "loss": 0.41062425408098435,
+            "validation": {
+              "mrr": 0.8685777206648145,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.3903429602888087
+            }
+          },
+          {
+            "epoch": 6,
+            "loss": 0.36174193521340686,
+            "validation": {
+              "mrr": 0.8846214042175233,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.33528880866426
+            }
+          },
+          {
+            "epoch": 7,
+            "loss": 0.33631400101714665,
+            "validation": {
+              "mrr": 0.8946598853412931,
+              "hits10": 0.9990974729241877,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.3000902527075813
+            }
+          },
+          {
+            "epoch": 8,
+            "loss": 0.3230377816491657,
+            "validation": {
+              "mrr": 0.8982832450341475,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.2870036101083033
+            }
+          },
+          {
+            "epoch": 9,
+            "loss": 0.30553439093960655,
+            "validation": {
+              "mrr": 0.904679547538302,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.2657942238267148
+            }
+          },
+          {
+            "epoch": 10,
+            "loss": 0.2976451847288344,
+            "validation": {
+              "mrr": 0.9064724572960131,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.2585740072202165
+            }
+          }
+        ],
+        "checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_0/C0/final.pt",
+        "checkpoint_sha256": "80de9b501a7678c090a9991cd2052ac2b09385cdcab9415ff984304a894eeadb",
+        "base_initial_state_sha256": "a059dd09dcdb8d2b492bd7124b7ae94f0285496b9652d231ca4642b697bb2415",
+        "rng_and_sample_trace": [
+          {
+            "epoch": 1,
+            "negative_hash": "aabb35a3f6758294fcaccc3147fda963506e74cb97f6f6383a37b7ecc60011f7",
+            "permutation_hash": "22f81428b452088771c8f8f5337a1b5910b769ffd11d50dfdf33e196f7fd5687",
+            "torch_cuda_rng_sha256": "1dc0dd9800c5f94ff730709291bf7c650a951f967c0ab6a29dfbde6c306cf7bc"
+          },
+          {
+            "epoch": 2,
+            "negative_hash": "a1e9d5868d40a49dcbfd257c70053b4038de15de331b59be9fbdc82dfd19c82b",
+            "permutation_hash": "c911b32416ef4c7c6791f6346835869b2c0117f1a8aad8cae68dde0339a50d72",
+            "torch_cuda_rng_sha256": "b6e3d16f47d3df89079004ee255c01bd076e94da4675fed25d5abbccf8dafce9"
+          },
+          {
+            "epoch": 3,
+            "negative_hash": "a1d6089c2fe685e8553ea6842bbb3af009f79e52d67bea4a2682b1a143dc0af2",
+            "permutation_hash": "f3a767fd6f75b515a62b1676af1442d80544c733f6bf3863d6bafa29f53f44f9",
+            "torch_cuda_rng_sha256": "d0451d8e80d8a033a7cad207fb8deb7dbabfdee1b82d1cfed5e23aaa763dc681"
+          },
+          {
+            "epoch": 4,
+            "negative_hash": "762c219598dc3633130fa80cf7cb7ab463b5d0c5bc63072523cd4518a9bb3ec1",
+            "permutation_hash": "25ce766abbeac8193863ed7aae6a4db65b53dbe54fca27399a6bf7636fc0a9e5",
+            "torch_cuda_rng_sha256": "112af07c238b0a184fe90c8cab0a7f5bbbb7441cfbfc227b1afb0f2a45e7da67"
+          },
+          {
+            "epoch": 5,
+            "negative_hash": "a25b9276e69a33cf73cb493114e667cfdc948731f33653691df798e1bc64e340",
+            "permutation_hash": "faf241325198020448c1dbb6e43afe243c61978d870d59e85deb8f0c57e70775",
+            "torch_cuda_rng_sha256": "b59ffd65c20b74e4eb8e8acd2d1f212133122c8d1bfdb73f18bd9612ab0cfde4"
+          },
+          {
+            "epoch": 6,
+            "negative_hash": "10bbf39a9bf2d33530e18a321f7adfb15a72c49d5bd55a306f5b8064316c316c",
+            "permutation_hash": "14c82edf92ad408059fe085d3565e5af1a41c320cab31cf3cef0993e3098e83c",
+            "torch_cuda_rng_sha256": "d5ce70105999ef734ed4a712e0c9f57f4f510498a60d44dd2047358fbf152f3b"
+          },
+          {
+            "epoch": 7,
+            "negative_hash": "663d1e3cbf490eb5e2fd6dea6222e70d5986a2f98daa4945fdfbf5de38abe522",
+            "permutation_hash": "2fb248c4dd8957e8e9057a5f36c50d4f65a6c45e060470f6215f82da5db5a443",
+            "torch_cuda_rng_sha256": "610fc66c591aa0910bd602324671a79d7358f5e8d80ea4414c8502fe3ec2f061"
+          },
+          {
+            "epoch": 8,
+            "negative_hash": "6cf8d65bda9c92dbd611d888e21dfc9236d691030a42d3d57ea393faf36c7b18",
+            "permutation_hash": "ecd07cc480e3649b4e64d44db0fa3edae82cdd59dccc94bd687e9d30a4aae1a5",
+            "torch_cuda_rng_sha256": "e40f7de1db0ecf2b266c1a33efc44fef6a6be055c7242403a84b96acff227382"
+          },
+          {
+            "epoch": 9,
+            "negative_hash": "0a4686718f649d68ef2c2e2397d4e9f8d6d60abe7fe6888f9a0831a5d594b571",
+            "permutation_hash": "4b84e2790b91be32985e02d30375df18531f73f1d73f91d50cc4261bc824da70",
+            "torch_cuda_rng_sha256": "c49af64da79ebfedefec4d75afa021308dcbed429acfaef2adbb69d4a5441544"
+          },
+          {
+            "epoch": 10,
+            "negative_hash": "49f8d79cff7ba778c114c43923447173fb92ddfddb8b5b6b57f906cd7ba1f887",
+            "permutation_hash": "5b85c219280e9566021ea6b4886cf3cf1cff31661b85b2b8dd60f6f727b41da6",
+            "torch_cuda_rng_sha256": "6425ce142c71d56f67bec7a388ab3086acbdb5f33762c7b1ecc122426f195881"
+          }
+        ],
+        "train_seconds": 12.715989664196968,
+        "validation_seconds": 15.753708109259605,
+        "wall_seconds": 28.49481371883303,
+        "parameters": 591364,
+        "base_parameters": 591364,
+        "added_parameters": 0,
+        "percentage_overhead": 0.0,
+        "peak_gpu_mb": 546.29736328125,
+        "selection": "fixed final epoch, as V17.4 final integration requirement",
+        "test_accessed": false,
+        "sources": {
+          "frozen": {
+            "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+            "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+            "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+            "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+            "qths_v71": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+            "negative_v61": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+            "codns_engine": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+            "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+            "baseline_config": "9a5f4c2fb7cc8fab5179dca99e13b45445e1e17a2d23bae8ad3a924d1c47a76a"
+          },
+          "backbone_adapter": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+          "integration_adapter": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2"
+        },
+        "config": {
+          "xdp": 0.3,
+          "tdp": 0.0,
+          "pt": 0.5,
+          "preedp": 0.0,
+          "predp": 0.05,
+          "gnndp": 0.1,
+          "scale": 5.3,
+          "offset": 0.5,
+          "alpha": 0.3,
+          "gnnlr": 0.0097,
+          "prelr": 0.002,
+          "batch": 2048,
+          "twolayerlin": false,
+          "epochs": 10,
+          "backbone_hidden": 256,
+          "residual_encoder": null,
+          "residual_hidden": null,
+          "residual_head": null,
+          "optimizer": "same two-group Adam; residual in predictor LR group",
+          "negative_sampler": "unchanged official sampler, checked against deterministic cache"
+        }
+      }
+    },
+    "pubmed/seed_1": {
+      "checkpoint_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_1/C0/final.pt",
+      "sha256": "3d54460f96977822c1c8182ec16319bc52d79a620f56b3c2e51e1e0cf05910de",
+      "checkpoint_record": {
+        "state": "COMPLETE",
+        "phase": "B",
+        "dataset": "pubmed",
+        "seed": 1,
+        "arm": "C0",
+        "method": "NCNC",
+        "epochs": 10,
+        "validation": {
+          "mrr": 0.9153757306171566,
+          "hits10": 0.9995487364620939,
+          "hits20": 1.0,
+          "hits50": 1.0,
+          "hits100": 1.0,
+          "mean_positive_rank": 1.2423285198555956
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.254982848962148,
+            "validation": {
+              "mrr": 0.6938636755592984,
+              "hits10": 0.9923285198555957,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.3109205776173285
+            }
+          },
+          {
+            "epoch": 2,
+            "loss": 0.6848309834798177,
+            "validation": {
+              "mrr": 0.7402066683316684,
+              "hits10": 0.9941335740072202,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.9174187725631768
+            }
+          },
+          {
+            "epoch": 3,
+            "loss": 0.5202394309971068,
+            "validation": {
+              "mrr": 0.8067374688087685,
+              "hits10": 0.9977436823104693,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.614620938628159
+            }
+          },
+          {
+            "epoch": 4,
+            "loss": 0.4327855838669671,
+            "validation": {
+              "mrr": 0.8618304191296068,
+              "hits10": 0.9990974729241877,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.4187725631768953
+            }
+          },
+          {
+            "epoch": 5,
+            "loss": 0.38171865542729694,
+            "validation": {
+              "mrr": 0.875071422510502,
+              "hits10": 0.9990974729241877,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.3673285198555956
+            }
+          },
+          {
+            "epoch": 6,
+            "loss": 0.3506390104691188,
+            "validation": {
+              "mrr": 0.8888405555034617,
+              "hits10": 0.9990974729241877,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.3176895306859207
+            }
+          },
+          {
+            "epoch": 7,
+            "loss": 0.32451597849527997,
+            "validation": {
+              "mrr": 0.9011971181646272,
+              "hits10": 0.9995487364620939,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.282942238267148
+            }
+          },
+          {
+            "epoch": 8,
+            "loss": 0.3106635792387856,
+            "validation": {
+              "mrr": 0.9064677688436713,
+              "hits10": 0.9995487364620939,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.2653429602888087
+            }
+          },
+          {
+            "epoch": 9,
+            "loss": 0.29415612916151684,
+            "validation": {
+              "mrr": 0.9111514350571209,
+              "hits10": 0.9990974729241877,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.2536101083032491
+            }
+          },
+          {
+            "epoch": 10,
+            "loss": 0.28587162163522506,
+            "validation": {
+              "mrr": 0.9153757306171566,
+              "hits10": 0.9995487364620939,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.2423285198555956
+            }
+          }
+        ],
+        "checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_1/C0/final.pt",
+        "checkpoint_sha256": "3d54460f96977822c1c8182ec16319bc52d79a620f56b3c2e51e1e0cf05910de",
+        "base_initial_state_sha256": "b998e2f5b6bd41e0e56628c5d4d3e3f57b2c1ebdb707d6ed48f574a974ad50ca",
+        "rng_and_sample_trace": [
+          {
+            "epoch": 1,
+            "negative_hash": "9dc10aa2c88712594d42f2faa888f83cc2f23d7c8851339cfaa33aa064bedef5",
+            "permutation_hash": "9cf15d609463b788f371e81103db8b3a5a3b3a7d0744bb91002f184a0a935482",
+            "torch_cuda_rng_sha256": "f0afdd022b8ba24aaf85dd3a1ed465c8bb3d7d83a51c12072539482ba82a17b9"
+          },
+          {
+            "epoch": 2,
+            "negative_hash": "92998d2293102adea812df78ad14b464a7ac01d81cbf3de8ef0bcb709b83c334",
+            "permutation_hash": "51bcb747b674d50ab22c48cd0023a66f5132e18b4650c8adb87acc193916cdaf",
+            "torch_cuda_rng_sha256": "6ca55614ad9b7fa4c9190e36da4c090f860161814f18e506b28bf05ca45f504e"
+          },
+          {
+            "epoch": 3,
+            "negative_hash": "f1df5a78f8f2e9d8281484097a64f1feba4c8e720f31e70c780819961ea6a914",
+            "permutation_hash": "a7c2e0d95d01566e5a11e1b4ec53a4104a3274a8424c5196ac48a571c51d8ff7",
+            "torch_cuda_rng_sha256": "c2d9b1bfc0d1d5500f4cedfbed168a6d90f27b12897d13eda8696e2e48727c78"
+          },
+          {
+            "epoch": 4,
+            "negative_hash": "15f65cf8ba674aefef05c89eb266c6960167217146aa3e2e5d784bd3862d6a80",
+            "permutation_hash": "b4f92338afccc6e9441f8129eb1c268e30a845f8cfb806829e29570232529b68",
+            "torch_cuda_rng_sha256": "2c9a74f1994ae00a73c7019e3416c030fbbe4f4eb2aa8255237980a346e15496"
+          },
+          {
+            "epoch": 5,
+            "negative_hash": "b31c095d5f2d89b6e84b7b3feb4de6e60c27499d5f55a58c355994ebe054a144",
+            "permutation_hash": "1e0f6dfce6db438bf8d8044e3043f6ba902dab4316a6b01ad1c58af020871603",
+            "torch_cuda_rng_sha256": "a61a396fbbb07a524d76fa599432bb3a12029c8b522ab53ed3854b2539dadc0f"
+          },
+          {
+            "epoch": 6,
+            "negative_hash": "b9c515ad284db1f5b6a2f4a9fd116fceaf2eee78be8c1c5025b1865ae4978815",
+            "permutation_hash": "181abab357b4bb9f6e2959a8bea32a7931eb7e930ffcfd1af6282e4745818044",
+            "torch_cuda_rng_sha256": "5f12034d810edf39cba6f80e513ba8ef1589ddee10191a5dd931edf842fac20e"
+          },
+          {
+            "epoch": 7,
+            "negative_hash": "f517ffe1e90e872c6679a26dfdf25fd66f1ffab62457538539a1e31d29338ad3",
+            "permutation_hash": "8fa26b60fbef8047eb424db1bc7be20c5da63765d263546d0d6c4f9c939d500d",
+            "torch_cuda_rng_sha256": "34dc1204fe15d8c2563b2eedf4159967dd1bd31619dcfecffa32f53341b92761"
+          },
+          {
+            "epoch": 8,
+            "negative_hash": "1eff159981cd4c5f04bec215f51568427ed64e4cadd70475cd42715919d3da9d",
+            "permutation_hash": "203397a2f106d0f62728c55fabe76442d898c1c0db2ac6b61fa17c6080e81484",
+            "torch_cuda_rng_sha256": "b0f562c2fea03f15097a766f7ce258015f4ca0072dca7274975c6c9cb153d27d"
+          },
+          {
+            "epoch": 9,
+            "negative_hash": "d6b5b796d7a954fb29d3db7d9233ef5ae4af1613f0ffe293ec797781001fcdfa",
+            "permutation_hash": "64577771e84064c8dd10f230d3cc95351b3e44f72891561ededf600c8c2506c1",
+            "torch_cuda_rng_sha256": "587feecfed04d4b6e6af347e349a06676f660a982460d241dae066de674753dc"
+          },
+          {
+            "epoch": 10,
+            "negative_hash": "4f4d35c27c3a9f3f45ee8cc6de833668b97db62c39558958fee2a1c30db58281",
+            "permutation_hash": "022dad7526ac937319d65d5cbff600dbae05e3ca9db671bbbbd3d06c5935cb26",
+            "torch_cuda_rng_sha256": "09707486db3dd6aca721ada0e02e8726addd566b3b3363b0cc6e596f4112724d"
+          }
+        ],
+        "train_seconds": 10.970021328423172,
+        "validation_seconds": 14.807208185549825,
+        "wall_seconds": 25.801833687815815,
+        "parameters": 591364,
+        "base_parameters": 591364,
+        "added_parameters": 0,
+        "percentage_overhead": 0.0,
+        "peak_gpu_mb": 541.5927734375,
+        "selection": "fixed final epoch, as V17.4 final integration requirement",
+        "test_accessed": false,
+        "sources": {
+          "frozen": {
+            "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+            "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+            "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+            "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+            "qths_v71": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+            "negative_v61": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+            "codns_engine": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+            "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+            "baseline_config": "9a5f4c2fb7cc8fab5179dca99e13b45445e1e17a2d23bae8ad3a924d1c47a76a"
+          },
+          "backbone_adapter": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+          "integration_adapter": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2"
+        },
+        "config": {
+          "xdp": 0.3,
+          "tdp": 0.0,
+          "pt": 0.5,
+          "preedp": 0.0,
+          "predp": 0.05,
+          "gnndp": 0.1,
+          "scale": 5.3,
+          "offset": 0.5,
+          "alpha": 0.3,
+          "gnnlr": 0.0097,
+          "prelr": 0.002,
+          "batch": 2048,
+          "twolayerlin": false,
+          "epochs": 10,
+          "backbone_hidden": 256,
+          "residual_encoder": null,
+          "residual_hidden": null,
+          "residual_head": null,
+          "optimizer": "same two-group Adam; residual in predictor LR group",
+          "negative_sampler": "unchanged official sampler, checked against deterministic cache"
+        }
+      }
+    },
+    "pubmed/seed_2": {
+      "checkpoint_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_2/C0/final.pt",
+      "sha256": "1bb8fee702d3f46723e946b4654eeb8f3050286b2c9ba0868420a62cde6c07b7",
+      "checkpoint_record": {
+        "state": "COMPLETE",
+        "phase": "B",
+        "dataset": "pubmed",
+        "seed": 2,
+        "arm": "C0",
+        "method": "NCNC",
+        "epochs": 10,
+        "validation": {
+          "mrr": 0.8966212700756924,
+          "hits10": 0.9986462093862816,
+          "hits20": 1.0,
+          "hits50": 1.0,
+          "hits100": 1.0,
+          "mean_positive_rank": 1.296028880866426
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.027634279595481,
+            "validation": {
+              "mrr": 0.6761312882364326,
+              "hits10": 0.9891696750902527,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.449909747292419
+            }
+          },
+          {
+            "epoch": 2,
+            "loss": 0.789880762497584,
+            "validation": {
+              "mrr": 0.6585216628537928,
+              "hits10": 0.9909747292418772,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 2.4657039711191335
+            }
+          },
+          {
+            "epoch": 3,
+            "loss": 0.6475150485833486,
+            "validation": {
+              "mrr": 0.7310634436762595,
+              "hits10": 0.9959386281588448,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.943592057761733
+            }
+          },
+          {
+            "epoch": 4,
+            "loss": 0.5335845417446561,
+            "validation": {
+              "mrr": 0.77773088028981,
+              "hits10": 0.996841155234657,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.733754512635379
+            }
+          },
+          {
+            "epoch": 5,
+            "loss": 0.46920570896731484,
+            "validation": {
+              "mrr": 0.8282366519110653,
+              "hits10": 0.9981949458483754,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.5509927797833936
+            }
+          },
+          {
+            "epoch": 6,
+            "loss": 0.40364443593555027,
+            "validation": {
+              "mrr": 0.8575634992264054,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.4318592057761732
+            }
+          },
+          {
+            "epoch": 7,
+            "loss": 0.3792044338252809,
+            "validation": {
+              "mrr": 0.8723836962222864,
+              "hits10": 0.9981949458483754,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.384927797833935
+            }
+          },
+          {
+            "epoch": 8,
+            "loss": 0.3484988725847668,
+            "validation": {
+              "mrr": 0.8855487328806372,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.3366425992779782
+            }
+          },
+          {
+            "epoch": 9,
+            "loss": 0.3357377101977666,
+            "validation": {
+              "mrr": 0.8956208160159369,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.3073104693140793
+            }
+          },
+          {
+            "epoch": 10,
+            "loss": 0.32056349515914917,
+            "validation": {
+              "mrr": 0.8966212700756924,
+              "hits10": 0.9986462093862816,
+              "hits20": 1.0,
+              "hits50": 1.0,
+              "hits100": 1.0,
+              "mean_positive_rank": 1.296028880866426
+            }
+          }
+        ],
+        "checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_2/C0/final.pt",
+        "checkpoint_sha256": "1bb8fee702d3f46723e946b4654eeb8f3050286b2c9ba0868420a62cde6c07b7",
+        "base_initial_state_sha256": "4d4e3d514ebf165b1f2a22b93faac680cac8046e9d0c408c30ab50b762211fee",
+        "rng_and_sample_trace": [
+          {
+            "epoch": 1,
+            "negative_hash": "9812244acdffca05497b96852cc0eba5ee3474f9b26b9c6621a49e8ec7afcb43",
+            "permutation_hash": "0d321ef395d4cf07fc14b974b638ca4e17b4e4e2852557ef7ada993f61fbfbd2",
+            "torch_cuda_rng_sha256": "8cd6d607d3225170c43ba6bfe20efc80ede4e58d4cc8998499bb9ceadd55acaf"
+          },
+          {
+            "epoch": 2,
+            "negative_hash": "94971b8bf734bc8faa98212a6b20e7964b4765395d96620d78d946b666761f9e",
+            "permutation_hash": "da5445507288572ca36036ac9b1fa53c9a04bce4cd303470346c96644c0bb23b",
+            "torch_cuda_rng_sha256": "b479d7a50d5bab7d9bca1c557e5a49260aacb600caf78ee0eef01bd62afeb936"
+          },
+          {
+            "epoch": 3,
+            "negative_hash": "b4e43b86e53893c49a276e752d547985f07ef64fbf373b73c201692adfb1b0ca",
+            "permutation_hash": "a47afd9365c223560e50ad354117a1e5541554eb8eb031db4d98de8d16d9156a",
+            "torch_cuda_rng_sha256": "d79d134362d44cc5d4b489c73bb758502a79a9024ab838259bb895a0190b1701"
+          },
+          {
+            "epoch": 4,
+            "negative_hash": "7c3a243c18279a73f1bc729d22ec757492823b3860bfcc33ed388ba9a2b4f4bb",
+            "permutation_hash": "084a3fe161bfe5ae8dba85f53613fd5f667539a8fef5f7294bbed54d3da71ef2",
+            "torch_cuda_rng_sha256": "dd98154b2a061dda6998973fbd7cf47c912ef6f9c796c026c35dd3a2734b0735"
+          },
+          {
+            "epoch": 5,
+            "negative_hash": "6551188660758d3ab31cd5c994c603576bcab126f00f1218e11b6b0a8c72c01a",
+            "permutation_hash": "f1cb38e72513050547f6f6e20240348f5519b1b5423721b9cf9d2ff162566e9e",
+            "torch_cuda_rng_sha256": "e52a5c74e8e4650c8373cbe87c9e4cdedf6a08d1bd3c33b059c90c7f3e652f04"
+          },
+          {
+            "epoch": 6,
+            "negative_hash": "fc16676508f45e6a8633ff89a4a793d483483dd8b51aa3219938e98bcafd0543",
+            "permutation_hash": "9fb26e46e195c52d867b033fe284aece5fd44c999fc5c1cec3fd94aa3258d88e",
+            "torch_cuda_rng_sha256": "f84ad235cf0ebc52c975579fbf49e6ff01e5ff71d147def92621fea700b042bb"
+          },
+          {
+            "epoch": 7,
+            "negative_hash": "a054f591efc67a7bd177387c5532a4857993969b64a4c2c289d5fa5c4cc290e6",
+            "permutation_hash": "ac0351d6100950acee7708bd5a9716d5007fd764b91bd06f397ac0acf57ce754",
+            "torch_cuda_rng_sha256": "77e291ba4eb69d92ea201b0341872546cad161c326e274581332efb2a9a71e9c"
+          },
+          {
+            "epoch": 8,
+            "negative_hash": "d02b612c5d4af17f60dfdb3aed8947334bff8815a123806874a01cce10a7e891",
+            "permutation_hash": "320115fca2937882c1f059e578a80fbb2e3fc174bdb842ee87f6fc77b408e2c5",
+            "torch_cuda_rng_sha256": "aa5027fc33adfad425903b113920a00ab8950244dcf15d2ed74322c9422a8d62"
+          },
+          {
+            "epoch": 9,
+            "negative_hash": "f80f076e6a4f4654a1857be95c7641e4a7c655d9d436ef8c5cfcb9d1c9214bbc",
+            "permutation_hash": "769cf1d660ad11f32b864be6ff63cb83d182b8162585aef54d2b05708beb99ea",
+            "torch_cuda_rng_sha256": "cd368e0b4561e4291d85beb05922a0060edfd9a53042094e6c281b9e10caacdd"
+          },
+          {
+            "epoch": 10,
+            "negative_hash": "f8cc6681482bcb711c59650a15a99d77087d7c879b0c849354f9635e7dba72e9",
+            "permutation_hash": "04bc5e734fa6031ff093eb8ab5a4c80fe3cfd5207482a758cf1d8802b69649bc",
+            "torch_cuda_rng_sha256": "2360f158d60f1038918bb391898c55335f505e1ca22985068883ee97966e7079"
+          }
+        ],
+        "train_seconds": 9.51091943634674,
+        "validation_seconds": 12.766259293537587,
+        "wall_seconds": 22.301795191131532,
+        "parameters": 591364,
+        "base_parameters": 591364,
+        "added_parameters": 0,
+        "percentage_overhead": 0.0,
+        "peak_gpu_mb": 540.99365234375,
+        "selection": "fixed final epoch, as V17.4 final integration requirement",
+        "test_accessed": false,
+        "sources": {
+          "frozen": {
+            "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+            "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+            "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+            "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+            "qths_v71": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+            "negative_v61": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+            "codns_engine": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+            "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+            "baseline_config": "9a5f4c2fb7cc8fab5179dca99e13b45445e1e17a2d23bae8ad3a924d1c47a76a"
+          },
+          "backbone_adapter": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+          "integration_adapter": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2"
+        },
+        "config": {
+          "xdp": 0.3,
+          "tdp": 0.0,
+          "pt": 0.5,
+          "preedp": 0.0,
+          "predp": 0.05,
+          "gnndp": 0.1,
+          "scale": 5.3,
+          "offset": 0.5,
+          "alpha": 0.3,
+          "gnnlr": 0.0097,
+          "prelr": 0.002,
+          "batch": 2048,
+          "twolayerlin": false,
+          "epochs": 10,
+          "backbone_hidden": 256,
+          "residual_encoder": null,
+          "residual_hidden": null,
+          "residual_head": null,
+          "optimizer": "same two-group Adam; residual in predictor LR group",
+          "negative_sampler": "unchanged official sampler, checked against deterministic cache"
+        }
+      }
+    }
+  },
+  "feature_caches": {
+    "cora": {
+      "0": {
+        "cache_root": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/CHRI_V18_1/cache/cora/seed_0",
+        "cache_file_sha256": {
+          "BASE_VALID_PARITY.json": "b606f32b26bbd6e968dfd9a9d8ca5c5d4cea2266fc8d87be00056e30702d98b5",
+          "B_READY_5.json": "6d9d1af2bb88714b16c01e105e7b103d65320695bed53e0aa24f538aa726f71d",
+          "MATCH_READY_5.json": "8597f5f2a533449277b5ea1abb13c16f6251be8183f3f2f262450f06d7c9645a",
+          "donor_pairs.npy": "e3d7b2e5050cd9cada716c5753509b147423ce525fd5341f5f41ca95fc35074d",
+          "epoch_1.npy": "503f7c73369ad31a95197025fd8dce05cd33d2cc9902b16ad78e2cc792316280",
+          "epoch_1_knn.npy": "2487136b57ccea69a6699a8017a45454cad32b2bcfd823cca9a093e5adcc4923",
+          "epoch_1_matching_diagnostics.json": "3662101c4868213da67f2582abf135343ad9a11f566191991e74be9768dcfa3d",
+          "epoch_1_pairs.npy": "b2555a94d400b810c6b845f8fde7d9009a44ba06b91a7ab07a760a977a2bd0ab",
+          "epoch_2.npy": "40441aa6fcebec72bceb61fcccd09ec6ef84d2e62b842a78d7eb467ce752cb1f",
+          "epoch_2_knn.npy": "6ce41eb9d60e7e6c0d2048e59e661162ef0f70f666f6b2d5b6e5cf19f0e1ecf7",
+          "epoch_2_matching_diagnostics.json": "1efc62566731908d7f1f2a9bcff431f204b1d3f85dc59c785174570d3e1cc004",
+          "epoch_2_pairs.npy": "6f06c6c89158df3579428b83f218d28b9912c4f7c1fe466f0eed88a1b1c315f2",
+          "epoch_3.npy": "0796bf9e652698886fe29e8acabd8b5be433cffd144eed4ed6fddc5ac6ce277f",
+          "epoch_3_knn.npy": "949dfb4161e2f95031c3c56cb93dc24b51bd1f036d459b5b46a70c41f81db6cc",
+          "epoch_3_matching_diagnostics.json": "0d9e5ae05dcf73d9a2177c43e37c483345690aa468c778c0d81d145ea98c6fbc",
+          "epoch_3_pairs.npy": "56227b9fdc034222a8b204d6d33b0eabf21e3b13e5458fb2de5fb413cec429c1",
+          "epoch_4.npy": "52c3db5ac4925b8196ebce6e192224d2a3a51b68f93bfa162437f276e7481b6e",
+          "epoch_4_knn.npy": "af96b82aea1a4e7d027da316e19c6e60f2bb8c99af79055669945323769cb3b0",
+          "epoch_4_matching_diagnostics.json": "52faf8a9d56ba0b2d16c7afe7022c8efd84c7ad3b77a7045358d1a5e2eb661bb",
+          "epoch_4_pairs.npy": "f351e01e206c495033ef6d412091368f825c83d8d9f607149a09681764823c10",
+          "epoch_5.npy": "9aa815a96d47fe12ce94c90d0c0bee38dd1d73dfbd92e39c5f80f1b0a58ee3d3",
+          "epoch_5_knn.npy": "69e69d05652599c877138231855beafebd839023c7356cfd919f57b35b9a23f0",
+          "epoch_5_matching_diagnostics.json": "100fddcfa9ca9f3ad89dacf1e1b470b0811c05ba65b7f10d851b3e9e37a03284",
+          "epoch_5_pairs.npy": "bbacb2d72f3a6c675af45e64948527435f231788ca2ca23ccfdc137d344f1100",
+          "negative_schedule.npy": "1b02d5d3a0c5867d664629c0ee31e6f37a23c3c81a59227537f1d95fdba2ddba",
+          "normalization.json": "a4bb483db9da23c093cad996da19ad5316eb86c603d002130a2b9521897b3583",
+          "progress.json": "81924ad5ed4cb365c03a7e45243cedf106d9726b9e9d7dbd7ded02cddf88e5fe",
+          "valid_b.npy": "271b959cda8103c8aa9c976eb1f3df4b1dcbd6bc65a78345d571e3986b77071c",
+          "valid_knn.npy": "7a1767064b3eff69d9cb7a5b8eacc0ac007e07ada6751c7097f15449fdbb6a50",
+          "valid_matching_diagnostics.json": "4f913577a66fc35b208e23280d14d46d9f2f6793f45ed6c26c991009dbf04029",
+          "valid_pairs.npy": "92ae32da8262f99043eab97869e0f3fed48d704f959feeae7e1067e87d38f104"
+        },
+        "cache_files_identical_to_historical_V18": true,
+        "B_READY_5": {
+          "state": "COMPLETE",
+          "dataset": "cora",
+          "seed": 0,
+          "epochs": 5,
+          "frozen_checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_0/C0/final.pt",
+          "checkpoint_sha256": "846612c9424e2a29c89ae7b8f9ec206fcf2e06f511b293e465df1a3f98823903",
+          "B_definition": "[frozen NCNC logit, 256-dimensional root lin input]; C absorbed by B_NCNC",
+          "NCNC_parameters_frozen": true,
+          "trace": [
+            {
+              "epoch": 1,
+              "official_negative_hash": "b27896fb8c66733466c537ae43adbf7f89da6a9177389016cf1abe09485e3462",
+              "permutation_hash": "828f04b0ba685be77747949928ff1b29b183e0059164ad2c945252417f5d3191",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 2,
+              "official_negative_hash": "84a78b1f91cb72cdf0bf22ef047802ec4d51f64a92e460c86332e163f844db77",
+              "permutation_hash": "9c46dcd3db8c6b84c73bd11c5b7d2aa73f8b9763aa0f2cf909404684be7ea1e4",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 3,
+              "official_negative_hash": "3a8b0c2ac502a38cbf2f5b20595003813fc731829fc2bd7380e611a62c1a772d",
+              "permutation_hash": "34c06aff8b1facf0388214ca9af773d0a7ba1e405e993cdadd421e7b5464357b",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 4,
+              "official_negative_hash": "78cd11bb3c17be96f5074e7251ea93fa6b9077c7589b402b4c1e648ae82618e1",
+              "permutation_hash": "f3dcffe20fce74b1f0f2f0134005a802c6f8c06aec7d1d58506732b5e225f301",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 5,
+              "official_negative_hash": "02d52b5371477ad7a69df5bdc2c9a1477168062e0a029de9128b1787808a4390",
+              "permutation_hash": "6e842295a5c05c2dbce5e33c6dfe7085904e76d50ec552a8018bd85a103b4b49",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            }
+          ],
+          "seconds": 4.039769324008375,
+          "test_accessed": false
+        },
+        "split_hashes": {
+          "donor_pairs.npy": "e3d7b2e5050cd9cada716c5753509b147423ce525fd5341f5f41ca95fc35074d",
+          "epoch_1_pairs.npy": "b2555a94d400b810c6b845f8fde7d9009a44ba06b91a7ab07a760a977a2bd0ab",
+          "epoch_2_pairs.npy": "6f06c6c89158df3579428b83f218d28b9912c4f7c1fe466f0eed88a1b1c315f2",
+          "epoch_3_pairs.npy": "56227b9fdc034222a8b204d6d33b0eabf21e3b13e5458fb2de5fb413cec429c1",
+          "epoch_4_pairs.npy": "f351e01e206c495033ef6d412091368f825c83d8d9f607149a09681764823c10",
+          "epoch_5_pairs.npy": "bbacb2d72f3a6c675af45e64948527435f231788ca2ca23ccfdc137d344f1100",
+          "negative_schedule.npy": "1b02d5d3a0c5867d664629c0ee31e6f37a23c3c81a59227537f1d95fdba2ddba",
+          "valid_pairs.npy": "92ae32da8262f99043eab97869e0f3fed48d704f959feeae7e1067e87d38f104"
+        }
+      },
+      "1": {
+        "cache_root": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/CHRI_V18_1/cache/cora/seed_1",
+        "cache_file_sha256": {
+          "BASE_VALID_PARITY.json": "28febcfe6d423e042cddfc974ac8da51d203066a57b02b16a16c90a40535606e",
+          "B_READY_5.json": "a57b9f2360fc7828864f678a13b0a05d63799424ffbc356f1f71af4d865bdbc7",
+          "MATCH_READY_5.json": "f1c4dfe9c342b8db811dd7ebc518fbdbff8d8be2a6fe3011f19741c6ba3d90cb",
+          "donor_pairs.npy": "d9d33f917c3311792a2d8d998bf52268b9f29138b9693ba52eaa2089ca4edd77",
+          "epoch_1.npy": "c69d50c015a8eb2fc71357ab639bba914414cfadf780a2d1345aeab8386434c3",
+          "epoch_1_knn.npy": "5491c63772e2afb276539c672388317f8cdd26f415e9dbe8f029ee9c9493cb37",
+          "epoch_1_matching_diagnostics.json": "d194aa95abb17330751fed2fc4b3b1657575b3b73ffcc885047ede2183424ecd",
+          "epoch_1_pairs.npy": "002d94ac506763ac72d7a59a36961c8c34c89d6c5adc5f798c01e03bb450408d",
+          "epoch_2.npy": "05fffabe031864b53c944f8df48fba76df28d1b61d79e4f3fe6604b18a80e7c8",
+          "epoch_2_knn.npy": "f72898144495ccadc8043d44f4dff733d91a92a6cbda385c4e05d50dc36a615d",
+          "epoch_2_matching_diagnostics.json": "cc9a9072e166fe238d3cd56d985cc7619711f53408334e2b6b7d547e27ebaad1",
+          "epoch_2_pairs.npy": "f05968652fb80366a9e863ebe5420a09af319334c9928e5a48a1c48f8778d412",
+          "epoch_3.npy": "16447bce61b46ba1bb1fcbde1ac65215625b0226f187e0144d19ccbd51b6f316",
+          "epoch_3_knn.npy": "7883a4722deb175c874a5a177dffa2ad0288bfab1cefba848a1b55ad9902cce4",
+          "epoch_3_matching_diagnostics.json": "855a3682b67ccdd90afbad35b8bb298ab78e444e98b962094c1a5939c611c9e1",
+          "epoch_3_pairs.npy": "71e1535a1f18e00eb3c899c25aeb12117cd434be668eafb70a59d4fbe1e7036f",
+          "epoch_4.npy": "84f8c84140691f5c7c52a7fc993b314fd7ce32528da4ca563dca8ff3d0320ffd",
+          "epoch_4_knn.npy": "3fe7f5364000f5d424b97066beb3f33b0daf59c387364fa384f7da2a7e2dbdfd",
+          "epoch_4_matching_diagnostics.json": "660dfa5054d09a8489ab8a2ba73a70885acab60a2d7a13c805892d09d6afdd03",
+          "epoch_4_pairs.npy": "6231470097d627158eb1c00e953d1dbb4b342f43f6fbf772853c6d03fd14f184",
+          "epoch_5.npy": "0697c6bf211d8174c796c25b3d82073e2730eed5ecdaeb7c4cbf9fadb6b4eb94",
+          "epoch_5_knn.npy": "9b27290ad63a6e29f51570f9d14c5c0f260832104ac41cfd21365cb9c718f55c",
+          "epoch_5_matching_diagnostics.json": "a98e104a7e9de7b7ca997cc919f7d60191a2bca11504249c638f2cd5d4401fb0",
+          "epoch_5_pairs.npy": "4f5a2d0a6d68caada198b1ee922d014f6ab362d6b34d3e9b977f205b9b19b6d1",
+          "negative_schedule.npy": "544da046526257c49f8cda7170ecb4bd10a920bf58078f24eb494cf2942b653c",
+          "normalization.json": "9aac5892f17df6d6971536376bf34a3b4ee951c1d16df12714980df3e8cd32ad",
+          "progress.json": "f328bb6925b1ec2b2fc7cecae3a4b26c9b89ce42d7e0ec81b620c895b7dda016",
+          "valid_b.npy": "3fc00c781d3de0ec56efcfb30fc463cff9935cab55a64493fc79fa495967b5f4",
+          "valid_knn.npy": "98c7779c01d34baad081ccb2eb052b89a89a12d3952041b857bf62dea008bac1",
+          "valid_matching_diagnostics.json": "4e107d3da53ad636e358beeae1b19e623c4cc0923f0c0cd680a24ffc338c43e7",
+          "valid_pairs.npy": "92ae32da8262f99043eab97869e0f3fed48d704f959feeae7e1067e87d38f104"
+        },
+        "cache_files_identical_to_historical_V18": true,
+        "B_READY_5": {
+          "state": "COMPLETE",
+          "dataset": "cora",
+          "seed": 1,
+          "epochs": 5,
+          "frozen_checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_1/C0/final.pt",
+          "checkpoint_sha256": "25003e892cb3890afaa7bb2f915237e5891b16da41aafbb597e0b9ce259c0d18",
+          "B_definition": "[frozen NCNC logit, 256-dimensional root lin input]; C absorbed by B_NCNC",
+          "NCNC_parameters_frozen": true,
+          "trace": [
+            {
+              "epoch": 1,
+              "official_negative_hash": "fd2dfca4ecadbda559654d2fc82c221e6917481c5075627ab65bdfc0193ee5fd",
+              "permutation_hash": "dcf42368184771d3ff29ccdfc12ab112445d75b8bd075e1ac7db66346863f32d",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 2,
+              "official_negative_hash": "cc2b6012de72c1674ced4180dba938cbe7d45595cef9420ae2a74ee096853526",
+              "permutation_hash": "7f52c729daec0f7a70798423d056dd4a890c92ea115ca44e88aabdd9dca68c06",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 3,
+              "official_negative_hash": "a1ca9ec6d793ec74e90f884d39a8455d357b9a7d4583950db80e2049e748810d",
+              "permutation_hash": "b3e4aa3ee5d9c7b632606133ad0c98836f7c2a2c428a99339749d94939072744",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 4,
+              "official_negative_hash": "edfda1fd9778b8506d4d89fa1c4aff4f3b2d0dba792c1189494107eac3cba232",
+              "permutation_hash": "ced89535c051d2a66e84903f9edc0c2117c2a31d22c60dd9a3d8c1996f754eab",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 5,
+              "official_negative_hash": "817d97cadec2cda5aef33c9b287ea06ec5454aca7b665d71f578cc6b49c39969",
+              "permutation_hash": "d6db9c4d41fc6f8e398b7e4718320fb1ec43fb3c97f96906d39bd9f92f1810c1",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            }
+          ],
+          "seconds": 4.5452003800310194,
+          "test_accessed": false
+        },
+        "split_hashes": {
+          "donor_pairs.npy": "d9d33f917c3311792a2d8d998bf52268b9f29138b9693ba52eaa2089ca4edd77",
+          "epoch_1_pairs.npy": "002d94ac506763ac72d7a59a36961c8c34c89d6c5adc5f798c01e03bb450408d",
+          "epoch_2_pairs.npy": "f05968652fb80366a9e863ebe5420a09af319334c9928e5a48a1c48f8778d412",
+          "epoch_3_pairs.npy": "71e1535a1f18e00eb3c899c25aeb12117cd434be668eafb70a59d4fbe1e7036f",
+          "epoch_4_pairs.npy": "6231470097d627158eb1c00e953d1dbb4b342f43f6fbf772853c6d03fd14f184",
+          "epoch_5_pairs.npy": "4f5a2d0a6d68caada198b1ee922d014f6ab362d6b34d3e9b977f205b9b19b6d1",
+          "negative_schedule.npy": "544da046526257c49f8cda7170ecb4bd10a920bf58078f24eb494cf2942b653c",
+          "valid_pairs.npy": "92ae32da8262f99043eab97869e0f3fed48d704f959feeae7e1067e87d38f104"
+        }
+      },
+      "2": {
+        "cache_root": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/CHRI_V18_1/cache/cora/seed_2",
+        "cache_file_sha256": {
+          "BASE_VALID_PARITY.json": "0a45c2659848809426a9ef299102ff009f8fe147e7a589d9cf1491efe3769bc9",
+          "B_READY_5.json": "a1b9cc7d5f8acef01571494dcbe414c633f4afb5b58cc2ad7765114062f5923d",
+          "MATCH_READY_5.json": "4191032dfbdcdf08242750c116d67ee3f3cbb61c7322e84e4ab4322165eb0cb3",
+          "donor_pairs.npy": "e4a3bef0ffdad38226df706d78417fcb7958160d1a6e4d23ec7f88cfce61842a",
+          "epoch_1.npy": "1deabb095fe4d5e3f7f4b8141ac5a0fed6f4808937425e770729aeb6c2795b01",
+          "epoch_1_knn.npy": "922d76753017d59b8efb931c2b0c8c0c2332029a2bf50abf73f3d81527aa49b9",
+          "epoch_1_matching_diagnostics.json": "4657b5468719513cd8f20eb4af92ed71d12afb87d6ecb4d852036b940e26f101",
+          "epoch_1_pairs.npy": "a3f262ef7e2cabf276462b5ca252a9dca863cf074a412d16593350d6c078afa9",
+          "epoch_2.npy": "bab7cbfb41c97f79e2a0d846d0d5defda832ea5b997b0ae584bb264710e27cb7",
+          "epoch_2_knn.npy": "92a313aea57860cf1833072eec06770e9b9fa444572d3a20b413aa807960a378",
+          "epoch_2_matching_diagnostics.json": "0c774114b9d72b8dae59c223606c7e98f5eef398e47a1d57cbdf3f93f53d7f2e",
+          "epoch_2_pairs.npy": "13790505153eac9b7776bb8046d38830ee9770b73835c2fa4b8bb4821524ed14",
+          "epoch_3.npy": "bf6ed73c988a51d0ba02a208f3e29274e8b939d4bc2c85f20737776532195366",
+          "epoch_3_knn.npy": "e281b40797348c272375669fa3ae28d63209585cb1241e95248b149571aae327",
+          "epoch_3_matching_diagnostics.json": "131aa7d15ca6394bd2e3d50127262efcd9ecf03e9c4178b594234d251b8f11a1",
+          "epoch_3_pairs.npy": "554419b5c9b6a67122c3596980a6bf1745a12046c179cf2193b1e956acc8a393",
+          "epoch_4.npy": "9fac68b2c7e2ecd470b7a22ac012ef167ffc855d0f1c177fcbec484379ea4bd6",
+          "epoch_4_knn.npy": "46964019de65925b6f1d0d4b03f482ee1ddfad0aac70ef115d5101c2e35b70a0",
+          "epoch_4_matching_diagnostics.json": "f957cd949a577007ba080b6090bd3bb6b8e94f901963f21df83003bab94042ea",
+          "epoch_4_pairs.npy": "9004dcadabc3b35c9e51373556ec9ed77f2990f95bd2a30bbad1c6f9374cb786",
+          "epoch_5.npy": "66a8a4c4412dd47fecbcf27f9690bd0a1c97e460d4fe4da6079608f470909729",
+          "epoch_5_knn.npy": "1af54575e40a8d831970e3e52006d6bd6ecd9bb43c38baf585d7d06a672dc478",
+          "epoch_5_matching_diagnostics.json": "23a7ae71a4691bcb6c5c821427e86348b54697a9762203cb3b17c5470cef3405",
+          "epoch_5_pairs.npy": "8f5b88b721397f65006b26a7926d23935f4c00e97fe5849e7ea3e688e33e3a86",
+          "negative_schedule.npy": "72f2e98e71798b97f7c322cd9ca013167958903b190a82877b4631abefd3e235",
+          "normalization.json": "bec3a82cd9d48fe2671ba1181f70f82dd4f85ce72e34f1f34d86f99d51a7943f",
+          "progress.json": "13763505eb11f2b23d551a4ce00903e3570dfb706690cef7b4eb937130f54fb5",
+          "valid_b.npy": "b476f31d66f5207183f1c13a35c74938c51052834ed57d0f9457c5ceb57c3806",
+          "valid_knn.npy": "fa992474a036c552707be3243db19b01e1543be423b4ccd0e89d7428a9a748d0",
+          "valid_matching_diagnostics.json": "ad49d630da2ae5740bb880e503b93c29510c027e81f081c3b2ba85ab6c22d43b",
+          "valid_pairs.npy": "92ae32da8262f99043eab97869e0f3fed48d704f959feeae7e1067e87d38f104"
+        },
+        "cache_files_identical_to_historical_V18": true,
+        "B_READY_5": {
+          "state": "COMPLETE",
+          "dataset": "cora",
+          "seed": 2,
+          "epochs": 5,
+          "frozen_checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_2/C0/final.pt",
+          "checkpoint_sha256": "f8c85f111dc2cab4fa23a279c409c1ef13817a77c84a9eaf9f840c65b8459c49",
+          "B_definition": "[frozen NCNC logit, 256-dimensional root lin input]; C absorbed by B_NCNC",
+          "NCNC_parameters_frozen": true,
+          "trace": [
+            {
+              "epoch": 1,
+              "official_negative_hash": "b9397bee65686f80243116b7f3556004dd2f419909196a8a11b9edaa93ede1e0",
+              "permutation_hash": "65a736b7461b633ec186a215d18c9163c2c9ed7b2d15f56bf8fb3b5ee77aa164",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 2,
+              "official_negative_hash": "95d67277ea8bf3b29ec0abcd00cabac51ad530e6c8751a2b4b1a8ea4c5944349",
+              "permutation_hash": "9f4fb249ed0a5069d09fca9e96d5015d2f9769e67ce42e2f68a76b76028e557a",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 3,
+              "official_negative_hash": "3ae5009c8051c91ac1235eac3ae2b5568a04730b9ae7773f028d5a3e6f26ba2f",
+              "permutation_hash": "8409917178fe0963d85e5fef5438d1d25ce453f0445ab33e00fb3ebb699891ae",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 4,
+              "official_negative_hash": "5636666f2f4e17269e6ff9fc9ed52ef21eef2e468edee00c0c51b869b0fcf2fa",
+              "permutation_hash": "6d1c4f64e86f522e103d367b20374d95bafd519b60d198d645519b3e5e2c3c15",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 5,
+              "official_negative_hash": "a52526e9802cf9f4435c24ecb7ae9da78452a50d24834ecad31ccf51905b4419",
+              "permutation_hash": "680364e9b990f5875e82fab689a5124b63df617dc4df268208b497cd1b06795e",
+              "retained_train_pairs": 3456,
+              "official_floor_batch_tail": 1032,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            }
+          ],
+          "seconds": 4.493461987935007,
+          "test_accessed": false
+        },
+        "split_hashes": {
+          "donor_pairs.npy": "e4a3bef0ffdad38226df706d78417fcb7958160d1a6e4d23ec7f88cfce61842a",
+          "epoch_1_pairs.npy": "a3f262ef7e2cabf276462b5ca252a9dca863cf074a412d16593350d6c078afa9",
+          "epoch_2_pairs.npy": "13790505153eac9b7776bb8046d38830ee9770b73835c2fa4b8bb4821524ed14",
+          "epoch_3_pairs.npy": "554419b5c9b6a67122c3596980a6bf1745a12046c179cf2193b1e956acc8a393",
+          "epoch_4_pairs.npy": "9004dcadabc3b35c9e51373556ec9ed77f2990f95bd2a30bbad1c6f9374cb786",
+          "epoch_5_pairs.npy": "8f5b88b721397f65006b26a7926d23935f4c00e97fe5849e7ea3e688e33e3a86",
+          "negative_schedule.npy": "72f2e98e71798b97f7c322cd9ca013167958903b190a82877b4631abefd3e235",
+          "valid_pairs.npy": "92ae32da8262f99043eab97869e0f3fed48d704f959feeae7e1067e87d38f104"
+        }
+      }
+    },
+    "pubmed": {
+      "0": {
+        "cache_root": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/CHRI_V18_1/cache/pubmed/seed_0",
+        "cache_file_sha256": {
+          "BASE_VALID_PARITY.json": "de8e084ad1752cdc7e6487df39614022d1ff5fa89d95dc1baa30a42bb88cc75a",
+          "B_READY_5.json": "964fd83cff249900dd329d9eb27c62fb6b916307f53b4bd34e7407d98ff0d744",
+          "MATCH_READY_5.json": "0c07b80062631fa94adb250426885eea8f3b5fa4de0d8f0c9197033ae3310f26",
+          "donor_pairs.npy": "34350d0bba43c3bce565f4f0fc309f58793905037aa5ef04809e4b6ad8fb7d8f",
+          "epoch_1.npy": "b93c74be59af898135a271f1e79d03d28058c57de7c239d7ff8919426195f762",
+          "epoch_1_knn.npy": "08e62d411cd6cb1e308446ee34822bf7ac74b0fc015adc627603c3ded75ccc07",
+          "epoch_1_matching_diagnostics.json": "3aa4b03ac94a15d3fc31c8f8d7d8b74a845dc214e5eb187afc55bd2941521a01",
+          "epoch_1_pairs.npy": "8dcd3761c04aab17a6ca3ec0a4178c230ffee7bb583d1bf3f69cc31a25f7fca6",
+          "epoch_2.npy": "68023072bed6ee1019c94baab85e6ab2de494c2d1d64ad84933957c7ab1cfdc1",
+          "epoch_2_knn.npy": "9cbcf598744702fd48cdd3da2d6ba697dcdb6784fb48477994e34cd1eef5bed9",
+          "epoch_2_matching_diagnostics.json": "3b0ae355a42511b022d013c6404ca575203f3e8e7212a9faa0cabc215a82347a",
+          "epoch_2_pairs.npy": "b358179d3c5acefe0a5ef7e60c35d9a49b9765c12d32963db5ad98046d436be8",
+          "epoch_3.npy": "e6ce87da1dd7a49c6c368f731a6482627fdae085cdf96625cb1b660fbdfd1bd3",
+          "epoch_3_knn.npy": "26e26abe281694d0dafca05c2b1b45788fcdeadb6e98ef8e942ad39d8e0e5866",
+          "epoch_3_matching_diagnostics.json": "a3fdc9f7828f3c3114831d6151fd28dff3a51113272054ad3f30f6728ba4f65f",
+          "epoch_3_pairs.npy": "2c383910d355e27dd8ba129f5f8a564e837f49ef641d3e5043ec14f483d9039f",
+          "epoch_4.npy": "c71864d30085d0b3fadf8d61fbdae3e5315750ad12f9d246c68c47f4cdf40895",
+          "epoch_4_knn.npy": "288da3ffa0571578a5d6091676461f3efdac62bf4c81a6e3efde99e4f2448139",
+          "epoch_4_matching_diagnostics.json": "e105d9a3264a3bba6644227d0cfbbb893547d4c5a459401478a7345716aff670",
+          "epoch_4_pairs.npy": "f1f3244f42f2a2d3dbf57c0d31db030451ced92251008531c3afe3267b3fa664",
+          "epoch_5.npy": "c5cd7cfb4cf0e6a020ea5c6aecddf432ebf5c27cdfc9f81e67b878a4e6181d80",
+          "epoch_5_knn.npy": "c7ea16e70ae76a03bf493228e8482c934156293c1da09de0b9b71e3043691181",
+          "epoch_5_matching_diagnostics.json": "5dbd91e84a609808da10cacb20828a262063c8927d16accb223c22cd57463709",
+          "epoch_5_pairs.npy": "aa2fde5b29a06c76006869ed2cc1fda94de09a21de08fa20cbe73694ca66bbb6",
+          "negative_schedule.npy": "a81604817f58063a50bacd31a6df3b8e275a4cc0a224fb57fd856724a2e8e423",
+          "normalization.json": "abd2e697f865474d4c5c5b40abea1ec9d94370393210b208f148937e323de937",
+          "progress.json": "207b5ce46f5f20236f9c1b8387cd9fd22226206c871d47f917183ef0b49c235a",
+          "valid_b.npy": "ebc94fcccdd066c82403e4523b5a8a30523d5c210d683e65b82a643e05d14fb9",
+          "valid_knn.npy": "a9144175bf0db9cc7c8e8cd5846a6b5f9dd8d879f0de57d243286ece23cade74",
+          "valid_matching_diagnostics.json": "d82d3a996e3da7566fae95740bcc390092bf10168d59de4dbab4574f8389d295",
+          "valid_pairs.npy": "336bb52d8d0fea160a01f7fc3bd685e6fad5a114ded242ca1cdd33dde9ac6828"
+        },
+        "cache_files_identical_to_historical_V18": true,
+        "B_READY_5": {
+          "state": "COMPLETE",
+          "dataset": "pubmed",
+          "seed": 0,
+          "epochs": 5,
+          "frozen_checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_0/C0/final.pt",
+          "checkpoint_sha256": "80de9b501a7678c090a9991cd2052ac2b09385cdcab9415ff984304a894eeadb",
+          "B_definition": "[frozen NCNC logit, 256-dimensional root lin input]; C absorbed by B_NCNC",
+          "NCNC_parameters_frozen": true,
+          "trace": [
+            {
+              "epoch": 1,
+              "official_negative_hash": "aabb35a3f6758294fcaccc3147fda963506e74cb97f6f6383a37b7ecc60011f7",
+              "permutation_hash": "88f43d37ebdffd25be5047cb7ce7b8d594341c4d9c253cd263851b410546b867",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 2,
+              "official_negative_hash": "a1e9d5868d40a49dcbfd257c70053b4038de15de331b59be9fbdc82dfd19c82b",
+              "permutation_hash": "6491a7371eb8edca572424e106638875b35094860c77852dd3a177df8c306c12",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 3,
+              "official_negative_hash": "a1d6089c2fe685e8553ea6842bbb3af009f79e52d67bea4a2682b1a143dc0af2",
+              "permutation_hash": "071fbb65ce470ad0bbd88cb9e175ef49cfaae1cd4e6060afbdfbed187d38bbf0",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 4,
+              "official_negative_hash": "762c219598dc3633130fa80cf7cb7ab463b5d0c5bc63072523cd4518a9bb3ec1",
+              "permutation_hash": "b8289b73bb54857584921d8fad2f10cb76d42de14e2efb529d59edab5d8dfcbe",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 5,
+              "official_negative_hash": "a25b9276e69a33cf73cb493114e667cfdc948731f33653691df798e1bc64e340",
+              "permutation_hash": "3a23017ef36dab8e8ca0e992955778ec8355b5dd16437d1c9c15ea3bb6b77c7d",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            }
+          ],
+          "seconds": 15.031150090973824,
+          "test_accessed": false
+        },
+        "split_hashes": {
+          "donor_pairs.npy": "34350d0bba43c3bce565f4f0fc309f58793905037aa5ef04809e4b6ad8fb7d8f",
+          "epoch_1_pairs.npy": "8dcd3761c04aab17a6ca3ec0a4178c230ffee7bb583d1bf3f69cc31a25f7fca6",
+          "epoch_2_pairs.npy": "b358179d3c5acefe0a5ef7e60c35d9a49b9765c12d32963db5ad98046d436be8",
+          "epoch_3_pairs.npy": "2c383910d355e27dd8ba129f5f8a564e837f49ef641d3e5043ec14f483d9039f",
+          "epoch_4_pairs.npy": "f1f3244f42f2a2d3dbf57c0d31db030451ced92251008531c3afe3267b3fa664",
+          "epoch_5_pairs.npy": "aa2fde5b29a06c76006869ed2cc1fda94de09a21de08fa20cbe73694ca66bbb6",
+          "negative_schedule.npy": "a81604817f58063a50bacd31a6df3b8e275a4cc0a224fb57fd856724a2e8e423",
+          "valid_pairs.npy": "336bb52d8d0fea160a01f7fc3bd685e6fad5a114ded242ca1cdd33dde9ac6828"
+        }
+      },
+      "1": {
+        "cache_root": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/CHRI_V18_1/cache/pubmed/seed_1",
+        "cache_file_sha256": {
+          "BASE_VALID_PARITY.json": "de8e084ad1752cdc7e6487df39614022d1ff5fa89d95dc1baa30a42bb88cc75a",
+          "B_READY_5.json": "3116d7cf41e0bbdfc02b6af8d2899d16a2671adaf4c92ef3bdb5bade25e51f77",
+          "MATCH_READY_5.json": "8a6b03695069731ffa8d467d509f734f40734897349a3ec21e2e0b14e2a07326",
+          "donor_pairs.npy": "adf15c46a4b108bd39a2ffac2b3faf60ad348d5457cd63da37138d6c9998410e",
+          "epoch_1.npy": "b0caa95e9b8a0590ecc58449e9401e2bcfd7016d19f0e60fa426493dc7c37b25",
+          "epoch_1_knn.npy": "fec0e82c9095c7e6b6740cd5dde80598cbd344c981055616e4a09b6a37430a66",
+          "epoch_1_matching_diagnostics.json": "80819c6f252aa4220398a24f7529d50c71d096e64351298eb14fdf8c878b0167",
+          "epoch_1_pairs.npy": "124d35de2daf499997624fc50ebd967fb24900d6e48e639e9dccb97583b67314",
+          "epoch_2.npy": "9b831236e311058de183524a854cc558d66fe4fa1e5b65f9c18d9f67463a8b29",
+          "epoch_2_knn.npy": "6b11757d08d88be0a161825248388cbd5281f5bf0daf3df71b0cec88e8c90ff4",
+          "epoch_2_matching_diagnostics.json": "4139d9acceebb8069b356130c2ea9a6bb977d11b6013a0f8d2450f91c7aa7541",
+          "epoch_2_pairs.npy": "a2012353b4bde05823be99d9bb1be27ed6efbe5de113aca8ede809e5d7172cb8",
+          "epoch_3.npy": "4f7876f3bb26c262f5d756203407ee36325b62a18445419f7d938e3556eb0557",
+          "epoch_3_knn.npy": "688ef116322e3887809e2859a24f1f8798f66af050fd8e4953572c51dfa27f50",
+          "epoch_3_matching_diagnostics.json": "fb5a9b9ec68c60a62bba3fcacf1f839bf5450ef6c3c0e2835ccd9781bbe9a171",
+          "epoch_3_pairs.npy": "9e45bc6773b008f5ef79cea552b42ce3fdf5c77b8b504f8fe2a3dd32b52e73bb",
+          "epoch_4.npy": "e27a7c179c26c1f22cdfc7e6a7565f20757499f1e509aae150d62cdb93a2766f",
+          "epoch_4_knn.npy": "629f035ee74aa6cf0aee774d720603e23007143f592d3cee07212c714eeaa6bb",
+          "epoch_4_matching_diagnostics.json": "2ca809c7286b6cfd57079c1c48d3a9a68cc3a9744f89abb6b779b834276b1c19",
+          "epoch_4_pairs.npy": "482b6c1c6f6b8ebd1dd5786ab5e7004c2a961f9fec0cbff9cf2615313b297845",
+          "epoch_5.npy": "992cc0ff587cf372d11e262cf39613e544e2f2291bc284f4f5d45fa99eda2515",
+          "epoch_5_knn.npy": "b869a53a844cefc8c4a5f4d4b5a3c6b72a456c3f448e97e76125470b8df88346",
+          "epoch_5_matching_diagnostics.json": "3798317709c2bf01ca6c309bcc212772f1e15a59e5e4dcff2633e595ca98dd6b",
+          "epoch_5_pairs.npy": "f1d1f4aeb79b4c8fb5652eb4248a97c6dcb6206e4df59c65b6376b03e5c9a007",
+          "negative_schedule.npy": "67cbd2796e635365ef7150b696cee0eee0930bc2c186744b917220e62c23bfbb",
+          "normalization.json": "680bd7d8dae10b94ef15a1f552308cd5ca4fa6dd131233a2105a7086f89d84ef",
+          "progress.json": "33cfad0257f2723c27ae7a6f99ef6f79a3dffc323baa2b32f61ea17674a1f1e0",
+          "valid_b.npy": "08a23c46b0b172826f555adf111c9bb4e917457f138873ef7f919db698caf310",
+          "valid_knn.npy": "809b8dafa2fa69684d380ade2a3d7dad98d0777d68f67280ec8ed4759ff45068",
+          "valid_matching_diagnostics.json": "5cce637fe6120ff731786f0f432179400259c458ede469aa8fc0107f5c62b60e",
+          "valid_pairs.npy": "336bb52d8d0fea160a01f7fc3bd685e6fad5a114ded242ca1cdd33dde9ac6828"
+        },
+        "cache_files_identical_to_historical_V18": true,
+        "B_READY_5": {
+          "state": "COMPLETE",
+          "dataset": "pubmed",
+          "seed": 1,
+          "epochs": 5,
+          "frozen_checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_1/C0/final.pt",
+          "checkpoint_sha256": "3d54460f96977822c1c8182ec16319bc52d79a620f56b3c2e51e1e0cf05910de",
+          "B_definition": "[frozen NCNC logit, 256-dimensional root lin input]; C absorbed by B_NCNC",
+          "NCNC_parameters_frozen": true,
+          "trace": [
+            {
+              "epoch": 1,
+              "official_negative_hash": "9dc10aa2c88712594d42f2faa888f83cc2f23d7c8851339cfaa33aa064bedef5",
+              "permutation_hash": "019041e3f82662f7abd705d56a94083a813acbe2ea2a311dbbe230eb6ac9f638",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 2,
+              "official_negative_hash": "92998d2293102adea812df78ad14b464a7ac01d81cbf3de8ef0bcb709b83c334",
+              "permutation_hash": "f8d7ffbe66dae576ddae035fe9b3bc591f94ba3261ae6bd7be7699bdc76111de",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 3,
+              "official_negative_hash": "f1df5a78f8f2e9d8281484097a64f1feba4c8e720f31e70c780819961ea6a914",
+              "permutation_hash": "80eaa82c66bc4eeba22e9764a73ede0d4de38bac452bce5c4f4818bdda8f4d9b",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 4,
+              "official_negative_hash": "15f65cf8ba674aefef05c89eb266c6960167217146aa3e2e5d784bd3862d6a80",
+              "permutation_hash": "2ec0bd6e6c5b190223fb35c7008fde8b10ec192dad7f40a5559e522789ace767",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 5,
+              "official_negative_hash": "b31c095d5f2d89b6e84b7b3feb4de6e60c27499d5f55a58c355994ebe054a144",
+              "permutation_hash": "9f9420979191912108fb42e829b55ff26b29bf4ddeef25af41bcbd687c905a77",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            }
+          ],
+          "seconds": 19.48318982636556,
+          "test_accessed": false
+        },
+        "split_hashes": {
+          "donor_pairs.npy": "adf15c46a4b108bd39a2ffac2b3faf60ad348d5457cd63da37138d6c9998410e",
+          "epoch_1_pairs.npy": "124d35de2daf499997624fc50ebd967fb24900d6e48e639e9dccb97583b67314",
+          "epoch_2_pairs.npy": "a2012353b4bde05823be99d9bb1be27ed6efbe5de113aca8ede809e5d7172cb8",
+          "epoch_3_pairs.npy": "9e45bc6773b008f5ef79cea552b42ce3fdf5c77b8b504f8fe2a3dd32b52e73bb",
+          "epoch_4_pairs.npy": "482b6c1c6f6b8ebd1dd5786ab5e7004c2a961f9fec0cbff9cf2615313b297845",
+          "epoch_5_pairs.npy": "f1d1f4aeb79b4c8fb5652eb4248a97c6dcb6206e4df59c65b6376b03e5c9a007",
+          "negative_schedule.npy": "67cbd2796e635365ef7150b696cee0eee0930bc2c186744b917220e62c23bfbb",
+          "valid_pairs.npy": "336bb52d8d0fea160a01f7fc3bd685e6fad5a114ded242ca1cdd33dde9ac6828"
+        }
+      },
+      "2": {
+        "cache_root": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/CHRI_V18_1/cache/pubmed/seed_2",
+        "cache_file_sha256": {
+          "BASE_VALID_PARITY.json": "de8e084ad1752cdc7e6487df39614022d1ff5fa89d95dc1baa30a42bb88cc75a",
+          "B_READY_5.json": "170742241702b098b276fec7e9d9bd8d4ab623c5cda68beb6fb58be32ee6cd77",
+          "MATCH_READY_5.json": "b713e5f33ada51504e43dfdd19bcb23ab4f4d3974fb41272053eeaf8de07d8b5",
+          "donor_pairs.npy": "71b206df8ac368ac005f00f069ac6af4ad882f6c5731cd5df4f34c229693552e",
+          "epoch_1.npy": "cbf510d5019976551d61a97f61930385757f29551e86bd4f470d98d5f055b78d",
+          "epoch_1_knn.npy": "b98e6b8594865f3456833b718aafe7611c7e15e4e297e6cc2f230e3c79e89014",
+          "epoch_1_matching_diagnostics.json": "f7ee11a6c47b32d1ee2f950c7e7ce4475b1dfbbdbabb150fa3bc4ef9b0bc9aa7",
+          "epoch_1_pairs.npy": "30b109196a7a4b83baf88aed23fe02fbe1d5eb6ffb69d330edfe736c5ffc830e",
+          "epoch_2.npy": "9267bd2e007c1109ed969f50fdbff3dc5440c9e3db20452dbba8643bd53feb61",
+          "epoch_2_knn.npy": "0b23c554821a461048a748e8d15977bca80ea0d9675b619587c9b319df2ecdc3",
+          "epoch_2_matching_diagnostics.json": "7cc75ddb7670e09c4e3efaae330f6bb95a0265dc8aa75e1389a79d4c7e8a51ce",
+          "epoch_2_pairs.npy": "cb65a103391fa46b31659f623324013d728e975b2744154350c6ce633f6f58b2",
+          "epoch_3.npy": "7a4e1116d117355d5879416c23af0692215cdabc9c8cab8053023914f923eaae",
+          "epoch_3_knn.npy": "c36ddfb34e734cb4ae235fb4439fb4f6f2e7f72aa56ca254a0a841a829c8f44e",
+          "epoch_3_matching_diagnostics.json": "d57e15c37009387e92e6e8aeb2f3951262d8b8f8a6a1517806a6b26114a9edb4",
+          "epoch_3_pairs.npy": "7b90fde52ccac324c0998c24894b8d01997b7558e63a031623fc61802ee74675",
+          "epoch_4.npy": "96747ed7093b32a828351fd95880288e7966622d8dbc3e0e89bfb063db3c50c9",
+          "epoch_4_knn.npy": "96e7cc7a5067da7d7be0d43f5cf655c2d4478f0cc1b5ca723e3affb2beb95aba",
+          "epoch_4_matching_diagnostics.json": "41ce72a2012b171445707be37308e5bf884cba17640118080bfe33e4bc52d9dd",
+          "epoch_4_pairs.npy": "3dcd366d894f0a1eb6a5c5f41b651babaf43f25a8aaa33cf8b772b01b2c85f6f",
+          "epoch_5.npy": "fd87d0f3b921ad2071ee265fda2614e779f6deea8d82e17807fec2a495bfe58f",
+          "epoch_5_knn.npy": "b034b3e7000b73890de0392e14ec2bc610472fa8aaa58c8b4f34884757ab18f6",
+          "epoch_5_matching_diagnostics.json": "cb68c31fadb15bc6086a9cfb008eb44fbd7396c6c1908e2d3bb18ae23512b949",
+          "epoch_5_pairs.npy": "6cc7fb1ea2eea474bd84157f11383418e85e41f614c15a4041babb4f5daa0607",
+          "negative_schedule.npy": "a4efbafe0829b4645ba45ec0e380d89b243d3ea2f822270b99ae6ffd7e97718b",
+          "normalization.json": "813f02530cde37811ebf6275daa41a2bf648c81a827c11071f9cc7bf7b6f267f",
+          "progress.json": "82406741cd96ff677fd3714e443e06d5da57314c1ba6466decd1f88335d8a64d",
+          "valid_b.npy": "519815534935c8c2563507a48c64b18581fc1630859828996d96f049e27d5831",
+          "valid_knn.npy": "7aa2ab6be812841efd2c1934bb308cdf2dce1f79c2d5bc3f981a5e9836c87518",
+          "valid_matching_diagnostics.json": "1c01b6a48502ed5a2ed8ab6c434a289e72a4b3b8651456eca9e5692d94cce469",
+          "valid_pairs.npy": "336bb52d8d0fea160a01f7fc3bd685e6fad5a114ded242ca1cdd33dde9ac6828"
+        },
+        "cache_files_identical_to_historical_V18": true,
+        "B_READY_5": {
+          "state": "COMPLETE",
+          "dataset": "pubmed",
+          "seed": 2,
+          "epochs": 5,
+          "frozen_checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_2/C0/final.pt",
+          "checkpoint_sha256": "1bb8fee702d3f46723e946b4654eeb8f3050286b2c9ba0868420a62cde6c07b7",
+          "B_definition": "[frozen NCNC logit, 256-dimensional root lin input]; C absorbed by B_NCNC",
+          "NCNC_parameters_frozen": true,
+          "trace": [
+            {
+              "epoch": 1,
+              "official_negative_hash": "9812244acdffca05497b96852cc0eba5ee3474f9b26b9c6621a49e8ec7afcb43",
+              "permutation_hash": "d150680ddbd2d7c7a75f5994d9a31cd78186dfcbb063fc023e14115144d3d3e0",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 2,
+              "official_negative_hash": "94971b8bf734bc8faa98212a6b20e7964b4765395d96620d78d946b666761f9e",
+              "permutation_hash": "6e0ff262795d25a8e6a9a006e253fc722509acaa43086529b020b7c91dbfc20d",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 3,
+              "official_negative_hash": "b4e43b86e53893c49a276e752d547985f07ef64fbf373b73c201692adfb1b0ca",
+              "permutation_hash": "f82da99562be04cf7c2711a6de29ace79e451113fc74b6de6f8c71056f78a1a7",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 4,
+              "official_negative_hash": "7c3a243c18279a73f1bc729d22ec757492823b3860bfcc33ed388ba9a2b4f4bb",
+              "permutation_hash": "3f506ae3ed6fdbeb59a5c82a8e338e1bd01839e0259d7210ff8af8093c1728b7",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            },
+            {
+              "epoch": 5,
+              "official_negative_hash": "6551188660758d3ab31cd5c994c603576bcab126f00f1218e11b6b0a8c72c01a",
+              "permutation_hash": "12d85669ec739bb0ff3e88b4c2e06ca6f61b0fce819bf6b1f04a783a7d4f9944",
+              "retained_train_pairs": 36864,
+              "official_floor_batch_tail": 812,
+              "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+            }
+          ],
+          "seconds": 16.259070029016584,
+          "test_accessed": false
+        },
+        "split_hashes": {
+          "donor_pairs.npy": "71b206df8ac368ac005f00f069ac6af4ad882f6c5731cd5df4f34c229693552e",
+          "epoch_1_pairs.npy": "30b109196a7a4b83baf88aed23fe02fbe1d5eb6ffb69d330edfe736c5ffc830e",
+          "epoch_2_pairs.npy": "cb65a103391fa46b31659f623324013d728e975b2744154350c6ce633f6f58b2",
+          "epoch_3_pairs.npy": "7b90fde52ccac324c0998c24894b8d01997b7558e63a031623fc61802ee74675",
+          "epoch_4_pairs.npy": "3dcd366d894f0a1eb6a5c5f41b651babaf43f25a8aaa33cf8b772b01b2c85f6f",
+          "epoch_5_pairs.npy": "6cc7fb1ea2eea474bd84157f11383418e85e41f614c15a4041babb4f5daa0607",
+          "negative_schedule.npy": "a4efbafe0829b4645ba45ec0e380d89b243d3ea2f822270b99ae6ffd7e97718b",
+          "valid_pairs.npy": "336bb52d8d0fea160a01f7fc3bd685e6fad5a114ded242ca1cdd33dde9ac6828"
+        }
+      }
+    }
+  },
+  "historical_V18_numerical_reproduction_claim": false
+}

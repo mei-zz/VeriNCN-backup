@@ -1,0 +1,50 @@
+===== ps -eo pid,etime,cmd | grep -E 'BUDGET20|controller.py|runner.py' | grep -v grep =====
+
+===== ls -la /home/ubuntu/DCDLP-main/BUDGET20_20261017 =====
+total 96
+drwxrwxr-x  9 ubuntu ubuntu  4096 10月 17 23:12 .
+drwxrwxr-x 20 ubuntu ubuntu  4096 10月 17 23:12 ..
+-rw-rw-r--  1 ubuntu ubuntu 26294 10月 17 23:12 budget20_common.py
+-rw-rw-r--  1 ubuntu ubuntu   514 10月 17 23:13 controller.log
+-rw-rw-r--  1 ubuntu ubuntu  6831 10月 17 23:12 controller.py
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:12 logs
+-rw-rw-r--  1 ubuntu ubuntu  4472 10月 17 23:12 PROTOCOL.md
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:12 __pycache__
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:12 references
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:12 reports
+-rw-rw-r--  1 ubuntu ubuntu   745 10月 17 23:12 runner.py
+drwxrwxr-x  5 ubuntu ubuntu  4096 10月 17 23:12 schedules
+drwxrwxr-x  3 ubuntu ubuntu  4096 10月 17 23:13 smoke
+-rw-rw-r--  1 ubuntu ubuntu   946 10月 17 23:12 SOURCE_FREEZE.json
+-rw-rw-r--  1 ubuntu ubuntu   220 10月 17 23:12 STATUS.json
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:12 training
+
+===== cat /home/ubuntu/DCDLP-main/BUDGET20_20261017/STATUS.json 2>/dev/null =====
+{
+  "state": "PREPARING",
+  "pid": 787526,
+  "planned": 210,
+  "updated": 1792249977.1309156,
+  "test_accessed": false,
+  "new_split": false,
+  "seconds": 22.784754276275635,
+  "stage": "smoke_tests",
+  "schedules": 30
+}
+===== tail -60 /home/ubuntu/DCDLP-main/BUDGET20_20261017/controller.log 2>/dev/null =====
+Traceback (most recent call last):
+  File "/home/ubuntu/DCDLP-main/BUDGET20_20261017/controller.py", line 159, in <module>
+    main()
+  File "/home/ubuntu/DCDLP-main/BUDGET20_20261017/controller.py", line 82, in main
+    smoke_results[arm] = smoke('cora', 0, arm)
+                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/DCDLP-main/BUDGET20_20261017/controller.py", line 56, in smoke
+    raise RuntimeError('SMOKE_FAILED ' + ds + ' ' + str(seed) + ' ' + arm)
+RuntimeError: SMOKE_FAILED cora 0 D_CONTEXT
+
+===== nvidia-smi --query-gpu=memory.free,memory.used --format=csv,noheader,nounits =====
+16131, 14
+
+===== df -h /home/ubuntu | tail -1 =====
+/dev/sda2       219G  202G  5.6G  98% /
+

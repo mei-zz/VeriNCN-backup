@@ -1,0 +1,80 @@
+{
+  "state": {
+    "state": "RUNNING",
+    "completed": 3,
+    "total": 36,
+    "pending": 29,
+    "active": [
+      {
+        "pid": 1797947,
+        "dataset": "pubmed",
+        "seed": 0,
+        "arm": "RICH_JOINT"
+      },
+      {
+        "pid": 1798155,
+        "dataset": "pubmed",
+        "seed": 0,
+        "arm": "CONTRAST_JOINT"
+      },
+      {
+        "pid": 1798164,
+        "dataset": "citeseer",
+        "seed": 0,
+        "arm": "CONTRAST_JOINT"
+      },
+      {
+        "pid": 1798264,
+        "dataset": "cora",
+        "seed": 0,
+        "arm": "SUM_JOINT"
+      }
+    ],
+    "test_opened": false
+  },
+  "controller_alive": true,
+  "progress": {
+    "results/citeseer/seed_0/CONTRAST_JOINT/progress.json": {
+      "state": "RUNNING",
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "CONTRAST_JOINT",
+      "epoch": 9,
+      "epochs": 20,
+      "loss": 0.3961787819862366,
+      "seconds": 14.782782528549433,
+      "test_opened": false
+    },
+    "results/citeseer/seed_0/RICH_JOINT/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    },
+    "results/cora/seed_0/CONTRAST_JOINT/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    },
+    "results/cora/seed_0/RICH_JOINT/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    },
+    "results/pubmed/seed_0/RICH_JOINT/progress.json": {
+      "state": "RUNNING",
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "RICH_JOINT",
+      "epoch": 13,
+      "epochs": 20,
+      "loss": 0.22006145036882824,
+      "seconds": 39.082179953344166,
+      "test_opened": false
+    }
+  },
+  "errors": {},
+  "controller_tail": "",
+  "gpu": "99, 5368, 16384",
+  "apps": "1797947, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 2134\n1798164, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 774\n1798155, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 2010\n1798264, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 438",
+  "free_bytes": 2457485312
+}

@@ -1,0 +1,273 @@
+{
+  "status": {
+    "state": "RUNNING",
+    "completed": 0,
+    "total": 36,
+    "pending": 32,
+    "active": [
+      {
+        "pid": 2135133,
+        "dataset": "collab",
+        "arm": "SOC",
+        "seed": 0
+      },
+      {
+        "pid": 2135260,
+        "dataset": "collab",
+        "arm": "NCNC",
+        "seed": 0
+      },
+      {
+        "pid": 2135446,
+        "dataset": "cora",
+        "arm": "SOC",
+        "seed": 0
+      },
+      {
+        "pid": 2135575,
+        "dataset": "cora",
+        "arm": "NCNC",
+        "seed": 0
+      }
+    ],
+    "free_gpu_mib": 9147,
+    "test_opened": false
+  },
+  "gpu": "100, 6998, 9147",
+  "disk_free": 8473710592,
+  "progress": {
+    "results/collab/SOC/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "collab",
+      "arm": "SOC",
+      "seed": 0,
+      "epoch": 1,
+      "epochs": 100,
+      "loss": 0.10778054256330837,
+      "seconds": 46.687390762381256,
+      "test_opened": false
+    },
+    "results/collab/NCNC/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "collab",
+      "arm": "NCNC",
+      "seed": 0,
+      "epoch": 1,
+      "epochs": 100,
+      "loss": 0.16673226612848002,
+      "seconds": 37.5134677561,
+      "test_opened": false
+    },
+    "results/cora/SOC/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "SOC",
+      "seed": 0,
+      "epoch": 20,
+      "epochs": 100,
+      "loss": 0.5597807765007019,
+      "seconds": 21.040052650496364,
+      "test_opened": false
+    },
+    "results/cora/NCNC/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "NCNC",
+      "seed": 0,
+      "epoch": 13,
+      "epochs": 100,
+      "loss": 0.9882014592488607,
+      "seconds": 11.90556216519326,
+      "test_opened": false
+    }
+  },
+  "preparation": {
+    "cache/citeseer/progress.json": {
+      "state": "EXACT_SOC_PREPARATION",
+      "dataset": "citeseer",
+      "split": "valid",
+      "done": 512,
+      "total": 4766,
+      "seconds": 5.291040670126677,
+      "test_opened": false
+    },
+    "cache/cora/progress.json": {
+      "state": "EXACT_SOC_PREPARATION",
+      "dataset": "cora",
+      "split": "valid",
+      "done": 512,
+      "total": 5523,
+      "seconds": 5.48709515389055,
+      "test_opened": false
+    },
+    "cache/pubmed/progress.json": {
+      "state": "EXACT_SOC_PREPARATION",
+      "dataset": "pubmed",
+      "split": "valid",
+      "done": 33280,
+      "total": 46534,
+      "seconds": 45.54002814088017,
+      "test_opened": false
+    }
+  },
+  "ready": {
+    "cache/collab/READY.json": {
+      "state": "COMPLETE",
+      "reused_exact_soc": true,
+      "reused_buddy": true,
+      "test_opened": false
+    },
+    "cache/citeseer/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "citeseer",
+      "splits": {
+        "train": {
+          "candidates": 377857,
+          "nonzero_soc_fraction": 0.7651968866528872,
+          "std": [
+            0.009585723280906677,
+            0.5046237111091614
+          ],
+          "sha256": "e8d873ac194eb7fa0320761e5dd09fa2d3cf872aac96c087c315391e8b820bd7"
+        },
+        "valid": {
+          "candidates": 4766,
+          "nonzero_soc_fraction": 0.7610155266470835,
+          "std": [
+            0.009460078552365303,
+            0.5128933787345886
+          ],
+          "sha256": "672d2e03c1de60306893094828fa85928e13ee31becf6057ab31e54788b315b5"
+        }
+      },
+      "seconds": 5.4233511900529265,
+      "feature_dimension": 3703,
+      "exact_projection": true,
+      "no_random_projection": true,
+      "test_opened": false
+    },
+    "cache/cora/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "cora",
+      "splits": {
+        "train": {
+          "candidates": 427269,
+          "nonzero_soc_fraction": 0.9309428018414628,
+          "std": [
+            0.011176023632287979,
+            0.4717991352081299
+          ],
+          "sha256": "7c2d267c1d511e3e6f0d5026afa783c026a84d321e4654444281099ce2e32685"
+        },
+        "valid": {
+          "candidates": 5523,
+          "nonzero_soc_fraction": 0.9328263624841572,
+          "std": [
+            0.0109615633264184,
+            0.4707620441913605
+          ],
+          "sha256": "19cab01b9b63b387f781966477b0adb1f4a8a6f939756d0b755be70a5204b261"
+        }
+      },
+      "seconds": 5.627894239500165,
+      "feature_dimension": 1433,
+      "exact_projection": true,
+      "no_random_projection": true,
+      "test_opened": false
+    },
+    "cache/pubmed/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "pubmed",
+      "splits": {
+        "train": {
+          "candidates": 3769133,
+          "nonzero_soc_fraction": 0.7363250381453772,
+          "std": [
+            0.009307227097451687,
+            0.48151057958602905
+          ],
+          "sha256": "b48453f69d4776ce3b6f1f1c2285eb1c2986d324a2297cc45a327665fa677783"
+        },
+        "valid": {
+          "candidates": 46534,
+          "nonzero_soc_fraction": 0.744380453002106,
+          "std": [
+            0.009485027752816677,
+            0.48559385538101196
+          ],
+          "sha256": "51a52bee2433da16b85d04a6b883d66c141258de3afacefa01c1b749561fe6d1"
+        }
+      },
+      "seconds": 46.70474963542074,
+      "feature_dimension": 500,
+      "exact_projection": true,
+      "no_random_projection": true,
+      "test_opened": false
+    }
+  },
+  "preflight": {
+    "state": "PASS",
+    "datasets": 4,
+    "gradient_smokes": 6,
+    "test_opened": false
+  },
+  "smoke": {
+    "smoke/collab/SOC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.4162545204162598,
+      "parameters": 39961,
+      "peak_gpu_mib": 2291.5517578125,
+      "actual_gradient_step": true,
+      "test_opened": false
+    },
+    "smoke/collab/BUDDY/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 0.6415849924087524,
+      "parameters": 1185091,
+      "peak_gpu_mib": 703.6923828125,
+      "actual_gradient_step": true,
+      "test_opened": false
+    },
+    "smoke/collab/NCNC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.4162545204162598,
+      "parameters": 38147,
+      "peak_gpu_mib": 1510.71484375,
+      "actual_gradient_step": true,
+      "test_opened": false
+    },
+    "smoke/cora/SOC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 274.984375,
+      "actual_gradient_step": true,
+      "test_opened": false
+    },
+    "smoke/cora/BUDDY/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 0.6894649267196655,
+      "parameters": 2521187,
+      "peak_gpu_mib": 185.615234375,
+      "actual_gradient_step": true,
+      "test_opened": false
+    },
+    "smoke/cora/NCNC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 830212,
+      "peak_gpu_mib": 182.73046875,
+      "actual_gradient_step": true,
+      "test_opened": false
+    }
+  },
+  "controller_tail": "Traceback (most recent call last):\n  File \"/home/ubuntu/DCDLP-main/SOC_EXTERNAL_LONG100_20261020/controller.py\", line 68, in <module>\n    try:main()\n        ^^^^^^\n  File \"/home/ubuntu/DCDLP-main/SOC_EXTERNAL_LONG100_20261020/controller.py\", line 44, in main\n    for ds in ['cora','citeseer','pubmed','collab']:command(['prepare','--dataset',ds],'PREPARE_'+ds)\n                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/DCDLP-main/SOC_EXTERNAL_LONG100_20261020/controller.py\", line 11, in command\n    assert p.wait()==0,name+' FAILED: inspect logs'\n           ^^^^^^^^^^^\nAssertionError: PREPARE_cora FAILED: inspect logs\n",
+  "log_tails": {
+    "cora_NCNC_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nLONG100_EPOCH cora NCNC 0 1 1.7030919392903645\nLONG100_EPOCH cora NCNC 0 2 1.6754342317581177\nLONG100_EPOCH cora NCNC 0 3 1.3483397165934246\nLONG100_EPOCH cora NCNC 0 4 1.3173058032989502\nLONG100_EPOCH cora NCNC 0 5 1.2552283604939778\nLONG100_EPOCH cora NCNC 0 6 1.2410884300867717\nLONG100_EPOCH cora NCNC 0 7 1.206062952677409\nLONG100_EPOCH cora NCNC 0 8 1.1779335339864094\nLONG100_EPOCH cora NCNC 0 9 1.1812222798665364\nLONG100_EPOCH cora NCNC 0 10 1.1280198097229004\nLONG100_EPOCH cora NCNC 0 11 1.0828038454055786\nLONG100_EPOCH cora NCNC 0 12 1.0313983758290608\nLONG100_EPOCH cora NCNC 0 13 0.9882014592488607\n",
+    "cora_SOC_seed0.log": "ge that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nLONG100_EPOCH cora SOC 0 1 1.6972163518269856\nLONG100_EPOCH cora SOC 0 2 1.6465367078781128\nLONG100_EPOCH cora SOC 0 3 1.308047930399577\nLONG100_EPOCH cora SOC 0 4 1.2606147130330403\nLONG100_EPOCH cora SOC 0 5 1.180363615353902\n/home/ubuntu/DCDLP-main/SOC_EXTERNAL_LONG100_20261020/runner.py:139: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n  extras['soc_probe']=dict(n=len(pp.T),delta_mean=float(delta.mean()),delta_std=float(delta.std()),head_parameter_norm=float(torch.sqrt(sum((p*p).sum() for p in pred.supplement.parameters()))))\nLONG100_EPOCH cora SOC 0 6 1.1509398221969604\nLONG100_EPOCH cora SOC 0 7 1.098772366841634\nLONG100_EPOCH cora SOC 0 8 1.0570839643478394\nLONG100_EPOCH cora SOC 0 9 1.013347585995992\nLONG100_EPOCH cora SOC 0 10 0.9608715176582336\nLONG100_EPOCH cora SOC 0 11 0.885219156742096\nLONG100_EPOCH cora SOC 0 12 0.8137172261873881\nLONG100_EPOCH cora SOC 0 13 0.765085498491923\nLONG100_EPOCH cora SOC 0 14 0.7231194774309794\nLONG100_EPOCH cora SOC 0 15 0.6695783933003744\nLONG100_EPOCH cora SOC 0 16 0.6509039998054504\nLONG100_EPOCH cora SOC 0 17 0.6132882038752238\nLONG100_EPOCH cora SOC 0 18 0.6000286738077799\nLONG100_EPOCH cora SOC 0 19 0.5998741587003072\nLONG100_EPOCH cora SOC 0 20 0.5597807765007019\n",
+    "collab_NCNC_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nLONG100_EPOCH collab NCNC 0 1 0.16673226612848002\n",
+    "collab_SOC_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nLONG100_EPOCH collab SOC 0 1 0.10778054256330837\n",
+    "SMOKE_collab_BUDDY.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nLONG100_EPOCH collab BUDDY 0 1 0.6415849924087524\n",
+    "SMOKE_collab_NCNC.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nLONG100_EPOCH collab NCNC 0 1 1.4162545204162598\n"
+  }
+}

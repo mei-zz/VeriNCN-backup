@@ -1,0 +1,773 @@
+[
+  {
+    "server": "66",
+    "snapshot": {
+      "STATUS64.json": {
+        "state": "RUNNING",
+        "pid": 500268,
+        "pending": [
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "pid": 500832
+          }
+        ],
+        "done": [
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "reused_current_run": true
+          },
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "reused_current_run": true
+          },
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "reused_current_run": true
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 0,
+            "reused_current_run": true
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 1,
+            "reused_current_run": true
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 2,
+            "reused_current_run": true
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 0,
+            "exit": 0
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 1,
+            "exit": 0
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 2,
+            "exit": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "exit": 0
+          }
+        ],
+        "failed": [],
+        "blocked": [
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          }
+        ],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792914332.5720534
+      },
+      "HELPER_STATUS64.json": {
+        "state": "RUNNING",
+        "pid": 500978,
+        "pending": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 2,
+            "admission_mib": 7000
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "admission_mib": 7000
+          }
+        ],
+        "running": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 2,
+            "admission_mib": 7000,
+            "pid": 500992
+          }
+        ],
+        "done": [],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792914335.3895774
+      },
+      "gpu": "7867 MiB, 100 %",
+      "latest_epochs": [
+        {
+          "dataset": "collab",
+          "arm": "COS_CONTEXT",
+          "seed": 1,
+          "epoch": 6,
+          "elapsed_seconds": 261.74282240867615
+        },
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "FULL",
+          "seed": 2,
+          "epoch": 8,
+          "elapsed_seconds": 232.55130219459534
+        },
+        {
+          "dataset": "citeseer",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "epoch": 16,
+          "elapsed_seconds": 44.67738080024719
+        }
+      ],
+      "complete_cells": [
+        {
+          "dataset": "collab",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "citeseer",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "citeseer",
+          "arm": "HGNN_STAR",
+          "seed": 2,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "citeseer",
+          "arm": "HGNN_STAR",
+          "seed": 1,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 2,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 1,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "seed": 2,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "seed": 1,
+          "state": "COMPLETE"
+        }
+      ],
+      "errors": [],
+      "smokes": [
+        {
+          "dataset": "collab",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 2394.04931640625
+        },
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "FULL",
+          "seed": 2,
+          "state": "PASS",
+          "peak_gpu_mib": 1234.357421875
+        },
+        {
+          "dataset": "citeseer",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 307.55029296875
+        },
+        {
+          "dataset": "citeseer",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 121.3291015625
+        },
+        {
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 273.9453125
+        },
+        {
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 88.1669921875
+        }
+      ],
+      "exact_cache": {
+        "state": "COMPLETE",
+        "pairs": 108017,
+        "compressed_tokens": 31702185,
+        "full_multiplicity": 1550456463,
+        "seconds": 274.0454292297363,
+        "source_graph": "all visible typed training relations projected; targets and inverse removed per candidate",
+        "test_opened": false
+      }
+    }
+  },
+  {
+    "server": "78",
+    "snapshot": {
+      "STATUS64.json": {
+        "state": "RUNNING",
+        "pid": 981309,
+        "pending": [
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 1,
+            "pid": 983876
+          }
+        ],
+        "done": [
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "exit": 0
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "exit": 0
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "exit": 0
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 0,
+            "exit": 0
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 1,
+            "exit": 0
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 2,
+            "exit": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 0,
+            "exit": 0
+          }
+        ],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792914336.634339
+      },
+      "HELPER_STATUS64.json": {
+        "state": "RUNNING",
+        "pid": 982249,
+        "pending": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 1,
+            "admission_mib": 6500
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "admission_mib": 6500
+          }
+        ],
+        "running": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 1,
+            "admission_mib": 6500,
+            "pid": 982387
+          }
+        ],
+        "done": [],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792914343.1355755
+      },
+      "gpu": "6715 MiB, 100 %",
+      "latest_epochs": [
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "FULL",
+          "seed": 1,
+          "epoch": 5,
+          "elapsed_seconds": 197.13446712493896
+        }
+      ],
+      "complete_cells": [
+        {
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "seed": 2,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "seed": 1,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "pubmed",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "pubmed",
+          "arm": "HGNN_STAR",
+          "seed": 2,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "pubmed",
+          "arm": "HGNN_STAR",
+          "seed": 1,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "collab",
+          "arm": "COUNT",
+          "seed": 0,
+          "state": "COMPLETE"
+        }
+      ],
+      "errors": [],
+      "smokes": [
+        {
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 1392.91796875
+        },
+        {
+          "dataset": "pubmed",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 162.27734375
+        },
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "FULL",
+          "seed": 1,
+          "state": "PASS",
+          "peak_gpu_mib": 1220.76953125
+        },
+        {
+          "dataset": "collab",
+          "arm": "COUNT",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 2278.3701171875
+        }
+      ],
+      "exact_cache": {
+        "state": "COMPLETE",
+        "pairs": 108017,
+        "compressed_tokens": 31702185,
+        "full_multiplicity": 1550456463,
+        "seconds": 274.0454292297363,
+        "source_graph": "all visible typed training relations projected; targets and inverse removed per candidate",
+        "test_opened": false
+      }
+    }
+  },
+  {
+    "server": "250",
+    "snapshot": {
+      "STATUS64.json": {
+        "state": "RUNNING",
+        "pid": 318574,
+        "pending": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 2,
+            "pid": 320051
+          }
+        ],
+        "done": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 0,
+            "exit": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 1,
+            "exit": 0
+          }
+        ],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": 318575,
+        "cache_exit": 0,
+        "test_opened": false,
+        "updated_unix": 1792914355.1386874
+      },
+      "RELAY_STATUS.json": {
+        "state": "RUNNING",
+        "done": [],
+        "failed": [],
+        "updated_unix": 1792914367.2838414
+      },
+      "PARALLEL_HGB_LAN_HANDOFF.json": {
+        "state": "HELPERS_AND_RELAY_DETACHED",
+        "owners": [
+          {
+            "state": "HELPER_DETACHED",
+            "suffix": "66",
+            "pid": 500978,
+            "bytes": 1133929868,
+            "seconds": 165.94454646110535,
+            "jobs": [
+              {
+                "dataset": "hgb_pubmed",
+                "arm": "FULL",
+                "seed": 2,
+                "admission_mib": 7000
+              },
+              {
+                "dataset": "hgb_pubmed",
+                "arm": "COUNT",
+                "seed": 2,
+                "admission_mib": 7000
+              },
+              {
+                "dataset": "hgb_pubmed",
+                "arm": "COS_CONTEXT",
+                "seed": 2,
+                "admission_mib": 7000
+              }
+            ]
+          },
+          {
+            "state": "HELPER_DETACHED",
+            "suffix": "78",
+            "pid": 982249,
+            "bytes": 1133929868,
+            "seconds": 183.39937353134155,
+            "jobs": [
+              {
+                "dataset": "hgb_pubmed",
+                "arm": "FULL",
+                "seed": 1,
+                "admission_mib": 6500
+              },
+              {
+                "dataset": "hgb_pubmed",
+                "arm": "COUNT",
+                "seed": 1,
+                "admission_mib": 6500
+              },
+              {
+                "dataset": "hgb_pubmed",
+                "arm": "COS_CONTEXT",
+                "seed": 1,
+                "admission_mib": 6500
+              }
+            ]
+          }
+        ],
+        "relay_pid": 320276,
+        "forbidden_server_connections": 0,
+        "desktop_not_required": true
+      },
+      "gpu": "709 MiB, 0 %",
+      "latest_epochs": [],
+      "complete_cells": [
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "seed": 0,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "seed": 2,
+          "state": "COMPLETE"
+        },
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "seed": 1,
+          "state": "COMPLETE"
+        }
+      ],
+      "errors": [],
+      "smokes": [
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 994.4833984375
+        },
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 313.61181640625
+        }
+      ],
+      "exact_cache": {
+        "state": "COMPLETE",
+        "pairs": 108017,
+        "compressed_tokens": 31702185,
+        "full_multiplicity": 1550456463,
+        "seconds": 274.0454292297363,
+        "source_graph": "all visible typed training relations projected; targets and inverse removed per candidate",
+        "test_opened": false
+      },
+      "cache_push_66": {
+        "state": "HELPER_DETACHED",
+        "suffix": "66",
+        "pid": 500978,
+        "bytes": 1133929868,
+        "seconds": 165.94454646110535,
+        "jobs": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 2,
+            "admission_mib": 7000
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 2,
+            "admission_mib": 7000
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "admission_mib": 7000
+          }
+        ]
+      },
+      "cache_push_78": {
+        "state": "HELPER_DETACHED",
+        "suffix": "78",
+        "pid": 982249,
+        "bytes": 1133929868,
+        "seconds": 183.39937353134155,
+        "jobs": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 1,
+            "admission_mib": 6500
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 1,
+            "admission_mib": 6500
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "admission_mib": 6500
+          }
+        ]
+      }
+    }
+  }
+]

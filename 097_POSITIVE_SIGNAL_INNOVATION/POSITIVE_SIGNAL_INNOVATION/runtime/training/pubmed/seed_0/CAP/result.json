@@ -1,0 +1,130 @@
+{
+  "state": "COMPLETE",
+  "dataset": "pubmed",
+  "seed": 0,
+  "arm": "CAP",
+  "epochs": 5,
+  "validation": {
+    "mrr": 0.8959164118572962,
+    "hits10": 0.9981949458483754,
+    "hits20": 1.0,
+    "ce": 0.17733058720041617,
+    "auc": 0.9837351567692788
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "negative_hash": "8457e7fe95f026cd0c60796a02592300d44c8153c2a564dd94a8b819ad95f685",
+      "permutation_hash": "ba8108ee285064ee117f87631fad89082bdc424cfd17bd19c7aac6776bc92241",
+      "cpu_rng_hash": "b8ed2043c9fef44847ca717ff6a15088460d4d5ce84f955acb5170a428aa634c",
+      "cuda_rng_hash": "1dc0dd9800c5f94ff730709291bf7c650a951f967c0ab6a29dfbde6c306cf7bc"
+    },
+    {
+      "epoch": 2,
+      "negative_hash": "42b75d27b4f7ab4384c9c9c8d7c138de7ce528782242e8177c3c1094786afe3a",
+      "permutation_hash": "6442c8f39df451a3ae09fdc7d9f3b1ce85ece39abbd0e98174a0d36f5f9be0eb",
+      "cpu_rng_hash": "b8ed2043c9fef44847ca717ff6a15088460d4d5ce84f955acb5170a428aa634c",
+      "cuda_rng_hash": "b6e3d16f47d3df89079004ee255c01bd076e94da4675fed25d5abbccf8dafce9"
+    },
+    {
+      "epoch": 3,
+      "negative_hash": "891416dabd2af6e1400f09df13a13f571d475032cc2caccf40350e3050c4ee8b",
+      "permutation_hash": "de3926d8ee65bd42a647a3d3e78c2d0c7ef59fc461932d24d4e9f360231b31d7",
+      "cpu_rng_hash": "b8ed2043c9fef44847ca717ff6a15088460d4d5ce84f955acb5170a428aa634c",
+      "cuda_rng_hash": "d0451d8e80d8a033a7cad207fb8deb7dbabfdee1b82d1cfed5e23aaa763dc681"
+    },
+    {
+      "epoch": 4,
+      "negative_hash": "2d9d569d0724670a4465cdf06681507c4d4f05a13d34619efeded411ccc47f6e",
+      "permutation_hash": "43c15cfcc75d2141e9d8207662d3f2d02f007283488b1427e268d2a2b916d86e",
+      "cpu_rng_hash": "b8ed2043c9fef44847ca717ff6a15088460d4d5ce84f955acb5170a428aa634c",
+      "cuda_rng_hash": "112af07c238b0a184fe90c8cab0a7f5bbbb7441cfbfc227b1afb0f2a45e7da67"
+    },
+    {
+      "epoch": 5,
+      "negative_hash": "d4ceb2266b6f03067ba67a6031ea8df76e4e030b4df800c403f24bd7feb9774e",
+      "permutation_hash": "25d2599207a0737a3a966574a64d471cece728b9d33782343569a7744d5462f3",
+      "cpu_rng_hash": "b8ed2043c9fef44847ca717ff6a15088460d4d5ce84f955acb5170a428aa634c",
+      "cuda_rng_hash": "b59ffd65c20b74e4eb8e8acd2d1f212133122c8d1bfdb73f18bd9612ab0cfde4"
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.0784747401873271,
+      "seconds": 4.6436522006988525
+    },
+    {
+      "epoch": 2,
+      "loss": 0.693458722697364,
+      "seconds": 8.865854740142822
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5245638771189584,
+      "seconds": 13.012856006622314
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4303149614069197,
+      "seconds": 15.878398180007935
+    },
+    {
+      "epoch": 5,
+      "loss": 0.36833886636628044,
+      "seconds": 18.526471376419067
+    }
+  ],
+  "backbone_initial_hash": "a059dd09dcdb8d2b492bd7124b7ae94f0285496b9652d231ca4642b697bb2415",
+  "adapter_initial_hash": "a2c032f6326ffba00505d8c3f8560006830ce8a523e12e4d79c56f20880282a6",
+  "zero_initial_correction": true,
+  "expert_slot_initial_hashes": [
+    {
+      "kind": "R",
+      "slot": 0,
+      "sha256": "efc5e591fc5b45f5e97bf9cb40f7aea83934972218ce8c28959089d4871e0484"
+    },
+    {
+      "kind": "G",
+      "slot": 1,
+      "sha256": "59e1978514174c0f9bba35cc20e6bd0556250a88ebbdca0a40791132b284c72a"
+    },
+    {
+      "kind": "P",
+      "slot": 2,
+      "sha256": "0133c24b24f9fa671ee125365e8c736941e6221844b084a64a5b1793451bbbd2"
+    }
+  ],
+  "total_parameters": 591705,
+  "extra_parameters": 33,
+  "adapter_gradients": {
+    "0.weight": {
+      "numel": 16,
+      "gradient_nonzero": 16
+    },
+    "0.bias": {
+      "numel": 8,
+      "gradient_nonzero": 8
+    },
+    "2.weight": {
+      "numel": 8,
+      "gradient_nonzero": 8
+    },
+    "2.bias": {
+      "numel": 1,
+      "gradient_nonzero": 1
+    }
+  },
+  "wall_seconds": 20.706173419952393,
+  "peak_gpu_mb": 1032.3955078125,
+  "swap_error": 4.76837158203125e-07,
+  "input_hashes": {
+    "x": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+    "train": "ddc4018b501bdbadb891d8759d854e45b91926570bc7c95ebd4d42406191f1c8",
+    "valid_pos": "749f12b35b6512237bd319685040f98df63fcba9c67d447bb520e184d6540098",
+    "valid_neg": "2f75dfa7ecec8a8994c772f8e4df4f372f94e62b27e224b24c23fba362f1dacd"
+  },
+  "source_sha256": "1df5d12527f7954c490cc4be3b562c70e5d4017fe7993da3aff36d2019455c74",
+  "test_opened": false,
+  "old_test_accessed": false
+}

@@ -1,0 +1,271 @@
+{
+  "status": {
+    "state": "RUNNING",
+    "completed": 0,
+    "total": 60,
+    "reused_SOC": 12,
+    "pending": 57,
+    "active": [
+      {
+        "pid": 2404889,
+        "dataset": "collab",
+        "arm": "NO_SOC",
+        "seed": 0
+      },
+      {
+        "pid": 2405078,
+        "dataset": "collab",
+        "arm": "CAPACITY",
+        "seed": 0
+      },
+      {
+        "pid": 2405207,
+        "dataset": "cora",
+        "arm": "NO_SOC",
+        "seed": 0
+      }
+    ],
+    "free_gpu_mib": 9139,
+    "test_opened": false
+  },
+  "gpu": "100, 7010, 9135",
+  "disk_free": 6687301632,
+  "progress": {
+    "results/cora/NO_SOC/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "NO_SOC",
+      "seed": 0,
+      "epoch": 5,
+      "epochs": 100,
+      "loss": 1.1848504145940144,
+      "seconds": 3.939586387015879,
+      "test_opened": false
+    }
+  },
+  "preparation": {},
+  "ready": {
+    "cache/collab/READY.json": {
+      "state": "COMPLETE",
+      "reuse_old_control_cache": true,
+      "test_opened": false
+    },
+    "cache/citeseer/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "citeseer",
+      "reuse_exact_moments": "/home/ubuntu/DCDLP-main/SOC_EXTERNAL_LONG100_20261020/cache/citeseer",
+      "training_candidates": 377857,
+      "diagnostics": {
+        "SHUFFLED_AXES": {
+          "std": [
+            0.00015655138934143705,
+            0.6006232432184809
+          ],
+          "finite": true
+        },
+        "FOUR_MOMENT_MLP": {
+          "std": [
+            0.013589543878489093,
+            0.013454541457464702,
+            0.002748055276357516,
+            0.0026182856098851486
+          ],
+          "finite": true
+        },
+        "VARIANCE_MAG": {
+          "std": [
+            0.01913370273843697,
+            0.017060961985024277
+          ],
+          "finite": true
+        }
+      },
+      "endpoint_swap_transformation": true,
+      "test_opened": false
+    },
+    "cache/cora/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "cora",
+      "reuse_exact_moments": "/home/ubuntu/DCDLP-main/SOC_EXTERNAL_LONG100_20261020/cache/cora",
+      "training_candidates": 427269,
+      "diagnostics": {
+        "SHUFFLED_AXES": {
+          "std": [
+            0.0005753436552975035,
+            0.6466892175226422
+          ],
+          "finite": true
+        },
+        "FOUR_MOMENT_MLP": {
+          "std": [
+            0.015401731274454713,
+            0.016220267147360745,
+            0.0028526793678601836,
+            0.002730574678604673
+          ],
+          "finite": true
+        },
+        "VARIANCE_MAG": {
+          "std": [
+            0.022293530880531237,
+            0.01932243395848581
+          ],
+          "finite": true
+        }
+      },
+      "endpoint_swap_transformation": true,
+      "test_opened": false
+    },
+    "cache/pubmed/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "pubmed",
+      "reuse_exact_moments": "/home/ubuntu/DCDLP-main/SOC_EXTERNAL_LONG100_20261020/cache/pubmed",
+      "training_candidates": 3769133,
+      "diagnostics": {
+        "SHUFFLED_AXES": {
+          "std": [
+            0.0013223215259405689,
+            0.4931288934925979
+          ],
+          "finite": true
+        },
+        "FOUR_MOMENT_MLP": {
+          "std": [
+            0.013396360110238958,
+            0.013750702453193778,
+            0.0036553528906261663,
+            0.0036795559952957635
+          ],
+          "finite": true
+        },
+        "VARIANCE_MAG": {
+          "std": [
+            0.02134270627695581,
+            0.017367902224786902
+          ],
+          "finite": true
+        }
+      },
+      "endpoint_swap_transformation": true,
+      "test_opened": false
+    }
+  },
+  "preflight": {
+    "state": "PASS",
+    "new_arms": 5,
+    "real_gradient_smokes": 10,
+    "reference_initial_host_match": true,
+    "test_opened": false
+  },
+  "smoke": {
+    "smoke/collab/CAPACITY/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.4162545204162598,
+      "parameters": 39961,
+      "peak_gpu_mib": 2255.55029296875,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.7045828104019165,
+      "test_opened": false
+    },
+    "smoke/collab/SHUFFLED_AXES/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.4162545204162598,
+      "parameters": 39961,
+      "peak_gpu_mib": 2291.55029296875,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.6493321657180786,
+      "test_opened": false
+    },
+    "smoke/collab/NO_SOC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.4162545204162598,
+      "parameters": 39928,
+      "peak_gpu_mib": 2255.23388671875,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.644680142402649,
+      "test_opened": false
+    },
+    "smoke/collab/VARIANCE_MAG/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.4162545204162598,
+      "parameters": 39961,
+      "peak_gpu_mib": 2291.55029296875,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.6570488214492798,
+      "test_opened": false
+    },
+    "smoke/collab/FOUR_MOMENT_MLP/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.4162545204162598,
+      "parameters": 39961,
+      "peak_gpu_mib": 2327.53955078125,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.6450623273849487,
+      "test_opened": false
+    },
+    "smoke/cora/CAPACITY/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 271.67724609375,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.212275743484497,
+      "test_opened": false
+    },
+    "smoke/cora/SHUFFLED_AXES/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 274.98291015625,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.171944260597229,
+      "test_opened": false
+    },
+    "smoke/cora/NO_SOC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 831993,
+      "peak_gpu_mib": 271.62939453125,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.1696758270263672,
+      "test_opened": false
+    },
+    "smoke/cora/VARIANCE_MAG/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 274.98291015625,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.1709355115890503,
+      "test_opened": false
+    },
+    "smoke/cora/FOUR_MOMENT_MLP/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 278.3759765625,
+      "initial_host_match": true,
+      "nonzero_head_swap_check": true,
+      "gradient_l2": 1.1708424091339111,
+      "test_opened": false
+    }
+  },
+  "controller_tail": "",
+  "log_tails": {
+    "cora_NO_SOC_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nATTRIBUTION_EPOCH cora NO_SOC 0 1 1.6971430381139119\nATTRIBUTION_EPOCH cora NO_SOC 0 2 1.6482892036437988\nATTRIBUTION_EPOCH cora NO_SOC 0 3 1.3101627429326375\nATTRIBUTION_EPOCH cora NO_SOC 0 4 1.2641278505325317\nATTRIBUTION_EPOCH cora NO_SOC 0 5 1.1848504145940144\n",
+    "collab_CAPACITY_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "collab_NO_SOC_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "SMOKE_collab_VARIANCE_MAG.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nATTRIBUTION_EPOCH collab VARIANCE_MAG 0 1 1.4162545204162598\n",
+    "SMOKE_collab_FOUR_MOMENT_MLP.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nATTRIBUTION_EPOCH collab FOUR_MOMENT_MLP 0 1 1.4162545204162598\n",
+    "SMOKE_collab_SHUFFLED_AXES.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nATTRIBUTION_EPOCH collab SHUFFLED_AXES 0 1 1.4162545204162598\n"
+  }
+}

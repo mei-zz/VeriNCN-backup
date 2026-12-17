@@ -1,0 +1,41 @@
+\textbf{Table 1. Dataset sizes and frozen candidate populations}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nodes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Features
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Train +
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valid +
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Historical test +
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Active stars
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cora & 2708 & 1433 & 4488 & 263 & 527 & 2620 \\
+Pubmed & 19717 & 500 & 37676 & 2216 & 4432 & 18291 \\
+Citeseer & 3327 & 3703 & 3870 & 227 & 455 & 3047 \\
+\end{longtable}
+}
+
+Train/validation/test positives use the frozen approximately 85/5/10
+split (seed 0). Each evaluation positive is grouped with 20 fixed
+negatives. Training uses one sampled negative per positive per epoch.
+Counts describe metadata; sealed candidate files are not opened.

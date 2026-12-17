@@ -1,0 +1,196 @@
+{
+  "state": "COMPLETE",
+  "dataset": "pubmed",
+  "seed": 7,
+  "arm": "GLOBAL_FUSION",
+  "host": "NCNC",
+  "epochs": 5,
+  "validation": {
+    "mrr": 0.9160246517421606,
+    "hits10": 0.9986462093862816,
+    "hits20": 1.0,
+    "ce": 0.15410015651547723,
+    "auc": 0.9876814116077364,
+    "ap": 0.8412520178438809
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.1461300452550252,
+      "seconds": 5.115244670771062
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6284659968482124,
+      "seconds": 5.081633032299578
+    },
+    {
+      "epoch": 3,
+      "loss": 0.4942915108468797,
+      "seconds": 4.3670794358477
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3957182831234402,
+      "seconds": 4.129061090759933
+    },
+    {
+      "epoch": 5,
+      "loss": 0.3299139423502816,
+      "seconds": 3.9473715545609593
+    }
+  ],
+  "trace": [
+    {
+      "epoch": 1,
+      "negative_hash": "3c3e9ea2f3940c74674d7adbf0a3ce88569cc3888b998ce19bb9981ddd2b60a1",
+      "permutation_hash": "86be497ecf2e0416a79fdabbc066e1141d0d9c085dd7f4782f256f3c4c2b73f6",
+      "cpu_rng_hash": "bb5d8b1fd5df95f0d049cfd6cb7bff78763e99874f3e051173a0c60935bff5c2",
+      "cuda_rng_hash": "e6fac9fbdf7d33576020b1109a5ae3d6f64132c68abe29f6b5f8185ebc05413d"
+    },
+    {
+      "epoch": 2,
+      "negative_hash": "0a024bad3ada4229ce4a2a702a54fa64e37389fd08cfa90971c9e904b43b0236",
+      "permutation_hash": "9ef6c72566aa5e02ef97986b01659e88332a3f0a4a0a72f6f1f03db7c7762046",
+      "cpu_rng_hash": "bb5d8b1fd5df95f0d049cfd6cb7bff78763e99874f3e051173a0c60935bff5c2",
+      "cuda_rng_hash": "499b8f700eb08b3d92a68ed1e1365da755b306b587f10f886c3b882f6e73be8a"
+    },
+    {
+      "epoch": 3,
+      "negative_hash": "9cfcbf4cb40c069880dc016d898337fa1032d61d96f48935db64372844579230",
+      "permutation_hash": "df8e49150acbbea35454e5b99f627a0e8a00c3ed64fb4a5a256aa321404da51f",
+      "cpu_rng_hash": "bb5d8b1fd5df95f0d049cfd6cb7bff78763e99874f3e051173a0c60935bff5c2",
+      "cuda_rng_hash": "87b2abd9d16c566dca376361f49b09f169ec096460917a24f923406a3e0270d7"
+    },
+    {
+      "epoch": 4,
+      "negative_hash": "882dfc66cf511593361c98507aaec5037459dfeddfeacd72ed18d0bb57bac494",
+      "permutation_hash": "d459f9678767abcfb99009ff200f7477e5268375fcaf543dd225aa062f246b6a",
+      "cpu_rng_hash": "bb5d8b1fd5df95f0d049cfd6cb7bff78763e99874f3e051173a0c60935bff5c2",
+      "cuda_rng_hash": "698399c3b40c6f90e8f6f513d68251641b6fb1a44c9a0efc09625353f85e2e90"
+    },
+    {
+      "epoch": 5,
+      "negative_hash": "9bdc6e9d58a4be375eb934816ab404aeb78a41da4c4a3793e84ad5f957981abe",
+      "permutation_hash": "61de1b2e6bb112de4cec3bb412a55ae838866c7888a10391143efd30b08885c1",
+      "cpu_rng_hash": "bb5d8b1fd5df95f0d049cfd6cb7bff78763e99874f3e051173a0c60935bff5c2",
+      "cuda_rng_hash": "137ea5ae3d060fafbe4fbcdee810a6c9f762b58f4899ed4f305290f9d2a620dc"
+    }
+  ],
+  "parameter_audit": {
+    "base_arm": "A6",
+    "feature": "CONTRAST",
+    "host": "NCNC",
+    "initial_backbone_hash": "2303f486ac6f2b72d207bfaa7f913bbeb6ead660ec4b83984b64900d6f8c84da",
+    "initial_base_model_hash": "7da7276fccd3152b496c492103638ef169ede712a41b39c7acdf068c391c0821",
+    "initial_full_model_hash": "c75cba09e7997035de6a138bffcc3d19533fd4d72580474562acea956f302418",
+    "total_parameters": 591625,
+    "added_parameters": 261,
+    "base_parameters": 591364,
+    "slots": [
+      {
+        "kind": "R",
+        "slot": 0,
+        "state_sha256": "064c2e4b68b0d488b6fe84ab986a6b117ed5f8ef63ecd9e0c52da4308581aaaa"
+      },
+      {
+        "kind": "G",
+        "slot": 1,
+        "state_sha256": "23fca4f224fb1c4fbba5865e4f8dc0a3f2d35e9d4c0ccd7cf22e7f438c69d31d"
+      },
+      {
+        "kind": "P",
+        "slot": 2,
+        "state_sha256": "51fc76d955f730e4614536c64abb034cd4eb138279a7ab5bc520bd2f049aee4c"
+      }
+    ],
+    "mechanism_arm": "GLOBAL_FUSION",
+    "reference_initial_full_model_hash": "77f7812a8478b4cc4ac88979cf937c36b6fabf2079babf3f99f93eb8d795ce3d",
+    "initial_expert_state_hashes": [
+      "064c2e4b68b0d488b6fe84ab986a6b117ed5f8ef63ecd9e0c52da4308581aaaa",
+      "23fca4f224fb1c4fbba5865e4f8dc0a3f2d35e9d4c0ccd7cf22e7f438c69d31d",
+      "51fc76d955f730e4614536c64abb034cd4eb138279a7ab5bc520bd2f049aee4c"
+    ],
+    "untouched_graph_path_and_semantic_initialization": true,
+    "intervention": {
+      "reference_initial_full_model_hash": "77f7812a8478b4cc4ac88979cf937c36b6fabf2079babf3f99f93eb8d795ce3d",
+      "reference_source": "PAPER_THREE_INNOVATIONS_FINAL_20261017/training/NCNC/pubmed/seed_7/D_CONTEXT/result.json",
+      "test_accessed": false,
+      "routing": "global learned3 logits",
+      "router_parameters": 3,
+      "unreadable_padding": false
+    },
+    "sanity": {
+      "initial_expert_and_semantic_residuals_zero": true,
+      "endpoint_swap": true,
+      "routing_intervention_correct": true,
+      "sanity_restored_weights_and_rng": true
+    },
+    "reference_slot_initializations": [
+      {
+        "kind": "R",
+        "slot": 0,
+        "sha256": "53b0f04bcbfc50ebad16abb01f1d7fb5fd5b5fab75c4ffc0e982b3ac2fb7598a"
+      },
+      {
+        "kind": "G",
+        "slot": 1,
+        "sha256": "b5dd258e052a96e8e8614d96cbc32158517b26ed458f50864bac279c76e55faa"
+      },
+      {
+        "kind": "P",
+        "slot": 2,
+        "sha256": "4ff03dc494b6d78b56e2c9beb408d40b4f729d89ce4fa9bae0fe8cf19a47a192"
+      }
+    ]
+  },
+  "train_seconds": 22.644201358780265,
+  "validation_seconds": 5.941651303321123,
+  "wall_seconds": 28.630575156770647,
+  "peak_cpu_rss_mib": 1978.9609375,
+  "peak_gpu_mib": 1061.970703125,
+  "checkpoint_sha256": "ecd52f733784c347409e50af7ad74abb6768af7ef314de668210f1c612a67891",
+  "schedule_hash": "b6dad051abe6137b6103a2f9ae4e069da35d61b17c2866f817c1f166fe7ff262",
+  "input_hashes": {
+    "x": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+    "train": "ddc4018b501bdbadb891d8759d854e45b91926570bc7c95ebd4d42406191f1c8",
+    "valid_pos": "749f12b35b6512237bd319685040f98df63fcba9c67d447bb520e184d6540098",
+    "valid_neg": "2f75dfa7ecec8a8994c772f8e4df4f372f94e62b27e224b24c23fba362f1dacd"
+  },
+  "test_scored": false,
+  "mechanism_task": "PAPER_MECHANISM_120_20261017",
+  "baseline_full_validation": {
+    "mrr": 0.9161193925408727,
+    "hits10": 0.9990974729241877,
+    "hits20": 1.0,
+    "ce": 0.14967843232663192,
+    "auc": 0.9879628505845248,
+    "ap": 0.8397104600632921
+  },
+  "baseline_checkpoint_sha256": "e9018850506ca3bd328c99fd40e0019d2b5c62e891a99232eed72ca9cc49076d",
+  "paired_permutation_match": true,
+  "paired_rng_match": true,
+  "new_test_accessed": false,
+  "last_minibatch_gradient_audit": {
+    "global_logits": {
+      "grad_none": false,
+      "nonzero": 3
+    },
+    "branches.0.encoder.weight": {
+      "grad_none": false,
+      "nonzero": 12
+    },
+    "branches.0.encoder.bias": {
+      "grad_none": false,
+      "nonzero": 4
+    },
+    "branches.0.head.weight": {
+      "grad_none": false,
+      "nonzero": 10
+    },
+    "branches.0.head.bias": {
+      "grad_none": false,
+      "nonzero": 1
+    }
+  }
+}

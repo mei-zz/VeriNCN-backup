@@ -1,0 +1,11 @@
+# User research execution preferences
+
+Workspace: DCDLP-main. These preferences were explicitly updated by the user on2026-10-17 and apply to subsequent research tasks unless the user later requests a different protocol.
+
+- Do not create a new partition, fresh train-derived holdout or independent split confirmation as a default research requirement. Reuse the designated existing split. Standard multi-seed repetitions on that split are allowed and should not be described as independent graph/split confirmation.
+- Retain practically useful, coherent method contributions with specific implementation distinctions and promising observed gains. Partial prior-art overlap or lack of strict significance does not automatically reject a module. Report overlap and adverse controls honestly; do not claim originality, a causal mechanism or universal improvement solely from higher metrics.
+- The selected neighborhood context-contrast residual is included as Innovation3 in the comprehensive formal experiment. I1(R-HSPE) and I2(DSR) remain frozen definitions. Preserve historical results and negative controls.
+- Formal-paper experiment PAPER_THREE_INNOVATIONS_FINAL_20261017 has explicit user authorization for one unified final-test evaluation after protocol/source freeze and training completion. This authorization covers its predeclared checkpoints; it is not blanket authorization for test-driven tuning or unbounded subsequent test reuse.
+- Use the existing SSH helper and configured authentication silently; do not print credentials. Use mei_env. Exploit server parallelism with memory/disk admission checks. Stop the foreground session once detached execution is verified stable; retrieve completed results when requested. Do not default to long monitoring.
+- After the formal metrics are complete and reviewed, proceed to paper writing and figures using all relevant evidence. Do not invent metrics or omit adverse datasets/seeds.
+- Superseding request on2026-10-17: assemble the complete innovation, manuscript and experiment summary into a local folder; pause further manuscript writing/layout work. The user will decide when to resume writing. Finishing the archive does not itself authorize automatic manuscript continuation.

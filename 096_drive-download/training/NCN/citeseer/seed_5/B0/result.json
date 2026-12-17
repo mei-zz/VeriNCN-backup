@@ -1,0 +1,106 @@
+{
+  "state": "COMPLETE",
+  "dataset": "citeseer",
+  "seed": 5,
+  "arm": "B0",
+  "host": "NCN",
+  "epochs": 5,
+  "validation": {
+    "mrr": 0.8732695107144446,
+    "hits10": 0.9955947136563876,
+    "hits20": 1.0,
+    "ce": 0.3090528859108016,
+    "auc": 0.9738676279376661,
+    "ap": 0.7588473141855686
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.4884675979614257,
+      "seconds": 0.743518540635705
+    },
+    {
+      "epoch": 2,
+      "loss": 1.0214695036411285,
+      "seconds": 0.344516022130847
+    },
+    {
+      "epoch": 3,
+      "loss": 0.8923107504844665,
+      "seconds": 0.37043667677789927
+    },
+    {
+      "epoch": 4,
+      "loss": 0.8036339819431305,
+      "seconds": 0.36232201755046844
+    },
+    {
+      "epoch": 5,
+      "loss": 0.7765535533428192,
+      "seconds": 0.31873953714966774
+    }
+  ],
+  "trace": [
+    {
+      "epoch": 1,
+      "negative_hash": "ad2f8b4e0d55d3768228d4c3c2456ef943ec4c038a1974b7f9278c7e4df114b1",
+      "permutation_hash": "55ed2b36eae15bf83a4b104bd050a2433b9b9f51e38c0c44b112c88e71b5f891",
+      "cpu_rng_hash": "5f61fbec09b6c1240b5e00f0ff91c3bb08a5260327af8add81b7c30d2eb3fb25",
+      "cuda_rng_hash": "142e6399885d93891efe6889de0b38d3d2b6b3db1fd4267d2d13201fc6bd5211"
+    },
+    {
+      "epoch": 2,
+      "negative_hash": "50e095d9476afc66e44694d8c351d74c76f8e8885c6c20f1aed752ba65f181a9",
+      "permutation_hash": "8d812d7cfc057de9e6862648530d22212f1bdd3c868643ade66635e6c8cd6f30",
+      "cpu_rng_hash": "5f61fbec09b6c1240b5e00f0ff91c3bb08a5260327af8add81b7c30d2eb3fb25",
+      "cuda_rng_hash": "d30d3c353455ac5a680b6fa86bde59ab130c78f254612b05681ee023b6a5b7b1"
+    },
+    {
+      "epoch": 3,
+      "negative_hash": "1365b37e78d53c3a79b867b71b5f2c7dbfad7e5ca9d8258f64c7cc75e4634fec",
+      "permutation_hash": "45cc7d54fc1a005f48fef6b310f796a8a2086a0553a923e87dcf5da86dfd83ad",
+      "cpu_rng_hash": "5f61fbec09b6c1240b5e00f0ff91c3bb08a5260327af8add81b7c30d2eb3fb25",
+      "cuda_rng_hash": "c94bfdbf732790b1a96877ed8a23936e3e441e0a2b34234e4e030ac027bffef3"
+    },
+    {
+      "epoch": 4,
+      "negative_hash": "6506b77c9bd3c73b8a2b5bfb46b617db5d3a693eaa7d4d2c210c53a3352807fd",
+      "permutation_hash": "4d3edb88a0e64beb659d0d86f61f6e666896e36a8b34b64ab2d863e555a0b6cf",
+      "cpu_rng_hash": "5f61fbec09b6c1240b5e00f0ff91c3bb08a5260327af8add81b7c30d2eb3fb25",
+      "cuda_rng_hash": "b3f8f479cb93ebba90dc42481ede81f9954487d01ca2806b8e0d0814e403c549"
+    },
+    {
+      "epoch": 5,
+      "negative_hash": "22ec48d606470a033fe61f2b1660a3d8eb2cf018a54575a7814c7a5fe1e071a2",
+      "permutation_hash": "c70bbf18f20f2c84421533984e639c561f3303bda0c23fb8ca21addaaaf42d61",
+      "cpu_rng_hash": "5f61fbec09b6c1240b5e00f0ff91c3bb08a5260327af8add81b7c30d2eb3fb25",
+      "cuda_rng_hash": "b27067c411dbfaa3da829fc1333c69ac35a73cbc6ac9b5dad9041fb7ece05596"
+    }
+  ],
+  "parameter_audit": {
+    "base_arm": "A0",
+    "feature": null,
+    "host": "NCN",
+    "initial_backbone_hash": "8ce6624aa5f0f361c7b4dc1dbdecc8b7f22bf937dcd50e0d6df4c40ec51b861a",
+    "initial_base_model_hash": "8ce6624aa5f0f361c7b4dc1dbdecc8b7f22bf937dcd50e0d6df4c40ec51b861a",
+    "initial_full_model_hash": "8ce6624aa5f0f361c7b4dc1dbdecc8b7f22bf937dcd50e0d6df4c40ec51b861a",
+    "total_parameters": 1411587,
+    "added_parameters": 0,
+    "base_parameters": 1411587,
+    "slots": []
+  },
+  "train_seconds": 2.1432849494740367,
+  "validation_seconds": 0.07158885151147842,
+  "wall_seconds": 2.2436061846092343,
+  "peak_cpu_rss_mib": 1740.28515625,
+  "peak_gpu_mib": 243.42919921875,
+  "checkpoint_sha256": "00ca984533fc9476422105ffcec03119feb4be98b067d6fbfe94163282ca74bd",
+  "schedule_hash": "215510af32bf7fe8c58981b3d7d3e51e358e4f39c279a32786533c91a517e686",
+  "input_hashes": {
+    "x": "cb9a425333dd8d1ae650e0eb4f3d65b14920aa6d5f0d4efa56d60f18f8d8c600",
+    "train": "fca0b81f4e5b52bbf3cbe062957d1cf243a0a96b829aea1a1daba6b2023499f7",
+    "valid_pos": "72c00d0ee63b50af5e477ca279775285d64883bab7ff586b73b179bad6bdbe2e",
+    "valid_neg": "0df45e399b75bb979369578ff7508fd6cfb5281b5f5cb7203c5ee54085da57e1"
+  },
+  "test_scored": false
+}

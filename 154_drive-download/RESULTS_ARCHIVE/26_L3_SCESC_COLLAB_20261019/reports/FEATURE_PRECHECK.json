@@ -1,0 +1,1175 @@
+{
+  "state": "COMPLETE",
+  "feature_precheck": "NO_GO",
+  "gates": {
+    "toy_pass": true,
+    "train_support": false,
+    "validation_support": false,
+    "nonzero_correction": true,
+    "mc_stability": true,
+    "nonredundant": true
+  },
+  "diagnostics": {
+    "train": {
+      "pairs": 2048,
+      "supported": 277,
+      "coverage": 0.13525390625,
+      "correction_std": 0.02227303389951983,
+      "bank_correlation": 0.9915350175155903,
+      "mean_correction": 0.01703375119959288,
+      "estimated_full16_mc_noise_variance": 2.1205527023620408e-06,
+      "noise_fraction_of_full_variance": 0.004274549143042177,
+      "coordinate_shuffle_changed_fraction": 0.9747292418772563,
+      "low_degree_pairs": 975,
+      "low_degree_supported": 138
+    },
+    "validation": {
+      "pairs": 2048,
+      "supported": 335,
+      "coverage": 0.16357421875,
+      "correction_std": 0.022845962822243823,
+      "bank_correlation": 0.9913741097324461,
+      "mean_correction": 0.018053666320336968,
+      "estimated_full16_mc_noise_variance": 2.261293551943492e-06,
+      "noise_fraction_of_full_variance": 0.004332494428645064,
+      "coordinate_shuffle_changed_fraction": 0.9761194029850746,
+      "low_degree_pairs": 997,
+      "low_degree_supported": 118
+    }
+  },
+  "redundancy": {
+    "simple_r_cos_degree": {
+      "available": true,
+      "validation_r2": 0.8542324020733556,
+      "relative_residual_rms": 0.3817952303613083,
+      "coefficients": [
+        0.017033751199592884,
+        -0.008096171682151106,
+        -0.014798194997092715,
+        -0.005452570199860428,
+        -0.005749097157377044,
+        0.008953774633197865,
+        -0.0018790004053526946,
+        0.003690045478179978
+      ],
+      "fit": "training feature values only; no link labels"
+    },
+    "simple_plus_four_inner_products": {
+      "available": true,
+      "validation_r2": 0.8551783815047904,
+      "relative_residual_rms": 0.3805543568206906,
+      "coefficients": [
+        0.017033751199592884,
+        -0.008261246768579117,
+        -0.01371419108669446,
+        -0.0025992934546373706,
+        -0.0013573713567486883,
+        0.0037513008184313274,
+        -0.001056810929646349,
+        0.0035693077822618107,
+        0.002142305090381813,
+        -0.0018580508626838696,
+        -9.027934670979783e-05,
+        -0.00441123771226839
+      ],
+      "fit": "training feature values only; no link labels"
+    }
+  },
+  "unmatched_examples": [
+    {
+      "split": "train",
+      "key": 626135904,
+      "degree_u": 4,
+      "degree_v": 89,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75949,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": null
+    },
+    {
+      "split": "train",
+      "key": 35118140820,
+      "degree_u": 4,
+      "degree_v": 23,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 3,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75947,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18506,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": null
+    },
+    {
+      "split": "train",
+      "key": 396501428,
+      "degree_u": 9,
+      "degree_v": 4,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75946,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38038,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18506,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 7,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 390,
+          "proposal_size": 390
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75948,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38038,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 32995722289,
+      "degree_u": 55,
+      "degree_v": 13,
+      "u_reason": null,
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75945,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 4,
+          "eligible_proposed": 1,
+          "eligible_degree_pool": 18504,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 44838734318,
+      "degree_u": 2,
+      "degree_v": 8,
+      "u_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 6,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38033,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18507,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 17540263743,
+      "degree_u": 2,
+      "degree_v": 9,
+      "u_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72656,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 12666755779,
+      "degree_u": 9,
+      "degree_v": 33,
+      "u_reason": [
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38037,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18506,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 5,
+          "similarity_bin": 39,
+          "required": 3,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 7007,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 4,
+          "eligible_proposed": 2,
+          "eligible_degree_pool": 75945,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 11964376997,
+      "degree_u": 7,
+      "degree_v": 5,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75947,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38038,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": null
+    },
+    {
+      "split": "train",
+      "key": 13643442413,
+      "degree_u": 5,
+      "degree_v": 2,
+      "u_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75948,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 18393164343,
+      "degree_u": 3,
+      "degree_v": 5,
+      "u_reason": null,
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 3,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75947,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38039,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 4496623271,
+      "degree_u": 14,
+      "degree_v": 2,
+      "u_reason": null,
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75950,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 36072446695,
+      "degree_u": 2,
+      "degree_v": 6,
+      "u_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75948,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18505,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 18780711500,
+      "degree_u": 2,
+      "degree_v": 17,
+      "u_reason": [
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18505,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 5,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75946,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 7,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38031,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 15858707385,
+      "degree_u": 2,
+      "degree_v": 9,
+      "u_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72657,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72657,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 15692393003,
+      "degree_u": 6,
+      "degree_v": 6,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 4,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75945,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38039,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 4,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75945,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38039,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 21667636405,
+      "degree_u": 162,
+      "degree_v": 171,
+      "u_reason": [
+        {
+          "degree_bin": 8,
+          "similarity_bin": 39,
+          "required": 9,
+          "eligible_proposed": 8,
+          "eligible_degree_pool": 15,
+          "proposal_size": 15
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 8,
+          "eligible_proposed": 1,
+          "eligible_degree_pool": 38028,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 8,
+          "similarity_bin": 39,
+          "required": 3,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 15,
+          "proposal_size": 15
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 6807196337,
+      "degree_u": 12,
+      "degree_v": 12,
+      "u_reason": [
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 9,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38029,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 5,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 7011,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 9,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38029,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 11633311099,
+      "degree_u": 4,
+      "degree_v": 3,
+      "u_reason": null,
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 38,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18507,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 29095643497,
+      "degree_u": 30,
+      "degree_v": 34,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 5,
+          "eligible_proposed": 3,
+          "eligible_degree_pool": 75943,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 4,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72655,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 6,
+          "eligible_proposed": 2,
+          "eligible_degree_pool": 75944,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 28512599676,
+      "degree_u": 9,
+      "degree_v": 130,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 5,
+          "eligible_proposed": 2,
+          "eligible_degree_pool": 75943,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": null
+    },
+    {
+      "split": "train",
+      "key": 5271999312,
+      "degree_u": 7,
+      "degree_v": 4,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 4,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75945,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38039,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18507,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 20547820455,
+      "degree_u": 2,
+      "degree_v": 9,
+      "u_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 4,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75947,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 52982783569,
+      "degree_u": 23,
+      "degree_v": 2,
+      "u_reason": null,
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75950,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 17809393767,
+      "degree_u": 19,
+      "degree_v": 1,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75948,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38034,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 38,
+          "required": 4,
+          "eligible_proposed": 1,
+          "eligible_degree_pool": 18500,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18500,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 5,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 7009,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75950,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 1306879295,
+      "degree_u": 7,
+      "degree_v": 3,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 3,
+          "eligible_proposed": 2,
+          "eligible_degree_pool": 75947,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 18509440026,
+      "degree_u": 27,
+      "degree_v": 13,
+      "u_reason": null,
+      "v_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72659,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75944,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 4017429439,
+      "degree_u": 6,
+      "degree_v": 5,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75947,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 3,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38037,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 5,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75944,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 9620500043,
+      "degree_u": 5,
+      "degree_v": 15,
+      "u_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75949,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 38,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38037,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 10,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38029,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 4,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 18504,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 22804623115,
+      "degree_u": 21,
+      "degree_v": 5,
+      "u_reason": null,
+      "v_reason": [
+        {
+          "degree_bin": 2,
+          "similarity_bin": 39,
+          "required": 2,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 75948,
+          "proposal_size": 512
+        },
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38039,
+          "proposal_size": 512
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "key": 31316395208,
+      "degree_u": 2,
+      "degree_v": 14,
+      "u_reason": [
+        {
+          "degree_bin": 1,
+          "similarity_bin": 39,
+          "required": 1,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 72658,
+          "proposal_size": 512
+        }
+      ],
+      "v_reason": [
+        {
+          "degree_bin": 3,
+          "similarity_bin": 39,
+          "required": 13,
+          "eligible_proposed": 0,
+          "eligible_degree_pool": 38026,
+          "proposal_size": 512
+        }
+      ]
+    }
+  ],
+  "unmatched_stratum_counts": [
+    {
+      "degree_bin": 2,
+      "similarity_bin": 39,
+      "failed_contexts": 2376
+    },
+    {
+      "degree_bin": 3,
+      "similarity_bin": 39,
+      "failed_contexts": 1744
+    },
+    {
+      "degree_bin": 1,
+      "similarity_bin": 39,
+      "failed_contexts": 1485
+    },
+    {
+      "degree_bin": 4,
+      "similarity_bin": 39,
+      "failed_contexts": 1058
+    },
+    {
+      "degree_bin": 5,
+      "similarity_bin": 39,
+      "failed_contexts": 569
+    },
+    {
+      "degree_bin": 3,
+      "similarity_bin": 38,
+      "failed_contexts": 243
+    },
+    {
+      "degree_bin": 6,
+      "similarity_bin": 39,
+      "failed_contexts": 201
+    },
+    {
+      "degree_bin": 4,
+      "similarity_bin": 38,
+      "failed_contexts": 176
+    },
+    {
+      "degree_bin": 2,
+      "similarity_bin": 38,
+      "failed_contexts": 169
+    },
+    {
+      "degree_bin": 8,
+      "similarity_bin": 39,
+      "failed_contexts": 123
+    },
+    {
+      "degree_bin": 7,
+      "similarity_bin": 39,
+      "failed_contexts": 111
+    },
+    {
+      "degree_bin": 0,
+      "similarity_bin": 39,
+      "failed_contexts": 95
+    },
+    {
+      "degree_bin": 5,
+      "similarity_bin": 38,
+      "failed_contexts": 78
+    },
+    {
+      "degree_bin": 8,
+      "similarity_bin": 38,
+      "failed_contexts": 39
+    },
+    {
+      "degree_bin": 1,
+      "similarity_bin": 38,
+      "failed_contexts": 36
+    },
+    {
+      "degree_bin": 4,
+      "similarity_bin": 37,
+      "failed_contexts": 28
+    },
+    {
+      "degree_bin": 3,
+      "similarity_bin": 37,
+      "failed_contexts": 27
+    },
+    {
+      "degree_bin": 2,
+      "similarity_bin": 37,
+      "failed_contexts": 14
+    },
+    {
+      "degree_bin": 5,
+      "similarity_bin": 37,
+      "failed_contexts": 14
+    },
+    {
+      "degree_bin": 7,
+      "similarity_bin": 38,
+      "failed_contexts": 13
+    },
+    {
+      "degree_bin": 5,
+      "similarity_bin": 36,
+      "failed_contexts": 10
+    },
+    {
+      "degree_bin": 6,
+      "similarity_bin": 38,
+      "failed_contexts": 9
+    },
+    {
+      "degree_bin": 3,
+      "similarity_bin": 36,
+      "failed_contexts": 7
+    },
+    {
+      "degree_bin": 4,
+      "similarity_bin": 36,
+      "failed_contexts": 5
+    },
+    {
+      "degree_bin": 1,
+      "similarity_bin": 37,
+      "failed_contexts": 5
+    },
+    {
+      "degree_bin": 7,
+      "similarity_bin": 37,
+      "failed_contexts": 4
+    },
+    {
+      "degree_bin": 2,
+      "similarity_bin": 36,
+      "failed_contexts": 3
+    },
+    {
+      "degree_bin": 2,
+      "similarity_bin": 35,
+      "failed_contexts": 3
+    },
+    {
+      "degree_bin": 2,
+      "similarity_bin": 31,
+      "failed_contexts": 3
+    },
+    {
+      "degree_bin": 2,
+      "similarity_bin": 32,
+      "failed_contexts": 3
+    }
+  ],
+  "seconds": 160.31732370331883,
+  "source": "original train graph/node attributes only, candidate-local deletion",
+  "link_labels_used": false,
+  "test_opened": false,
+  "new_graph_split": false,
+  "neural_training_started": false
+}

@@ -1,0 +1,343 @@
+{
+  "utc": "2026-10-20T13:00:10.420057+00:00",
+  "status": {
+    "state": "RUNNING",
+    "completed": 34,
+    "total": 45,
+    "pending": 6,
+    "active": [
+      {
+        "pid": 2703948,
+        "dataset": "citeseer",
+        "arm": "ROLE_SHUFFLE",
+        "seed": 1
+      },
+      {
+        "pid": 2705292,
+        "dataset": "pubmed",
+        "arm": "NO_SOC",
+        "seed": 2
+      },
+      {
+        "pid": 2705749,
+        "dataset": "pubmed",
+        "arm": "CAPACITY",
+        "seed": 2
+      },
+      {
+        "pid": 2706300,
+        "dataset": "pubmed",
+        "arm": "ROLE",
+        "seed": 2
+      },
+      {
+        "pid": 2706387,
+        "dataset": "pubmed",
+        "arm": "RAW_ROLE",
+        "seed": 2
+      }
+    ],
+    "test_opened": false
+  },
+  "smoke": {
+    "smoke/cora/CAPACITY/seed0/SMOKE.json": {
+      "state": "PASS",
+      "epoch": 101,
+      "loss": 0.4712270498275757,
+      "gradient_l2": 1.0567561388015747,
+      "parameters": 832026,
+      "resume_epoch": 100,
+      "peak_gpu_mib": 276.3779296875,
+      "test_opened": false
+    },
+    "smoke/cora/ROLE_SHUFFLE/seed0/SMOKE.json": {
+      "state": "PASS",
+      "epoch": 1,
+      "loss": 1.393657922744751,
+      "gradient_l2": 1.173797845840454,
+      "parameters": 832026,
+      "resume_epoch": 0,
+      "peak_gpu_mib": 274.98291015625,
+      "test_opened": false
+    },
+    "smoke/cora/ROLE/seed0/SMOKE.json": {
+      "state": "PASS",
+      "epoch": 1,
+      "loss": 1.393657922744751,
+      "gradient_l2": 1.183579444885254,
+      "parameters": 832026,
+      "resume_epoch": 0,
+      "peak_gpu_mib": 274.98291015625,
+      "test_opened": false
+    },
+    "smoke/cora/NO_SOC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "epoch": 101,
+      "loss": 0.45978546142578125,
+      "gradient_l2": 0.9454245567321777,
+      "parameters": 831993,
+      "resume_epoch": 100,
+      "peak_gpu_mib": 276.32421875,
+      "test_opened": false
+    },
+    "smoke/cora/RAW_ROLE/seed0/SMOKE.json": {
+      "state": "PASS",
+      "epoch": 1,
+      "loss": 1.393657922744751,
+      "gradient_l2": 1.21256422996521,
+      "parameters": 832026,
+      "resume_epoch": 0,
+      "peak_gpu_mib": 274.98291015625,
+      "test_opened": false
+    },
+    "smoke/pubmed/CAPACITY/seed0/SMOKE.json": {
+      "state": "PASS",
+      "epoch": 101,
+      "loss": 1.0868474245071411,
+      "gradient_l2": 5.766130447387695,
+      "parameters": 593178,
+      "resume_epoch": 100,
+      "peak_gpu_mib": 1355.58154296875,
+      "test_opened": false
+    },
+    "smoke/pubmed/ROLE/seed0/SMOKE.json": {
+      "state": "PASS",
+      "epoch": 1,
+      "loss": 1.3870707750320435,
+      "gradient_l2": 0.9544180035591125,
+      "parameters": 593178,
+      "resume_epoch": 0,
+      "peak_gpu_mib": 1380.6162109375,
+      "test_opened": false
+    }
+  },
+  "progress": {
+    "results/citeseer/CAPACITY/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/CAPACITY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/ROLE_SHUFFLE/seed1/progress.json": {
+      "state": "TRAINING",
+      "dataset": "citeseer",
+      "arm": "ROLE_SHUFFLE",
+      "seed": 1,
+      "epoch": 183,
+      "epochs": 200,
+      "loss": 0.11334314867854119,
+      "seconds": 313.373113472946,
+      "test_opened": false
+    },
+    "results/citeseer/ROLE_SHUFFLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/ROLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/ROLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/NO_SOC/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/NO_SOC/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/RAW_ROLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/citeseer/RAW_ROLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/CAPACITY/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/CAPACITY/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/CAPACITY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/ROLE_SHUFFLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/ROLE_SHUFFLE/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/ROLE_SHUFFLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/ROLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/ROLE/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/ROLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/NO_SOC/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/NO_SOC/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/NO_SOC/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/RAW_ROLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/RAW_ROLE/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/cora/RAW_ROLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/CAPACITY/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/CAPACITY/seed2/progress.json": {
+      "state": "TRAINING",
+      "dataset": "pubmed",
+      "arm": "CAPACITY",
+      "seed": 2,
+      "epoch": 120,
+      "epochs": 200,
+      "loss": 0.10146524591578378,
+      "seconds": 75.9787614075467,
+      "test_opened": false
+    },
+    "results/pubmed/CAPACITY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/ROLE_SHUFFLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/ROLE_SHUFFLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/ROLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/ROLE/seed2/progress.json": {
+      "state": "TRAINING",
+      "dataset": "pubmed",
+      "arm": "ROLE",
+      "seed": 2,
+      "epoch": 3,
+      "epochs": 200,
+      "loss": 0.5208245035674837,
+      "seconds": 10.912277740426362,
+      "test_opened": false
+    },
+    "results/pubmed/ROLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/NO_SOC/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/NO_SOC/seed2/progress.json": {
+      "state": "TRAINING",
+      "dataset": "pubmed",
+      "arm": "NO_SOC",
+      "seed": 2,
+      "epoch": 138,
+      "epochs": 200,
+      "loss": 0.0951432196630372,
+      "seconds": 138.11668642703444,
+      "test_opened": false
+    },
+    "results/pubmed/NO_SOC/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/RAW_ROLE/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    },
+    "results/pubmed/RAW_ROLE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 200,
+      "test_opened": false
+    }
+  },
+  "preflight": {
+    "state": "PASS",
+    "toy_and_real_feature_checks": true,
+    "gradient_smokes": 7,
+    "epochs": 200,
+    "test_opened": false
+  },
+  "gpu": "100, 9182, 6963",
+  "disk_free": 3661197312,
+  "tails": {
+    "citeseer_ROLE_SHUFFLE_seed1.log": "164 0.10567663833498955\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 165 0.1047531396150589\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 166 0.11589521542191505\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 167 0.10974572524428368\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 168 0.10046020820736885\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 169 0.10824597924947739\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 170 0.10219247862696648\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 171 0.10538550689816475\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 172 0.11159449964761733\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 173 0.11177842020988464\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 174 0.12208954244852066\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 175 0.11633748635649681\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 176 0.1204664908349514\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 177 0.10929559841752053\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 178 0.11410530358552932\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 179 0.09663821831345558\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 180 0.09199778139591216\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 181 0.10765337944030762\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 182 0.09832600988447666\nROLE200_EPOCH citeseer ROLE_SHUFFLE 1 183 0.11334314867854119\n",
+    "pubmed_ROLE_seed2.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nROLE200_EPOCH pubmed ROLE 2 1 1.0095027453369565\nROLE200_EPOCH pubmed ROLE 2 2 0.7073660691579183\nROLE200_EPOCH pubmed ROLE 2 3 0.5208245035674837\n"
+  }
+}

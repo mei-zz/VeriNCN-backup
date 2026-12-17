@@ -1,0 +1,41 @@
+{
+  "record": "I1 rank/count attribution",
+  "date": "2026-10-18",
+  "status": "COMPLETE",
+  "validation_only": true,
+  "test_accessed": false,
+  "training_runs": 0,
+  "new_split": false,
+  "question": "Does the full R-HSPE token encoding add a reproducible MRR increment over the count/coverage replacement?",
+  "answer": "No reproducible overall increment. At 20 epochs the point estimates are positive but all three 95% CIs include zero; at 5 epochs the effect is negative and significant on PubMed/CiteSeer by query bootstrap. The only clear heterogeneity is a Cora-only T=0/T>0 sign flip, which does not generalize.",
+  "claim_decision": "Do not claim a general I1 performance advantage or necessity. Keep the V4.5 negative statement; frame I1 as a rank-aware representation/analysis contribution with a Cora-specific conditional diagnostic.",
+  "source_task_local": "E:/我的资料库/Documents/Downloads/DCDLP-main/I1_ATTRIBUTION_20261018",
+  "server_task": "/home/ubuntu/DCDLP-main/I1_ATTRIBUTION_20261018",
+  "archive": "E:/Z/后续实验结果_20261018/13_I1_ATTRIBUTION_20261018",
+  "score_source": "E:/Z/后续实验结果_20261018/01_BUDGET20_20epoch_validation/training/{ds}/seed_{seed}/{D_CONTEXT,COUNT_CONTEXT}/validation_scores_epoch{5,20}.npz",
+  "feature_source": "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/data/FINAL/{ds}/valid_features.npz",
+  "fixture_source": "PAPER_REVIEW_COMPLETION_20261018/validation_fixtures/{ds}.npz",
+  "reproduction_matches_server": true,
+  "boundaries": [
+    "validation only; no test; no training; no new split",
+    "20-epoch negatives are a fixed-candidate-pool extension, not native 20-epoch resampling",
+    "query bootstrap treats queries as independent although they share 20 negatives",
+    "seeds are optimization repeats on one graph, not independent graph samples",
+    "COUNT_CONTEXT is a different function class; a null difference does not prove the graph lacks useful token-level information",
+    "T=0/T>0 stratification and rank correlations are exploratory; the sign flip is Cora-only",
+    "V4.5 was not modified"
+  ],
+  "original_archive_unchanged": true,
+  "v4_5_unchanged": true,
+  "files_sha256": {
+    "i1_attribution.py": "fc1d8f902333b90e39e44b3259f6997e50eb3264b490cb1ef9760e5b903002f8",
+    "I1_ATTRIBUTION_BINS.csv": "8f92f0de7edfbae319c412c69d6a9132ec96cb5bd7a15b2465a38b410f5c79d9",
+    "I1_ATTRIBUTION_EXTRA.json": "660aa520d84d9784ef1b4772317f5d6b880f1953d7fc29bec1c7fea5aaa9a906",
+    "i1_attribution_extra.py": "9f7bc28a24c94eafb4578e8911b0de2b139e6571a99766662375f3c4b1420751",
+    "I1_ATTRIBUTION_REPORT.md": "eab5b80af14fd9d108e0aaa08453293f8818594529db6d4e2f29ede4463a40ff",
+    "I1_ATTRIBUTION_RESULTS.json": "3dfeca4ff88c94d70d103be262a7442e51fbaa95f1e1fddf3c5da77488673a19",
+    "README_I1.md": "1d005423f1ad3592ad2f2e1841770490b35dd05363ba54f63755feff7b084bef",
+    "run.log": "d232d57ffbfb0c6e3ef2b16a84c2ded4fb7b8c89e7f10d8f56431ade3b5ec28c"
+  },
+  "file_count": 8
+}

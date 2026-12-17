@@ -1,0 +1,123 @@
+{
+  "record": "Link-MoE router-swap comparison",
+  "date": "2026-10-18",
+  "status": "COMPLETE",
+  "validation_only": true,
+  "test_accessed": false,
+  "new_split": false,
+  "question": "Does DSR's jointly trained 6-coordinate candidate router beat a Link-MoE-style pair-conditioned gate over the same frozen R/G/P experts?",
+  "answer": "No unique routing advantage. A balanced-loss Link-MoE-style gate matches DSR_JOINT on CiteSeer and beats it on Cora/PubMed. The 10x negative-loss Link-MoE recipe collapses and is worse than fixed fusion on PubMed/CiteSeer. I2 must be framed as a specific joint residual-fusion architecture, not a novel or necessary routing mechanism.",
+  "key_results": {
+    "cora": {
+      "DSR_JOINT": 0.78732,
+      "FIXED": 0.789156,
+      "DSR_POSTHOC_BAL": 0.800006,
+      "LM_GATE_S_BAL": 0.810077,
+      "LM_GATE_W_BAL": 0.818216,
+      "LM_GATE_W_10x": 0.785942
+    },
+    "pubmed": {
+      "DSR_JOINT": 0.93643,
+      "FIXED": 0.92851,
+      "LM_GATE_W_BAL": 0.940672,
+      "LM_GATE_W_10x": 0.926641
+    },
+    "citeseer": {
+      "DSR_JOINT": 0.888483,
+      "FIXED": 0.857232,
+      "DSR_POSTHOC_BAL": 0.864352,
+      "LM_GATE_S_BAL": 0.880153,
+      "LM_GATE_W_BAL": 0.888015,
+      "LM_GATE_W_10x": 0.859543
+    }
+  },
+  "primary_dsr_joint_minus_fixed": {
+    "cora": {
+      "delta": -0.001835,
+      "wins": "4/10",
+      "holm": 1.0
+    },
+    "pubmed": {
+      "delta": 0.00792,
+      "wins": "10/10",
+      "holm": 0.0352
+    },
+    "citeseer": {
+      "delta": 0.031251,
+      "wins": "10/10",
+      "holm": 0.0352
+    }
+  },
+  "secondary_balanced_minus_dsr_joint": {
+    "cora": {
+      "delta": 0.030895,
+      "wins": "10/10",
+      "p": 0.002
+    },
+    "pubmed": {
+      "delta": 0.004242,
+      "wins": "9/10",
+      "p": 0.0059
+    },
+    "citeseer": {
+      "delta": -0.000469,
+      "wins": "6/10",
+      "p": 0.8887
+    }
+  },
+  "claim_decision": "Do not claim I2 routing novelty or necessity. Keep DSR_JOINT > fixed as a conditional joint residual-fusion result; disclose Link-MoE overlap; report the balanced gate as a competitive alternative.",
+  "source_task_server": "/home/ubuntu/DCDLP-main/LINKMOE_ROUTING_20261018",
+  "archive": "E:/Z/后续实验结果_20261018/14_LINKMOE_ROUTING_20261018",
+  "boundaries": [
+    "validation only; no test; no new split",
+    "B3 20-epoch fixed-candidate-pool checkpoint; not native 20-epoch resampling",
+    "balanced gate is post-hoc with rich inputs and 1507 parameters; not an official Link-MoE baseline",
+    "10x negative loss is the Link-MoE recipe; balanced loss is a diagnostic",
+    "secondary balanced contrasts were added after observing the 10x collapse; exploratory",
+    "seeds are optimization repeats on one graph; query-level CIs are descriptive"
+  ],
+  "v4_5_unchanged": true,
+  "files_sha256": {
+    "dsr_weights.log": "cf59be7d231151e6dfc01bbfba3ce709e168333f5c9a847e7cb30445e9375d9e",
+    "dsr_weights.py": "ed2713f7f1187950be30dee2afac6d77694f8dc3b9541859e5446e07d2b3e904",
+    "LINKMOE_ANALYSIS_ZH.md": "37c69cd8c836788222fe4641b6e98505c149fd839033818c2702a7454af90bae",
+    "linkmoe_routing.py": "79fcaf68020ee7328477fbe686e73b01cf15d535f0260736555eaf53ea3b2816",
+    "preflight.py": "990fbb5ed6f6969dcf64834a9f63d33dc3fd26967cfcb471af5bd1ee3d708d70",
+    "PROTOCOL.md": "67f6510015de9f4d7378d204f6785c64243b7f5d59ef27356b4178a5fb79b893",
+    "README_LINKMOE.md": "28a174fc847034d1ee5e6525e1ff31e0c4dc3f42dbd24ff894c4fb1e3d09619f",
+    "results_json/results/citeseer/seed_0/result.json": "99cd66d94510c0b7497802df610691de66cd1aa92fe3bedfba64b2411cba4176",
+    "results_json/results/citeseer/seed_1/result.json": "a3c37f335cd10a16167b45f548c9d4cf4753efee57822ea948dfafe8d0075124",
+    "results_json/results/citeseer/seed_2/result.json": "b4c7fc4ee42caea7c7df0f46d7164bc88a0aa97c6f1a01aefb7de36fdd59be8e",
+    "results_json/results/citeseer/seed_3/result.json": "a0a68777c8ff46c0d56c57276cdd55a0470e24e72f2b810b3919feddad672779",
+    "results_json/results/citeseer/seed_4/result.json": "b02d039ed00af355d110e5b523ded4e46d9d9004f294c298d939f6f6ad668584",
+    "results_json/results/citeseer/seed_5/result.json": "46afd4efed77bace5ffde52a7faddfb0efb34c05bc9c3ea322231af82dba1ce7",
+    "results_json/results/citeseer/seed_6/result.json": "298b1bf7d438ed6854e0d401c34f577c98be3b7fd8c06e1901ba9421e981baa3",
+    "results_json/results/citeseer/seed_7/result.json": "9b721f5d326799355f99788d0fe49b0a25119bf8d55d8540755d51e296934800",
+    "results_json/results/citeseer/seed_8/result.json": "1b2b776a9d637f6c72ad0fa6ff2ec7a6b12b8e51c4daa553ca8c8bc48a3d4e3b",
+    "results_json/results/citeseer/seed_9/result.json": "eb4bdd6210fe6aecd2d6789c72a8927c8f204bfaa1010ff1ffa3093474dacc5f",
+    "results_json/results/cora/seed_0/result.json": "06b097fcb4d54946066e3471cf88cb8d1c96ae8dd81432751736143823095122",
+    "results_json/results/cora/seed_1/result.json": "bce4149fa66b6ca638b8f3f8c30db46430a7cf1dbe0a80dc2f7c468889d9100e",
+    "results_json/results/cora/seed_2/result.json": "985173c8bb1fcb6acf41c60099c823dc6937e6cdef70e1554264b14559d8e058",
+    "results_json/results/cora/seed_3/result.json": "72310477432385f435dd5dd88179d7bd27354ad8a86ed7732b7ee4e36e9d7475",
+    "results_json/results/cora/seed_4/result.json": "9202dcfba6bd93da3691200b850327dea74a11d9b39c6c199060608cb5a58114",
+    "results_json/results/cora/seed_5/result.json": "62c284e1a6e8e12f746d774a1453e17559802a9c64977df5a56c854d9b4b0234",
+    "results_json/results/cora/seed_6/result.json": "ea3824bae389f144a884a029af116b967ec7851f0697747ad37183dfc5b680cc",
+    "results_json/results/cora/seed_7/result.json": "de452b66efa7ebad112a849ee8714a97da55edb9255e99ff2a44df0b7516bd1f",
+    "results_json/results/cora/seed_8/result.json": "1f4983dcacbd120aabb3956e5d5c56a40b7571f689006c7fe0c8aaced0c48ce2",
+    "results_json/results/cora/seed_9/result.json": "0af37f82f793114ea3822db3048ad714fb0cdf99523d7ad523806bec680400fd",
+    "results_json/results/pubmed/seed_0/result.json": "01200515d49816b23cb62c422e05deaada0f4916be9888c308363296dd960ec1",
+    "results_json/results/pubmed/seed_1/result.json": "637f94df6d48a4242aa5f9df663ffb37a54fa9ad11477e7e0ccc6e02bffc4bdd",
+    "results_json/results/pubmed/seed_2/result.json": "26fa1bafe14f2a552077fe8dd6ef3828f9661fcc569a36823957d035e1a846ac",
+    "results_json/results/pubmed/seed_3/result.json": "3292edfb3cd03557a092206a4e52cb951eeab7c55770317759b880c109775a0b",
+    "results_json/results/pubmed/seed_4/result.json": "8d3ff2602d034b413e35465b64084d575bedbc5f2db9e3db33a94cac3d495956",
+    "results_json/results/pubmed/seed_5/result.json": "e724211a182adb19e0bd5305e5c46b6b3954c7c662696a004eb09504e4f1f46a",
+    "results_json/results/pubmed/seed_6/result.json": "8964e875dd464eeffb93fc3baf2a499d793fb9a223899e7137ab99ac1ae99f3f",
+    "results_json/results/pubmed/seed_7/result.json": "54b1638b4fe6f4d3cbab62a4af1f4c2c79ab7d6803cc832ad7bf83cc4fe94b97",
+    "results_json/results/pubmed/seed_8/result.json": "785fbf3b16de05783e1ed9b9b3c1cb0ee210ec32b281eb0748a2eee2a5525788",
+    "results_json/results/pubmed/seed_9/result.json": "4927f6f6d65cb4d552235d7398df82333a3fd71678936d5e80ab9dd05512303b",
+    "summarize.py": "c69777055af9f15effbf2fdf0b40ca261dc235a068d504e5cb6a8769836ac353",
+    "SUMMARY.json": "314a50517ba8bd0cd6f61d89aff6640a69162e79292102584ecf665a22aa03a9",
+    "SUMMARY.md": "8deef0cefd7902449b518d60e987947d06f0c93a928d148279716b68daf8f5a7"
+  },
+  "file_count": 40
+}

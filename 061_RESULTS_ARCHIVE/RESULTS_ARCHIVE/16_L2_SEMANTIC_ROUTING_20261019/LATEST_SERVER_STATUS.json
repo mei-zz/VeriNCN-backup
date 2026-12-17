@@ -1,0 +1,70 @@
+{
+  "state": {
+    "state": "RUNNING",
+    "phase": "A_SEEDS_0_2",
+    "pending": 5,
+    "active": [
+      {
+        "dataset": "pubmed",
+        "seed": 0,
+        "pid": 1788339
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 0,
+        "pid": 1788343
+      },
+      {
+        "dataset": "cora",
+        "seed": 1,
+        "pid": 1788351
+      }
+    ],
+    "completed": 1,
+    "test_opened": false
+  },
+  "controller_alive": true,
+  "progress": {
+    "results/citeseer/seed_0/progress.json": {
+      "state": "GATE_TRAINING",
+      "dataset": "citeseer",
+      "seed": 0,
+      "epoch": 150,
+      "active": [
+        "G_CONTRAST",
+        "G_CROSS",
+        "G_DUP_GRAPH",
+        "G_RICH",
+        "G_SHUFFLE",
+        "G_SUM"
+      ],
+      "seconds": 12.647689322009683,
+      "test_opened": false
+    },
+    "results/cora/seed_0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 144,
+      "test_opened": false
+    },
+    "results/cora/seed_1/progress.json": {
+      "state": "GATE_TRAINING",
+      "dataset": "cora",
+      "seed": 1,
+      "epoch": 170,
+      "active": [
+        "G_CONTRAST",
+        "G_CROSS",
+        "G_RICH",
+        "G_SHUFFLE",
+        "G_SUM"
+      ],
+      "seconds": 12.586347796022892,
+      "test_opened": false
+    }
+  },
+  "errors": {},
+  "controller_tail": "\"valid\": {\"changed_fraction\": 0.9793708096957194, \"donor_sha256\": \"965a3d559e389de188388b650287526c963db11d6e18bc562a96b2cee4327a64\", \"contrast_std\": 0.14257462322711945, \"cross_std\": 0.09123145043849945, \"sum_std\": 0.1895664930343628, \"groups\": \"degree/S/P3/cosine and existing monitor-membership; no outcome labels\"}}, \"correct_contrast_identity\": true, \"no_new_split\": true, \"test_opened\": false}\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n{\"dataset\": \"citeseer\", \"labels_used_for_design\": false, \"semantic_cache_hashes\": {\"pool\": \"16be3ef953429ab15d1787d73097d9d44a2c5954a7ead53260900a7a54d8a001\", \"valid\": \"91fb5f72f65c58647ffbbf85c59aa049a22df149d2ea914b35cbd22d08a07b9d\"}, \"gate_feature_sha256\": \"5cd00d1fa3cb61b385a1eb92722f1e01f070331ce6fd7c8bf74b411c880d4aff\", \"shuffle\": {\"pool\": {\"changed_fraction\": 0.9294330518697226, \"donor_sha256\": \"7ef20c84f3f7f2965efdded06b7e76cab79e1e7f5bdbfc4e6a51a833a5808108\", \"contrast_std\": 0.13158458471298218, \"cross_std\": 0.11483373492956161, \"sum_std\": 0.19308578968048096, \"groups\": \"degree/S/P3/cosine and existing monitor-membership; no outcome labels\"}, \"valid\": {\"changed_fraction\": 0.9643381581707573, \"donor_sha256\": \"f71fdcbdf85c90ddf8f69e8cfc25146b58f73bdf8fd5a562f13af04195ca51ea\", \"contrast_std\": 0.115162692964077, \"cross_std\": 0.05847509950399399, \"sum_std\": 0.1372188776731491, \"groups\": \"degree/S/P3/cosine and existing monitor-membership; no outcome labels\"}}, \"correct_contrast_identity\": true, \"no_new_split\": true, \"test_opened\": false}\n",
+  "gpu": "97, 2062, 16384",
+  "apps": "1788339, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 930\n1788343, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 552\n1788351, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 566",
+  "free_bytes": 2685652992
+}

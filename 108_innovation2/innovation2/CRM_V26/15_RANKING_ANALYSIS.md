@@ -1,0 +1,18 @@
+# V26 paired CE/ranking
+
+| Dataset | Contrast | Mean DeltaCE | CE wins | Mean DeltaMRR |
+|---|---|---:|---:|---:|
+| cora | SHARED_vs_RAW | 0.004218121534 | 2/3 | 0.005441052399 |
+| cora | MOM2_vs_RAW | 0.04525253746 | 2/3 | 0.008272558124 |
+| cora | MOM2_vs_SHARED | 0.04103441593 | 2/3 | 0.002831505725 |
+| cora | MOM2_vs_MEAN | -0.00281765313 | 1/3 | -0.002882171769 |
+| cora | MOM2_vs_CONTEXT | -0.005417826921 | 1/3 | -0.002674378335 |
+| cora | MOM2_vs_CAPACITY | -0.004146839651 | 1/3 | -0.003436695625 |
+| cora | MOM2_vs_SHUFFLE | -0.01445817094 | 0/3 | 0.002080137026 |
+| pubmed | SHARED_vs_RAW | 0.001814125408 | 2/3 | 0.001344639533 |
+| pubmed | MOM2_vs_RAW | -0.005812092129 | 0/3 | 8.891508779e-05 |
+| pubmed | MOM2_vs_SHARED | -0.007626217538 | 0/3 | -0.001255724445 |
+| pubmed | MOM2_vs_MEAN | 0.006999104192 | 3/3 | 0.0001785220479 |
+| pubmed | MOM2_vs_CONTEXT | 0.00299976297 | 2/3 | -0.006188115727 |
+| pubmed | MOM2_vs_CAPACITY | 0.002568075173 | 2/3 | -0.0004684155011 |
+| pubmed | MOM2_vs_SHUFFLE | -0.006093786593 | 0/3 | -0.0004192533913 |

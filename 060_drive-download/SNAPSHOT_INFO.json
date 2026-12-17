@@ -1,0 +1,122 @@
+{
+  "snapshot": "PAPER_INNOVATION_SNAPSHOT_20261021",
+  "date": "2026-10-21",
+  "purpose": "Isolated read-only innovation-point snapshot plus experimental copy; original folders remain untouched.",
+  "paper_positioning": "L3/RESP_SET-centric: RESP_SET primary method innovation; structural residual host as architecture; controlled evaluation as analysis contribution. L1/L2 are not independent performance innovations.",
+  "l3_method": "RESP_SET (structurally conditioned deletion-response set encoder, 1169 parameters)",
+  "l3_evidence": {
+    "citeseer_fixed100": {
+      "M0": 0.909283,
+      "RAW_SET": 0.915333,
+      "RESP_SET": 0.915825,
+      "old_L3_MRR": 0.914547,
+      "old_L3_AP": 0.85974
+    },
+    "resp_set_minus_m0": {
+      "MRR": 0.006542,
+      "AUC": 0.000602,
+      "CE": -0.03355,
+      "wins": "3/3"
+    },
+    "resp_set_minus_raw_set": {
+      "AUC": 0.00223,
+      "tail_AUC": 0.001237,
+      "wins": "3/3",
+      "MRR": 0.000492,
+      "MRR_wins": "1/3"
+    }
+  },
+  "audit": {
+    "status": "AUDITED_METHOD_SLOT_ADOPTABLE_WITH_BOUNDARIES",
+    "novelty": "CONCRETE_OPERATIONAL_DISTINCTION_FULL_NEAREST_PRIOR_REVIEW_INCOMPLETE",
+    "cross_network_generalization": "NOT_YET_ESTABLISHED",
+    "submission_evidence_ready": false,
+    "old_l3_hard_gate": false
+  },
+  "test_evidence_gap": "Existing 5/20 test validates the old 33-parameter L3, not RESP_SET. RESP_SET is validation-only. T1/T2/T3 decision pending.",
+  "current_collab": {
+    "task": "L3_RESP_SET_COLLAB100_20261021",
+    "arms": [
+      "M0",
+      "RESP_SET",
+      "RAW_SET"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 100,
+    "primary": "official ogbl-collab validation Hits@50",
+    "test_opened": false,
+    "snapshot": {
+      "M0_seed0_epoch": 73,
+      "RESP_SET_seed0_epoch": 48,
+      "completed": 0,
+      "total": 9
+    },
+    "eta": "6-9 hours from snapshot"
+  },
+  "original_folders_untouched": true,
+  "source_paths": {
+    "project": "E:/我的资料库/Documents/Downloads/DCDLP-main",
+    "results_archive": "E:/Z/后续实验结果_20261018",
+    "v4_5": "E:/Z/后续实验结果_20261018/11_REVIEWER_DRIVEN_COMPLETION_20261018/paper_v4_5/manuscript.md",
+    "resp_set_audit": "E:/Z/后续实验结果_20261018/42_L3_RESP_SET_PAPER_AUDIT_20261021",
+    "citeseer_resp_set": "E:/Z/后续实验结果_20261018/40_L3_RESPONSE_GRAPH100_20261021",
+    "citeseer_raw_set": "E:/Z/后续实验结果_20261018/41_L3_RAW_SET_CONTROL100_20261021",
+    "current_collab_server": "/home/ubuntu/DCDLP-main/L3_RESP_SET_COLLAB100_20261021"
+  },
+  "datasets": {
+    "citation": {
+      "path": "DATASETS/citation",
+      "files": [
+        "cora.npz",
+        "pubmed.npz",
+        "citeseer.npz"
+      ],
+      "fields": [
+        "x",
+        "train",
+        "valid_pos",
+        "valid_neg"
+      ],
+      "test_included": false,
+      "note": "canonical train/valid inputs; no test arrays"
+    },
+    "ogbl_collab": {
+      "path": "DATASETS/ogbl-collab",
+      "files": [
+        "collab.zip",
+        "PROTOCOL.md",
+        "ASSETS.json"
+      ],
+      "test_included": "raw official zip contains test files; do not open/evaluate without bounded authorization",
+      "cache_included": false,
+      "note": "processed cache ~500MB not copied; regenerate on new server"
+    }
+  },
+  "code_snapshot": [
+    "CODE/README_CODE.md",
+    "CODE/runner.py",
+    "CODE/event_ops.py",
+    "CODE/controller.py",
+    "CODE/server.py",
+    "CODE/PAPER_OGBL_COLLAB_20261019/"
+  ],
+  "snapshot_size_note": "DATASETS ~122MB; no checkpoints/processed caches/test arrays",
+  "results_archive": {
+    "path": "RESULTS_ARCHIVE",
+    "source": "E:/Z/后续实验结果_20261018",
+    "folders": 43,
+    "text_json_csv_files": 939,
+    "size_mb": 22,
+    "includes_failures_and_stopped": true,
+    "raw_scores_weights_or_caches_included": false,
+    "key_docs": [
+      "RESULTS_ARCHIVE/EXPERIMENT_HISTORY.md",
+      "RESULTS_ARCHIVE/FAILURES_AND_STOPPED.md",
+      "RESULTS_ARCHIVE/README_RESULTS.md"
+    ]
+  }
+}

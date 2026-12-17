@@ -1,0 +1,67 @@
+{
+  "state": "COMPLETE",
+  "dataset": "Actor",
+  "split_seed": 20261017,
+  "nodes": 7600,
+  "features": 932,
+  "raw_edge_rows": 33391,
+  "raw_self_loops": 122,
+  "unique_undirected_positives": 26659,
+  "train": 21327,
+  "discovery": 2665,
+  "sealed_confirmation": 2667,
+  "sealed_confirmation_scored": false,
+  "test_opened": false,
+  "historical_data_read": false,
+  "classification_labels_parsed": false,
+  "official_node_masks_read": false,
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/master/new_data/film/out1_node_feature_label.txt",
+      "file": "raw/out1_node_feature_label.txt",
+      "sha256": "1d5cdd094f8b91e770f6decfca85b35cf42f75d1efb51055fd6af16e11820ff8",
+      "bytes": 207718
+    },
+    {
+      "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/master/new_data/film/out1_graph_edges.txt",
+      "file": "raw/out1_graph_edges.txt",
+      "sha256": "997cdce67ea9c29257d3ffe796328391931901cf823830affa453178b60e2c3e",
+      "bytes": 323820
+    }
+  ],
+  "training_negative_seed_formula": "RandomState(17000 + optimization_seed); prior rejection sampler; 100 epochs; inner-train-only exclusion",
+  "evaluation_negative_filter": "all known positives in this new Actor source only; no labels or known-heldout positive list used to construct training features or negative schedule",
+  "hardness": "average of average-tie percentile ranks of train-only RA=A D^-1 A and raw-attribute cosine over allowed nodes; largest wins; exact ties ascending node ID",
+  "anchor_seed": 20261018,
+  "uniform_negative_seed": 20261019,
+  "negative_count": 20,
+  "input_hashes": {
+    "x": "7d80e95b495d1cb0db75066f8ab8e30f45d88065cb68535a364dbda5e1928539",
+    "train": "08cf637793c7ee93c707d08d02e8dad2c4f3453a183f45e62cbe24c488d3be3a",
+    "valid_pos": "a8b0ebdcb1e629218a5f3b00b4ff6e8a798fc56c4be892f252d391bb457435d2",
+    "valid_neg": "eebca2a47a7c99d35b6a447a66e59ba8bf3dd4767221186383dc26c18e13456a"
+  },
+  "hard_negatives_hash": "e7ec1729b005ecbbdca9724303ff3f91446bd67c5027d8d5916cad38d073a235",
+  "training_negative_hashes": {
+    "0": "479349a43bd92ce85cef884de81f9f7823425f31a5c1112e760b61cf107c7fcc",
+    "1": "ba262581ec55ba4d85ea7fbbc6c7f464ba67cac3acac79e2f1a409ca6f61409a",
+    "2": "df39b4c3c71549704e125bc549716e56958c7c36d3eeb07804ee7f282ccde47a"
+  },
+  "ra_nnz": 1605765,
+  "ra_memory_bytes": 19299584,
+  "hard_uniform_overlap_fraction": 0.002776735459662289,
+  "candidate_diagnostics": {
+    "hard_mean_RA": 0.07997435847238749,
+    "uniform_mean_RA": 0.003367197828964048,
+    "hard_mean_COS": 0.4941443678655611,
+    "uniform_mean_COS": 0.16177802762138965
+  },
+  "seconds": 19.055246389470994,
+  "limitations": [
+    "one external graph, not independent graph replicates",
+    "missing-link rather than temporal forecast",
+    "custom heuristic hard candidates, not official HeaRT replication",
+    "unobserved genuine positives may exist among presumed negatives",
+    "full attributes are transductively visible"
+  ]
+}

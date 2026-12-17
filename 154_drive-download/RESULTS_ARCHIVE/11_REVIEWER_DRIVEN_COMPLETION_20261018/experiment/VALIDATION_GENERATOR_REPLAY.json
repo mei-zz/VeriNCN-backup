@@ -1,0 +1,54 @@
+{
+  "datasets": {
+    "cora": {
+      "exact_array_match": true,
+      "seed": 72200,
+      "grouping_seed": 72201,
+      "reserve_seed": 72202,
+      "self_positive_collisions_replaced": 0,
+      "shape": [
+        263,
+        20,
+        2
+      ],
+      "sha256": "fdccfdf180daeee9a985a4423c501dc327a1e4e58b079b8d529baf4c01b92c2c"
+    },
+    "pubmed": {
+      "exact_array_match": true,
+      "seed": 72200,
+      "grouping_seed": 72201,
+      "reserve_seed": 72202,
+      "self_positive_collisions_replaced": 0,
+      "shape": [
+        2216,
+        20,
+        2
+      ],
+      "sha256": "2f75dfa7ecec8a8994c772f8e4df4f372f94e62b27e224b24c23fba362f1dacd"
+    },
+    "citeseer": {
+      "exact_array_match": true,
+      "seed": 72200,
+      "grouping_seed": 72201,
+      "reserve_seed": 72202,
+      "self_positive_collisions_replaced": 0,
+      "shape": [
+        227,
+        20,
+        2
+      ],
+      "sha256": "0df45e399b75bb979369578ff7508fd6cfb5281b5f5cb7203c5ee54085da57e1"
+    }
+  },
+  "negative_draw": "uniform unordered non-self train-nonedges without replacement in pool; global pool grouped by a no-replacement permutation",
+  "positive_split_source": "QTHS init_dataset standard seed0; loader source RandomLinkSplit num_val0.05 num_test0.10, exact frozen prepared arrays authoritative",
+  "sources": {
+    "HYPERGRAPH_RESEARCH\\NHMC_V16\\scripts\\nhmc_stage1.py": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+    "src\\dcdlp\\data\\negative_sampling.py": "0fcbdcafc16e73dab5a7486bcc532c03f6b69be0826c4ff454721985cca2d3fa",
+    "src\\dcdlp\\data\\loaders.py": "03d6dfef5a97c899cd4f9ef6317404a8f6b09fe17b6063ee9aa491112c0f9d98",
+    "HYPERGRAPH_RESEARCH\\QTHS_V7_1\\experiment_v71.py": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67"
+  },
+  "new_split_generated": false,
+  "new_model_evaluation": false,
+  "test_arrays_opened": false
+}

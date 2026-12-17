@@ -1,0 +1,40 @@
+\textbf{Table 6. Measured strong-backbone arm cost}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Added params
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Train seconds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Scoring seconds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Train peak MiB
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cora & NCNC & 0 & 1.801 & 0.455 & 141.561 \\
+Cora & NCNC + R-HSPE & 75 & 1.609 & 0.549 & 174.644 \\
+Pubmed & NCNC & 0 & 11.633 & 2.630 & 542.853 \\
+Pubmed & NCNC + R-HSPE & 75 & 13.325 & 3.733 & 857.021 \\
+\end{longtable}
+}
+
+V17.4 Phase B on Tesla V100; mean across seeds 0--4; training and
+historical test scoring exclude preprocessing. Counts are total model
+allocations, not isolated plugin memory. Preprocessing breakdown appears
+in Table S4; no cache-only storage bytes or per-query latency
+measurement exists.

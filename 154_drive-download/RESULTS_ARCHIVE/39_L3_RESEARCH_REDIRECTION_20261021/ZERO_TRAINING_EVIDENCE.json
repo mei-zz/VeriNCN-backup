@@ -1,0 +1,164 @@
+{
+  "external_mean_comparisons": 120,
+  "external_positive_comparisons": 120,
+  "retention_standard": "external competitiveness may preserve a full-system candidate even when below originalL3; requires separate scoped contribution evidence",
+  "coverage": {
+    "cora": {
+      "unique_candidates": 5523,
+      "ego_or_shared_identity_nonempty_fraction": 0.6755386565272496,
+      "positive_queries": 263,
+      "positive_graph_nonempty_fraction": 0.8060836501901141,
+      "negative_occurrences": 5260,
+      "negative_graph_nonempty_fraction": 0.6690114068441064,
+      "event_count_quantiles": [
+        0.0,
+        6.0,
+        11.0,
+        33.779999999999745,
+        174.0
+      ],
+      "total_validation_event_nodes": 39438,
+      "minimum_static_event_bytes_6floats_plus_id": 1104264,
+      "scope": "existing unique validation candidates only; graph has per-side ego edges and shared-witness identity links; no cost/coverage claim for collab or full training population"
+    },
+    "pubmed": {
+      "unique_candidates": 46534,
+      "ego_or_shared_identity_nonempty_fraction": 0.36715090041689946,
+      "positive_queries": 2216,
+      "positive_graph_nonempty_fraction": 0.7509025270758123,
+      "negative_occurrences": 44320,
+      "negative_graph_nonempty_fraction": 0.3479918772563177,
+      "event_count_quantiles": [
+        0.0,
+        4.0,
+        20.0,
+        53.0,
+        215.0
+      ],
+      "total_validation_event_nodes": 398062,
+      "minimum_static_event_bytes_6floats_plus_id": 11145736,
+      "scope": "existing unique validation candidates only; graph has per-side ego edges and shared-witness identity links; no cost/coverage claim for collab or full training population"
+    },
+    "citeseer": {
+      "unique_candidates": 4766,
+      "ego_or_shared_identity_nonempty_fraction": 0.42551405791019725,
+      "positive_queries": 227,
+      "positive_graph_nonempty_fraction": 0.6651982378854625,
+      "negative_occurrences": 4540,
+      "negative_graph_nonempty_fraction": 0.41365638766519824,
+      "event_count_quantiles": [
+        0.0,
+        4.0,
+        9.0,
+        23.0,
+        98.0
+      ],
+      "total_validation_event_nodes": 23448,
+      "minimum_static_event_bytes_6floats_plus_id": 656544,
+      "scope": "existing unique validation candidates only; graph has per-side ego edges and shared-witness identity links; no cost/coverage claim for collab or full training population"
+    }
+  },
+  "toy": {
+    "results": [
+      {
+        "configuration": "ABAB",
+        "old_r": 0.5,
+        "endpoint_degrees": [
+          4,
+          1
+        ],
+        "common_neighbors": 0,
+        "role_size": [
+          0,
+          0
+        ],
+        "loo_extrema": [
+          0.5,
+          0.22360679774997894
+        ],
+        "response_multiset": [
+          [
+            -0.09366020490668,
+            0.12994659284329,
+            -0.22360679774998
+          ],
+          [
+            -0.09366020490668,
+            0.12994659284329,
+            -0.22360679774998
+          ],
+          [
+            0.12994659284329,
+            -0.09366020490668,
+            0.22360679774998
+          ],
+          [
+            0.12994659284329,
+            -0.09366020490668,
+            0.22360679774998
+          ],
+          [
+            0.5,
+            0.0,
+            0.5
+          ]
+        ],
+        "ego_response_edge_product": -0.19999999999999998,
+        "one_layer_example_mean_relu_2self_plus_neighbors": 1.1102230246251565e-16,
+        "A_induced_edges": 0
+      },
+      {
+        "configuration": "AABB",
+        "old_r": 0.5,
+        "endpoint_degrees": [
+          4,
+          1
+        ],
+        "common_neighbors": 0,
+        "role_size": [
+          0,
+          0
+        ],
+        "loo_extrema": [
+          0.5,
+          0.22360679774997894
+        ],
+        "response_multiset": [
+          [
+            -0.09366020490668,
+            0.12994659284329,
+            -0.22360679774998
+          ],
+          [
+            -0.09366020490668,
+            0.12994659284329,
+            -0.22360679774998
+          ],
+          [
+            0.12994659284329,
+            -0.09366020490668,
+            0.22360679774998
+          ],
+          [
+            0.12994659284329,
+            -0.09366020490668,
+            0.22360679774998
+          ],
+          [
+            0.5,
+            0.0,
+            0.5
+          ]
+        ],
+        "ego_response_edge_product": 0.0,
+        "one_layer_example_mean_relu_2self_plus_neighbors": 0.22360679774997902,
+        "A_induced_edges": 1
+      }
+    ],
+    "legal_unit_attributes": true,
+    "what_proved": "same degree/CN/ROLE_SIZE and complete response multiset can have different response-topology alignment",
+    "what_not_proved": "RAW attribute graph GNN AND existing EGO response statistic already distinguish this pair; does not prove new neural model necessary or original information unavailable to old full input"
+  },
+  "new_training": false,
+  "test_opened": false
+}

@@ -1,0 +1,41 @@
+{
+  "task": "CONTEXT_INTERFERENCE_AND_RANK_RESCUE_AUDIT",
+  "mode": "REVIEW_ONLY",
+  "neural_training_disabled": true,
+  "test_closed": true,
+  "excluded_server": ".245",
+  "original_scores": "72 fixed20 validation results retained; no epoch selection",
+  "extra_inference": "36 frozen M01/FULL checkpoints only; validation component replay and train original epoch20 pos/neg schedule",
+  "train_graph_mask": "original batch sizes; deterministic positive blocks remove ALL target duplicates/reverse arcs; typed auxiliary edges retained",
+  "fitting_authority": "User points7/8 authorize CPU diagnostic cross-fitting, not neural optimization",
+  "folds": 3,
+  "fold_group": "canonical candidate identity for candidate probes; typed source for typed graphs; query-positive identity for rank diagnostics; never split repeated identities",
+  "conditioning_features": [
+    "logCN",
+    "logAA",
+    "logRA",
+    "log_degree_min",
+    "log_degree_max",
+    "log_token_count",
+    "log_star_support",
+    "logP3",
+    "logP4",
+    "short_path_proxy",
+    "cosine"
+  ],
+  "probe_methods": [
+    "HEAD_ONLY",
+    "FULL",
+    "FIXED_MEAN",
+    "PLAIN_LOGISTIC",
+    "ADDITIVE_STATE",
+    "CONDITIONAL_DELTA_X_STATE",
+    "PERMUTED_STATE_CONTROL"
+  ],
+  "optimizer": "CPU sklearn L2 LogisticRegression, C=1, fixed3folds; no validation tuning; same algorithm/features on all6",
+  "conditional_form": "linear_logit(head,full,state,(full-head)*state); ordinary feature-weighted stacking family, not assumed novel",
+  "rank_diagnostic": "train-only help-vs-harm prediction from label-blind top-score/aggregate candidate states; not an oracle gate",
+  "probe_scope": "Only probe is out-of-fold. Frozen host was trained on these training labels; no full-host OOF claim.",
+  "decision": "NO_GO if candidate conditional correction has no repeatable heldout increment over plain fusion and additive state. Any proposed mechanism remains exploratory, with all datasets/seeds reported.",
+  "forbidden": "no test reads, no new neural model optimization, no validation-label feature/threshold selection, no history overwrite"
+}

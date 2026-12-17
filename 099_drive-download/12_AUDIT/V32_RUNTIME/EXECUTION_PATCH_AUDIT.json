@@ -1,0 +1,17 @@
+{
+  "cause": "Host result schema exposes ranking metrics only; campaign ledger expected ce/auc keys and aborted after host results were produced.",
+  "changes": [
+    "Compute CE/AUC/AP from the already-saved epoch-5 validation logits using the same logits/labels formula as the campaign validation evaluator.",
+    "Reuse already-complete host checkpoints/scores without retraining; validate their checkpoint hashes and run identity.",
+    "Make ledger metric access schema-safe and hash each row\u2019s actual config when present."
+  ],
+  "completed_v32_jobs_preserved": 750,
+  "current_runner_sha256": "e1cc3a9d576e1e357cbdd220f050084a6698d8134fc485ccd21d3e06fe4dcfe6",
+  "model_or_sampler_changed": false,
+  "previous_runner_sha256": "6c22db285912e2447662131b75a9f8e60ae869704379dd6d38fbae8c7afc09b9",
+  "state": "APPROVED_PROTOCOL_PRESERVING_EXECUTION_FIX",
+  "test_arrays_read": false,
+  "test_gate_opened": false,
+  "training_protocol_changed": false,
+  "validation_split_changed": false
+}

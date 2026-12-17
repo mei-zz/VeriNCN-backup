@@ -1,0 +1,15 @@
+# Active OGBL-COLLAB transfer — 2026-10-19
+
+User orders: first ogbl-collab with retained Proposed/NCNC/BUDDY; then complete official Link-MoE; only consider adaptive L3 after new-network failures. No q-lambda*b implementation now, no plots/manuscript edits, no new test authorization. This batch is validation only.
+
+Task PAPER_OGBL_COLLAB_20261019 on designated10.16.126.245, /home/ubuntu/DCDLP-main, mei_env. Local code same task under project. Archive E:/Z/后续实验结果_20261018/23_OGBL_COLLAB_20261019. Read README_运行与取结果.md and PROTOCOL.md. Local Git identity/3shared source hashes pass; remote runtime lacks.git, explicitly recorded.
+
+Official time split,235868nodes,1179052train occurrences/967632unique train edges,60084validation positives/100000shared negatives. Hits@50 primary; global_pool_mrr differs from old1:20MRR. Train-only unweighted simple graph; train occurrences retained. Seeds0–2,20epochs,checkpoints5/20,ninefits. Same seed-specific fixed uniform train-negative pool across models. Author collab64dim host with disclosed common8192batch memory adaptation. Frozen R/G/P+1523gate+33L3=1781added parameters. Exact candidate-masked features, no token/path cap. Multiplicity-compressed identical R tokens preserve weighted mean/max.196toy checks pass,max pooling error2.384e-7. Real235868node Proposed disposable64candidate,two-gradient-step test PASS. NCNC8192fullgraph gradient PASS.
+
+Detached controller running: snapshot NCNCseed0epoch6,seed1epoch3; exactfeatures577536/4636534; parallelBUDDYsketches94208/4636534; GPU100%,~6GiB VRAM. Startup RAM symlink target creation error fixed; controller adopts existingNCNCseed0 instead of duplicate training. Old traceback remains in append logs; liveSTATUS/progress/latest lines determine current failure. Stop foreground after bounded stability confirmation. Separate BUDDY prep has flock; Proposed GPU fits serialized by flock because exact token batch memory varies.
+
+Heavy derived arrays at /dev/shm/DCDLP_COLLAB_20261019 via project symlinks, volatile on reboot; raw dataset/inputs/checkpoints/scores persistent. Officialzip121625147bytes,expanded161936304 downloaded locally/uploaded due remote timeout. Per-call Git proxy bypassed invalid127.0.0.1:10808; no global network settings changed.
+
+1015old checkpoints/recomputablePPRcachefiles verified locally before remote removal,freed7746019524bytes(~7.21GiB),remaining~9GiB. Backup E:/Z/服务器腾空间备份_20261019_COLLAB; REMOTE_MANIFEST andFULL_BACKUP_AND_REMOVAL list all files. Datasets/dependencies/sources/metrics unchanged. Restage old local checkpoints if needed later; do not assume loss because server copy gone.
+
+Link-MoE pinned279872bc45776a396fbf22840d6a27d02e68b2f7 in third_party/Link-MoE. Official version requires extra experts/heuristics; current3-modelrun is not completeLink-MoE. Upstreammain reads test by default: do not run unadapted. Stage2not trained yet. After first-stage retrieval continue requested Link-MoE; adaptiveL3conditional on actual new-network failures. No automatic score/epoch selection or test.

@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="page-1" name="Fig2_CN">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1840" pageHeight="940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="box_11" value="VeriNCN (SALC=clean) 两层紧耦合协同算子架构   |   预测器内部重构 · 线性 O(|E_leg|·d) spmm 复杂度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F8FA;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=0;fontSize=16;fontColor=#242C37;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="18" y="14" width="1804" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="box_12" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F8FA;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=0;fontSize=13;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="18" y="80" width="244" height="840" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_13" value="输入子图与共享宿主" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=14;fontColor=#242C37;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="18" y="90" width="244" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="box_14" value="G- &amp; Query (u,v)&#10;C11, C10, C01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="34" y="130" width="212" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="box_15" value="共享 GCN 编码器&#10;外层保持不变&#10;H, X_proj" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B7A8C;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="34" y="400" width="212" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="box_16" value="一跳邻接重叠 (adjoverlap)&#10;C11 -&gt; Z0, c0 | C10, C01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#1D4E89;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="34" y="560" width="212" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="box_17" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFCFF;strokeColor=#94A3B8;strokeWidth=2;dashed=1;fontSize=13;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="286" y="80" width="1188" height="584" as="geometry" />
+        </mxCell>
+        <mxCell id="box_18" value="前端证据构建层（SALC + TVD + VETU）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=13;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="304" y="68" width="440" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="box_19" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F6FB;strokeColor=#1D4E89;strokeWidth=1.8;dashed=0;fontSize=13;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="304" y="110" width="398" height="534" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_20" value="① SALC：零遍历 3-Hop 锚定与 LOO 校准" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=14;fontColor=#1D4E89;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="304" y="118" width="398" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="box_21" value="depth = 0 零遍历提取&#10;c_e = |N(v)∩N(w)\{u}|,  s_e_cos,  a_e = 1 − exp(−c_e)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="320" y="156" width="366" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="box_22" value="LOO 留一去偏 + 3 个活跃标量 (SALC=clean)&#10;γ_topo, γ_rel, γ_cos (零初始化 · 零死区支路)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="320" y="284" width="366" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="box_23" value="互补 3-Hop 锚定 / 非锚定权重划分&#10;p_e_anc = p_e · a_e  |  p_e_unanc = p_e · (1 − a_e)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="320" y="438" width="366" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="box_24" value="输出：Z_L, Z_R, Z_L_anc, Z_R_anc 及锚定标量统计" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="320" y="576" width="366" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="box_25" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F8F6;strokeColor=#1B7A6E;strokeWidth=1.6;dashed=0;fontSize=13;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="736" y="110" width="718" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_26" value="③ VETU：对侧虚拟证据端点回写（O(d) 对称轻量门控）" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=14;fontColor=#1B7A6E;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="736" y="116" width="718" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="box_27" value="h_u -&gt; 门控 1+tanh(g_u(Z_0+Z_R)) -&gt; h'_u" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="760" y="156" width="320" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="box_28" value="h_v -&gt; 门控 1+tanh(g_v(Z_0+Z_L)) -&gt; h'_v" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="760" y="218" width="320" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="box_29" value="h'_uv = h'_u * h'_v" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#1B7A6E;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1236" y="180" width="194" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="box_30" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;strokeWidth=1.8;dashed=0;fontSize=13;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="736" y="314" width="718" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_31" value="② TVD：锚定校验的三流向量解耦" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=14;fontColor=#1D4E89;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="736" y="320" width="718" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="box_32" value="加性流：Z_add = Z_L + Z_R" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F6FB;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#1D4E89;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="756" y="362" width="352" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="box_33" value="共鸣流：Z_cons = LN(Z_L) ⊙ LN(Z_R) · w_bridge&#10;模式开关：VeriNCN (soft) / VeriNCN-H (hard τ_anc=0.25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F8F6;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#1B7A6E;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="756" y="432" width="352" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="box_34" value="失衡流：Z_asym = |Z_L − Z_R|" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCF8EE;strokeColor=#C68B2C;strokeWidth=1.5;dashed=0;fontSize=11;fontColor=#8C5E12;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="756" y="518" width="352" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="box_35" value="H_cn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=13;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="443" width="66" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="box_36" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4FBF9;strokeColor=#1B7A6E;strokeWidth=2;dashed=1;fontSize=13;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="286" y="684" width="1188" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="box_37" value="后端状态调节层（RAVD · 含 7/8 标量拓扑/平衡统计）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B7A6E;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=13;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="304" y="672" width="520" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="box_38" value="8 维置换不变结构状态描述符 φ_q ∈ R_8&#10;7/8 维标量拓扑/平衡 (c_0, m_anc, m, a) + 1/8 维余弦" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#1B7A6E;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="312" y="720" width="486" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="box_39" value="MLP_gate(phi_q)&#10;动态三流门控 (g_add, g_cons, g_asym)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="850" y="724" width="290" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="box_40" value="MLP_res(phi_q)&#10;标量体制校准残差 s_regime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="850" y="818" width="290" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="box_41" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F8FA;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=0;fontSize=13;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="1498" y="80" width="324" height="840" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_42" value="两阶段读出与训练期冷负例保护" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=14;fontColor=#242C37;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1498" y="90" width="324" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="box_43" value="阶段 1：向量融合&#10;xijlin(h'_uv) + beta*H_cn -&gt; lin(.)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1518" y="136" width="284" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="box_44" value="阶段 2：标量校准&#10;s_vec + s_regime -&gt; 最终预测得分 s(u,v)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B7A6E;strokeWidth=1.5;dashed=0;fontSize=12;fontColor=#1D4E89;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1518" y="418" width="284" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="box_45" value="仅训练期&#10;L = L_BCE + mu * L_margin&#10;批内 CN=0 Top-K 冷负例排序保护" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF4F2;strokeColor=#C8553D;strokeWidth=1.5;dashed=1;fontSize=12;fontColor=#242C37;fontStyle=0;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1518" y="644" width="284" height="250" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

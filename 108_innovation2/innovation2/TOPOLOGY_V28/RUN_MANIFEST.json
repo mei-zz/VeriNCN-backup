@@ -1,0 +1,70 @@
+{
+  "state": "REGISTERED",
+  "created_at": 1791262925.116491,
+  "workspace": "DCDLP-main",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "phase_A": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 5,
+    "arms": [
+      "SHARED",
+      "ZERO6",
+      "GRAPH6",
+      "MULT6",
+      "GDUP",
+      "MDUP",
+      "GM",
+      "GP",
+      "GMH",
+      "GMS",
+      "GMP",
+      "GMG",
+      "GMC"
+    ]
+  },
+  "residual": [
+    6,
+    8,
+    1
+  ],
+  "residual_parameters": 65,
+  "SHARED_parameters": 30529,
+  "fusion_parameters": 30594,
+  "normalization": "train5 scheduled candidate moments per semantic block; zero padding unchanged; same scaler for H/Hshuffle",
+  "phase_B": {
+    "seeds": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "hypotheses_maximum": 2,
+    "selection": "positive primary paired effects; cross-dataset direction, matched-control strength, simplicity; all observations retained"
+  },
+  "inner": {
+    "holdout_fraction": 0.1,
+    "split_seed": 280016,
+    "seeds": [
+      3,
+      4,
+      5
+    ],
+    "negative_count": 20,
+    "backbone": "newly trained inner-only C0,10 final epochs",
+    "residual_budgets": [
+      5,
+      10
+    ],
+    "rule": "run selected hypothesis on a dataset only if additional-seed primary minimum mean CE positive; train both budgets from paired initialization, shared first5 schedules"
+  },
+  "novelty_status": "NOT_AUDITED",
+  "test_opened": false,
+  "GPU_workers": 6,
+  "CPU_workers": 6,
+  "numba_threads": 6
+}

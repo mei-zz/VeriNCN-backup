@@ -1,0 +1,7 @@
+# Control implementation audit
+
+All controls share the identical V17.4 NCNC host, dataset split, seed-specific fixed training-negative IDs, candidate populations, epoch count, batch iterator, optimizer groups, and final-checkpoint rule. The official vendor `train` and `set_seed` functions are extracted unchanged from the source-hashed `NeighborOverlap.py`; only its negative sampler function binding is replaced with the precomputed V34A schedule. Its batchwise positive-edge masking and NCNC message-passing code remain unchanged.
+
+C1 uses the frozen V17.1 `Linear(6,8)`, ReLU, mean/max token pooling and zero-initialized `Linear(18,1)` residual. C2 is a nominally matched active count-only adapter: its six train-only standardized inputs are `[z_T,z_S,z_T^2,z_S^2,z_T z_S,|z_T-z_S|]`, all deterministic functions of `log1p(token_count)` and `log1p(support_count)`; it contains no rank-pair descriptors. C7 uses those same two counts with a larger active nonlinear MLP (203 parameters). C3–C5 use train-only standardized 6D graph controls. C6 independently rebuilds the exact graph-only rank-token multiset; it is an equivalence diagnostic. C8 zeros all rank-token coordinates while retaining multiplicity and the two explicit count channels.
+
+C1's 75 declared parameters include 24 structurally unused weights from its frozen six-input layer; its effective active path count is 51. C2/C3/C4/C5 have 75 active parameters. C7 has 203 active parameters. See `ACTIVE_CAPACITY_AUDIT.json` for the exact counts and limitations.

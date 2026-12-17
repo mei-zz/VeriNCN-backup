@@ -1,0 +1,97 @@
+{
+  "state": "REGISTERED",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "created_at": 1791195127.0310519,
+  "precheck": {
+    "dataset": "pubmed",
+    "seed": 0,
+    "variants": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "replicates": 2,
+    "epochs": 5,
+    "gate": "exact checkpoint and score-vector hashes"
+  },
+  "phase_A": {
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 5,
+    "arms": [
+      "V0",
+      "VRAW",
+      "V1",
+      "V2",
+      "V3",
+      "V3_NULL",
+      "V3_SHUFFLE"
+    ]
+  },
+  "phase_B": {
+    "conditional_on_phase_A_pass": true,
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 10
+  },
+  "heads": {
+    "nuisance": [
+      321,
+      32,
+      32
+    ],
+    "correction": [
+      32,
+      32,
+      1
+    ],
+    "gate": [
+      353,
+      1
+    ],
+    "gate_initial_bias": -2,
+    "gate_initial_weight": 0
+  },
+  "nuisance_loss_weight": 1,
+  "prediction_loss": "canonical balanced positive/negative BCE sum",
+  "nuisance_input": "Z.detach()",
+  "nuisance_target": "R.detach()",
+  "encoder_policy": "canonical architecture, feature definitions, initialization and end-to-end supervised training unchanged; nuisance does not update encoders",
+  "base_head": "canonical decoder 353->64->32->1, relation slots zero for q0",
+  "NULL": "canonical learned constant via relation MLP at zero 48d input; architecture and parameter count matched",
+  "SHUFFLE": "unchanged cached kNN32 train-only matched donors; original donor_choices",
+  "controls_for_V1_V2": "run only if preliminary per-dataset RAW/Z/MRR gates pass, before final selection",
+  "phase_B_backbone_cache": "original frozen NCNC inference path, generated once; fixed caches across all paired arms; canonical first five epochs preserved",
+  "optimizer": "canonical Adam, weight_decay=0",
+  "learning_rate": {
+    "cora": 0.0024,
+    "pubmed": 0.002
+  },
+  "batch_size": {
+    "cora": 1152,
+    "pubmed": 2048
+  },
+  "training_microbatch": 256,
+  "parallel_training_jobs": 6,
+  "cpu_threads_per_job": 2,
+  "test_opened": false,
+  "citeseer_run": false,
+  "innovation1_modified": false,
+  "CRIB": false
+}

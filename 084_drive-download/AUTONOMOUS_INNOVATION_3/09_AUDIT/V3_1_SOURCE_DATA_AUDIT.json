@@ -1,0 +1,169 @@
+{
+  "scope": "published aggregate CSV/source consistency only; no old test candidate/label/prediction arrays opened or reevaluated",
+  "csv_source_manifest": {
+    "tables/table1_dataset_protocol.csv": {
+      "rows": 3,
+      "sha256": "256fdb75e4bf8c7f128b62d3a2e1662b16ac5a4d9153633c5cbbe8ad17696dd9"
+    },
+    "tables/table2_external_baselines.csv": {
+      "rows": 30,
+      "sha256": "797d1eef3758f629738661bf761755abc32cda6eb1cf15eadd1b1a3ee980506a"
+    },
+    "tables/table3_main_results.csv": {
+      "rows": 12,
+      "sha256": "40189f56c859148e1e5d9da1e82a7888b5bed7039906986cb41ac69e361951e6"
+    },
+    "tables/table4_rhspe_ablation.csv": {
+      "rows": 27,
+      "sha256": "f91edb12bc5c76a3622ab018021d41ec6d53130eb71bf4d257b745ac4cfa4d1d"
+    },
+    "tables/table5_dsr_ablation.csv": {
+      "rows": 36,
+      "sha256": "3fd1f92b16287f7d979b06c05378afadb72a0a144e30c6cf10a8516b6cbadd50"
+    },
+    "tables/table6a_host_generalization.csv": {
+      "rows": 6,
+      "sha256": "db285a68bc0de48aaf71890ecbab3fa196407468b0421d8ad3f92f8147a6af5c"
+    },
+    "tables/table6b_split_robustness.csv": {
+      "rows": 36,
+      "sha256": "1dce7e0ba4cdd5be74b86faa505c89326cb14c1b49c78f2ef5bbf2b16dd1ca08"
+    },
+    "tables/table7_efficiency.csv": {
+      "rows": 12,
+      "sha256": "654ed222e1f70c778c1e6cd2cc6e1d575d4a32671700f1ebf032ddddcbfe83e1"
+    },
+    "figures/source_data/Figure4_paired_deltas.csv": {
+      "rows": 60,
+      "sha256": "c5431ded297ddb731b628bb3ad4d5f020550f21374629d7e38248449aa45316e"
+    },
+    "figures/source_data/Figure5_RHspe_ablation_source.csv": {
+      "rows": 27,
+      "sha256": "90f9bb10d479cc8378ead95c43b700759d48afe8817d6b0ac98869a5d237d053"
+    },
+    "figures/source_data/Figure5_DSR_ablation_source.csv": {
+      "rows": 36,
+      "sha256": "80b8f739cfde4f87ac3a324c647e5e5f36a35477994c1f008cce80aa481cef4f"
+    },
+    "figures/source_data/Figure6_router_alpha_sample.csv": {
+      "rows": 38040,
+      "sha256": "3f11e42d0a0d1dfc82a55a0be8edea56ce9b272a1d06a9be8764da629cbdcbe2"
+    },
+    "figures/source_data/Figure6_router_by_context.csv": {
+      "rows": 12,
+      "sha256": "b50513fb46791455a86679b0bf0418516fc92576d8e397c34a256714dd145467"
+    },
+    "figures/source_data/Figure7_efficiency.csv": {
+      "rows": 12,
+      "sha256": "654ed222e1f70c778c1e6cd2cc6e1d575d4a32671700f1ebf032ddddcbfe83e1"
+    }
+  },
+  "main_results": [
+    {
+      "dataset": "cora",
+      "method": "M0",
+      "MRR_mean": 0.6712556544636898,
+      "MRR_SD": 0.022055279168021844,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "cora",
+      "method": "M1",
+      "MRR_mean": 0.6893129944136357,
+      "MRR_SD": 0.012548241807411448,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "cora",
+      "method": "M2",
+      "MRR_mean": 0.6890220732389662,
+      "MRR_SD": 0.011111434355505606,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "cora",
+      "method": "M3",
+      "MRR_mean": 0.6890948598788628,
+      "MRR_SD": 0.01053732183902199,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "pubmed",
+      "method": "M0",
+      "MRR_mean": 0.8293556483987304,
+      "MRR_SD": 0.04435729525514508,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "pubmed",
+      "method": "M1",
+      "MRR_mean": 0.8592797923720722,
+      "MRR_SD": 0.028989846675026843,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "pubmed",
+      "method": "M2",
+      "MRR_mean": 0.8647436247510705,
+      "MRR_SD": 0.029776906191227765,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "pubmed",
+      "method": "M3",
+      "MRR_mean": 0.869228608325414,
+      "MRR_SD": 0.026399171109929412,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "citeseer",
+      "method": "M0",
+      "MRR_mean": 0.8444032608154763,
+      "MRR_SD": 0.008647164128721187,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "citeseer",
+      "method": "M1",
+      "MRR_mean": 0.8253156362240073,
+      "MRR_SD": 0.018694485756669144,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "citeseer",
+      "method": "M2",
+      "MRR_mean": 0.8288670330376519,
+      "MRR_SD": 0.012059034580100275,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    },
+    {
+      "dataset": "citeseer",
+      "method": "M3",
+      "MRR_mean": 0.8329345713087761,
+      "MRR_SD": 0.013144354790178921,
+      "seed_count": 10,
+      "model_selection_flag": "False"
+    }
+  ],
+  "figure4_delta_rows_checked": 60,
+  "figure4_max_abs_error": 8.802592654788555e-09,
+  "figure4_matches_main_table_per_seed_deltas": true,
+  "figure_assets_by_format": {
+    "svg": 7,
+    "pdf": 7,
+    "png": 7
+  },
+  "table3_all_rows_have_10_reported_seed_metrics": true,
+  "table3_all_marked_not_used_for_model_selection": true
+}

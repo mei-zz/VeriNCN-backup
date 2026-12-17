@@ -1,0 +1,115 @@
+{
+  "state": "COMPLETE",
+  "all_hypotheses": [
+    {
+      "hypothesis": "GRAPH",
+      "candidate": "GRAPH6",
+      "controls": [
+        "SHARED",
+        "ZERO6"
+      ],
+      "level": "REPLICATION_CANDIDATE",
+      "primary_minimum_mean_by_dataset": [
+        0.005069475037986974,
+        0.004501904273078371
+      ],
+      "positive_datasets": 2,
+      "mean_primary_minimum": 0.0047856896555326725,
+      "simplicity": 1
+    },
+    {
+      "hypothesis": "MULT",
+      "candidate": "MULT6",
+      "controls": [
+        "SHARED",
+        "ZERO6"
+      ],
+      "level": "REPLICATION_CANDIDATE",
+      "primary_minimum_mean_by_dataset": [
+        0.00371647410377716,
+        0.002580189295275407
+      ],
+      "positive_datasets": 2,
+      "mean_primary_minimum": 0.0031483316995262836,
+      "simplicity": 1
+    },
+    {
+      "hypothesis": "COMPLEMENTARITY",
+      "candidate": "GM",
+      "controls": [
+        "GDUP",
+        "MDUP",
+        "GRAPH6",
+        "MULT6",
+        "GP",
+        "ZERO6",
+        "SHARED",
+        "GMC"
+      ],
+      "level": "REPLICATION_CANDIDATE",
+      "primary_minimum_mean_by_dataset": [
+        -0.0006604109833048636,
+        -6.847695622075323e-05
+      ],
+      "positive_datasets": 0,
+      "mean_primary_minimum": -0.0003644439697628084,
+      "simplicity": 2
+    },
+    {
+      "hypothesis": "HDP_CONDITIONAL",
+      "candidate": "GMH",
+      "controls": [
+        "GM",
+        "GMP",
+        "GMG",
+        "GMS",
+        "SHARED",
+        "ZERO6"
+      ],
+      "level": "REPLICATION_CANDIDATE",
+      "primary_minimum_mean_by_dataset": [
+        0.00209449917517035,
+        0.0019313464482672525
+      ],
+      "positive_datasets": 2,
+      "mean_primary_minimum": 0.0020129228117188014,
+      "simplicity": 3
+    }
+  ],
+  "selected": [
+    {
+      "hypothesis": "GRAPH",
+      "candidate": "GRAPH6",
+      "controls": [
+        "SHARED",
+        "ZERO6"
+      ],
+      "level": "REPLICATION_CANDIDATE",
+      "primary_minimum_mean_by_dataset": [
+        0.005069475037986974,
+        0.004501904273078371
+      ],
+      "positive_datasets": 2,
+      "mean_primary_minimum": 0.0047856896555326725,
+      "simplicity": 1
+    },
+    {
+      "hypothesis": "MULT",
+      "candidate": "MULT6",
+      "controls": [
+        "SHARED",
+        "ZERO6"
+      ],
+      "level": "REPLICATION_CANDIDATE",
+      "primary_minimum_mean_by_dataset": [
+        0.00371647410377716,
+        0.002580189295275407
+      ],
+      "positive_datasets": 2,
+      "mean_primary_minimum": 0.0031483316995262836,
+      "simplicity": 1
+    }
+  ],
+  "selection_used_test": false,
+  "algorithm": "descending number positive dataset minimum primary means, then average minimum primary effect, then fewer semantic blocks; maximum2"
+}

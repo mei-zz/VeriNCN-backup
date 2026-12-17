@@ -1,0 +1,62 @@
+{
+  "state": "REGISTERED",
+  "created_at": 1791214421.4344208,
+  "workspace": "DCDLP-main",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "decoder_class": "CLASS_A_LINEAR_COLLAPSIBLE",
+  "SUM_applicable": true,
+  "precheck": {
+    "dataset": "pubmed",
+    "seed": 0,
+    "arms": [
+      "SHARED",
+      "SUM",
+      "TWO",
+      "DEPTH"
+    ],
+    "replicates": 2,
+    "epochs": 5
+  },
+  "phase_A": {
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "arms": [
+      "Z",
+      "RAW",
+      "SHARED",
+      "SUM",
+      "COLLAPSED",
+      "DECWIDE",
+      "TWO",
+      "TIED",
+      "DEPTH",
+      "NOREUSE"
+    ],
+    "epochs": 5
+  },
+  "counts": {
+    "Z": 26385,
+    "RAW": 28481,
+    "SHARED": 30529,
+    "SUM": 30529,
+    "COLLAPSED": 28481,
+    "DECWIDE": 30553,
+    "TWO": 30525,
+    "TIED": 30393,
+    "DEPTH": 30562,
+    "NOREUSE": 30562
+  },
+  "optimizer": "canonical Adam, weight_decay0, unchanged loss/LR/batch/microbatch",
+  "test_opened": false,
+  "innovation1_modified": false,
+  "historical_results_modified": false,
+  "workers": 6,
+  "threads_per_worker": 2
+}

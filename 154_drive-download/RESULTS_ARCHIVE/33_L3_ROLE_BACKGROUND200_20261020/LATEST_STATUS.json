@@ -1,0 +1,115 @@
+{
+  "status": {
+    "state": "PREPARE_citeseer",
+    "pid": 2683105,
+    "test_opened": false
+  },
+  "gpu": "0, 14, 16131",
+  "disk_free": 4546805760,
+  "progress": {},
+  "preparation": {
+    "cache/cora/progress.json": {
+      "split": "valid",
+      "done": 5523,
+      "total": 5523,
+      "seconds": 8.218170857056975
+    },
+    "cache/pubmed/progress.json": {
+      "split": "valid",
+      "done": 46534,
+      "total": 46534,
+      "seconds": 22.139713031239808
+    }
+  },
+  "ready": {
+    "cache/cora/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "cora",
+      "splits": {
+        "train": {
+          "n": 427269,
+          "common_nonempty_fraction": 0.013569905609814895,
+          "role_std": [
+            0.007669356651604176,
+            0.07982295006513596,
+            0.02064664475619793,
+            0.03760586678981781,
+            0.006768818479031324,
+            0.09521379321813583
+          ],
+          "sham_changed_fraction": 0.7975069569755822,
+          "raw_sha256": "51ab404c1a3f2dff77a84189cd3e1b759cef00e3b28617fb13f4e877970f717e",
+          "keys_sha256": "097967335e2512e55d47601b80739d893514bd8ef5662fd5dd8927c4bb454771",
+          "exactness_and_swap": true
+        },
+        "valid": {
+          "n": 5523,
+          "common_nonempty_fraction": 0.028969762810066992,
+          "role_std": [
+            0.012058489955961704,
+            0.08223383873701096,
+            0.033460572361946106,
+            0.040147814899683,
+            0.011055191978812218,
+            0.0947815477848053
+          ],
+          "sham_changed_fraction": 0.7943146840485243,
+          "raw_sha256": "c8dde2f0a63cdf76f0cb45f5442bbfe9c0bfc3d9ebf82ed4a971d9950fdde06a",
+          "keys_sha256": "7a8c1daa6fa76aa96f785ef58233b8deaaa717aedc1ce888a0e7bea69d80b30c",
+          "exactness_and_swap": true
+        }
+      },
+      "seconds": 8.24864163249731,
+      "test_opened": false
+    },
+    "cache/pubmed/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "pubmed",
+      "splits": {
+        "train": {
+          "n": 3769133,
+          "common_nonempty_fraction": 0.004962149120235343,
+          "role_std": [
+            0.006535483989864588,
+            0.1140439510345459,
+            0.02311258390545845,
+            0.05091025307774544,
+            0.005866489838808775,
+            0.1500159651041031
+          ],
+          "sham_changed_fraction": 0.666177075735985,
+          "raw_sha256": "9c6bb54b7f9bb1be29d30f20f0bb7455f5c2ef8c02dc3efa0b5bcf62ee4b5aaa",
+          "keys_sha256": "080ed94d83917b37347dea00afe2fd75810e47f9cc0d6c15dc46fe6b392d4b1e",
+          "exactness_and_swap": true
+        },
+        "valid": {
+          "n": 46534,
+          "common_nonempty_fraction": 0.016396613229036832,
+          "role_std": [
+            0.012330406345427036,
+            0.11538559943437576,
+            0.04582836106419563,
+            0.05961742624640465,
+            0.011613945476710796,
+            0.14766035974025726
+          ],
+          "sham_changed_fraction": 0.6703700520049856,
+          "raw_sha256": "5305552ca213142aced8f41c63aea5195d9cc618f5db1e0e9cb84a4eca4c0a2b",
+          "keys_sha256": "580cdf4839dd654bbae2a74bc8ce551f993b4031689822e718e9f6dbd897f3a8",
+          "exactness_and_swap": true
+        }
+      },
+      "seconds": 22.306089106947184,
+      "test_opened": false
+    }
+  },
+  "preflight": null,
+  "smoke": {},
+  "controller_tail": "Traceback (most recent call last):\n  File \"/home/ubuntu/DCDLP-main/L3_ROLE_BACKGROUND200_20261020/controller.py\", line 45, in <module>\n    try:main()\n        ^^^^^^\n  File \"/home/ubuntu/DCDLP-main/L3_ROLE_BACKGROUND200_20261020/controller.py\", line 30, in main\n    for ds in DS:run(['prepare','--dataset',ds],'PREPARE_'+ds,True)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/DCDLP-main/L3_ROLE_BACKGROUND200_20261020/controller.py\", line 11, in run\n    p=subprocess.Popen([sys.executable,'-u',str(HERE/'runner.py')]+args,stdout=log,stderr=subprocess.STDOUT,cwd=str(ROOT),env=env);write(HERE/'STATUS.json',dict(state=name,pid=p.pid,test_opened=False));assert p.wait()==0,name+' FAILED'\n                                                                                                                                                                                                                 ^^^^^^^^^^^\nAssertionError: PREPARE_cora FAILED\n",
+  "log_tails": {
+    "PREPARE_citeseer.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "PREPARE_pubmed.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "PREPARE_cora.log": "_RESEARCH/PAPER_FINAL_EXPERIMENTS/scripts/campaign.py\", line 55, in import_v32\n    V=importlib.util.module_from_spec(spec);sys.modules[spec.name]=V;spec.loader.exec_module(V)\n                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/home/ubuntu/DCDLP-main/HYPERGRAPH_RESEARCH/DSR_V32/scripts/run32.py\", line 12, in <module>\n    b=importlib.util.module_from_spec(spec);sys.modules[spec.name]=b;spec.loader.exec_module(b)\n                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/home/ubuntu/DCDLP-main/HYPERGRAPH_RESEARCH/PBD_V30B/scripts/run30b.py\", line 17, in <module>\n    from features import branches,sanity,conditional_donor\nImportError: cannot import name 'branches' from 'features' (/home/ubuntu/DCDLP-main/L3_ROLE_BACKGROUND200_20261020/features.py)\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "sanity.log": "TOY_SANITY_PASS\n"
+  }
+}

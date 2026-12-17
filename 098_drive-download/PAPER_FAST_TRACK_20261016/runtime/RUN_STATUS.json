@@ -1,0 +1,1360 @@
+{
+  "state": "COMPLETE",
+  "pid": 459267,
+  "started": 1792164510.50405,
+  "finished": 1792164945.9501243,
+  "complete_training_results": 45,
+  "jobs": [
+    {
+      "id": "host_prepare_cora",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "prepare",
+        "--dataset",
+        "cora"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_cache/cora/READY.json",
+      "kind": "cpu",
+      "deps": [],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459268,
+      "started": 1792164510.5056798,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/host_prepare_cora_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164545.0052319
+    },
+    {
+      "id": "ppr_prepare_cora",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "prepare",
+        "--dataset",
+        "cora"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/cache/cora/READY.json",
+      "kind": "cpu",
+      "deps": [],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE"
+    },
+    {
+      "id": "host_prepare_pubmed",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "prepare",
+        "--dataset",
+        "pubmed"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_cache/pubmed/READY.json",
+      "kind": "cpu",
+      "deps": [],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459269,
+      "started": 1792164510.5063334,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/host_prepare_pubmed_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164628.2789595
+    },
+    {
+      "id": "ppr_prepare_pubmed",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "prepare",
+        "--dataset",
+        "pubmed"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/cache/pubmed/READY.json",
+      "kind": "cpu",
+      "deps": [],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE"
+    },
+    {
+      "id": "host_prepare_citeseer",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "prepare",
+        "--dataset",
+        "citeseer"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_cache/citeseer/READY.json",
+      "kind": "cpu",
+      "deps": [],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459270,
+      "started": 1792164510.5070634,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/host_prepare_citeseer_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164545.0054483
+    },
+    {
+      "id": "ppr_prepare_citeseer",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "prepare",
+        "--dataset",
+        "citeseer"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/cache/citeseer/READY.json",
+      "kind": "cpu",
+      "deps": [],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE"
+    },
+    {
+      "id": "cora_seed0_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "0",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_0/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459576,
+      "started": 1792164553.086096,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed0_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164565.2859566
+    },
+    {
+      "id": "cora_seed0_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "0",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_0/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459578,
+      "started": 1792164553.124202,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed0_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164569.4066741
+    },
+    {
+      "id": "cora_seed0_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "0",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_0/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459581,
+      "started": 1792164553.1622865,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed0_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164569.4071844
+    },
+    {
+      "id": "cora_seed0_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "cora",
+        "--seed",
+        "0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_0/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459584,
+      "started": 1792164553.2005482,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed0_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164569.4074311
+    },
+    {
+      "id": "cora_seed0_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "0",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/cora/seed_0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_cora"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459272,
+      "started": 1792164510.546215,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed0_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164553.0471687
+    },
+    {
+      "id": "cora_seed1_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "1",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_1/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459684,
+      "started": 1792164565.3457677,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed1_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164577.58682
+    },
+    {
+      "id": "cora_seed1_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "1",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_1/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459691,
+      "started": 1792164569.4460871,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed1_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164583.6887279
+    },
+    {
+      "id": "cora_seed1_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "1",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_1/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459693,
+      "started": 1792164569.4851246,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed1_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164585.7693036
+    },
+    {
+      "id": "cora_seed1_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "cora",
+        "--seed",
+        "1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_1/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459696,
+      "started": 1792164569.5265806,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed1_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164585.7696862
+    },
+    {
+      "id": "cora_seed1_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "1",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/cora/seed_1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_cora"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459278,
+      "started": 1792164510.605832,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed1_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164553.0475616
+    },
+    {
+      "id": "cora_seed2_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "2",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_2/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459745,
+      "started": 1792164577.6255472,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed2_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164587.848449
+    },
+    {
+      "id": "cora_seed2_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "2",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_2/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459763,
+      "started": 1792164583.7300117,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed2_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164595.930722
+    },
+    {
+      "id": "cora_seed2_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "2",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_2/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459768,
+      "started": 1792164585.8087454,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed2_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164600.0166476
+    },
+    {
+      "id": "cora_seed2_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "cora",
+        "--seed",
+        "2"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/cora/seed_2/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_cora"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459771,
+      "started": 1792164585.847604,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed2_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164600.0170677
+    },
+    {
+      "id": "cora_seed2_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "cora",
+        "--seed",
+        "2",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/cora/seed_2/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_cora"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459280,
+      "started": 1792164510.6665974,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/cora_seed2_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164553.0477848
+    },
+    {
+      "id": "pubmed_seed0_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "0",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_0/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459909,
+      "started": 1792164646.4591463,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed0_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164701.0510883
+    },
+    {
+      "id": "pubmed_seed0_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "0",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_0/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459911,
+      "started": 1792164646.5006735,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed0_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164713.1735227
+    },
+    {
+      "id": "pubmed_seed0_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "0",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_0/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459932,
+      "started": 1792164664.6777482,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed0_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164743.4598663
+    },
+    {
+      "id": "pubmed_seed0_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_0/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459942,
+      "started": 1792164670.7817662,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed0_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164743.4602714
+    },
+    {
+      "id": "pubmed_seed0_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "0",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/pubmed/seed_0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_pubmed"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459781,
+      "started": 1792164587.8903773,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed0_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164646.4203157
+    },
+    {
+      "id": "pubmed_seed1_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "1",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_1/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460018,
+      "started": 1792164701.0868752,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed1_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164753.6228936
+    },
+    {
+      "id": "pubmed_seed1_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "1",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_1/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460030,
+      "started": 1792164713.2115242,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed1_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164777.8448997
+    },
+    {
+      "id": "pubmed_seed1_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "1",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_1/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460047,
+      "started": 1792164743.5210314,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed1_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164818.2747715
+    },
+    {
+      "id": "pubmed_seed1_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_1/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460050,
+      "started": 1792164743.5806437,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed1_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164818.275186
+    },
+    {
+      "id": "pubmed_seed1_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "1",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/pubmed/seed_1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_pubmed"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459806,
+      "started": 1792164595.971926,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed1_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164664.6391642
+    },
+    {
+      "id": "pubmed_seed2_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "2",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_2/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460068,
+      "started": 1792164753.6622207,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed2_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164814.1723897
+    },
+    {
+      "id": "pubmed_seed2_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "2",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_2/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460082,
+      "started": 1792164777.8858943,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed2_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164840.5334728
+    },
+    {
+      "id": "pubmed_seed2_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "2",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_2/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460098,
+      "started": 1792164814.2333617,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed2_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164876.9686646
+    },
+    {
+      "id": "pubmed_seed2_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "2"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/pubmed/seed_2/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_pubmed"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460108,
+      "started": 1792164818.312134,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed2_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164876.969192
+    },
+    {
+      "id": "pubmed_seed2_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "pubmed",
+        "--seed",
+        "2",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/pubmed/seed_2/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_pubmed"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 459818,
+      "started": 1792164600.0553403,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/pubmed_seed2_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164670.7232082
+    },
+    {
+      "id": "citeseer_seed0_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "0",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_0/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460110,
+      "started": 1792164818.3473203,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed0_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164842.594339
+    },
+    {
+      "id": "citeseer_seed0_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "0",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_0/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460134,
+      "started": 1792164840.5935588,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed0_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164872.8913643
+    },
+    {
+      "id": "citeseer_seed0_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "0",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_0/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460138,
+      "started": 1792164842.6535187,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed0_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164876.9694417
+    },
+    {
+      "id": "citeseer_seed0_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_0/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460160,
+      "started": 1792164872.9297535,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed0_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164901.3376367
+    },
+    {
+      "id": "citeseer_seed0_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "0",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/citeseer/seed_0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_citeseer"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460170,
+      "started": 1792164877.0101368,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed0_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164891.175281
+    },
+    {
+      "id": "citeseer_seed1_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "1",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_1/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460172,
+      "started": 1792164877.0486658,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed1_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164899.2563367
+    },
+    {
+      "id": "citeseer_seed1_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "1",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_1/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460175,
+      "started": 1792164877.0905004,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed1_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164901.3381376
+    },
+    {
+      "id": "citeseer_seed1_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "1",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_1/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460205,
+      "started": 1792164891.2136054,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed1_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164909.4795458
+    },
+    {
+      "id": "citeseer_seed1_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_1/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460216,
+      "started": 1792164899.2977347,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed1_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164923.718111
+    },
+    {
+      "id": "citeseer_seed1_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "1",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/citeseer/seed_1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_citeseer"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460223,
+      "started": 1792164901.397704,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed1_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164915.5794005
+    },
+    {
+      "id": "citeseer_seed2_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "2",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_2/M0/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460225,
+      "started": 1792164901.4365895,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed2_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164921.678767
+    },
+    {
+      "id": "citeseer_seed2_M1",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "2",
+        "--arm",
+        "M1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_2/M1/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460251,
+      "started": 1792164909.5373778,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed2_M1_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164931.8397489
+    },
+    {
+      "id": "citeseer_seed2_M3",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/host_reference.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "2",
+        "--arm",
+        "M3"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_2/M3/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460261,
+      "started": 1792164915.6376934,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed2_M3_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164937.8832164
+    },
+    {
+      "id": "citeseer_seed2_H",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/semantic_binding/h_cos.py",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "2"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/host_reference/training/citeseer/seed_2/H/result.json",
+      "kind": "gpu",
+      "deps": [
+        "host_prepare_citeseer"
+      ],
+      "reserve": 2000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460273,
+      "started": 1792164921.7176967,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed2_H_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164943.9206965
+    },
+    {
+      "id": "citeseer_seed2_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "PAPER_FAST_TRACK_20261016/lpformer/run.py",
+        "train",
+        "--dataset",
+        "citeseer",
+        "--seed",
+        "2",
+        "--epochs",
+        "20"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/lpformer/runtime/training/citeseer/seed_2/result.json",
+      "kind": "gpu",
+      "deps": [
+        "ppr_prepare_citeseer"
+      ],
+      "reserve": 4000,
+      "attempt": 0,
+      "state": "COMPLETE",
+      "pid": 460277,
+      "started": 1792164923.7581089,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_FAST_TRACK_20261016/runtime/logs/citeseer_seed2_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792164937.8836803
+    }
+  ],
+  "test_opened": false
+}

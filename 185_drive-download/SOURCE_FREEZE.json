@@ -1,0 +1,52 @@
+{
+  "task": "L3_MISSING_ADAPT_TRAIN_20261022",
+  "test_opened": false,
+  "corrected_initialization": true,
+  "files": {
+    "build52.py": "4c7a4bcde562ebc3e5498ec630c2284e0d4afda8710a8d68f673658cfee18da3",
+    "controller52.py": "6bd4db56b146d95e7367cf6e0076745b991062b516a4406a3eb4830b073d0bb8",
+    "distribution_ops.py": "83711bbc94257cdddc62190fc3244fafdba347f70d2fee4856f1975608f47ae0",
+    "PROTOCOL.md": "75356512bf4c55135b5f2eee8e30e6138401f44754dbc9abcc35855058f106e9",
+    "runner52.py": "4f67d71609e950e8649012e8315d224faf0d8e5d70065e3cd6e012f0f6e8405f",
+    "summarize52.py": "5b2d7770943ce3721c7d9ad08bc012d5cec279aff8f21480e374e2a0aa43e76d",
+    "tests_distribution.py": "b99e125b817fb153e256fb727a510b49a9d72d9b367862e4adda8b64ca8c473f"
+  },
+  "runtime_optimizations": [
+    {
+      "change": "Memoize unchanged deterministic AUG_PERM raw inputs once per dataset/view/split in each worker process",
+      "previous_source_sha256": "8032b3df35fcbeaf7b20002bda607a3a5787ea452bed147298e81805154a9e37",
+      "new_source_sha256": "b6c6afd6c30a68b705f98250a25ff190a277adc668423524ef511415f62e1eb5",
+      "verification": {
+        "state": "PASS",
+        "bitwise_equal_normalized_inputs": true,
+        "identical_change_metadata": true,
+        "events": 31533,
+        "old_seconds": 0.5470719654113054,
+        "new_first_seconds": 0.5364183112978935,
+        "new_reuse_seconds": 0.003693666309118271,
+        "inputs_sha256": "e90e20a0fb523776e7bfc0886b679c452f153572aab7d0b6045953c86e19df41",
+        "test_opened": false
+      },
+      "scientific_configuration_changed": false,
+      "existing_worker_interrupted": false,
+      "effective": "future worker processes only",
+      "test_opened": false
+    }
+  ],
+  "validation_loader_recovery": {
+    "previous_file_hashes": {
+      "build52.py": "4c7a4bcde562ebc3e5498ec630c2284e0d4afda8710a8d68f673658cfee18da3",
+      "controller52.py": "a40ad6ab6439909ae39111f016e9cb1072bf8d9344b8d18db2c13b8b6dffd0b3",
+      "distribution_ops.py": "83711bbc94257cdddc62190fc3244fafdba347f70d2fee4856f1975608f47ae0",
+      "PROTOCOL.md": "75356512bf4c55135b5f2eee8e30e6138401f44754dbc9abcc35855058f106e9",
+      "runner52.py": "b6c6afd6c30a68b705f98250a25ff190a277adc668423524ef511415f62e1eb5",
+      "summarize52.py": "06bd6e02f3b44d2213187db4fb930c22c6e2456f1a55c119a57ea4e333748591",
+      "tests_distribution.py": "b99e125b817fb153e256fb727a510b49a9d72d9b367862e4adda8b64ca8c473f"
+    },
+    "reason": "Materialize compressed validation NPZ once and resume existing epoch100 evaluation",
+    "new_training": false,
+    "completed_fits_reused": true,
+    "previous_source_backup": "VALID_CACHE_RECOVERY_20261023",
+    "deterministic_eval_config": "cndeg=-1 and testresdeg=-1; dropout eval mode"
+  }
+}

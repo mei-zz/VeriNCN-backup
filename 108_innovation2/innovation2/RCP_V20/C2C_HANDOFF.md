@@ -1,0 +1,8 @@
+STATUS: EXECUTED
+TASK: RCP_V20_STRUCTURAL_VALIDATION
+CANONICAL_PROTOCOL: CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1
+FINAL_STATUS: RCP_REJECTED_NO_GAIN
+TEST_OPENED: NO
+PHASE_B: NOT_RUN
+PRIMARY_ARTIFACT: result/innovation2/RCP_V20/FINAL_REPORT.md
+NEXT_STEP: follow preregistered interpretation; if rejected redesign relation token construction rather than tuning its pooling.

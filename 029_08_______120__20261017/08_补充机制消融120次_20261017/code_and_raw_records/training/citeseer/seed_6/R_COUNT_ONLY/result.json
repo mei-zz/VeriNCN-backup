@@ -1,0 +1,218 @@
+{
+  "state": "COMPLETE",
+  "dataset": "citeseer",
+  "seed": 6,
+  "arm": "R_COUNT_ONLY",
+  "host": "NCNC",
+  "epochs": 5,
+  "validation": {
+    "mrr": 0.886759667156143,
+    "hits10": 1.0,
+    "hits20": 1.0,
+    "ce": 0.26432007578204036,
+    "auc": 0.9816603271943954,
+    "ap": 0.7976526672218175
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.4655930280685425,
+      "seconds": 2.951041358523071
+    },
+    {
+      "epoch": 2,
+      "loss": 1.041424858570099,
+      "seconds": 2.6321046175435185
+    },
+    {
+      "epoch": 3,
+      "loss": 0.7336502492427825,
+      "seconds": 2.6004356341436505
+    },
+    {
+      "epoch": 4,
+      "loss": 0.5877494812011719,
+      "seconds": 2.5669900896027684
+    },
+    {
+      "epoch": 5,
+      "loss": 0.5152854889631271,
+      "seconds": 2.5494414689019322
+    }
+  ],
+  "trace": [
+    {
+      "epoch": 1,
+      "negative_hash": "6a9398ff00f765680a630b7b4230f2a905ed90f1887958c235b56c9b9a40b66b",
+      "permutation_hash": "5362483fa1af775b3a5c35b14797d93723a3472516ebe387bc3ce9a265edb67b",
+      "cpu_rng_hash": "af3ee94b186d87b8e2b094d270c2ae6959b6f9c305f49eeab6e99a3e5737b5d3",
+      "cuda_rng_hash": "fe94c0ad3429c93311400cba650da4faf503aad8b8e1f5009d8a47818732940b"
+    },
+    {
+      "epoch": 2,
+      "negative_hash": "24b0ee7f9b8815fc27e92c82d9cc5fab27081270c2975b9679a8e16d8e44ecfd",
+      "permutation_hash": "ecabc6fcfe5dffa734971b725fa9f9175c9d53725b490ec7f40d88e108d69343",
+      "cpu_rng_hash": "af3ee94b186d87b8e2b094d270c2ae6959b6f9c305f49eeab6e99a3e5737b5d3",
+      "cuda_rng_hash": "229ab1782cfc07f74adc8110904a9e72439b879e376ca5341613ed5d3b499672"
+    },
+    {
+      "epoch": 3,
+      "negative_hash": "fc78532f892fda9ea404cd8a6dc35ca01b31bfea8d0fa37ebe24bb2007cf1d78",
+      "permutation_hash": "aa95a892a46eeedf594b8b97059ed01c6eb2a564401aaf286a9f64c9dbb31956",
+      "cpu_rng_hash": "af3ee94b186d87b8e2b094d270c2ae6959b6f9c305f49eeab6e99a3e5737b5d3",
+      "cuda_rng_hash": "2b4038a7dbb1956e0e8351a5575d0c047be376b8eb613a7f693ee1aa0783eb32"
+    },
+    {
+      "epoch": 4,
+      "negative_hash": "0b314da06eae0163ccda643a4d407b8662249ba7fdabeef9581544e22236cb4f",
+      "permutation_hash": "3c79a73e8833fcf4c9b0676b6a93628f1305df8849ce4213673ef4aa677ff6a2",
+      "cpu_rng_hash": "af3ee94b186d87b8e2b094d270c2ae6959b6f9c305f49eeab6e99a3e5737b5d3",
+      "cuda_rng_hash": "51cfc2c2fa8c0bd4ae47524d43fca8f8a6de4b9fca3bad99321f2414ef679896"
+    },
+    {
+      "epoch": 5,
+      "negative_hash": "3f560359687b807d8d8d82ba2cec41e076c115a5b97351912c5fb67ce6ed41f2",
+      "permutation_hash": "d4e6b420a986c4c46ed453eb9d37bb87fa0a94e2b75242c5f4cf8b74ba66064c",
+      "cpu_rng_hash": "af3ee94b186d87b8e2b094d270c2ae6959b6f9c305f49eeab6e99a3e5737b5d3",
+      "cuda_rng_hash": "7888b7df5f3694dfe0f36c35000063396e48f827dea27c2288b56019ae227274"
+    }
+  ],
+  "parameter_audit": {
+    "base_arm": "A6",
+    "feature": "CONTRAST",
+    "host": "NCNC",
+    "initial_backbone_hash": "bd1fa692b874cf2fb58dcabda58efd195e1e18dd928aaf08a08fbc1211e174f3",
+    "initial_base_model_hash": "bcaae8c25a8801af47b6e0a50cb3eb6428fad3ce19fdf984b3152df03868a43c",
+    "initial_full_model_hash": "d7b2ddd48f71bebd7c3cb51cef78439b17bdf2ee1059a8f1141e3426999a3c42",
+    "total_parameters": 1477977,
+    "added_parameters": 341,
+    "base_parameters": 1477636,
+    "slots": [
+      {
+        "kind": "COUNT_ONLY",
+        "slot": 0,
+        "state_sha256": "61e36c45bd83da6570e78374568c65385b4f8f61ecb3cc930406f1e79ce27737"
+      },
+      {
+        "kind": "G",
+        "slot": 1,
+        "state_sha256": "bac8544312af67d9ae672160f7f38e51a8764707f14122331c9ef467c24513ef"
+      },
+      {
+        "kind": "P",
+        "slot": 2,
+        "state_sha256": "7533e09fead2ae0d09cad0649f3caeeb21487d9755a13b042c4f58c7f0700f73"
+      }
+    ],
+    "mechanism_arm": "R_COUNT_ONLY",
+    "reference_initial_full_model_hash": "44337e2ea1d42879b99e74b57237f221eff716c4b0bed14a2812033456e35a24",
+    "initial_expert_state_hashes": [
+      "61e36c45bd83da6570e78374568c65385b4f8f61ecb3cc930406f1e79ce27737",
+      "bac8544312af67d9ae672160f7f38e51a8764707f14122331c9ef467c24513ef",
+      "7533e09fead2ae0d09cad0649f3caeeb21487d9755a13b042c4f58c7f0700f73"
+    ],
+    "untouched_graph_path_and_semantic_initialization": true,
+    "intervention": {
+      "reference_initial_full_model_hash": "44337e2ea1d42879b99e74b57237f221eff716c4b0bed14a2812033456e35a24",
+      "reference_source": "PAPER_THREE_INNOVATIONS_FINAL_20261017/training/NCNC/citeseer/seed_6/D_CONTEXT/result.json",
+      "test_accessed": false,
+      "count_architecture": "2->6 ReLU->7 ReLU->1",
+      "count_parameters": 75,
+      "count_inputs": "train-occurrence standardized log1p(T), log1p(S)",
+      "router_keeps_original_T_S": true,
+      "capacity_note": "75 declared, all coordinates connected by design; original R declares75 but51 structural active coordinates; no claim of equal effective capacity"
+    },
+    "sanity": {
+      "initial_expert_and_semantic_residuals_zero": true,
+      "endpoint_swap": true,
+      "routing_intervention_correct": true,
+      "sanity_restored_weights_and_rng": true
+    },
+    "reference_slot_initializations": [
+      {
+        "kind": "R",
+        "slot": 0,
+        "sha256": "4229df97dc1cb27f70aceb31151a2ee47765bf89d9433fd21cd128e4f74bb33b"
+      },
+      {
+        "kind": "G",
+        "slot": 1,
+        "sha256": "9f9ede2ddd3382c75bdc3f12a1caa09dc0d6a946c49235664277beb97abe7e54"
+      },
+      {
+        "kind": "P",
+        "slot": 2,
+        "sha256": "4bf6ac4fd907debd29d318793229a9448cbdc66576ac2df41ac53fb5492e9f91"
+      }
+    ]
+  },
+  "train_seconds": 13.303293372504413,
+  "validation_seconds": 1.0714456792920828,
+  "wall_seconds": 14.401507725007832,
+  "peak_cpu_rss_mib": 1822.50390625,
+  "peak_gpu_mib": 286.54931640625,
+  "checkpoint_sha256": "011f635bbac2308d3b885b16d05c4731510a02d4c37adaf428559b81932819bc",
+  "schedule_hash": "358b7062b25c01c459870dbf8d5093d91d0b9f0e6d03b6c4d7a1cedccf37003c",
+  "input_hashes": {
+    "x": "cb9a425333dd8d1ae650e0eb4f3d65b14920aa6d5f0d4efa56d60f18f8d8c600",
+    "train": "fca0b81f4e5b52bbf3cbe062957d1cf243a0a96b829aea1a1daba6b2023499f7",
+    "valid_pos": "72c00d0ee63b50af5e477ca279775285d64883bab7ff586b73b179bad6bdbe2e",
+    "valid_neg": "0df45e399b75bb979369578ff7508fd6cfb5281b5f5cb7203c5ee54085da57e1"
+  },
+  "test_scored": false,
+  "mechanism_task": "PAPER_MECHANISM_120_20261017",
+  "baseline_full_validation": {
+    "mrr": 0.8860098785208917,
+    "hits10": 0.9955947136563876,
+    "hits20": 1.0,
+    "ce": 0.23336180391327796,
+    "auc": 0.9813080983523842,
+    "ap": 0.8074364355713636
+  },
+  "baseline_checkpoint_sha256": "a441ef80d3f022a363f66de4a1334d8c30c05bc109a5ab485240377928c468db",
+  "paired_permutation_match": true,
+  "paired_rng_match": true,
+  "new_test_accessed": false,
+  "last_minibatch_gradient_audit": {
+    "branches.0.encoder1.weight": {
+      "grad_none": false,
+      "nonzero": 6
+    },
+    "branches.0.encoder1.bias": {
+      "grad_none": false,
+      "nonzero": 3
+    },
+    "branches.0.encoder2.weight": {
+      "grad_none": false,
+      "nonzero": 7
+    },
+    "branches.0.encoder2.bias": {
+      "grad_none": false,
+      "nonzero": 3
+    },
+    "branches.0.head.weight": {
+      "grad_none": false,
+      "nonzero": 3
+    },
+    "branches.0.head.bias": {
+      "grad_none": false,
+      "nonzero": 1
+    },
+    "router.net.0.weight": {
+      "grad_none": false,
+      "nonzero": 48
+    },
+    "router.net.0.bias": {
+      "grad_none": false,
+      "nonzero": 8
+    },
+    "router.net.2.weight": {
+      "grad_none": false,
+      "nonzero": 24
+    },
+    "router.net.2.bias": {
+      "grad_none": false,
+      "nonzero": 3
+    }
+  }
+}

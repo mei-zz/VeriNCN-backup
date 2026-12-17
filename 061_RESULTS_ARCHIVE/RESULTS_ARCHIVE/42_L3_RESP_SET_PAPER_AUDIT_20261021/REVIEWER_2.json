@@ -1,0 +1,52 @@
+{
+  "reviewer": "Reviewer 2",
+  "frozen": true,
+  "scope": "Q2/Q3链接预测期刊L3模块级独立审查，仅统一review_packet",
+  "METHOD_DEFINITION": "可正式固定",
+  "SCOPED_PERFORMANCE": "可保留",
+  "INDEPENDENT_COMPONENT_SIGNAL": "局部",
+  "NOVELTY_STATUS": "已有明确差异但待完整审查",
+  "PAPER_L3_METHOD_SLOT": "可采用带边界",
+  "SUBMISSION_EVIDENCE_READY": "否",
+  "MINIMAL_NEXT_ACTION": "先按M0、RAW_SET与外部方法三层对照修订贡献归因，报告100轮与既定尾段的反向结果，并取得最近邻IGLP完整方法做逐项比较；若保留跨网络泛化主张，再另行授权在一个已有第二网络协议上完成RESP_SET/M0/RAW_SET配对固定预算比较。无需强制所有指标胜出或新独立图划分。",
+  "major_concerns": [
+    {
+      "id": "R2-M1",
+      "axis": "mechanism-evidence",
+      "severity": "Major",
+      "blocking": false,
+      "claim_pointer": "REVIEW_PACKET.md，哪些作用被对照支持及第三项方法设计",
+      "evidence_pointer": ["ALL_PER_SEED.csv arm/seed/mrr/ap/auc/ce", "SET_PAIRED_CONTRASTS.csv RESP_SET/RAW_SET tail_delta", "FACTORIAL_INTERACTION.csv mrr"],
+      "concern": "整体外部优势不能全部归给新分支；响应相对等参数RAW_SET的独立排序收益不稳定，AUC有局部支持。",
+      "resolution_test": "分别报告整体优势、相对M0分支效应、相对RAW_SET输入效应；将独立响应作用限制在支持指标。"
+    },
+    {
+      "id": "R2-M2",
+      "axis": "experimental-design",
+      "severity": "Major",
+      "blocking": false,
+      "claim_pointer": "REVIEW_PACKET.md，泛化已证明的判断问题",
+      "evidence_pointer": ["REVIEW_PACKET.md 实验事实", "response_runner.py:12", "ALL_EPOCH_CURVES.csv RESP_SET/RAW_SET epoch/mrr"],
+      "concern": "只有同一CiteSeer验证设置的三个训练seed，尚不能推及跨网络或跨预算一致优势。",
+      "resolution_test": "限制现有结论；若承担跨网络结论，另行授权在一个已有第二网络协议比较RESP_SET/M0/RAW_SET。"
+    },
+    {
+      "id": "R2-M3",
+      "axis": "novelty-significance",
+      "severity": "Major",
+      "blocking": false,
+      "claim_pointer": "REVIEW_PACKET.md，方法区别与正式采用",
+      "evidence_pointer": ["response_runner.py:32-47", "response_event_ops.py tokens", "https://arxiv.org/abs/1703.06114", "https://arxiv.org/abs/2403.08333", "https://www.sciencedirect.com/science/article/pii/S095070512600818X"],
+      "concern": "集合聚合与删除影响分别有先例，操作差异可描述但IGLP完整方法未取得，组合新颖性待完整核查。",
+      "resolution_test": "完成最近邻方法的删除对象、响应量、预测器计算、特征、聚合和目标对照，避免首创与因果宣称。"
+    }
+  ],
+  "minor_comments": ["R2-m1 公开训练事件频率加权标准化及seed特异参数", "R2-m2 标明21候选的Hits饱和和CE解释边界"],
+  "evidence_checks": {
+    "per_seed_differences_recomputed_from_csv": true,
+    "tail_means_recomputed_from_epoch_mean_csv": true,
+    "training_or_test_executed": false,
+    "other_reviews_read": false,
+    "integrity_records_independently_replayed": false
+  }
+}

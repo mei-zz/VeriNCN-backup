@@ -1,0 +1,61 @@
+{
+  "innovation": "R-HSPE",
+  "status": "FROZEN",
+  "workspace": "DCDLP-main",
+  "git_commit": "5da7af3d282f4378b128a0ef8fb7f2e3503a9c74",
+  "parameters": 75,
+  "architecture": {
+    "token_dim": 6,
+    "encoder": "Linear(6,8)+ReLU",
+    "pool": [
+      "mean",
+      "coordinatewise max"
+    ],
+    "count_channels": [
+      "log1p(T_uv)",
+      "log1p(S_uv)"
+    ],
+    "summary_dim": 18,
+    "head": "Linear(18,1)",
+    "initialization": "zero"
+  },
+  "token": {
+    "support": "exact frozen V16 pair projection",
+    "raw_hyperedges": "training-visible raw-star incidence",
+    "masking": "remove target contribution before effective sizes for target-present training pair",
+    "size_filter": "effective size >1",
+    "multiplicity": "preserved",
+    "raw_descriptor": [
+      "a+b",
+      "abs(a-b)",
+      "a*b",
+      0,
+      0,
+      0
+    ],
+    "a": "log1p(effective size(e))",
+    "b": "log1p(effective size(f))",
+    "rank": "right-continuous train-visible empirical CDF rank; same symmetric descriptor",
+    "T": "number of Cartesian incident-hyperedge pairs emitted",
+    "S": "number of shared support nodes"
+  },
+  "sources": {
+    "implementation": [
+      "HYPERGRAPH_RESEARCH/HSPE_V17_1/scripts/hspe_v17_1.py",
+      "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc"
+    ],
+    "protocol": [
+      "HYPERGRAPH_RESEARCH/R_HSPE_FINAL_FROZEN/CANONICAL_PROTOCOL.json",
+      "624c61f2e500052c11739a31c8cf90975079c0c647924c21d47db84ac0f7b939"
+    ],
+    "dependency_manifest": [
+      "HYPERGRAPH_RESEARCH/R_HSPE_FROZEN/SOURCE_HASHES.json",
+      "8ddef3169103bd6e10b9a46d89f053aca775ae072f5cbf378bd19ea08530d449"
+    ],
+    "v174_adapter": [
+      "HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/scripts/strong174.py",
+      "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2"
+    ]
+  },
+  "modified": false
+}

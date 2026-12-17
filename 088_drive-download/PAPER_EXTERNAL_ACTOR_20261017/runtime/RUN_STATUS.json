@@ -1,0 +1,435 @@
+{
+  "state": "COMPLETE",
+  "pid": 483034,
+  "started": 1792211744.2915344,
+  "finished": 1792216016.1555405,
+  "complete_training_results": 15,
+  "jobs": [
+    {
+      "id": "prepare_host",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "prepare"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/features/READY.json",
+      "kind": "cpu",
+      "reserve": 2000,
+      "deps": [],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 483035,
+      "started": 1792211744.2923994,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/prepare_host_attempt0.log",
+      "returncode": 0,
+      "finished": 1792211762.4314551
+    },
+    {
+      "id": "prepare_lpformer",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/lpformer_actor.py",
+        "prepare"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/LP/runtime/cache/actor/READY.json",
+      "kind": "cpu",
+      "reserve": 2000,
+      "deps": [],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 483036,
+      "started": 1792211744.2929728,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/prepare_lpformer_attempt0.log",
+      "returncode": 0,
+      "finished": 1792211794.8965647
+    },
+    {
+      "id": "seed0_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "0",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_0/M0/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 483220,
+      "started": 1792211762.4748583,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed0_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792212231.9912434
+    },
+    {
+      "id": "seed0_COS",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "0",
+        "--arm",
+        "COS"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_0/COS/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 483222,
+      "started": 1792211762.5324037,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed0_COS_attempt0.log",
+      "returncode": 0,
+      "finished": 1792212242.104523
+    },
+    {
+      "id": "seed0_COUNT",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "0",
+        "--arm",
+        "COUNT"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_0/COUNT/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 483225,
+      "started": 1792211762.5697808,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed0_COUNT_attempt0.log",
+      "returncode": 0,
+      "finished": 1792212244.1436398
+    },
+    {
+      "id": "seed0_COUNT_COS",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "0",
+        "--arm",
+        "COUNT_COS"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_0/COUNT_COS/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 483228,
+      "started": 1792211762.6092727,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed0_COUNT_COS_attempt0.log",
+      "returncode": 0,
+      "finished": 1792212244.1446157
+    },
+    {
+      "id": "seed0_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/lpformer_actor.py",
+        "train",
+        "--seed",
+        "0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/LP/runtime/training/seed_0/result.json",
+      "kind": "gpu",
+      "reserve": 4000,
+      "deps": [
+        "prepare_lpformer"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 487094,
+      "started": 1792212232.0270844,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed0_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792214658.8996413
+    },
+    {
+      "id": "seed1_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "1",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_1/M0/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 487182,
+      "started": 1792212242.1430626,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed1_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792212878.7643402
+    },
+    {
+      "id": "seed1_COS",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "1",
+        "--arm",
+        "COS"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_1/COS/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 487201,
+      "started": 1792212244.1819246,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed1_COS_attempt0.log",
+      "returncode": 0,
+      "finished": 1792212904.9844985
+    },
+    {
+      "id": "seed1_COUNT",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "1",
+        "--arm",
+        "COUNT"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_1/COUNT/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 487203,
+      "started": 1792212244.2182922,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed1_COUNT_attempt0.log",
+      "returncode": 0,
+      "finished": 1792212907.0607142
+    },
+    {
+      "id": "seed1_COUNT_COS",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "1",
+        "--arm",
+        "COUNT_COS"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_1/COUNT_COS/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 492042,
+      "started": 1792212878.8059733,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed1_COUNT_COS_attempt0.log",
+      "returncode": 0,
+      "finished": 1792213726.8524854
+    },
+    {
+      "id": "seed1_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/lpformer_actor.py",
+        "train",
+        "--seed",
+        "1"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/LP/runtime/training/seed_1/result.json",
+      "kind": "gpu",
+      "reserve": 4000,
+      "deps": [
+        "prepare_lpformer"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 492251,
+      "started": 1792212905.0235572,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed1_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792215345.5239384
+    },
+    {
+      "id": "seed2_M0",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "2",
+        "--arm",
+        "M0"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_2/M0/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 492270,
+      "started": 1792212907.1022077,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed2_M0_attempt0.log",
+      "returncode": 0,
+      "finished": 1792213728.9324956
+    },
+    {
+      "id": "seed2_COS",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "2",
+        "--arm",
+        "COS"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_2/COS/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 498503,
+      "started": 1792213726.8931913,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed2_COS_attempt0.log",
+      "returncode": 0,
+      "finished": 1792214580.3424523
+    },
+    {
+      "id": "seed2_COUNT",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "2",
+        "--arm",
+        "COUNT"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_2/COUNT/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 498523,
+      "started": 1792213728.971428,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed2_COUNT_attempt0.log",
+      "returncode": 0,
+      "finished": 1792214582.3796723
+    },
+    {
+      "id": "seed2_COUNT_COS",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/host.py",
+        "train",
+        "--seed",
+        "2",
+        "--arm",
+        "COUNT_COS"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/training/seed_2/COUNT_COS/result.json",
+      "kind": "gpu",
+      "reserve": 2000,
+      "deps": [
+        "prepare_host"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 505010,
+      "started": 1792214580.379406,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed2_COUNT_COS_attempt0.log",
+      "returncode": 0,
+      "finished": 1792215329.4282253
+    },
+    {
+      "id": "seed2_LPFORMER",
+      "command": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/lpformer_actor.py",
+        "train",
+        "--seed",
+        "2"
+      ],
+      "result": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/LP/runtime/training/seed_2/result.json",
+      "kind": "gpu",
+      "reserve": 4000,
+      "deps": [
+        "prepare_lpformer"
+      ],
+      "state": "COMPLETE",
+      "attempt": 0,
+      "pid": 505616,
+      "started": 1792214658.942107,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_EXTERNAL_ACTOR_20261017/runtime/logs/seed2_LPFORMER_attempt0.log",
+      "returncode": 0,
+      "finished": 1792216014.1202488
+    }
+  ],
+  "test_opened": false,
+  "sealed_opened": false
+}

@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "dataset": "pubmed",
+  "split_seed": 20261016,
+  "dataset_offset": 1,
+  "source": "HYPERGRAPH_RESEARCH/PBD_V30B/sealed_inputs/pubmed.npz",
+  "source_arrays_read": [
+    "x",
+    "train"
+  ],
+  "historical_validation_read": false,
+  "historical_test_read": false,
+  "source_hashes": {
+    "x": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+    "train": "ddc4018b501bdbadb891d8759d854e45b91926570bc7c95ebd4d42406191f1c8"
+  },
+  "nodes": 19717,
+  "feature_dim": 500,
+  "source_unique_positives": 37676,
+  "inner_train": 30140,
+  "discovery_positive": 3767,
+  "sealed_confirmation_positive": 3769,
+  "evaluation_negatives_per_positive": 20,
+  "input_hashes": {
+    "x": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+    "train": "477e45a55c14c7600fa634a426c3fb5587ffc430c54f02dbb4f15c60d0c885f9",
+    "valid_pos": "8b40c9f85f9d70265c2f6309f4118e2b1c33b939df1def6b00d96f0286362aa5",
+    "valid_neg": "c6aeb728c0b79691ab657307b62230713c3c6fd38eaf40c647f952e3f424ede7"
+  },
+  "training_negative_hashes": {
+    "0": "21e0367e8ad056cb9e2f1157223aec7a09c04380a206ee9d1880e40d5c1938ab",
+    "1": "e7f5a874df8d00422037894935f31da5cdeaac285c0b44bfafa7e0cf2365580b",
+    "2": "e0bf8f6041b6ba7e531390e7f16c125c3fd5044180f8e7a91f434862fc3b8552"
+  },
+  "negative_policy": "one per positive per epoch; train excludes inner_train only; evaluation excludes source train positives only",
+  "confirmation_policy": "created sealed; not scored or used for screen; same source graph, not independent graph",
+  "unknown_positive_limitation": "historical validation/test are not read to filter negatives; unknown real edges may remain",
+  "split_counts_are_floor_80_10_remainder": true
+}

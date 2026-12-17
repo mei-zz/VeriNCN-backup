@@ -1,0 +1,26 @@
+\textbf{Table 2. Standalone benchmark anchors under their declared
+training budgets}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Dataset & Method & n & Historical test MRR & Epochs / checkpoint \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cora & NCN & 5 & 0.848105 ± 0.006706 & 100 / best valid \\
+Cora & NCNC & 5 & 0.843495 ± 0.006660 & 100 / best valid \\
+Cora & R-HSPE & 5 & 0.610054 ± 0.083963 & 10 / final \\
+Pubmed & NCN & 5 & 0.930320 ± 0.001863 & 100 / best valid \\
+Pubmed & NCNC & 5 & 0.937093 ± 0.001874 & 100 / best valid \\
+Pubmed & R-HSPE & 5 & 0.856064 ± 0.021902 & 10 / final \\
+Citeseer & NCN & 5 & 0.869390 ± 0.007841 & 100 / best valid \\
+Citeseer & NCNC & 5 & 0.885873 ± 0.004042 & 100 / best valid \\
+Citeseer & R-HSPE & 3 & 0.527320 ± 0.071749 & 10 / final \\
+\end{longtable}
+}
+
+V17.3; identical frozen candidate population, unequal training budgets.
+NCN/NCNC are not equal-compute comparisons with the 10-epoch standalone
+R-HSPE setting. Plug-in evidence is separately reported in Table 3.

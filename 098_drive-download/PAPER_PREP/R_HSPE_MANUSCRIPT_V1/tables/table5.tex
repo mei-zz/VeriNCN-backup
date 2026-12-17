@@ -1,0 +1,43 @@
+\textbf{Table 5. Dataset-specific NCNC plug-in behavior}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Seeds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+NCNC MRR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++ R-HSPE MRR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paired Δ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wins
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cora & Historical test & 0--4 & 0.679237 ± 0.052239 & 0.705090 ±
+0.040646 & +0.025853 & 5/5 \\
+Pubmed & Historical test & 0--4 & 0.898667 ± 0.015801 & 0.905804 ±
+0.013693 & +0.007137 & 5/5 \\
+Citeseer & Validation only & 0--2 & 0.857418 ± 0.006765 & 0.830039 ±
+0.014543 & -0.027379 & 0/3 \\
+\end{longtable}
+}
+
+V17.4; final epoch 10. Citeseer is a validation failure; its
+strong-backbone test was not run. Rows do not share a common evaluation
+split.

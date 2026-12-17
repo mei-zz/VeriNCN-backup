@@ -1,0 +1,161 @@
+{
+  "verified_unix": 1792238571.187223,
+  "workspace": "DCDLP-main",
+  "state": "RUNNING_VERIFIED",
+  "main_integrated_model_completed_first_fit": true,
+  "observed_completed_scheduler_jobs": 10,
+  "gpu_snapshot": "19, 1510, 16384",
+  "running_jobs": [
+    {
+      "id": "lp_prepare_NCNC_cora_0_B0",
+      "command": "lp_prepare",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "B0",
+      "host": "NCNC",
+      "deps": [
+        "prepare_NCNC_cora_0_B0"
+      ],
+      "kind": "cpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686595,
+      "started": 1792238460.4146037,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/lp_prepare_NCNC_cora_0_B0.log"
+    },
+    {
+      "id": "prepare_NCNC_pubmed_0_B0",
+      "command": "prepare",
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "B0",
+      "host": "NCNC",
+      "deps": [],
+      "kind": "cpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686261,
+      "started": 1792238427.6953654,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/prepare_NCNC_pubmed_0_B0.log"
+    },
+    {
+      "id": "prepare_NCNC_citeseer_0_B0",
+      "command": "prepare",
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "B0",
+      "host": "NCNC",
+      "deps": [],
+      "kind": "cpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686262,
+      "started": 1792238427.6957824,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/prepare_NCNC_citeseer_0_B0.log"
+    },
+    {
+      "id": "train_NCNC_cora_0_R_CONTEXT",
+      "command": "train",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "R_CONTEXT",
+      "host": "NCNC",
+      "deps": [
+        "prepare_NCNC_cora_0_B0"
+      ],
+      "kind": "gpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686763,
+      "started": 1792238472.7975392,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/train_NCNC_cora_0_R_CONTEXT.log"
+    },
+    {
+      "id": "train_NCNC_cora_0_D_COS",
+      "command": "train",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "D_COS",
+      "host": "NCNC",
+      "deps": [
+        "prepare_NCNC_cora_0_B0"
+      ],
+      "kind": "gpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686764,
+      "started": 1792238472.798219,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/train_NCNC_cora_0_D_COS.log"
+    },
+    {
+      "id": "train_NCNC_cora_0_D_MEAN",
+      "command": "train",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "D_MEAN",
+      "host": "NCNC",
+      "deps": [
+        "prepare_NCNC_cora_0_B0"
+      ],
+      "kind": "gpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686765,
+      "started": 1792238472.7987556,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/train_NCNC_cora_0_D_MEAN.log"
+    },
+    {
+      "id": "train_NCNC_cora_0_D_SHUFFLE",
+      "command": "train",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "D_SHUFFLE",
+      "host": "NCNC",
+      "deps": [
+        "prepare_NCNC_cora_0_B0"
+      ],
+      "kind": "gpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686877,
+      "started": 1792238481.0813007,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/train_NCNC_cora_0_D_SHUFFLE.log"
+    },
+    {
+      "id": "train_NCNC_cora_0_D_SELF",
+      "command": "train",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "D_SELF",
+      "host": "NCNC",
+      "deps": [
+        "prepare_NCNC_cora_0_B0"
+      ],
+      "kind": "gpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686878,
+      "started": 1792238481.0817776,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/train_NCNC_cora_0_D_SELF.log"
+    },
+    {
+      "id": "train_NCNC_cora_0_D_NO_COS",
+      "command": "train",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "D_NO_COS",
+      "host": "NCNC",
+      "deps": [
+        "prepare_NCNC_cora_0_B0"
+      ],
+      "kind": "gpu",
+      "reserve": 1400,
+      "state": "RUNNING",
+      "pid": 686915,
+      "started": 1792238483.150804,
+      "log": "/home/ubuntu/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/logs/VALIDATION_TRAINING/train_NCNC_cora_0_D_NO_COS.log"
+    }
+  ],
+  "no_new_split": true,
+  "test_opened_at_verification": false
+}

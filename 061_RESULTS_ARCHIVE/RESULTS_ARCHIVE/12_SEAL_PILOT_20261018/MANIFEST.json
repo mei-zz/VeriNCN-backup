@@ -1,0 +1,80 @@
+{
+  "record": "SEAL-style pilot (non-official recipe, validation only)",
+  "record_zh": "SEAL 风格 pilot（非官方配方，仅验证集）",
+  "date": "2026-10-18",
+  "status": "COMPLETE_30_OF_30",
+  "official_seal_baseline": false,
+  "validation_only": true,
+  "test_accessed": false,
+  "new_split": false,
+  "supports_seal_performance_conclusion": false,
+  "support_statement": "This pilot does not support any SEAL performance conclusion and must not be used as an official SEAL baseline.",
+  "support_statement_zh": "本 pilot 不支持 SEAL 性能结论，不得作为官方 SEAL baseline 使用。",
+  "decision": "Do not rerun SEAL at this stage. If a target journal requires SEAL, run a separately authorized official-config 20-epoch diagnostic gate first.",
+  "source_task_local": "E:/我的资料库/Documents/Downloads/DCDLP-main/PAPER_SEAL_BASELINE_20261018",
+  "source_task_server": "/home/ubuntu/DCDLP-main/PAPER_SEAL_BASELINE_20261018",
+  "archive": "E:/Z/后续实验结果_20261018/12_SEAL_PILOT_20261018",
+  "pilot_config": {
+    "datasets": [
+      "cora",
+      "pubmed",
+      "citeseer"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "epochs": 20,
+    "hops": 2,
+    "node_label": "drnl",
+    "max_dist": 10,
+    "max_nodes_per_hop": 100,
+    "hidden_channels": 32,
+    "num_layers": 3,
+    "dropout": 0.5,
+    "lr": 0.001,
+    "batch_size": 32,
+    "max_z": 34,
+    "dynamic_subgraphs": true,
+    "cache": false,
+    "target_edge_removed": true,
+    "validation_candidates": "canonical valid_pos/valid_neg (1:20)"
+  },
+  "allowed_use": [
+    "appendix / engineering record",
+    "reproducibility and resource profile",
+    "pipeline sanity check",
+    "preflight reference for a future official-config SEAL run"
+  ],
+  "prohibited_use": [
+    "main external-baseline table",
+    "claim that SEAL is weaker or stronger than this method",
+    "equal-compute comparison with 100-epoch BUDDY/LPFormer",
+    "comparison of pilot validation MRR with main 20-epoch test MRR",
+    "new test evaluation without separate bounded authorization"
+  ],
+  "original_archive_unchanged": true,
+  "v4_5_unchanged": true,
+  "files_sha256": {
+    "code/controller.py": "5b45fa24e8e290aceb494c822c9cf66f469930bcd6aedf0ff086dbbc14116518",
+    "code/seal_baseline.py": "59ab4d853a5dec70730056b6cf920d5118a608c8eb55650c9c818a3aef7505f7",
+    "code/server.py": "ffa433cc890024be9ebc6b714df7f1e7ed84d9322c60f4df85bb63ef9aeacd4e",
+    "LAUNCH_RECORD.md": "c4071b288e0fb769a674a75860eb4b057c160201d13a6126f92d3f38c7bf48b7",
+    "PILOT_ANALYSIS_ZH.md": "227f3a5421984f2d966c6ec09029579667d7c292d9a5f85232cc17c28f92f909",
+    "PROTOCOL.md": "c309b245484dd3bae75f088902c1c5ed625f0deeb1e2ab754c23504d17b73478",
+    "README_SEAL_PILOT.md": "5262731eb374e3e5cbde60f24a4d0ac786ae7733d0e930729b3215180fef529f",
+    "reports/FINAL_REPORT.md": "5152582e334d02016c66ab65d9ea43bb11b38e1a92337f3007e7898641e30288",
+    "reports/RESULTS.json": "59ca0827925a8bfba9076ef066737b743e7fa78a0dae92212d872e51b4ef36e9",
+    "reports/SEAL_VALIDATION_PER_SEED.csv": "77cd37c1facbbca77b12c3365dfe0d499c1873afb9fa7110e4e62f6719313684",
+    "SOURCE_FREEZE.json": "c4e90b6ad97347a7e1a19ee5166e8a6be3ff41bb4e88fee89210b93edba1588f"
+  },
+  "file_count": 11
+}

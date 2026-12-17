@@ -1,0 +1,3 @@
+# Confirmation Audit — V34A (final)
+
+The predeclared Phase-A gate passed on CiteSeer only; the frozen Phase-B arms/config and all three datasets were then evaluated on seeds 3–7. All 15 main Phase-B MRR contrasts were included and Holm nonsignificant. Exact paired sign-flip p floor with five pairs is 0.0625. The selected CiteSeer positive signal did not replicate against C2, C4 or C7. Confirmation is exploratory/negative evidence for reliable full-context superiority, not a new blind test: splits are train-derived and multiple search rounds induce selection bias. The historical final test remains sealed.

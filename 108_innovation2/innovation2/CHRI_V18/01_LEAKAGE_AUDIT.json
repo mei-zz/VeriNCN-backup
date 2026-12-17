@@ -1,0 +1,140 @@
+{
+  "state": "PASS",
+  "datasets": {
+    "cora": {
+      "n": 2708,
+      "train_pairs": 4488,
+      "valid_queries": 263,
+      "negatives_per_query": 20,
+      "input_hashes": {
+        "x": "3ff7ab10e5552738aee793ced0ceb40e85a8ec61cb9e04d28e508e07faa12c21",
+        "train": "fd806089f2ddf34eed08e4ad63f611a0516977500964035338fb026eb0453cf8",
+        "valid_pos": "ce0c7a24f7e22fe0ec1c6e22bc185f5f29eb8b1ef2eb2e25da7666a2aabe5482",
+        "valid_neg": "7a99176386556eddb0c3f7d7b08b52a8da83504b9c980b84f6b99e16bfe9a902"
+      },
+      "base_checkpoints": {
+        "0": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_0/C0/final.pt",
+          "sha256": "846612c9424e2a29c89ae7b8f9ec206fcf2e06f511b293e465df1a3f98823903",
+          "epochs": 10,
+          "parameters": 830212
+        },
+        "1": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_1/C0/final.pt",
+          "sha256": "25003e892cb3890afaa7bb2f915237e5891b16da41aafbb597e0b9ce259c0d18",
+          "epochs": 10,
+          "parameters": 830212
+        },
+        "2": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_2/C0/final.pt",
+          "sha256": "f8c85f111dc2cab4fa23a279c409c1ef13817a77c84a9eaf9f840c65b8459c49",
+          "epochs": 10,
+          "parameters": 830212
+        },
+        "3": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_3/C0/final.pt",
+          "sha256": "dc53fd5d2ad5c9a5c98a5d1b0600a42f7c526469eeb9986388e95920e9e87e2c",
+          "epochs": 10,
+          "parameters": 830212
+        },
+        "4": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/cora/seed_4/C0/final.pt",
+          "sha256": "2c5ac54c3f545ad2ae0cb3dca4edc76f1abf2e74a452191a5924f9017cc6a8b5",
+          "epochs": 10,
+          "parameters": 830212
+        }
+      },
+      "validation_edges_absent_from_train": true,
+      "test_arrays_loaded": false,
+      "target_mask": {
+        "nodes": 2708,
+        "active_hyperedges": 2620,
+        "max_incident": 151,
+        "train_pairs": 4488,
+        "target_mask_oracle_samples": 256,
+        "target_mask_oracle": "PASS",
+        "descriptor": "mean/max of fixed 16d projected node attributes + log1p(size)",
+        "descriptor_normalization": "training-incident nodes only; no labels",
+        "train_pair_hash": "822e6bf35cbdca0d791cdcd7333e25e6fdd2e8b3c97207afbe96e7f632159fef",
+        "projected_node_hash": "f0ca86946ac7219ca8d7c6ccca8d60a423e7d9f569dc35f0ba26512ee2590f0a",
+        "state": "PASS",
+        "dataset": "cora",
+        "seconds": 0.6111018802039325,
+        "train_only": true,
+        "training_targets_removed_before_encoder": true,
+        "descriptor_file_sha256": "08bc6c9a11b91cd795e62a9e3657e1c4a763d154b584acfa16191381651221a3",
+        "test_accessed": false
+      }
+    },
+    "pubmed": {
+      "n": 19717,
+      "train_pairs": 37676,
+      "valid_queries": 2216,
+      "negatives_per_query": 20,
+      "input_hashes": {
+        "x": "64eff13b69e22c774854406d5e8ebbef5ace8a6e88a1c94700407d15dbe392ec",
+        "train": "2e13bb54e6cd8682ea519ce1f4dc859e5b122af51ff549469434bcdad8325ee1",
+        "valid_pos": "eb16f89cdf1fd225e09a8f08d45139dce12ac919d94946bdb7af76e7672f60d8",
+        "valid_neg": "c630042ee5a0d407773d238b4b313d076e64f43736dd30a4337e9395edc74683"
+      },
+      "base_checkpoints": {
+        "0": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_0/C0/final.pt",
+          "sha256": "80de9b501a7678c090a9991cd2052ac2b09385cdcab9415ff984304a894eeadb",
+          "epochs": 10,
+          "parameters": 591364
+        },
+        "1": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_1/C0/final.pt",
+          "sha256": "3d54460f96977822c1c8182ec16319bc52d79a620f56b3c2e51e1e0cf05910de",
+          "epochs": 10,
+          "parameters": 591364
+        },
+        "2": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_2/C0/final.pt",
+          "sha256": "1bb8fee702d3f46723e946b4654eeb8f3050286b2c9ba0868420a62cde6c07b7",
+          "epochs": 10,
+          "parameters": 591364
+        },
+        "3": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_3/C0/final.pt",
+          "sha256": "0f26f5b08b1fd5bbac268c3de51fdbe8f3fb33b64f472717adf736450036904a",
+          "epochs": 10,
+          "parameters": 591364
+        },
+        "4": {
+          "path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/phases/B/pubmed/seed_4/C0/final.pt",
+          "sha256": "81181b1c1dc07cf2cd5a0747e44ffeb897d6c3077f5d54cc86e20b7e1382b89e",
+          "epochs": 10,
+          "parameters": 591364
+        }
+      },
+      "validation_edges_absent_from_train": true,
+      "test_arrays_loaded": false,
+      "target_mask": {
+        "nodes": 19717,
+        "active_hyperedges": 18291,
+        "max_incident": 153,
+        "train_pairs": 37676,
+        "target_mask_oracle_samples": 256,
+        "target_mask_oracle": "PASS",
+        "descriptor": "mean/max of fixed 16d projected node attributes + log1p(size)",
+        "descriptor_normalization": "training-incident nodes only; no labels",
+        "train_pair_hash": "f6f1b4f41196acbaaeefe7963fbef6773ea0ea3da2842f600dfc65e346702979",
+        "projected_node_hash": "4ca710a146b9c548661933cca75036845b6a713f23b62087a65f367b7b98a51c",
+        "state": "PASS",
+        "dataset": "pubmed",
+        "seconds": 4.030929385218769,
+        "train_only": true,
+        "training_targets_removed_before_encoder": true,
+        "descriptor_file_sha256": "8a1ad6faaaf124421e884af73975a5958d344f9127cecd17327a20d1bdac1974",
+        "test_accessed": false
+      }
+    }
+  },
+  "target_rule": "remove training target before incident memberships and descriptors; star centers u/v lose opposite endpoint",
+  "test_accessed": false,
+  "train_only_structure": true,
+  "matching_fit": "train-only, label-free",
+  "validation_test_relations_in_encoder": false
+}

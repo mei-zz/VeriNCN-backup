@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "dataset": "cora",
+  "split_seed": 20261016,
+  "dataset_offset": 0,
+  "source": "HYPERGRAPH_RESEARCH/PBD_V30B/sealed_inputs/cora.npz",
+  "source_arrays_read": [
+    "x",
+    "train"
+  ],
+  "historical_validation_read": false,
+  "historical_test_read": false,
+  "source_hashes": {
+    "x": "f0faab5177bcc12f5688f042c8e0ed24ffb9baa8efc3ae7cde440d42524c9075",
+    "train": "c1eb024bb65b4ca8aaafc9bba8cb0cdef541f001e98e97cb8c0a461eb7fe4da8"
+  },
+  "nodes": 2708,
+  "feature_dim": 1433,
+  "source_unique_positives": 4488,
+  "inner_train": 3590,
+  "discovery_positive": 448,
+  "sealed_confirmation_positive": 450,
+  "evaluation_negatives_per_positive": 20,
+  "input_hashes": {
+    "x": "f0faab5177bcc12f5688f042c8e0ed24ffb9baa8efc3ae7cde440d42524c9075",
+    "train": "c683719a4252a0b00a797bc2fea50ab47addec28b2a54dfaa27562c0ec576089",
+    "valid_pos": "0dc61104c72538b756a74570d772a97a7a42185e5ac338e09a00c349958ff56f",
+    "valid_neg": "3c3d6e73e2f3390ce1eb986ef75293d79757a2a5575e3a28ebc30fbdf22c01c5"
+  },
+  "training_negative_hashes": {
+    "0": "35d65794e0a53d131ae5b22cea8cb506dcc7dc5d247921cb6b47eafc44ca468a",
+    "1": "5ad7a5152bd6d89a48585915d663c3d19b8422a2b8f97eae202d4ace7e962b2d",
+    "2": "44ef1386eb27fe849e615c2d53e4d9db6e81a8f227bb5661ee10c8274f4afb7e"
+  },
+  "negative_policy": "one per positive per epoch; train excludes inner_train only; evaluation excludes source train positives only",
+  "confirmation_policy": "created sealed; not scored or used for screen; same source graph, not independent graph",
+  "unknown_positive_limitation": "historical validation/test are not read to filter negatives; unknown real edges may remain",
+  "split_counts_are_floor_80_10_remainder": true
+}

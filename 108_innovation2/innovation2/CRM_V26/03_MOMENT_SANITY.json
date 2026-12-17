@@ -1,0 +1,43 @@
+{
+  "state": "PASS",
+  "datasets": {
+    "cora": {
+      "state": "PASS",
+      "dataset": "cora",
+      "seconds": 1.3745346157811582,
+      "contexts": 20572,
+      "valid_contexts": 19965,
+      "sanity_samples": 301,
+      "float64_max_error": 5.329070518200751e-15,
+      "float32_q_max_error": 3.887264867330487e-06,
+      "float64_tolerance": 1e-10,
+      "float32_abs_relative_tolerance": 1e-05,
+      "member_order_bit_identity": "canonical sorted member IDs before aggregation",
+      "identical_member_zero_case": true,
+      "empty_moments_zero": true,
+      "statistics": "float64 sums/squared sums; float32 cached means and centered second moments; nonnegative clamp only floating roundoff",
+      "bytes": 11931484,
+      "node_and_full_RAW_reconstruction_bit_exact": true
+    },
+    "pubmed": {
+      "state": "PASS",
+      "dataset": "pubmed",
+      "seconds": 11.863450833130628,
+      "contexts": 168995,
+      "valid_contexts": 160249,
+      "sanity_samples": 2481,
+      "float64_max_error": 1.0658141036401503e-14,
+      "float32_q_max_error": 3.67963082226197e-06,
+      "float64_tolerance": 1e-10,
+      "float32_abs_relative_tolerance": 1e-05,
+      "member_order_bit_identity": "canonical sorted member IDs before aggregation",
+      "identical_member_zero_case": true,
+      "empty_moments_zero": true,
+      "statistics": "float64 sums/squared sums; float32 cached means and centered second moments; nonnegative clamp only floating roundoff",
+      "bytes": 95118419,
+      "node_and_full_RAW_reconstruction_bit_exact": true
+    }
+  },
+  "same_member_zero_case": "direct zero displacements, exact zero mu/q",
+  "permutation": "sorted unique member IDs ensure exact order-invariant aggregation"
+}

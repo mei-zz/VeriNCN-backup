@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-10-13T04:56:43Z",
+  "workspace": "DCDLP-main",
+  "status": "CLOSED_NO_STAGE1_TRAINING",
+  "remote_training_jobs": [],
+  "task_training_jobs": [],
+  "remote_task_processes_at_final_check": [],
+  "stage0": {
+    "status": "COMPLETE_DIAGNOSTIC",
+    "mode": "frozen-model-inference-and-label-free-surrogate-only",
+    "datasets": ["Cora", "PubMed", "CiteSeer"],
+    "result_artifact": "03_STAGE0/CANDIDATE1_ABSORPTION_RESULTS.json"
+  },
+  "research_agents": [
+    {"role": "A_RESEARCH_IDEATION", "status": "complete", "output": "01_AGENTS/IDEATION_REPORTS/IDEA_PROPOSALS.md"},
+    {"role": "B_NOVELTY_REVIEW", "status": "complete", "output": "01_AGENTS/NOVELTY_REVIEWS/NOVELTY_REVIEW.md; 01_AGENTS/NOVELTY_REVIEWS/CANDIDATE1_STAGE0_DECISION.md"},
+    {"role": "C_STRUCTURAL_AUDIT", "status": "complete", "output": "01_AGENTS/THEORY_REVIEWS/STRUCTURAL_FEASIBILITY.md; 01_AGENTS/THEORY_REVIEWS/CANDIDATE_1_QUADRATIC_ROUTER_AUDIT.md"},
+    {"role": "G_ADVERSARIAL_REVIEW", "status": "complete", "output": "01_AGENTS/RED_TEAM_REVIEWS/RED_TEAM_REVIEW.md"},
+    {"role": "H_PAPER_INTEGRATION_REVIEW", "status": "complete", "output": "01_AGENTS/PAPER_REVIEWS/PAPER_INTEGRATION_ASSESSMENT.md"},
+    {"role": "D_IMPLEMENTATION", "status": "not_dispatched", "reason": "No candidate cleared novelty and prospective-evidence gates."},
+    {"role": "E_GPU_TRAINING", "status": "not_dispatched", "reason": "No Stage 1 candidate approved; no training was run."},
+    {"role": "F_INDEPENDENT_STATISTICS", "status": "not_dispatched", "reason": "No paired predictive experiment exists to review."}
+  ],
+  "next_action": "FINAL_HANDOFF_COMPLETE; await user review"
+}

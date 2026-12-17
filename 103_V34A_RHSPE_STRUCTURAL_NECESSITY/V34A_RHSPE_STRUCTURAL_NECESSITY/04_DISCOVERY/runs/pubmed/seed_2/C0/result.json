@@ -1,0 +1,111 @@
+{
+  "state": "COMPLETE",
+  "dataset": "pubmed",
+  "phase": "A",
+  "seed": 2,
+  "arm": "C0",
+  "epochs": 5,
+  "checkpoint": "/home/ubuntu/lchr_v2/result/innovation_strengthening/V34A_RHSPE_STRUCTURAL_NECESSITY/04_DISCOVERY/runs/pubmed/seed_2/C0/final.pt",
+  "checkpoint_sha256": "e83dc607e9f3594a11f51e3c4530e9d6a4d6d92815353b4c6d0eacb6c250d8b0",
+  "validation_scores_sha256": "b000649102fef5f8aa5f2442afbb1e9c2b8d8b083b67fac7bdec6b13a456991c",
+  "metrics": {
+    "mrr": 0.7697664165908126,
+    "hits10": 0.9949561985664985,
+    "hits20": 1.0,
+    "roc_auc": 0.9594070776148392,
+    "average_precision": 0.5956681454857284,
+    "ce": 0.24986001023072138
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.3042974727494376
+    },
+    {
+      "epoch": 2,
+      "loss": 0.8615982787949699
+    },
+    {
+      "epoch": 3,
+      "loss": 0.7283088607447488
+    },
+    {
+      "epoch": 4,
+      "loss": 0.6361232570239476
+    },
+    {
+      "epoch": 5,
+      "loss": 0.5458539000579289
+    }
+  ],
+  "base_initial_state_sha256": "4d4e3d514ebf165b1f2a22b93faac680cac8046e9d0c408c30ab50b762211fee",
+  "trainable_parameters": 591364,
+  "base_parameters": 591364,
+  "added_parameters": 0,
+  "training_positive_hash": "64489e79d18db6208f8cc2e5fbba0d8685db09fc7a435df6cd6d1af18968946e",
+  "training_negative_hash": "bab8d7c5e3e1ba4853f3e2ba4372beb523381d1a1e891bc3c4adf34486d6efa8",
+  "evaluation_candidate_hash": "a2810583b97d83b2b200684fcb4f69403b6e216e5e9d9ca2804da252412db632",
+  "execution_sha256": "0f6aa26c15f62db785964bcf6e0622750d5042228768399350713fe74b4567a5",
+  "config_sha256": "3dda352299cdd23a5acd175a389a7e1968085137b8eccb3e66530612fda36be0",
+  "feature_hashes": {
+    "train": "6035b3d2451f8c0561417bf4c72f32d57dfc357deb9e33e5acfd7649992b3db7",
+    "evaluation": "288998bd7308d7c2b0c9339b7a88b2f4f41ee0b432fd8f6cfe74d3cdea7ccfdc"
+  },
+  "train_seconds": 2.853176179341972,
+  "wall_seconds": 4.595500736031681,
+  "peak_gpu_allocated_mb": 671.265625,
+  "hardware": "Tesla V100-PCIE-16GB",
+  "cuda_runtime": "12.8",
+  "torch": "2.8.0+cu128",
+  "training_negative_policy": "same fixed 1:1 negatives across epochs and paired arms; excludes original train positives and evaluation negative candidates",
+  "checkpoint_rule": "fixed final epoch; no validation selection",
+  "validation_only": true,
+  "test_accessed": false,
+  "config": {
+    "dataset": "pubmed",
+    "phase": "A",
+    "seed": 2,
+    "arm": "C0",
+    "epochs": 5,
+    "fixed_negative_hash": "bab8d7c5e3e1ba4853f3e2ba4372beb523381d1a1e891bc3c4adf34486d6efa8",
+    "evaluation_candidate_hash": "a2810583b97d83b2b200684fcb4f69403b6e216e5e9d9ca2804da252412db632",
+    "host": {
+      "xdp": 0.3,
+      "tdp": 0.0,
+      "pt": 0.5,
+      "preedp": 0.0,
+      "predp": 0.05,
+      "gnndp": 0.1,
+      "scale": 5.3,
+      "offset": 0.5,
+      "alpha": 0.3,
+      "gnnlr": 0.0097,
+      "prelr": 0.002,
+      "batch": 2048,
+      "twolayerlin": false
+    },
+    "host_hidden": 256,
+    "host_layers": 1,
+    "predictor": "official incn1cn1 NCNC",
+    "checkpoint": "final_epoch",
+    "R_HSPE_frozen": true,
+    "source_hashes": {
+      "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+      "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+      "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+      "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+      "official_benchmark": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+      "strong_backbone": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2",
+      "vendor_model": "5b6cfe26074c83d57900f589b37a4ef57fc7b8eb6dff3179fc52e3f6943aa5e3",
+      "vendor_utils": "29df3b9cf82ae5885ece0fac010b81383f1fb5391068649c88b7d2bc98ad86be",
+      "vendor_train": "a86dd0e702574ae778c142321c9e1b483e3b53fd07e7be32ea7cad552119afaf",
+      "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+      "frozen_method": "44da4f7306fa587e88cb406bab2571490b49b79614bac193e47d8aac5802c316",
+      "frozen_source_hashes": "8ddef3169103bd6e10b9a46d89f053aca775ae072f5cbf378bd19ea08530d449",
+      "stage0_base": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+      "stage0_base_negative": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+      "stage0_base_codns": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+      "stage0_base_hardness": "94a30c12a43f836e21369f59262b2016ca3a02cc438f0419dbb9600b9b55e5b4"
+    }
+  }
+}

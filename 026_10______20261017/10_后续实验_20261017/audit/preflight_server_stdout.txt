@@ -1,0 +1,16 @@
+16131, 16384
+/dev/sda2       219G  202G  6.1G  98% /
+
+
+EXIT 1
+/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "/home/ubuntu/DCDLP-main/BUDGET20_PREFLIGHT_20261017/preflight.py", line 9, in <module>
+    schedules = b.prepare_schedules()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/DCDLP-main/BUDGET20_PREFLIGHT_20261017/budget20_common.py", line 109, in prepare_schedules
+    assert frozen.shape == (5, len(a['train']), 2), 'FROZEN_SCHEDULE_SHAPE ' + str(frozen.shape)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FROZEN_SCHEDULE_SHAPE (5, 8976, 2)
+

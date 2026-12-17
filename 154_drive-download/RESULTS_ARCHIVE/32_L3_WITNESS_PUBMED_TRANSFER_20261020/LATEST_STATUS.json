@@ -1,0 +1,143 @@
+{
+  "status": {
+    "state": "COMPLETE",
+    "completed": 6,
+    "total": 6,
+    "reused_primary": 6,
+    "reused_context": 9,
+    "test_opened": false,
+    "next_step": "FREEZE_SCOPE_AND_REVIEW_NO_NEW_FORMULA_OR_COLLAB_RESCUE"
+  },
+  "gpu": "0, 14, 16131",
+  "disk_free": 3536769024,
+  "progress": {
+    "confirm/pubmed/FOUR_LME/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "confirm/pubmed/FOUR_LME/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "confirm/pubmed/FOUR_LME/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "confirm/pubmed/WITNESS/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "confirm/pubmed/WITNESS/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "confirm/pubmed/WITNESS/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    }
+  },
+  "preparation": {
+    "cache/pubmed/progress.json": {
+      "state": "EXACT_WITNESS_CACHE",
+      "split": "valid",
+      "done": 33280,
+      "total": 46534,
+      "seconds": 76.46260298229754,
+      "test_opened": false
+    }
+  },
+  "ready": {
+    "cache/pubmed/READY.json": {
+      "state": "COMPLETE",
+      "tau": 0.1672787552346759,
+      "tau_rule": "clip(std(unit-attribute cosine on unique training-visible edges),.02,.2); no sweep",
+      "training_edge_cosine_std": 0.1672787552346759,
+      "coordinate_permutation_seed": 20261023,
+      "diagnostics": {
+        "train": {
+          "candidates": 3769133,
+          "nonempty_both": 0.8598672426788866,
+          "degree_ge2_both": 0.23762600046217525,
+          "new_std": [
+            0.12287825345993042,
+            0.1406976878643036
+          ],
+          "nonlinear_minus_linear_std": [
+            0.02511017955839634,
+            0.04537515714764595
+          ],
+          "shuffle_change_rate": 0.9948160492081335,
+          "corr_linear_mean": 0.9800062536011882,
+          "corr_soc_mean": 0.45042512782406535,
+          "corr_cosine": 0.3023991569285385,
+          "descriptive_feature_regression_residual_fraction": [
+            0.052495455685752125,
+            0.27758960403936767
+          ]
+        },
+        "valid": {
+          "candidates": 46534,
+          "nonempty_both": 0.8549017922379335,
+          "degree_ge2_both": 0.2491081789659174,
+          "new_std": [
+            0.12468898296356201,
+            0.14102868735790253
+          ],
+          "nonlinear_minus_linear_std": [
+            0.025482406839728355,
+            0.046795524656772614
+          ],
+          "shuffle_change_rate": 0.9946275841320324,
+          "corr_linear_mean": 0.9803448417118044,
+          "corr_soc_mean": 0.45567894150523913,
+          "corr_cosine": 0.3529814344292356,
+          "descriptive_feature_regression_residual_fraction": [
+            0.05448330148411779,
+            0.28742768084892323
+          ]
+        }
+      },
+      "seconds": 79.52465213555843,
+      "test_opened": false
+    }
+  },
+  "preflight": {
+    "state": "PASS",
+    "actual_gradient_smokes": 2,
+    "formula_unchanged": true,
+    "test_opened": false
+  },
+  "smoke": {
+    "smoke/pubmed/FOUR_LME/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.3870707750320435,
+      "parameters": 593178,
+      "peak_gpu_mib": 1410.2958984375,
+      "actual_gradient": true,
+      "test_opened": false
+    },
+    "smoke/pubmed/WITNESS/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.3870707750320435,
+      "parameters": 593178,
+      "peak_gpu_mib": 1380.6171875,
+      "actual_gradient": true,
+      "test_opened": false
+    }
+  },
+  "controller_tail": "",
+  "log_tails": {
+    "FOUR_LME_seed2.log": "OCH confirm pubmed FOUR_LME 2 77 0.12106289797359043\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 78 0.11328638800316387\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 79 0.12311514632569419\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 80 0.11835291650560167\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 81 0.11959043476316664\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 82 0.11398890697293812\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 83 0.11528721244798766\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 84 0.1225228760805395\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 85 0.11965012177824974\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 86 0.11752189488874541\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 87 0.11341041243738598\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 88 0.11526620139678319\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 89 0.10809902143147257\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 90 0.11699195206165314\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 91 0.11451698715488116\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 92 0.10284045628375477\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 93 0.10849172911710209\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 94 0.11005933789743318\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 95 0.1114976733095116\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 96 0.10854927574594815\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 97 0.11063159878055255\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 98 0.10507069279750188\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 99 0.10685806845625241\nWITNESS_EPOCH confirm pubmed FOUR_LME 2 100 0.1074400535888142\n",
+    "WITNESS_seed2.log": "984208515948719\nWITNESS_EPOCH confirm pubmed WITNESS 2 77 0.1218119425078233\nWITNESS_EPOCH confirm pubmed WITNESS 2 78 0.11286793400843938\nWITNESS_EPOCH confirm pubmed WITNESS 2 79 0.12136591970920563\nWITNESS_EPOCH confirm pubmed WITNESS 2 80 0.11919905535048908\nWITNESS_EPOCH confirm pubmed WITNESS 2 81 0.11993344086739752\nWITNESS_EPOCH confirm pubmed WITNESS 2 82 0.1139806244108412\nWITNESS_EPOCH confirm pubmed WITNESS 2 83 0.11634037892023723\nWITNESS_EPOCH confirm pubmed WITNESS 2 84 0.12316007870766851\nWITNESS_EPOCH confirm pubmed WITNESS 2 85 0.1174615008963479\nWITNESS_EPOCH confirm pubmed WITNESS 2 86 0.11824565256635348\nWITNESS_EPOCH confirm pubmed WITNESS 2 87 0.11444859248068598\nWITNESS_EPOCH confirm pubmed WITNESS 2 88 0.11421231304605801\nWITNESS_EPOCH confirm pubmed WITNESS 2 89 0.10749352061086231\nWITNESS_EPOCH confirm pubmed WITNESS 2 90 0.11768680728144115\nWITNESS_EPOCH confirm pubmed WITNESS 2 91 0.11646261976824866\nWITNESS_EPOCH confirm pubmed WITNESS 2 92 0.10586528811189863\nWITNESS_EPOCH confirm pubmed WITNESS 2 93 0.10705073881480429\nWITNESS_EPOCH confirm pubmed WITNESS 2 94 0.1119536231789324\nWITNESS_EPOCH confirm pubmed WITNESS 2 95 0.11064646806981829\nWITNESS_EPOCH confirm pubmed WITNESS 2 96 0.11128295295768315\nWITNESS_EPOCH confirm pubmed WITNESS 2 97 0.10828295101722081\nWITNESS_EPOCH confirm pubmed WITNESS 2 98 0.10632022097706795\nWITNESS_EPOCH confirm pubmed WITNESS 2 99 0.10808901281820403\nWITNESS_EPOCH confirm pubmed WITNESS 2 100 0.1105676649345292\n",
+    "FOUR_LME_seed1.log": "OCH confirm pubmed FOUR_LME 1 77 0.11241142782900068\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 78 0.11413374005092515\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 79 0.11093059678872426\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 80 0.11105368244979116\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 81 0.1107653056581815\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 82 0.11206270050671366\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 83 0.11431465008192593\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 84 0.11532112252381113\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 85 0.10844494195448028\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 86 0.1063883105913798\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 87 0.1034889386759864\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 88 0.10829818372925122\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 89 0.10360009306006962\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 90 0.10755804843372768\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 91 0.10676985896295971\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 92 0.10782522211472194\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 93 0.10566421805156602\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 94 0.10472876951098442\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 95 0.10439888015389442\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 96 0.10138874583774143\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 97 0.10533244328366385\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 98 0.10509214715825187\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 99 0.10122981088029014\nWITNESS_EPOCH confirm pubmed FOUR_LME 1 100 0.10160591411921713\n",
+    "WITNESS_seed1.log": "047870996925566\nWITNESS_EPOCH confirm pubmed WITNESS 1 77 0.1089042214055856\nWITNESS_EPOCH confirm pubmed WITNESS 1 78 0.11499367985460493\nWITNESS_EPOCH confirm pubmed WITNESS 1 79 0.11115328429473771\nWITNESS_EPOCH confirm pubmed WITNESS 1 80 0.1144384096066157\nWITNESS_EPOCH confirm pubmed WITNESS 1 81 0.11143408715724945\nWITNESS_EPOCH confirm pubmed WITNESS 1 82 0.1120942197740078\nWITNESS_EPOCH confirm pubmed WITNESS 1 83 0.11250337792767419\nWITNESS_EPOCH confirm pubmed WITNESS 1 84 0.11051046475768089\nWITNESS_EPOCH confirm pubmed WITNESS 1 85 0.10869099199771881\nWITNESS_EPOCH confirm pubmed WITNESS 1 86 0.10672387356559436\nWITNESS_EPOCH confirm pubmed WITNESS 1 87 0.10426994620098008\nWITNESS_EPOCH confirm pubmed WITNESS 1 88 0.11379448200265567\nWITNESS_EPOCH confirm pubmed WITNESS 1 89 0.1069354626039664\nWITNESS_EPOCH confirm pubmed WITNESS 1 90 0.10982806401120292\nWITNESS_EPOCH confirm pubmed WITNESS 1 91 0.1054790396657255\nWITNESS_EPOCH confirm pubmed WITNESS 1 92 0.10543239985903104\nWITNESS_EPOCH confirm pubmed WITNESS 1 93 0.10568940970632765\nWITNESS_EPOCH confirm pubmed WITNESS 1 94 0.10607429345448811\nWITNESS_EPOCH confirm pubmed WITNESS 1 95 0.10879216425948673\nWITNESS_EPOCH confirm pubmed WITNESS 1 96 0.10314146843221453\nWITNESS_EPOCH confirm pubmed WITNESS 1 97 0.10555715238054593\nWITNESS_EPOCH confirm pubmed WITNESS 1 98 0.10708972687522571\nWITNESS_EPOCH confirm pubmed WITNESS 1 99 0.10105169398917092\nWITNESS_EPOCH confirm pubmed WITNESS 1 100 0.10131134548121029\n",
+    "FOUR_LME_seed0.log": "H confirm pubmed FOUR_LME 0 77 0.11766971606347296\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 78 0.11909819601310624\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 79 0.11745962252219518\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 80 0.10960017310248481\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 81 0.10740177664491865\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 82 0.11170483628908794\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 83 0.11189666638771693\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 84 0.10904329435692893\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 85 0.11040911575158437\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 86 0.11246685518158807\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 87 0.11046490983830558\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 88 0.11386787477466795\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 89 0.10701064558492766\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 90 0.11301473238401943\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 91 0.10685318170322312\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 92 0.11101889154977268\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 93 0.10831769762767686\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 94 0.10613606414861149\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 95 0.10654832050204277\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 96 0.10766134038567543\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 97 0.10366579848859045\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 98 0.10594219259089893\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 99 0.1026619126399358\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 100 0.10529007928238975\n",
+    "WITNESS_seed0.log": "1971895603670014\nWITNESS_EPOCH confirm pubmed WITNESS 0 77 0.1155683733522892\nWITNESS_EPOCH confirm pubmed WITNESS 0 78 0.12350385346346432\nWITNESS_EPOCH confirm pubmed WITNESS 0 79 0.12268101051449776\nWITNESS_EPOCH confirm pubmed WITNESS 0 80 0.1162878933052222\nWITNESS_EPOCH confirm pubmed WITNESS 0 81 0.11221624745262994\nWITNESS_EPOCH confirm pubmed WITNESS 0 82 0.1164458476834827\nWITNESS_EPOCH confirm pubmed WITNESS 0 83 0.11319867894053459\nWITNESS_EPOCH confirm pubmed WITNESS 0 84 0.11222534585330221\nWITNESS_EPOCH confirm pubmed WITNESS 0 85 0.11469365821944343\nWITNESS_EPOCH confirm pubmed WITNESS 0 86 0.11707952287462023\nWITNESS_EPOCH confirm pubmed WITNESS 0 87 0.1095001966589027\nWITNESS_EPOCH confirm pubmed WITNESS 0 88 0.11239126283261511\nWITNESS_EPOCH confirm pubmed WITNESS 0 89 0.10761170834302902\nWITNESS_EPOCH confirm pubmed WITNESS 0 90 0.11385845558510886\nWITNESS_EPOCH confirm pubmed WITNESS 0 91 0.10900816321372986\nWITNESS_EPOCH confirm pubmed WITNESS 0 92 0.11381099455886418\nWITNESS_EPOCH confirm pubmed WITNESS 0 93 0.11165362720688184\nWITNESS_EPOCH confirm pubmed WITNESS 0 94 0.1087848192287816\nWITNESS_EPOCH confirm pubmed WITNESS 0 95 0.10686157354050213\nWITNESS_EPOCH confirm pubmed WITNESS 0 96 0.11186118837859896\nWITNESS_EPOCH confirm pubmed WITNESS 0 97 0.1072721824877792\nWITNESS_EPOCH confirm pubmed WITNESS 0 98 0.10337015820874108\nWITNESS_EPOCH confirm pubmed WITNESS 0 99 0.10494689477814569\nWITNESS_EPOCH confirm pubmed WITNESS 0 100 0.10553068998787138\n"
+  }
+}

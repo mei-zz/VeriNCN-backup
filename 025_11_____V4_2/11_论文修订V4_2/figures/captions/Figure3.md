@@ -1,0 +1,1 @@
+Main test results on fixed publication splits. Points show means and horizontal bars sampleSD over10paired optimizer seeds. Dataset panels have explicitly different MRR ranges. LPFormer uses100epochs; all other rows use5. NCNC+context is retained because it exceeds the complete model on CiteSeer. No best epoch, seed or dataset is selected for this figure.

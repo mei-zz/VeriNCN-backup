@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 940" width="1840" height="940">
+<defs>
+  <style>
+    text { font-family: 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; }
+    .btitle { font-size: 20px; font-weight: 700; fill: #242C37; }
+    .bsub { font-size: 13.5px; font-weight: 600; fill: #1D4E89; }
+    .ftitle { font-size: 13.5px; font-weight: 700; }
+    .mtitle { font-size: 14px; font-weight: 700; fill: #242C37; }
+    .sub { font-size: 12px; font-weight: 700; fill: #242C37; }
+    .lbl { font-size: 11.5px; fill: #242C37; }
+    .mut { font-size: 10.8px; fill: #5B6778; }
+    .eq { font-size: 11.4px; font-weight: 600; fill: #242C37; }
+  </style>
+  <marker id="aD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#242C37"/>
+  </marker>
+  <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+  </marker>
+  <marker id="aT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B7A6E"/>
+  </marker>
+  <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#C68B2C"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1840" height="940" fill="#FFFFFF"/>
+<rect x="18" y="14" width="1804" height="48" rx="8" fill="#F7F8FA" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="38" y="45" class="btitle">VeriNCN (SALC=clean) 两层紧耦合协同算子架构</text>
+<text x="1802" y="43" text-anchor="end" class="bsub">预测器内部重构 · 线性 O(|E<tspan baseline-shift="sub" font-size="74%">leg</tspan>|·d) spmm 复杂度</text>
+<rect x="18" y="80" width="244" height="840" rx="10" fill="#F7F8FA" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="140" y="110" text-anchor="middle" class="mtitle">输入子图与共享宿主</text>
+<rect x="34" y="130" width="212" height="226" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<line x1="84" y1="242" x2="140" y2="180" stroke="#242C37" stroke-width="2"/>
+<line x1="196" y1="242" x2="140" y2="180" stroke="#242C37" stroke-width="2"/>
+<line x1="84" y1="242" x2="84" y2="306" stroke="#1D4E89" stroke-width="1.8" stroke-dasharray="4,3"/>
+<line x1="196" y1="242" x2="196" y2="306" stroke="#1B7A6E" stroke-width="1.8" stroke-dasharray="4,3"/>
+<line x1="104" y1="242" x2="176" y2="242" stroke="#C68B2C" stroke-width="2" stroke-dasharray="3,4"/>
+<circle cx="84" cy="242" r="19" fill="#E2ECF7" stroke="#1D4E89" stroke-width="2"/>
+<text x="84" y="247" text-anchor="middle" class="mtitle">u</text>
+<circle cx="196" cy="242" r="19" fill="#E2ECF7" stroke="#1D4E89" stroke-width="2"/>
+<text x="196" y="247" text-anchor="middle" class="mtitle">v</text>
+<rect x="112" y="158" width="56" height="26" rx="5" fill="#EDF2F7" stroke="#242C37" stroke-width="1.2"/>
+<text x="140" y="176" text-anchor="middle" class="sub">C<tspan baseline-shift="sub" font-size="74%">11</tspan></text>
+<rect x="52" y="294" width="64" height="26" rx="5" fill="#F2F6FB" stroke="#1D4E89" stroke-width="1.2"/>
+<text x="84" y="312" text-anchor="middle" class="sub" fill="#1D4E89">C<tspan baseline-shift="sub" font-size="74%">10</tspan></text>
+<rect x="164" y="294" width="64" height="26" rx="5" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.2"/>
+<text x="196" y="312" text-anchor="middle" class="sub" fill="#1B7A6E">C<tspan baseline-shift="sub" font-size="74%">01</tspan></text>
+<text x="140" y="346" text-anchor="middle" class="mut">G<tspan baseline-shift="super" font-size="74%">-</tspan> &amp; Query (u, v)</text>
+<line x1="140" y1="356" x2="140" y2="394" stroke="#242C37" stroke-width="1.8" marker-end="url(#aD)"/>
+<rect x="34" y="400" width="212" height="106" rx="8" fill="#FFFFFF" stroke="#6B7A8C" stroke-width="1.5"/>
+<text x="140" y="430" text-anchor="middle" class="sub">共享 GCN 编码器</text>
+<text x="140" y="452" text-anchor="middle" class="mut">外层保持不变</text>
+<rect x="54" y="468" width="70" height="26" rx="4" fill="#F7F8FA" stroke="#CBD5E1"/>
+<text x="89" y="486" text-anchor="middle" class="eq">H</text>
+<rect x="148" y="468" width="78" height="26" rx="4" fill="#F7F8FA" stroke="#CBD5E1"/>
+<text x="187" y="486" text-anchor="middle" class="eq">X<tspan baseline-shift="sub" font-size="74%">proj</tspan></text>
+<line x1="140" y1="506" x2="140" y2="554" stroke="#242C37" stroke-width="1.8" marker-end="url(#aD)"/>
+<rect x="34" y="560" width="212" height="92" rx="8" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5"/>
+<text x="140" y="596" text-anchor="middle" class="sub" fill="#1D4E89">一跳邻接重叠 (adjoverlap)</text>
+<text x="140" y="624" text-anchor="middle" class="mut">C<tspan baseline-shift="sub" font-size="74%">11</tspan> → Z<tspan baseline-shift="sub" font-size="74%">0</tspan>, c<tspan baseline-shift="sub" font-size="74%">0</tspan>  |  C<tspan baseline-shift="sub" font-size="74%">10</tspan>, C<tspan baseline-shift="sub" font-size="74%">01</tspan></text>
+<rect x="44" y="692" width="192" height="36" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="140" y="715" text-anchor="middle" class="eq">h<tspan baseline-shift="sub" font-size="74%">u</tspan>, h<tspan baseline-shift="sub" font-size="74%">v</tspan> → ③ VETU</text>
+<rect x="44" y="746" width="192" height="36" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="140" y="769" text-anchor="middle" class="eq">C<tspan baseline-shift="sub" font-size="74%">11</tspan> → Z<tspan baseline-shift="sub" font-size="74%">0</tspan> → ② TVD</text>
+<rect x="44" y="800" width="192" height="36" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="140" y="823" text-anchor="middle" class="eq">c<tspan baseline-shift="sub" font-size="74%">0</tspan> → ④ RAVD</text>
+<rect x="286" y="80" width="1188" height="584" rx="12" fill="#FAFCFF" stroke="#94A3B8" stroke-width="2.0" stroke-dasharray="10,6"/>
+<rect x="304" y="68" width="440" height="26" rx="6" fill="#1D4E89"/>
+<text x="524.0" y="86" text-anchor="middle" class="ftitle" fill="#FFFFFF">前端证据构建层（SALC + TVD + VETU）</text>
+<rect x="304" y="110" width="398" height="534" rx="10" fill="#F2F6FB" stroke="#1D4E89" stroke-width="1.8"/>
+<text x="503" y="138" text-anchor="middle" class="mtitle" fill="#1D4E89">① SALC：零遍历 3-Hop 锚定与 LOO 校准</text>
+<rect x="320" y="156" width="366" height="96" rx="7" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.3"/>
+<text x="503" y="182" text-anchor="middle" class="sub" fill="#1D4E89">depth = 0 零遍历提取</text>
+<text x="503" y="210" text-anchor="middle" class="eq">c<tspan baseline-shift="sub" font-size="74%">e</tspan> = |N(v)∩N(w)\{u}|,  s<tspan baseline-shift="sub" font-size="74%">e</tspan><tspan baseline-shift="super" font-size="74%">cos</tspan>,  a<tspan baseline-shift="sub" font-size="74%">e</tspan> = 1 − exp(−c<tspan baseline-shift="sub" font-size="74%">e</tspan>)</text>
+<text x="503" y="236" text-anchor="middle" class="mut">a<tspan baseline-shift="sub" font-size="74%">e</tspan> = 0 (c<tspan baseline-shift="sub" font-size="74%">e</tspan>=0)   |   a<tspan baseline-shift="sub" font-size="74%">e</tspan> ∈ [0.632, 1) (c<tspan baseline-shift="sub" font-size="74%">e</tspan> ≥ 1)</text>
+<line x1="503" y1="252" x2="503" y2="278" stroke="#1D4E89" stroke-width="1.8" marker-end="url(#aB)"/>
+<rect x="320" y="284" width="366" height="122" rx="7" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5"/>
+<text x="503" y="310" text-anchor="middle" class="sub" fill="#1D4E89">LOO 留一去偏 + 3 个活跃标量 (SALC=clean)</text>
+<text x="503" y="335" text-anchor="middle" class="eq">ℓ′<tspan baseline-shift="sub" font-size="74%">e</tspan> = ℓ<tspan baseline-shift="sub" font-size="74%">e</tspan> + α<tspan baseline-shift="sub" font-size="74%">topo</tspan> log(1+c<tspan baseline-shift="sub" font-size="74%">e</tspan>) + γ<tspan baseline-shift="sub" font-size="74%">rel</tspan>·rel<tspan baseline-shift="sub" font-size="74%">e</tspan></text>
+<text x="503" y="357" text-anchor="middle" class="eq">+ γ<tspan baseline-shift="sub" font-size="74%">cos</tspan>(1−a<tspan baseline-shift="sub" font-size="74%">e</tspan>)·rel<tspan baseline-shift="sub" font-size="74%">e</tspan><tspan baseline-shift="super" font-size="74%">cos</tspan></text>
+<rect x="336" y="370" width="334" height="25" rx="4" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1"/>
+<text x="503" y="387" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1B7A6E">γ<tspan baseline-shift="sub" font-size="74%">topo</tspan>, γ<tspan baseline-shift="sub" font-size="74%">rel</tspan>, γ<tspan baseline-shift="sub" font-size="74%">cos</tspan> (零初始化 · 零死区支路)</text>
+<line x1="503" y1="406" x2="503" y2="432" stroke="#1D4E89" stroke-width="1.8" marker-end="url(#aB)"/>
+<rect x="320" y="438" width="366" height="118" rx="7" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.4"/>
+<text x="503" y="464" text-anchor="middle" class="sub" fill="#1B7A6E">互补 3-Hop 锚定 / 非锚定权重划分</text>
+<rect x="334" y="478" width="158" height="44" rx="5" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.2"/>
+<text x="413" y="505" text-anchor="middle" class="eq" fill="#1B7A6E">p<tspan baseline-shift="sub" font-size="74%">e</tspan><tspan baseline-shift="super" font-size="74%">anc</tspan> = p<tspan baseline-shift="sub" font-size="74%">e</tspan> · a<tspan baseline-shift="sub" font-size="74%">e</tspan></text>
+<rect x="504" y="478" width="168" height="44" rx="5" fill="#F7F8FA" stroke="#6B7A8C" stroke-width="1.2"/>
+<text x="588" y="505" text-anchor="middle" class="eq" fill="#6B7A8C">p<tspan baseline-shift="sub" font-size="74%">e</tspan><tspan baseline-shift="super" font-size="74%">unanc</tspan> = p<tspan baseline-shift="sub" font-size="74%">e</tspan> · (1 − a<tspan baseline-shift="sub" font-size="74%">e</tspan>)</text>
+<text x="503" y="544" text-anchor="middle" class="mut">p<tspan baseline-shift="sub" font-size="74%">e</tspan><tspan baseline-shift="super" font-size="74%">anc</tspan> + p<tspan baseline-shift="sub" font-size="74%">e</tspan><tspan baseline-shift="super" font-size="74%">unanc</tspan> = p<tspan baseline-shift="sub" font-size="74%">e</tspan>  (exact mass conservation)</text>
+<rect x="320" y="576" width="366" height="50" rx="6" fill="#1D4E89"/>
+<text x="503" y="606" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">输出：Z<tspan baseline-shift="sub" font-size="74%">L</tspan>, Z<tspan baseline-shift="sub" font-size="74%">R</tspan>, Z<tspan baseline-shift="sub" font-size="74%">L</tspan><tspan baseline-shift="super" font-size="74%">anc</tspan>, Z<tspan baseline-shift="sub" font-size="74%">R</tspan><tspan baseline-shift="super" font-size="74%">anc</tspan> 及锚定标量统计</text>
+<line x1="246" y1="606" x2="302" y2="606" stroke="#242C37" stroke-width="2.0" marker-end="url(#aD)"/>
+<rect x="736" y="110" width="718" height="184" rx="10" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.6"/>
+<text x="1095" y="136" text-anchor="middle" class="mtitle" fill="#1B7A6E">③ VETU：对侧虚拟证据端点回写（O(d) 对称轻量门控）</text>
+<rect x="760" y="156" width="66" height="36" rx="5" fill="#FFFFFF" stroke="#242C37" stroke-width="1.3"/>
+<text x="793" y="179" text-anchor="middle" class="eq">h<tspan baseline-shift="sub" font-size="74%">u</tspan></text>
+<rect x="862" y="156" width="218" height="36" rx="5" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.3"/>
+<text x="971" y="179" text-anchor="middle" class="lbl" fill="#1B7A6E" font-weight="700">门控 1+tanh(g<tspan baseline-shift="sub" font-size="74%">u</tspan>(Z<tspan baseline-shift="sub" font-size="74%">0</tspan>+Z<tspan baseline-shift="sub" font-size="74%">R</tspan>))</text>
+<rect x="1116" y="156" width="66" height="36" rx="5" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.5"/>
+<text x="1149" y="179" text-anchor="middle" class="eq" fill="#1B7A6E">h′<tspan baseline-shift="sub" font-size="74%">u</tspan></text>
+<rect x="760" y="218" width="66" height="36" rx="5" fill="#FFFFFF" stroke="#242C37" stroke-width="1.3"/>
+<text x="793" y="241" text-anchor="middle" class="eq">h<tspan baseline-shift="sub" font-size="74%">v</tspan></text>
+<rect x="862" y="218" width="218" height="36" rx="5" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.3"/>
+<text x="971" y="241" text-anchor="middle" class="lbl" fill="#1B7A6E" font-weight="700">门控 1+tanh(g<tspan baseline-shift="sub" font-size="74%">v</tspan>(Z<tspan baseline-shift="sub" font-size="74%">0</tspan>+Z<tspan baseline-shift="sub" font-size="74%">L</tspan>))</text>
+<rect x="1116" y="218" width="66" height="36" rx="5" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.5"/>
+<text x="1149" y="241" text-anchor="middle" class="eq" fill="#1B7A6E">h′<tspan baseline-shift="sub" font-size="74%">v</tspan></text>
+<line x1="826" y1="174" x2="858" y2="174" stroke="#242C37" stroke-width="1.6" marker-end="url(#aD)"/>
+<line x1="1080" y1="174" x2="1112" y2="174" stroke="#1B7A6E" stroke-width="1.6" marker-end="url(#aT)"/>
+<line x1="826" y1="236" x2="858" y2="236" stroke="#242C37" stroke-width="1.6" marker-end="url(#aD)"/>
+<line x1="1080" y1="236" x2="1112" y2="236" stroke="#1B7A6E" stroke-width="1.6" marker-end="url(#aT)"/>
+<rect x="1236" y="180" width="194" height="50" rx="7" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.8"/>
+<text x="1333" y="210" text-anchor="middle" class="mtitle" fill="#1B7A6E">h′<tspan baseline-shift="sub" font-size="74%">uv</tspan> = h′<tspan baseline-shift="sub" font-size="74%">u</tspan> ⊙ h′<tspan baseline-shift="sub" font-size="74%">v</tspan></text>
+<line x1="1182" y1="174" x2="1232" y2="198" stroke="#1B7A6E" stroke-width="1.6" marker-end="url(#aT)"/>
+<line x1="1182" y1="236" x2="1232" y2="212" stroke="#1B7A6E" stroke-width="1.6" marker-end="url(#aT)"/>
+<rect x="736" y="314" width="718" height="330" rx="10" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.8"/>
+<text x="1095" y="342" text-anchor="middle" class="mtitle" fill="#1D4E89">② TVD：锚定校验的三流向量解耦</text>
+<rect x="756" y="362" width="352" height="52" rx="6" fill="#F2F6FB" stroke="#1D4E89" stroke-width="1.3"/>
+<text x="932" y="393" text-anchor="middle" class="eq" fill="#1D4E89">加性流：Z<tspan baseline-shift="sub" font-size="74%">add</tspan> = Z<tspan baseline-shift="sub" font-size="74%">L</tspan> + Z<tspan baseline-shift="sub" font-size="74%">R</tspan></text>
+<circle cx="1150" cy="388" r="16" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.6"/>
+<text x="1150" y="393" text-anchor="middle" class="sub">×</text>
+<text x="1150" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#1B7A6E">g<tspan baseline-shift="sub" font-size="74%">add</tspan></text>
+<rect x="1194" y="366" width="102" height="44" rx="6" fill="#EDF2F7" stroke="#242C37" stroke-width="1.3"/>
+<text x="1245" y="393" text-anchor="middle" class="eq">xcnlin(Z<tspan baseline-shift="sub" font-size="74%">0</tspan>+·)</text>
+<line x1="1108" y1="388" x2="1132" y2="388" stroke="#1D4E89" stroke-width="1.5" marker-end="url(#aB)"/>
+<line x1="1166" y1="388" x2="1190" y2="388" stroke="#242C37" stroke-width="1.5" marker-end="url(#aD)"/>
+<rect x="756" y="432" width="352" height="68" rx="6" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.3"/>
+<text x="932" y="458" text-anchor="middle" class="eq" fill="#1B7A6E">共鸣流：Z<tspan baseline-shift="sub" font-size="74%">cons</tspan> = LN(Z<tspan baseline-shift="sub" font-size="74%">L</tspan>) ⊙ LN(Z<tspan baseline-shift="sub" font-size="74%">R</tspan>) · w<tspan baseline-shift="sub" font-size="74%">bridge</tspan></text>
+<text x="932" y="484" text-anchor="middle" font-size="10.6" fill="#5B6778">模式开关：VeriNCN (soft) / VeriNCN-H (hard τ<tspan baseline-shift="sub" font-size="74%">anc</tspan>=0.25)</text>
+<rect x="1128" y="446" width="64" height="38" rx="5" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.3"/>
+<text x="1160" y="470" text-anchor="middle" class="eq">P<tspan baseline-shift="sub" font-size="74%">cons</tspan></text>
+<circle cx="1230" cy="465" r="16" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.6"/>
+<text x="1230" y="470" text-anchor="middle" class="sub">×</text>
+<text x="1230" y="443" text-anchor="middle" font-size="11" font-weight="700" fill="#1B7A6E">g<tspan baseline-shift="sub" font-size="74%">cons</tspan></text>
+<line x1="1108" y1="465" x2="1125" y2="465" stroke="#1B7A6E" stroke-width="1.5" marker-end="url(#aT)"/>
+<line x1="1192" y1="465" x2="1212" y2="465" stroke="#1B7A6E" stroke-width="1.5" marker-end="url(#aT)"/>
+<rect x="756" y="518" width="352" height="52" rx="6" fill="#FCF8EE" stroke="#C68B2C" stroke-width="1.3"/>
+<text x="932" y="549" text-anchor="middle" class="eq" fill="#8C5E12">失衡流：Z<tspan baseline-shift="sub" font-size="74%">asym</tspan> = |Z<tspan baseline-shift="sub" font-size="74%">L</tspan> − Z<tspan baseline-shift="sub" font-size="74%">R</tspan>|</text>
+<rect x="1128" y="525" width="64" height="38" rx="5" fill="#FFFFFF" stroke="#C68B2C" stroke-width="1.3"/>
+<text x="1160" y="549" text-anchor="middle" class="eq">P<tspan baseline-shift="sub" font-size="74%">asym</tspan></text>
+<circle cx="1230" cy="544" r="16" fill="#FFFFFF" stroke="#C68B2C" stroke-width="1.6"/>
+<text x="1230" y="549" text-anchor="middle" class="sub">×</text>
+<text x="1230" y="522" text-anchor="middle" font-size="11" font-weight="700" fill="#C8553D">−g<tspan baseline-shift="sub" font-size="74%">asym</tspan></text>
+<line x1="1108" y1="544" x2="1125" y2="544" stroke="#C68B2C" stroke-width="1.5" marker-end="url(#aG)"/>
+<line x1="1192" y1="544" x2="1212" y2="544" stroke="#C68B2C" stroke-width="1.5" marker-end="url(#aG)"/>
+<circle cx="1334" cy="465" r="20" fill="#EDF2F7" stroke="#242C37" stroke-width="1.8"/>
+<text x="1334" y="471" text-anchor="middle" class="mtitle">+</text>
+<line x1="1296" y1="388" x2="1322" y2="447" stroke="#242C37" stroke-width="1.6" marker-end="url(#aD)"/>
+<line x1="1246" y1="465" x2="1310" y2="465" stroke="#1B7A6E" stroke-width="1.6" marker-end="url(#aT)"/>
+<line x1="1246" y1="544" x2="1322" y2="483" stroke="#C68B2C" stroke-width="1.6" marker-end="url(#aG)"/>
+<rect x="1370" y="443" width="66" height="44" rx="6" fill="#1D4E89"/>
+<text x="1403" y="471" text-anchor="middle" class="mtitle" fill="#FFFFFF">H<tspan baseline-shift="sub" font-size="74%">cn</tspan></text>
+<line x1="1354" y1="465" x2="1368" y2="465" stroke="#242C37" stroke-width="1.8" marker-end="url(#aD)"/>
+<text x="932" y="612" text-anchor="middle" class="mut">P<tspan baseline-shift="sub" font-size="74%">cons</tspan> / P<tspan baseline-shift="sub" font-size="74%">asym</tspan> 零初始化瓶颈投影（确保初始恒等退化）</text>
+<path d="M 702 205 L 732 205" stroke="#1B7A6E" stroke-width="2.0" fill="none" marker-end="url(#aT)"/>
+<path d="M 702 465 L 732 465" stroke="#1D4E89" stroke-width="2.0" fill="none" marker-end="url(#aB)"/>
+<rect x="286" y="684" width="1188" height="236" rx="12" fill="#F4FBF9" stroke="#1B7A6E" stroke-width="2.0" stroke-dasharray="10,6"/>
+<rect x="304" y="672" width="520" height="26" rx="6" fill="#1B7A6E"/>
+<text x="564.0" y="690" text-anchor="middle" class="ftitle" fill="#FFFFFF">后端状态调节层（RAVD · 含 7/8 标量拓扑/平衡统计）</text>
+<rect x="312" y="720" width="486" height="174" rx="8" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.6"/>
+<text x="555" y="752" text-anchor="middle" class="mtitle" fill="#1B7A6E">8 维置换不变结构状态描述符 φ<tspan baseline-shift="sub" font-size="74%">q</tspan> ∈ R<tspan baseline-shift="super" font-size="74%">8</tspan></text>
+<rect x="334" y="768" width="442" height="40" rx="6" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.2"/>
+<text x="555" y="793" text-anchor="middle" class="sub" fill="#1B7A6E">7/8 维标量拓扑/平衡 (c<tspan baseline-shift="sub" font-size="74%">0</tspan>, m<tspan baseline-shift="super" font-size="74%">anc</tspan>, m, a) + 1/8 维余弦</text>
+<text x="555" y="838" text-anchor="middle" font-size="10.8" font-weight="600" fill="#242C37">φ<tspan baseline-shift="sub" font-size="74%">q</tspan> = [log(1+c<tspan baseline-shift="sub" font-size="74%">0</tspan>), log(1+m<tspan baseline-shift="sub" font-size="74%">L</tspan>+m<tspan baseline-shift="sub" font-size="74%">R</tspan>), log(1+m<tspan baseline-shift="sub" font-size="74%">L</tspan><tspan baseline-shift="super" font-size="74%">anc</tspan>+m<tspan baseline-shift="sub" font-size="74%">R</tspan><tspan baseline-shift="super" font-size="74%">anc</tspan>),</text>
+<text x="555" y="864" text-anchor="middle" font-size="10.8" font-weight="600" fill="#242C37">r<tspan baseline-shift="sub" font-size="74%">anc</tspan>, bal<tspan baseline-shift="sub" font-size="74%">m</tspan>, min(a<tspan baseline-shift="sub" font-size="74%">L</tspan>,a<tspan baseline-shift="sub" font-size="74%">R</tspan>), |a<tspan baseline-shift="sub" font-size="74%">L</tspan>−a<tspan baseline-shift="sub" font-size="74%">R</tspan>|, cos(Z<tspan baseline-shift="sub" font-size="74%">L</tspan>,Z<tspan baseline-shift="sub" font-size="74%">R</tspan>)]</text>
+<line x1="503" y1="626" x2="503" y2="716" stroke="#1B7A6E" stroke-width="2.2" marker-end="url(#aT)"/>
+<rect x="850" y="724" width="290" height="72" rx="8" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.6"/>
+<text x="995" y="752" text-anchor="middle" class="mtitle" fill="#1D4E89">MLP<tspan baseline-shift="sub" font-size="74%">gate</tspan> (φ<tspan baseline-shift="sub" font-size="74%">q</tspan>)</text>
+<text x="995" y="778" text-anchor="middle" class="lbl">动态三流门控 (g<tspan baseline-shift="sub" font-size="74%">add</tspan>, g<tspan baseline-shift="sub" font-size="74%">cons</tspan>, g<tspan baseline-shift="sub" font-size="74%">asym</tspan>)</text>
+<rect x="850" y="818" width="290" height="72" rx="8" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.6"/>
+<text x="995" y="846" text-anchor="middle" class="mtitle" fill="#1B7A6E">MLP<tspan baseline-shift="sub" font-size="74%">res</tspan> (φ<tspan baseline-shift="sub" font-size="74%">q</tspan>)</text>
+<text x="995" y="872" text-anchor="middle" class="lbl">标量体制校准残差 s<tspan baseline-shift="sub" font-size="74%">regime</tspan></text>
+<line x1="798" y1="766" x2="846" y2="760" stroke="#1B7A6E" stroke-width="1.8" marker-end="url(#aT)"/>
+<line x1="798" y1="844" x2="846" y2="854" stroke="#1B7A6E" stroke-width="1.8" marker-end="url(#aT)"/>
+<path d="M 1140 760 L 1230 760 L 1230 566" stroke="#1B7A6E" stroke-width="2.0" stroke-dasharray="6,3" fill="none" marker-end="url(#aT)"/>
+<text x="1244" y="752" class="sub" fill="#1B7A6E">(g<tspan baseline-shift="sub" font-size="74%">add</tspan>, g<tspan baseline-shift="sub" font-size="74%">cons</tspan>, g<tspan baseline-shift="sub" font-size="74%">asym</tspan>) ↑</text>
+<rect x="1498" y="80" width="324" height="840" rx="10" fill="#F7F8FA" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1660" y="112" text-anchor="middle" class="mtitle">两阶段读出与训练期冷负例保护</text>
+<rect x="1518" y="136" width="284" height="236" rx="8" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5"/>
+<text x="1660" y="164" text-anchor="middle" class="sub" fill="#1D4E89">阶段 1：向量融合</text>
+<rect x="1558" y="184" width="204" height="40" rx="6" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.2"/>
+<text x="1660" y="209" text-anchor="middle" class="eq">xijlin(h′<tspan baseline-shift="sub" font-size="74%">uv</tspan>)</text>
+<rect x="1558" y="242" width="204" height="40" rx="6" fill="#F2F6FB" stroke="#1D4E89" stroke-width="1.2"/>
+<text x="1660" y="267" text-anchor="middle" class="eq">+ β · H<tspan baseline-shift="sub" font-size="74%">cn</tspan></text>
+<rect x="1558" y="302" width="204" height="44" rx="6" fill="#EDF2F7" stroke="#242C37" stroke-width="1.3"/>
+<text x="1660" y="329" text-anchor="middle" class="sub">lin(·) → s<tspan baseline-shift="sub" font-size="74%">vec</tspan></text>
+<line x1="1430" y1="205" x2="1554" y2="205" stroke="#1B7A6E" stroke-width="2.0" marker-end="url(#aT)"/>
+<path d="M 1436 465 L 1478 465 L 1478 262 L 1554 262" stroke="#1D4E89" stroke-width="2.0" fill="none" marker-end="url(#aB)"/>
+<line x1="1660" y1="346" x2="1660" y2="412" stroke="#242C37" stroke-width="2.0" marker-end="url(#aD)"/>
+<rect x="1518" y="418" width="284" height="178" rx="8" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.6"/>
+<text x="1660" y="446" text-anchor="middle" class="sub" fill="#1B7A6E">阶段 2：标量校准</text>
+<rect x="1552" y="464" width="216" height="42" rx="6" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.2"/>
+<text x="1660" y="490" text-anchor="middle" class="eq">s<tspan baseline-shift="sub" font-size="74%">vec</tspan> + s<tspan baseline-shift="sub" font-size="74%">regime</tspan></text>
+<rect x="1544" y="524" width="232" height="52" rx="7" fill="#1D4E89" stroke="#242C37" stroke-width="1.4"/>
+<text x="1660" y="556" text-anchor="middle" class="mtitle" fill="#FFFFFF">最终预测得分 s(u,v)</text>
+<path d="M 1140 854 L 1486 854 L 1486 485 L 1548 485" stroke="#1B7A6E" stroke-width="2.0" fill="none" marker-end="url(#aT)"/>
+<rect x="1518" y="644" width="284" height="250" rx="8" fill="#FDF4F2" stroke="#C8553D" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="1694" y="632" width="96" height="24" rx="5" fill="#C8553D"/>
+<text x="1742" y="649" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">仅训练期</text>
+<text x="1660" y="688" text-anchor="middle" class="mtitle">ℒ = ℒ<tspan baseline-shift="sub" font-size="74%">BCE</tspan> + μ · ℒ<tspan baseline-shift="sub" font-size="74%">margin</tspan></text>
+<text x="1660" y="716" text-anchor="middle" class="sub" fill="#C8553D">批内 CN=0 Top-K 冷负例排序保护</text>
+<line x1="1544" y1="814" x2="1776" y2="814" stroke="#242C37" stroke-width="1.6"/>
+<rect x="1560" y="772" width="64" height="42" rx="4" fill="#C8553D" opacity="0.85"/>
+<text x="1592" y="798" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">s<tspan baseline-shift="super" font-size="74%">−</tspan></text>
+<rect x="1696" y="752" width="64" height="62" rx="4" fill="#1B7A6E" opacity="0.9"/>
+<text x="1728" y="788" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">s<tspan baseline-shift="super" font-size="74%">+</tspan></text>
+<line x1="1628" y1="786" x2="1692" y2="786" stroke="#242C37" stroke-width="1.6" marker-end="url(#aD)" marker-start="url(#aD)"/>
+<text x="1660" y="774" text-anchor="middle" class="sub">δ</text>
+<text x="1592" y="838" text-anchor="middle" class="mut">Cold Hard Neg</text>
+<text x="1728" y="838" text-anchor="middle" class="mut">Positive Pair</text>
+<text x="1660" y="872" text-anchor="middle" class="mut">μ = 0.08 (VeriNCN-H) / 0 (BCE)</text>
+</svg>

@@ -1,0 +1,111 @@
+{
+  "state": "COMPLETE",
+  "dataset": "pubmed",
+  "phase": "B",
+  "seed": 7,
+  "arm": "C4",
+  "epochs": 5,
+  "checkpoint": "/home/ubuntu/lchr_v2/result/innovation_strengthening/V34A_RHSPE_STRUCTURAL_NECESSITY/05_CONFIRMATION/runs/pubmed/seed_7/C4/final.pt",
+  "checkpoint_sha256": "f7ffe0e44642d1b0389139741dc4bcb3015a9bbaaef5f1c789608e6f025ed468",
+  "validation_scores_sha256": "68fb7e7a0da7bf827460cbfcf1739f32b9483ef2cc0d78c18955af6454613b60",
+  "metrics": {
+    "mrr": 0.8672075433484294,
+    "hits10": 0.9986733881666224,
+    "hits20": 1.0,
+    "roc_auc": 0.9789721324224002,
+    "average_precision": 0.7627587429396399,
+    "ce": 0.22722509502120772
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.3248934575489588
+    },
+    {
+      "epoch": 2,
+      "loss": 0.7943640691893441
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6444982801164899
+    },
+    {
+      "epoch": 4,
+      "loss": 0.5129086226224899
+    },
+    {
+      "epoch": 5,
+      "loss": 0.43801362812519073
+    }
+  ],
+  "base_initial_state_sha256": "2303f486ac6f2b72d207bfaa7f913bbeb6ead660ec4b83984b64900d6f8c84da",
+  "trainable_parameters": 591439,
+  "base_parameters": 591364,
+  "added_parameters": 75,
+  "training_positive_hash": "64489e79d18db6208f8cc2e5fbba0d8685db09fc7a435df6cd6d1af18968946e",
+  "training_negative_hash": "d95a734fd69b4a83f98407c408a28947ca8e4076cd0974671d772ca30bd3ab7d",
+  "evaluation_candidate_hash": "f9384f34d3239b7505d00afed8e4c68b004d050c00d98d7373de2211d52ad373",
+  "execution_sha256": "0f6aa26c15f62db785964bcf6e0622750d5042228768399350713fe74b4567a5",
+  "config_sha256": "48548b9531bc9e7daa65ee4ab98deea5c05d3e21e7d2b67202735edf190e28e0",
+  "feature_hashes": {
+    "train": "6035b3d2451f8c0561417bf4c72f32d57dfc357deb9e33e5acfd7649992b3db7",
+    "evaluation": "4d7effc648d78724a1732396c890448164a5c2d73b13d053ce7fecc7b1892a3c"
+  },
+  "train_seconds": 3.2266129604540765,
+  "wall_seconds": 5.4150944128632545,
+  "peak_gpu_allocated_mb": 674.3740234375,
+  "hardware": "Tesla V100-PCIE-16GB",
+  "cuda_runtime": "12.8",
+  "torch": "2.8.0+cu128",
+  "training_negative_policy": "same fixed 1:1 negatives across epochs and paired arms; excludes original train positives and evaluation negative candidates",
+  "checkpoint_rule": "fixed final epoch; no validation selection",
+  "validation_only": true,
+  "test_accessed": false,
+  "config": {
+    "dataset": "pubmed",
+    "phase": "B",
+    "seed": 7,
+    "arm": "C4",
+    "epochs": 5,
+    "fixed_negative_hash": "d95a734fd69b4a83f98407c408a28947ca8e4076cd0974671d772ca30bd3ab7d",
+    "evaluation_candidate_hash": "f9384f34d3239b7505d00afed8e4c68b004d050c00d98d7373de2211d52ad373",
+    "host": {
+      "xdp": 0.3,
+      "tdp": 0.0,
+      "pt": 0.5,
+      "preedp": 0.0,
+      "predp": 0.05,
+      "gnndp": 0.1,
+      "scale": 5.3,
+      "offset": 0.5,
+      "alpha": 0.3,
+      "gnnlr": 0.0097,
+      "prelr": 0.002,
+      "batch": 2048,
+      "twolayerlin": false
+    },
+    "host_hidden": 256,
+    "host_layers": 1,
+    "predictor": "official incn1cn1 NCNC",
+    "checkpoint": "final_epoch",
+    "R_HSPE_frozen": true,
+    "source_hashes": {
+      "stage0": "6d1f93ba8ab5ce0c99f584d1c38f1f44701c6c58ab19fbcc436b382eab0f1081",
+      "v16_stage1": "f3b19889afa236fd71eeaa6681efc31c845eb32c4a90df87ab8d40092c196982",
+      "v17": "da20e41442f8e7b0b12d29515ba2a3df71a2a0a7327a51ea2b1170901e2e28bf",
+      "v171": "b4b477d86ceb55f62cefb02ea1a652085b725ca92793707a29586976016970fc",
+      "official_benchmark": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770",
+      "strong_backbone": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2",
+      "vendor_model": "5b6cfe26074c83d57900f589b37a4ef57fc7b8eb6dff3179fc52e3f6943aa5e3",
+      "vendor_utils": "29df3b9cf82ae5885ece0fac010b81383f1fb5391068649c88b7d2bc98ad86be",
+      "vendor_train": "a86dd0e702574ae778c142321c9e1b483e3b53fd07e7be32ea7cad552119afaf",
+      "dcdlp_train": "1a51d4fecab93b75010def119946a91d4ed8ce44d3df852f167ca5400ac95f7d",
+      "frozen_method": "44da4f7306fa587e88cb406bab2571490b49b79614bac193e47d8aac5802c316",
+      "frozen_source_hashes": "8ddef3169103bd6e10b9a46d89f053aca775ae072f5cbf378bd19ea08530d449",
+      "stage0_base": "d8b1533b6398be98fe5741e5c485008c160434712c8d478268ae817b84b19f67",
+      "stage0_base_negative": "70b36c2d3b4f56a0b271b30e2bc60b360f99eb264368f22c4d095d1e421a7129",
+      "stage0_base_codns": "990c447435a0c1583c7df1bdb69d0a2493607eaf682afb9faf81738f4f9d0d67",
+      "stage0_base_hardness": "94a30c12a43f836e21369f59262b2016ca3a02cc438f0419dbb9600b9b55e5b4"
+    }
+  }
+}

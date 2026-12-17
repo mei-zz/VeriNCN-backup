@@ -1,0 +1,3 @@
+# Leakage Audit — V34A (final)
+
+Final completeness records show `test_accessed=false` for all 216 runs. Feature construction used the candidate-masked train-visible graph; train-only normalization/ECDF and split boundaries are documented in the V34A protocol. Negative exclusion was separated from visible-graph feature construction. Confirmation holdout was opened only after the frozen Phase-A gate passed on CiteSeer. No historical test candidate files, labels, predictions, arrays or reevaluation were used. See V34A `10_AUDIT/COMPLETENESS_AUDIT.json`, `NUMERICAL_AUDIT.json`, `MASTER_V34A_LEDGER.csv`, and `10_AUDIT/RANK_RECONSTRUCTION_REPORT_CORRECTION.json`.

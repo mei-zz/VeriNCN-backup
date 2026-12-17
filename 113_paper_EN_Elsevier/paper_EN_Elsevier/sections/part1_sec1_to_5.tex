@@ -1,0 +1,384 @@
+% ======================================================================
+\section{Introduction}
+% ======================================================================
+
+Link prediction aims to infer missing or emerging edges in complex networks from graph topology and node attributes, playing a central role in social recommendation, academic collaboration modeling, e-commerce co-purchase discovery, and biomolecular interaction analysis~\cite{liben2007link,hu2020open}. Because standard message-passing neural networks (MPNNs) cannot directly capture pairwise shared-neighborhood structures~\cite{zhang2021labeling}, neural architectures augmented with explicit structural features have achieved substantial progress. Among them, the ``MPNN-then-SF'' paradigm exemplified by Neural Common Neighbor (NCN) and its completion variant (NCNC)~\cite{wang2024neural}---which encodes nodes with an MPNN before aggregating structural features---has emerged as a prominent host architecture due to its strong expressiveness and scalability to large graphs.
+
+NCNC is motivated by \textbf{graph incompleteness} in real-world networks: numerous true edges are unobserved in the training graph, artificially compressing or zeroing out the observed common-neighbor count $|N(u)\cap N(v)|$ for many positive pairs (the cold-start $CN=0$ regime). To compensate, NCNC enumerates the one-hop non-common neighbor candidate sets $C_{10}=N(u)\setminus N(v)$ and $C_{01}=N(v)\setminus N(u)$, invokes a base predictor to estimate the existence probability $p$ of each missing leg $(v,w)$ or $(u,w)$, and forms a completed common-neighbor representation via linear summation $Z_0 + Z_L + Z_R$. Subsequent extensions---including entropy-weighted IECNC~\cite{zhou2025iecnc}, EM-based iterative expected-graph completion in PULL~\cite{pull2025aaai}, and complete-then-reduce graph refinement in CORE~\cite{core2026tkdd}---all inherit the same underlying assumption that sparser neighborhoods universally benefit from missing-link completion.
+
+However, when extending our evaluation beyond traditional sparse homophilic citation graphs (\texttt{Cora}, \texttt{CiteSeer}, \texttt{PubMed}) to dense hub-heavy graphs, large-scale co-authorship networks, and low-homophily heterophilic graphs ($h\approx 0.22\text{--}0.23$), we observe a striking phenomenon that contradicts this conventional wisdom, which we term the \textbf{Over-Completion Degradation Paradox}: under identical GCN encoders, data splits, and training budgets, vanilla NCNC falls substantially behind \textbf{completion-free one-hop NCN} on dense co-purchase \texttt{Amazon-Computers} (validation Hits@100: 73.23\% vs.\ 74.87\%; Hits@20: 33.17\% vs.\ 41.76\%, an 8.59\,pp plunge in top-rank Hits@20). On \texttt{Coauthor-CS}, NCNC's Hits@20 drops by 10.12\,pp relative to NCN (66.98\% vs.\ 77.10\%); on heterophilic \texttt{Actor} ($h=0.220$), NCNC's Hits@100 also trails NCN by 2.37\,pp (15.17\% vs.\ 17.54\%). Consequently, unconditional common-neighbor completion is not universally beneficial: once graph density rises or feature homophily breaks down, noise injected by blind completion outweighs its structural compensation gains.
+
+To pinpoint the microscopic causes of this degradation, we conduct stratified statistical diagnostics on intermediate tensors extracted from converged models (detailed in Section~3.2, Table~\ref{tab:diag}). These diagnostics uncover three coupled mechanistic flaws in NCNC's blind-summation operator:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Absence of topological verification and unilateral hub-mass inflation}: Within the $CN=0$ pool of sparse homophilic citation graphs, top-100 false positives (\texttt{top100\_fp}) triggered purely by node-attribute similarity generally lack 3-hop closure support---$CN=0$ true positives possess $2.25\times\text{--}7.92\times$ more 3-hop-anchored candidates than \texttt{top100\_fp} and $88\times\text{--}1188\times$ more than remaining negatives. On dense and heterophilic graphs, \texttt{top100\_fp} pairs additionally exhibit severe endpoint-degree inflation and inflated cosine resonance. Vanilla NCNC treats 3-hop-supported missing legs identically to unsupported pure-attribute noise legs, while linear accumulation over high-degree hubs on dense graphs induces spurious virtual mass.
+  \item \textbf{Conflation of bilateral consonance and unilateral asymmetry}: The sum $Z_0+Z_L+Z_R$ merges two fundamentally distinct structural signals: bilateral consonance, where both endpoints point toward a mutually corroborated semantic direction, and unilateral imbalance, where a single high-degree hub overflows on one side. This allows high-degree cold negatives to invade top ranks via accumulated unilateral mass.
+  \item \textbf{Decoupling of endpoint representations from completed evidence}: In vanilla NCNC's decoder, completed vectors affect the final logit only through an additive linear branch; the endpoint Hadamard interaction $\bm{h}_u\odot\bm{h}_v$ remains blind to local contextual shifts induced by cross-side virtual neighborhoods, limiting discriminative power in heterophilic and $CN=0$ regimes.
+\end{enumerate}
+
+Motivated by these findings, we propose \textbf{VeriNCN} (Structure-Anchored and Bilaterally-Verified Neural Common Neighbor Architecture), whose motivation and corrective mechanisms are illustrated in Fig.~\ref{fig:motivation}. Unlike recent methods that append costly external machinery---such as explicit subgraph extraction~\cite{zhang2018link}, cross-order vector orthogonalization (OCN~\cite{wang2025ocn}), or full-graph pairwise attention (LPFormer~\cite{shomer2024lpformer})---VeriNCN reconstructs the predictor strictly within the $\mathbb{R}^d$ vector algebra and sparse matrix multiplication (\texttt{spmm}) framework of \texttt{IncompleteCN1Predictor}. Specifically: (1) the \textbf{Structure-Anchored and Leave-One-Out Calibrator (SALC)} reuses the row-wise nonzero counts from existing adjacency-overlap calls at \texttt{depth=0} to extract 3-hop closure counts $c_e$ at zero extra graph-traversal cost, and pairs leave-one-out propensity debiasing, a sign-constrained non-negative hub penalty, and a unilateral soft virtual mass cap $B_{\max}$ to partition missing-leg mass into a 3-hop anchored stream and an unanchored pure-attribute stream; (2) the \textbf{Anchor-Verified Tri-Stream Vector Decoupler (TVD)} uses an anchor-verified bridging gate to decompose virtual completions into an additive stream, a bilateral consonance stream, and a unilateral asymmetry/conflict stream; (3) the \textbf{Cross-Side Virtual-Evidence Endpoint Writeback Updater (VETU)} injects cross-side observed and virtual CN evidence back into endpoint embeddings via symmetric residual gating; and (4) the \textbf{Regime-Aware Verified Decoder (RAVD)} combines regime-adaptive modulation with an in-batch cold-negative margin alignment objective to stabilize both global and low-FPR top-rank ordering.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_motivation_paradox.pdf}
+  \caption{Illustration of the Over-Completion Degradation Paradox in vanilla NCNC and the corrective mechanisms of VeriNCN. (a) In sparse homophilic graphs, an observed 3-hop path $u\text{--}w\text{--}z\text{--}v$ corroborates the candidate missing leg $w\text{--}v$ for reliable completion; (b) in hub-heavy or heterophilic graphs, unilateral virtual mass inflation without 3-hop support ($c_e=0$) degrades observed signals; (c) VeriNCN resolves this via 3-hop structural anchoring, a soft mass cap $B_{\max}$, and tri-stream bilateral verification; (d)--(e) empirical degradation and reversal on \texttt{Amazon-Computers} and \texttt{Actor}.}
+  \label{fig:motivation}
+\end{figure}
+
+Our main contributions are summarized as follows:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Phenomenon discovery, critical phase transition, and all-graph quantitative attribution}: Across controlled experiments on nine diverse graph benchmarks, we systematically uncover the Over-Completion Degradation Paradox wherein vanilla NCNC underperforms one-hop NCN on dense hub-heavy and heterophilic graphs. Through four-group stratified intermediate-tensor audits across all nine graphs (Section~3.2) and single-graph controlled edge-retention phase-transition experiments ($r: 20\%\to 100\%$, Section~6.3), we reproduce the causal sign reversal of degradation as mean degree crosses a critical threshold and establish 3-hop topological closure counts as the physical discriminator separating genuine from spurious virtual legs.
+  \item \textbf{Linear-complexity operator reconstruction and pure causal ablation}: We introduce a unified operator-level reconstruction (SALC, TVD, VETU, and RAVD) that incurs zero extra graph-traversal cost, preserves strict endpoint permutation invariance and zero-initialization identity degeneration, eliminates over-completion noise, and accelerates convergence from scratch by $2.4\times\text{--}3.0\times$. Descriptor-free \texttt{Pure-MLP} capacity controls, a pure-BCE ($\mu=0$) incremental ablation ladder, and a 7-component leave-one-out decomposition of \texttt{SALC/TVD} rigorously rule out ``parameter-capacity expansion'' and ``ranking-loss dominance'' as alternative explanations, while per-leg case studies and cross-graph parameter differentiation illuminate the physical operating mechanism.
+  \item \textbf{Cross-backbone generalization, five external strong baselines, and 10-seed statistical confirmation}: Across \textbf{2,047 strictly validation-only runs} (\texttt{test=False}) with zero test leakage, VeriNCN generalizes across GCN, GraphSAGE~\cite{hamilton2017inductive}, and GAT~\cite{velickovic2018graph} over seven representative graphs with \textbf{20 wins, 1 tie, and 0 losses} (refuting the claim that over-completion degradation is merely an artifact of GCN), while outperforming HL-GNN (KDD'24, 27/27 seeds), PULL (AAAI'25, 27/27 seeds), OCN-Clean (NeurIPS'25, 9/9 graphs), MPLP+ (NeurIPS'24, 7/9 graphs), and IECNC (DSE'25, 7/9 graphs). Under 10-seed expansion, VeriNCN achieves \textbf{10/10 wins} on all five non-saturated primary benchmarks ($p_t\le 10^{-4}$), and attains superior top-rank and debiased performance on the 235k-node \texttt{ogbl-collab} benchmark with only $+5.7\%\text{--}+7.1\%$ per-epoch runtime overhead and $+89.7\,\mathrm{MiB}$ GPU memory overhead.
+\end{enumerate}
+
+% ======================================================================
+\section{Related Work}
+% ======================================================================
+
+\subsection{Structure-Enhanced and Higher-Order Common Neighbor Link Prediction}
+
+Classical link prediction relies on handcrafted heuristics such as Common Neighbors (CN), Adamic-Adar (AA)~\cite{adamic2003friends}, Resource Allocation (RA)~\cite{zhou2009predicting}, Local Path~\cite{lu2009similarity}, and Leicht-Holme-Newman (LHN)~\cite{leicht2006vertex}. Subsequently, enclosing-subgraph GNNs such as SEAL~\cite{zhang2018link} significantly boosted structural expressiveness via the Labeling Trick~\cite{zhang2021labeling}, albeit at high computational cost for per-query subgraph extraction on dense or large graphs. To balance expressiveness and efficiency, Neo-GNN~\cite{yun2021neo} and BUDDY/ELPH~\cite{chamberlain2023graph} adopt structural overlap estimation or subgraph sketching; HL-GNN~\cite{zhang2024hlgnn} unifies multi-order heuristics into deep adjacency propagation matrices; MPLP~\cite{dong2024pure} leverages quasi-orthogonal node signatures so that pure message passing approximates CN counts; SP4LP~\cite{sinha2024sp4lp} models multi-hop dependencies along shortest-path sequences; and NBFNet~\cite{zhu2021neural} learns conditional path representations via a generalized Bellman-Ford framework.
+
+Within vector-level common neighbor aggregation, the two works most closely related to ours are NCN/NCNC~\cite{wang2024neural} and OCN~\cite{wang2025ocn}. NCN established the MPNN-then-SF paradigm for vector-level CN pooling, whereas \textbf{OCN (NeurIPS 2025)} addressed redundancy and over-smoothing among observed higher-order common neighbors through cross-order Gram-Schmidt orthogonal projection and normalization. VeriNCN differs fundamentally from OCN in both target and mechanism: OCN targets \textbf{cross-order redundancy removal among observed multi-hop CN vectors}, whereas VeriNCN focuses on \textbf{topological authenticity verification of unobserved missing legs inside the one-hop recursive completion operator}, using zero-traversal 3-hop closure counts to partition missing-leg mass into anchored and unanchored streams and separating bilateral consonance from unilateral imbalance conflict in vector space to cure over-completion degradation at its root.
+
+\subsection{Graph Incompleteness and Common Neighbor Completion Methods}
+
+Recent efforts to address common-neighbor distribution shift induced by missing training edges follow two main lines. The first is \textbf{local missing-leg estimation}: NCNC~\cite{wang2024neural} applies a base predictor over non-common one-hop neighbors of a target pair to estimate missing-edge probabilities; IECNC~\cite{zhou2025iecnc} extends this with entropy weighting ($-p\log p$) and union/intersection/difference neighborhood representations to capture completion uncertainty. However, both methods implicitly assume that completion yields monotonically positive gains and overlook the risk of degrading below one-hop NCN due to accumulated spurious completions in dense hub-heavy and heterophilic graphs. The second line is \textbf{graph-level latent edge completion}: PULL~\cite{pull2025aaai} iteratively constructs an expected graph via an EM framework to complete latent edges, while CORE~\cite{core2026tkdd} adopts a ``Complete-then-Reduce'' pipeline paired with edge-source encoding for denoising. In contrast to such graph-level reconstructions, VeriNCN preserves the original sparse training graph intact and performs vector-level calibration, bilateral decoupling, and endpoint writeback strictly locally inside the predictor, avoiding iterative full-graph expected-matrix reconstruction and incurring lower memory and runtime overhead on large-scale graphs.
+
+\subsection{Target-Conditioned Representations, Heterophilic Link Prediction, and Degree Debiasing Calibration}
+
+For target-adaptive interaction modeling, LPFormer~\cite{shomer2024lpformer} employs graph Transformer attention to learn target-specific neighborhood weights; IGLP~\cite{xu2026iglp} explores importance-guided adaptive link representation aggregation; AML~\cite{yao2024asymmetric} adopts asymmetric encoding for head-tail node heterogeneity to accelerate training; and NetInfoF~\cite{lee2024netinfof} fuses node attributes with topological compatibility matrices. Our VETU module does not claim to invent target-adaptive node updates; rather, as a lightweight internal operator component, it directly reuses already-computed virtual CN vectors to apply $O(d)$ symmetric gated writeback to both endpoints, circumventing the memory bottleneck of pairwise Transformer attention on large graphs. Moreover, while bilinear and difference features ($a\odot b$ and $|a-b|$) are standard interaction primitives in general representation learning, we specifically restrict them to decoupling symmetric consonance from unilateral imbalance in NCNC's bilateral non-common neighborhoods, and rigorously verify their regime boundaries via an intra-query feature-channel permutation control (\texttt{ctrl\_shuffled}).
+
+Regarding heterophily and degree bias, Mao et al.~\cite{mao2024feature} analyze the destructive effect of node-feature heterophily on GNN decoders and highlight the need to separate ego and neighbor embeddings; Li et al.~\cite{li2024revisiting} examine local/global structure and heterophily effects from a data-centric perspective; Aiyappa et al.~\cite{aiyappa2024implicit} expose implicit degree bias in standard negative sampling; Y{\i}lmaz et al.~\cite{pnas2025bias} reveal a Matthew-effect degree bias in link prediction evaluation and advocate degree-aware balanced training and assessment; and IN-N-OUT~\cite{innout2024calib} proposes post-hoc confidence calibration for link prediction. In a complementary vein, we incorporate the Degree-Matched and CN-Matched evaluation criteria advocated by these studies into our core validation protocol, while directly suppressing degree inflation during completion via SALC's non-negative hub penalty and soft mass cap, alongside a pairwise ranking-inspired~\cite{burges2005learning} cold-negative margin alignment objective to improve low-FPR and top-rank precision.
+
+% ======================================================================
+\section{Preliminaries and Quantitative Diagnostics of Over-Completion Degradation}
+% ======================================================================
+
+\subsection{Notation and Formalization of the Blind-Summation NCNC Operator}
+
+Consider an undirected attributed graph $\mathcal{G}=(\mathcal{V},\mathcal{E},\bm{X})$ with $|\mathcal{V}|=N$ nodes and node feature matrix $\bm{X}\in\mathbb{R}^{N\times d_0}$. During training, let $\mathcal{B}\subset\mathcal{E}_{\mathrm{train}}$ denote the current mini-batch of positive target edges. To prevent target-link leakage, we strictly apply Target-Link Removal (TLR) to obtain the visible training graph $\mathcal{G}^-=(\mathcal{V},\mathcal{E}_{\mathrm{train}}\setminus\mathcal{B})$ with adjacency matrix $\bm{A}^-$. A shared GCN encoder produces node embeddings $\bm{H}=\mathrm{GCN}(\bm{X},\bm{A}^-)\in\mathbb{R}^{N\times d}$, followed by a linear residual projection yielding structural pooling features $\bm{X}_{\mathrm{proj}}=\bm{H}+\mathrm{xlin}(\bm{H})\in\mathbb{R}^{N\times d}$ (we denote node $w$'s pooled vector by $\bm{x}_w$ and raw endpoint embeddings by $\bm{h}_u,\bm{h}_v$).
+
+For any target node pair $q=(u,v)$, the one-hop adjacency-overlap operator (\texttt{adjoverlap}) partitions its local witness neighborhood into three mutually disjoint subsets:
+\begin{equation}
+\mathcal{C}_{11}(q)=N(u)\cap N(v),\quad
+\mathcal{C}_{10}(q)=N(u)\setminus N(v),\quad
+\mathcal{C}_{01}(q)=N(v)\setminus N(u),
+\end{equation}
+with observed common-neighbor count $c_0=|\mathcal{C}_{11}(q)|$ and left/right unilateral candidate counts $k_L=|\mathcal{C}_{10}(q)|$ and $k_R=|\mathcal{C}_{01}(q)|$. The observed CN vector sum is $\bm{Z}_0=\sum_{w\in\mathcal{C}_{11}(q)}\bm{x}_w$. For a candidate node $w\in\mathcal{C}_{10}(q)$ (or $\mathcal{C}_{01}(q)$) connected to only one endpoint, the pair $e=(v,w)$ (or $(u,w)$) with the opposite endpoint is called a \emph{missing leg}. At recursive depth \texttt{depth=0}, vanilla NCNC estimates the raw logit $\ell_e$ and existence probability $p_e\in(0,1)$ of each missing leg, and aggregates the unilateral completion vectors and combined CN representation as:
+\begin{equation}
+\bm{Z}_L^{\mathrm{raw}}=\sum_{w\in\mathcal{C}_{10}(q)} p_{vw}\bm{x}_w,\quad
+\bm{Z}_R^{\mathrm{raw}}=\sum_{w\in\mathcal{C}_{01}(q)} p_{uw}\bm{x}_w,\quad
+\bm{H}_{\mathrm{cn}}^{\mathrm{NCNC}}=\mathrm{xcnlin}\!\big(\bm{Z}_0+\bm{Z}_L^{\mathrm{raw}}+\bm{Z}_R^{\mathrm{raw}}\big),
+\label{eq:ncnc_blind}
+\end{equation}
+finally outputting the link score $\mathrm{lin}(\beta\bm{H}_{\mathrm{cn}}^{\mathrm{NCNC}}+\mathrm{xijlin}(\bm{h}_u\odot\bm{h}_v))$. Eq.~\eqref{eq:ncnc_blind} shows that vanilla NCNC performs \textbf{unverified, uncapped, and undecoupled blind linear summation} across all missing legs and both neighborhood sides.
+
+\subsection{Stratified Intermediate Tensor Diagnostics: Physical Basis of Over-Completion Failure Across Nine Graphs}
+
+To examine precisely how blind summation corrupts top-rank ordering across graph regimes, we conducted controlled validation diagnostics across all nine benchmarks (3 random seeds each), saving per-sample intermediate tensors for all validation candidate pairs after convergence (with full untruncated replay on large-scale \texttt{ogbl-collab} for exactness). Validation pairs were stratified into four groups: cold-start true positives (\texttt{pos\_cn0}, $c_0=0$), warm-start true positives (\texttt{pos\_cngt0}, $c_0>0$), the top-100 highest-scoring false positives (\texttt{top100\_fp}), and remaining negatives (\texttt{rest\_neg}). Table~\ref{tab:diag} summarizes these core statistics across all nine graphs.
+
+\begin{table}[htbp]
+\centering
+\caption{Stratified intermediate-tensor diagnostic means across four edge groups on the validation splits of all nine benchmarks (3-seed averages; \texttt{ogbl-collab} extracted via full untruncated replay).}
+\label{tab:diag}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Sample Group & \makecell[r]{Max Endpoint Deg.\\(\texttt{deg\_max})} & \makecell[r]{3-Hop Anchors\\(\texttt{anc\_count})} & \makecell[r]{Anchor Ratio\\(\texttt{anc\_ratio})} & \makecell[r]{L-R Cosine\\(\texttt{cos\_LR})} & \makecell[r]{Consonance Norm $\|\bm{Z}_{\mathrm{cons}}\|$\\(\texttt{VeriNCN} / \texttt{VeriNCN-H})} & \makecell[r]{Bridge Gate $w_{\mathrm{bridge}}$\\(\texttt{VeriNCN} / \texttt{VeriNCN-H})} & \makecell[r]{Total Virtual Mass\\(\texttt{mass\_sum})} \\
+\midrule
+\multirow{4}{*}{\texttt{Cora}}
+ & \texttt{pos\_cn0} ($CN=0$) & 10.7 & \textbf{0.88} (2.67$\times$) & \textbf{0.095} & 0.627 & 20.70 / \textbf{6.52} & 0.639 / 0.077 & 12.01 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 16.1 & 2.43 & 0.280 & 0.636 & 20.28 / 10.62 & 0.612 / 0.143 & 16.02 \\
+ & \texttt{top100\_fp} (Top-100 FP) & 5.7 & 0.33 & 0.049 & \textbf{0.726} & \textbf{24.29} / 3.35 & \textbf{0.770} / 0.059 & 7.38 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 3.7 & 0.01 & 0.002 & 0.523 & 18.20 / 1.04 & 0.680 / 0.037 & 4.95 \\
+\midrule
+\multirow{4}{*}{\texttt{CiteSeer}}
+ & \texttt{pos\_cn0} ($CN=0$) & 5.9 & \textbf{0.95} (7.92$\times$) & \textbf{0.101} & 0.499 & 14.94 / \textbf{8.55} & 0.240 / 0.055 & 2.56 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 9.7 & 3.59 & 0.327 & 0.691 & 27.07 / 23.63 & 0.428 / 0.162 & 3.77 \\
+ & \texttt{top100\_fp} (Top-100 FP) & 3.1 & 0.12 & 0.022 & \textbf{0.635} & \textbf{15.51} / 2.77 & \textbf{0.260} / 0.036 & 1.51 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 2.8 & 0.00 & 0.000 & 0.542 & 10.36 / 1.48 & 0.189 / 0.027 & 1.26 \\
+\midrule
+\multirow{4}{*}{\texttt{PubMed}}
+ & \texttt{pos\_cn0} ($CN=0$) & 16.0 & \textbf{2.54} (2.25$\times$) & \textbf{0.108} & 0.302 & 7.72 / \textbf{4.32} & 0.402 / 0.082 & 4.86 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 23.2 & 10.58 & 0.351 & 0.643 & 17.18 / 14.30 & 0.732 / 0.259 & 7.48 \\
+ & \texttt{top100\_fp} (Top-100 FP) & 14.7 & 1.13 & 0.051 & \textbf{0.396} & \textbf{8.85} / 2.78 & \textbf{0.435} / 0.055 & 4.24 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 5.0 & 0.01 & 0.001 & 0.172 & 2.07 / 0.23 & 0.116 / 0.012 & 1.15 \\
+\midrule
+\multirow{4}{*}{\texttt{Photo}}
+ & \texttt{pos\_cn0} ($CN=0$) & 52.7 & 16.05 & 0.435 & 0.861 & 10.55 / 16.65 & 0.564 / 0.522 & 4.85 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 140.9 & 36.57 & 0.883 & 0.955 & 17.41 / 26.28 & 0.931 / 0.912 & 30.80 \\
+ & \texttt{top100\_fp} (Top-100 FP) & \textbf{120.7} & 38.12 & 0.854 & \textbf{0.972} & \textbf{18.10 / 27.09} & \textbf{0.975 / 0.954} & 23.64 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 39.1 & 3.81 & 0.102 & 0.444 & 1.13 / 2.22 & 0.062 / 0.062 & 0.57 \\
+\midrule
+\multirow{4}{*}{\texttt{Computers}}
+ & \texttt{pos\_cn0} ($CN=0$) & 102.3 & 13.82 & 0.351 & 0.732 & 9.29 / 15.10 & 0.467 / 0.435 & 4.48 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 273.8 & 39.83 & 0.867 & 0.904 & 19.19 / 28.72 & 0.942 / 0.919 & 50.70 \\
+ & \texttt{top100\_fp} (Top-100 FP) & \textbf{179.2} & 38.77 & 0.815 & \textbf{0.928} & \textbf{19.83 / 29.40} & \textbf{0.969 / 0.936} & 29.14 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 47.8 & 5.94 & 0.149 & 0.365 & 1.48 / 2.92 & 0.080 / 0.078 & 0.80 \\
+\midrule
+\multirow{4}{*}{\texttt{Coauthor-CS}}
+ & \texttt{pos\_cn0} ($CN=0$) & 15.6 & 2.21 & 0.113 & 0.770 & 16.47 / 7.68 & 0.583 / 0.105 & 7.30 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 23.9 & 8.28 & 0.389 & 0.853 & 20.62 / 18.56 & 0.715 / 0.296 & 10.63 \\
+ & \texttt{top100\_fp} (Top-100 FP) & \textbf{18.5} & 4.36 & 0.200 & \textbf{0.919} & \textbf{21.59 / 13.82} & \textbf{0.757 / 0.196} & 9.24 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 11.6 & 0.08 & 0.004 & 0.609 & 15.30 / 1.01 & 0.557 / 0.025 & 5.31 \\
+\midrule
+\multirow{4}{*}{\texttt{ogbl-collab}}
+ & \texttt{pos\_cn0} ($CN=0$) & 48.6 & 2.19 & 0.081 & 0.848 & 4.37 / 5.65 & 0.130 / 0.081 & 0.98 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 68.1 & 22.93 & 0.866 & 0.953 & 22.22 / 35.04 & 0.685 / 0.603 & 13.10 \\
+ & \texttt{top100\_fp} (Top-100 FP) & \textbf{62.4} & 8.13 & 0.386 & \textbf{0.933} & \textbf{11.92 / 17.44} & \textbf{0.364 / 0.261} & 2.90 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 12.6 & 0.01 & 0.001 & 0.581 & 0.17 / 0.07 & 0.004 / 0.001 & 0.09 \\
+\midrule
+\multirow{4}{*}{\texttt{Chameleon}}
+ & \texttt{pos\_cn0} ($CN=0$) & 62.9 & 24.99 & 0.751 & 0.396 & 9.84 / 13.59 & 0.739 / 0.613 & 26.65 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 139.2 & 35.33 & 0.942 & 0.552 & 13.87 / 20.66 & 0.893 / 0.839 & 51.25 \\
+ & \texttt{top100\_fp} (Top-100 FP) & \textbf{105.5} & 25.26 & 0.722 & 0.503 & 10.94 / 13.92 & 0.702 / 0.511 & 38.21 \\
+ & \texttt{rest\_neg} (Rest Neg.) & 35.7 & 4.40 & 0.202 & 0.366 & 6.54 / 3.02 & 0.462 / 0.100 & 11.09 \\
+\midrule
+\multirow{4}{*}{\texttt{Actor}}
+ & \texttt{pos\_cn0} ($CN=0$) & 71.6 & 2.47 & 0.095 & 0.565 & 3.59 / 5.85 & 0.118 / 0.085 & 0.69 \\
+ & \texttt{pos\_cngt0} ($CN>0$) & 87.6 & 7.83 & 0.243 & 0.790 & 12.08 / 17.99 & 0.371 / 0.289 & 3.02 \\
+ & \texttt{top100\_fp} (Top-100 FP) & \textbf{635.1} & 7.27 & 0.175 & \textbf{0.708} & \textbf{12.84 / 17.32} & \textbf{0.398 / 0.292} & \textbf{4.78} \\
+ & \texttt{rest\_neg} (Rest Neg.) & 26.6 & 0.89 & 0.043 & 0.410 & 0.73 / 1.43 & 0.026 / 0.018 & 0.16 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item Note: Left/right slash values correspond to measured means for the soft-gated primary model \texttt{VeriNCN} and the hard-anchored variant \texttt{VeriNCN-H}. In this table, \texttt{top100\_fp} is fixed to the host \texttt{NCNC}'s top-100 false-positive sample set to enable controlled cross-variant comparison on the same cohort (hence \texttt{deg\_max} and topological counts match across both variants), whereas Table~\ref{tab:hub_debias} in Section~6.3 further compares each model's own re-ranked Top-100 false-positive cohort. \texttt{anc\_ratio} denotes the proportion of 3-hop anchored mass in total virtual mass; values in parentheses on sparse citation graphs indicate the fold enrichment of 3-hop-anchored candidates in $CN=0$ true positives over \texttt{top100\_fp}.
+\end{tablenotes}
+\end{table}
+
+Table~\ref{tab:diag} reveals a consistent physical picture across all nine network structures:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{3-hop anchoring separability vs.\ high-cosine false-positive deception on sparse citation graphs}: On \texttt{Cora}, \texttt{CiteSeer}, and \texttt{PubMed}, \texttt{top100\_fp} exhibits higher left-right semantic cosine similarity \texttt{cos\_LR} than \texttt{pos\_cn0} (0.726 vs.\ 0.627; 0.635 vs.\ 0.499; 0.396 vs.\ 0.302), causing the unanchored consonance norm $\|\bm{Z}_{\mathrm{cons}}\|$ in \texttt{VeriNCN} to exceed that of true positives. Yet \texttt{pos\_cn0} holds \textbf{2.25$\times\text{--}$7.92$\times$} more 3-hop-anchored candidates than \texttt{top100\_fp} (and \textbf{88$\times\text{--}$1188$\times$} more than \texttt{rest\_neg}); once the hard-anchoring factor $\zeta_{\mathrm{anc}}$ in \texttt{VeriNCN-H} is activated, the consonance signal-to-noise ratio immediately flips to \textbf{1.95$\times$, 3.09$\times$, and 1.55$\times$} across the three citation graphs.
+  \item \textbf{Dual peaks of hub inflation and spurious consonance on dense degraded and heterophilic graphs}: Across the four high-risk graphs exhibiting over-completion degradation in Sections~6.1--6.2 (\texttt{Computers}, \texttt{Coauthor-CS}, \texttt{ogbl-collab}, and \texttt{Actor}) as well as \texttt{Photo}, \texttt{top100\_fp} exhibits far heavier structural contamination than in citation graphs: mean maximum endpoint degree \texttt{deg\_max} reaches \textbf{179.2} (\texttt{Computers}), \textbf{18.5} (\texttt{CS}), \textbf{62.4} (\texttt{collab}), \textbf{635.1} (\texttt{Actor}, over $7\times$ that of positive pairs), and \textbf{120.7} (\texttt{Photo}). Simultaneously, \texttt{top100\_fp} displays markedly higher \texttt{cos\_LR} than \texttt{pos\_cn0} (0.928 vs.\ 0.732 on \texttt{Computers}; 0.919 vs.\ 0.770 on \texttt{CS}; 0.933 vs.\ 0.848 on \texttt{collab}; 0.708 vs.\ 0.565 on \texttt{Actor}), inflating the spurious consonance norm $\|\bm{Z}_{\mathrm{cons}}\|$ to \textbf{1.31$\times\text{--}$3.58$\times$} that of \texttt{pos\_cn0} (e.g., 12.84/17.32 vs.\ 3.59/5.85 on \texttt{Actor}; 19.83/29.40 vs.\ 9.29/15.10 on \texttt{Computers}; 11.92/17.44 vs.\ 4.37/5.65 on \texttt{collab}). On heterophilic \texttt{Actor}, the mean total virtual mass of \texttt{top100\_fp} (4.78) reaches \textbf{6.93$\times$} that of \texttt{pos\_cn0} (0.69). Because vanilla NCNC neither caps virtual mass nor distinguishes high-cosine resonance from genuine topological support, high-degree false positives systematically overwhelm true links via inflated aggregated energy.
+\end{enumerate}
+
+% ======================================================================
+\section{The VeriNCN Architecture}
+% ======================================================================
+
+Guided by these diagnostic findings, we design \textbf{VeriNCN}, whose end-to-end forward computation is depicted in Fig.~\ref{fig:architecture}. VeriNCN retains the original GCN encoder intact and reconstructs four tightly coupled stages inside \texttt{IncompleteCN1Predictor}: virtual completion weight calibration, decoupled vector aggregation, endpoint representation writeback, and regime-aware decoding.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_verincn_architecture.pdf}
+  \caption{Operator-level architecture and forward information flow of VeriNCN, comprising \textcircled{\scriptsize 1} SALC anchor calibration, \textcircled{\scriptsize 2} TVD tri-stream vector decoupling, \textcircled{\scriptsize 3} VETU cross-side endpoint writeback, and \textcircled{\scriptsize 4} RAVD regime-aware modulation with two-stage exact aggregation and training-time ranking protection.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{SALC: 3-Hop Structural Anchoring, Leave-One-Out Debiasing, and Mass Partitioning}
+
+To address unverified missing legs and unilateral hub inflation, SALC directly reuses the row-wise nonzero count (\texttt{rowcount}) of the sparse intersection matrix already returned by \texttt{adjoverlap} when evaluating each missing leg $e=(v,w)$ at \texttt{depth=0}, thereby extracting the 3-hop topological closure count and endpoint cosine similarity at \textbf{zero extra graph-traversal cost}:
+\begin{equation}
+c_e = \big|N(v)\cap N(w)\setminus\{u\}\big|,\qquad
+s_e^{\cos} = \frac{\bm{x}_v^\top\bm{x}_w}{\sqrt{\|\bm{x}_v\|_2^2+\epsilon_0}\,\sqrt{\|\bm{x}_w\|_2^2+\epsilon_0}+\epsilon_1},
+\end{equation}
+where $c_e$ counts exact 3-hop paths $u\text{--}w\text{--}z\text{--}v$ in the visible graph $\mathcal{G}^-$ connecting target endpoints $(u,v)$ via candidate $w$ and relay node $z$, with stability constants $\epsilon_0=10^{-8},\,\epsilon_1=10^{-6}$. We define the continuous 3-hop topological anchoring factor:
+\begin{equation}
+a_e = 1 - \exp(-c_e) \in [0, 1),
+\end{equation}
+which strictly yields $a_e=0$ when $c_e=0$ (no 3-hop closure witness) and smoothly approaches $1$ over $[0.632,1)$ as $c_e\ge 1$ grows.
+
+To remove score bias induced by an endpoint's own degree baseline, we apply \textbf{Leave-One-Out Propensity Debiasing (LOO)} within each same-side candidate set $\mathcal{C}_q$ of query $q$ (i.e., $\mathcal{C}_{10}(q)$ or $\mathcal{C}_{01}(q)$ with cardinality $|\mathcal{C}_q|$): whenever $|\mathcal{C}_q|>1$, we compute the self-excluded background means $\bar{\ell}_{q,-e}=\frac{1}{|\mathcal{C}_q|-1}\sum_{e'\in\mathcal{C}_q\setminus\{e\}}\ell_{e'}$ and $\bar{s}^{\cos}_{q,-e}=\frac{1}{|\mathcal{C}_q|-1}\sum_{e'\in\mathcal{C}_q\setminus\{e\}}s^{\cos}_{e'}$ (setting relative differences to $0$ when $|\mathcal{C}_q|=1$), yielding within-side relative advantages $\mathrm{rel}_e=\tanh(\ell_e-\bar{\ell}_{q,-e})$ and $\mathrm{rel}^{\cos}_e=s^{\cos}_e-\bar{s}^{\cos}_{q,-e}$. To prevent the optimizer from flipping signs to favor high-degree hubs under strong homophily, we introduce a \textbf{sign-constrained topological bonus and non-negative hub penalty}:
+\begin{equation}
+\alpha_{\mathrm{topo}}=\mathrm{softplus}(\gamma_{\mathrm{topo}})-\log 2,\qquad
+\alpha_{\mathrm{hub}}=\mathrm{ReLU}\!\big(\mathrm{softplus}(\gamma_{\mathrm{hub}})-\log 2\big)\ge 0,
+\end{equation}
+where all learnable scalars $\gamma_{\mathrm{topo}},\gamma_{\mathrm{hub}},\gamma_{\mathrm{rel}},\gamma_{\cos}$ are initialized to $0$. The calibrated missing-leg logit is:
+\begin{equation}
+\tilde{\ell}_e = \ell_e + \alpha_{\mathrm{topo}}\log(1+c_e) + \gamma_{\mathrm{rel}}\,\mathrm{rel}_e + \gamma_{\cos}(1-a_e)\,\mathrm{rel}^{\cos}_e - \alpha_{\mathrm{hub}}(1-a_e)\log(1+|\mathcal{C}_q|).
+\end{equation}
+Notice that the hub penalty $-\alpha_{\mathrm{hub}}(1-a_e)\log(1+|\mathcal{C}_q|)$ acts exclusively on candidates lacking 3-hop support ($1-a_e>0$), with its suppressive direction structurally locked by $\alpha_{\mathrm{hub}}\ge 0$.
+
+After mapping $\tilde{\ell}_e$ through NCNC's original probability transformation (temperature $\mathrm{scale}$, bias $\mathrm{offset}$, and training sampling-rate correction $p_t$) to obtain raw weights $p_e^{\mathrm{raw}}$, we compute the unilateral total virtual mass $m_q^{\mathrm{raw}}=\sum_{e\in\mathcal{C}_q}p_e^{\mathrm{raw}}$ and apply an adaptive \textbf{Soft Virtual Mass Cap}:
+\begin{equation}
+p_e = \frac{p_e^{\mathrm{raw}}}{1 + \kappa\,\mathrm{ReLU}\!\big(m_q^{\mathrm{raw}}/B_{\max} - 1\big)}, \qquad
+\kappa = \mathrm{ReLU}\!\big(\mathrm{softplus}(\gamma_{\mathrm{cap}})-\log 2\big)\ge 0,
+\end{equation}
+where $B_{\max}=\exp(\log B_{\max})$ is clamped to $[0.25,20.0]$ and initialized at $2.5$. Finally, SALC performs \textbf{3-Hop Topologically Anchored / Unanchored Mass Partitioning}, splitting calibrated weights into two strictly complementary channels:
+\begin{equation}
+\hat{p}_e^{\mathrm{anc}} = p_e \cdot a_e, \qquad
+\hat{p}_e^{\mathrm{unanc}} = p_e \cdot (1 - a_e), \qquad
+\hat{p}_e^{\mathrm{anc}} + \hat{p}_e^{\mathrm{unanc}} = p_e.
+\end{equation}
+We emphasize that this partitioning operates in scalar confidence-weight space based on topological closure authenticity, and is fundamentally distinct from OCN's~\cite{wang2025ocn} cross-order Gram-Schmidt orthogonal projection in feature-vector space.
+
+\subsection{TVD: Anchor-Verified Tri-Stream Vector Decoupling}
+
+Using the dual-stream weights from SALC, missing legs on both sides are aggregated into four $\mathbb{R}^d$ local vectors:
+\begin{equation}
+\bm{Z}_L^{\mathrm{anc}}=\sum_{w\in\mathcal{C}_{10}(q)}\hat{p}_{vw}^{\mathrm{anc}}\bm{x}_w,\quad
+\bm{Z}_L^{\mathrm{unanc}}=\sum_{w\in\mathcal{C}_{10}(q)}\hat{p}_{vw}^{\mathrm{unanc}}\bm{x}_w,
+\end{equation}
+with $\bm{Z}_R^{\mathrm{anc}},\bm{Z}_R^{\mathrm{unanc}}$ defined symmetrically on $\mathcal{C}_{01}(q)$, alongside total and anchored unilateral masses $m_L=\sum_{w\in\mathcal{C}_{10}}p_{vw}$ and $m_L^{\mathrm{anc}}=\sum_{w\in\mathcal{C}_{10}}\hat{p}_{vw}^{\mathrm{anc}}$ (and $m_R,m_R^{\mathrm{anc}}$). To suppress excessive unanchored pure-attribute mass on heterophilic and dense graphs, we introduce a bounded unanchored damping factor $\eta_{\mathrm{unanc}}=1-0.5\tanh(\mathrm{ReLU}(\gamma_{\mathrm{damp}}))\in(0.5,1]$ and reconstruct the bilateral completion vectors:
+\begin{equation}
+\bm{Z}_L = \bm{Z}_L^{\mathrm{anc}} + \eta_{\mathrm{unanc}}\bm{Z}_L^{\mathrm{unanc}},\qquad
+\bm{Z}_R = \bm{Z}_R^{\mathrm{anc}} + \eta_{\mathrm{unanc}}\bm{Z}_R^{\mathrm{unanc}}.
+\end{equation}
+
+To overcome the spurious consonance inflation of \texttt{top100\_fp} identified in Section~3.2, we introduce a \textbf{continuously parameterized 3-hop anchor-verification factor} into the bilateral bridging weight (with smoothing prior $\tau_{\mathrm{anc}}>0$, defaulting to $\tau_{\mathrm{anc}}=0.25$):
+\begin{equation}
+\begin{aligned}
+w_{\mathrm{bridge}} &= \tanh(m_L)\tanh(m_R)\cdot\zeta_{\mathrm{anc}}(\tau_{\mathrm{anc}}), \\
+\zeta_{\mathrm{anc}}(\tau_{\mathrm{anc}}) &=
+\begin{cases}
+\dfrac{\tau_{\mathrm{anc}} + m_L^{\mathrm{anc}} + m_R^{\mathrm{anc}}}{\tau_{\mathrm{anc}} + m_L + m_R}, & \text{Hard-anchored debiasing variant (\texttt{VeriNCN-H})},\\[6pt]
+1, & \text{Default primary model (\texttt{VeriNCN}, }\tau_{\mathrm{anc}}\to\infty\text{ limit)}.
+\end{cases}
+\end{aligned}
+\end{equation}
+Under \texttt{VeriNCN-H}, when both sides accumulate large virtual mass without 3-hop closure support ($m_L^{\mathrm{anc}}+m_R^{\mathrm{anc}}\approx 0$), $\zeta_{\mathrm{anc}}$ automatically attenuates the bridging gate toward $0.25/(0.25+m_L+m_R)$, forcibly suppressing spurious consonance on dense and heterophilic graphs; conversely, the soft-gated primary model \texttt{VeriNCN} feeds anchoring-ratio descriptors into RAVD for learnable regime weighting, preserving higher recall flexibility on sparse citation graphs.
+
+Building on this calibration, TVD replaces the blind summation in Eq.~\eqref{eq:ncnc_blind} with three functionally decoupled $\mathbb{R}^d$ streams:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Additive completion stream}: $\bm{Z}_{\mathrm{add}} = \bm{Z}_L + \bm{Z}_R$, preserving a compatible pathway for first-order completion totals;
+  \item \textbf{Anchor-verified bilateral consonance stream}: applying layer normalization ($\mathrm{LN}$) to both sides to prevent hub-degree norm dominance, followed by bridging gating and an optional pure 3-hop anchored consonance term:
+  \begin{equation}
+  \bm{Z}_{\mathrm{cons}} = \mathrm{LN}(\bm{Z}_L)\odot\mathrm{LN}(\bm{Z}_R)\cdot w_{\mathrm{bridge}} + \mathbb{I}_{\mathrm{H}}\cdot 0.5\,\mathrm{LN}_{\mathrm{anc}}(\bm{Z}_L^{\mathrm{anc}})\odot\mathrm{LN}_{\mathrm{anc}}(\bm{Z}_R^{\mathrm{anc}})\cdot\tanh(m_L^{\mathrm{anc}}+m_R^{\mathrm{anc}}),
+  \end{equation}
+  where the indicator $\mathbb{I}_{\mathrm{H}}\in\{0,1\}$ equals $1$ for \texttt{VeriNCN-H} and $0$ for \texttt{VeriNCN};
+  \item \textbf{Unilateral asymmetry / conflict stream}: $\bm{Z}_{\mathrm{asym}} = |\bm{Z}_L - \bm{Z}_R|$, explicitly isolating local structural imbalance driven by unilateral hubs.
+\end{enumerate}
+Passing through two-layer bottleneck nonlinear projections (hidden width $d_h=\texttt{sub\_hidden}$) yields the decoupled common-neighbor representation:
+\begin{equation}
+\bm{H}_{\mathrm{cn}} = \mathrm{xcnlin}\!\big(\bm{Z}_0 + g_{\mathrm{add}}\bm{Z}_{\mathrm{add}}\big) + g_{\mathrm{cons}}\,\bm{W}_{\mathrm{cons}}\mathrm{SiLU}(\bm{V}_{\mathrm{cons}}\bm{Z}_{\mathrm{cons}}) - g_{\mathrm{asym}}\,\bm{W}_{\mathrm{asym}}\mathrm{SiLU}(\bm{V}_{\mathrm{asym}}\bm{Z}_{\mathrm{asym}}),
+\label{eq:tvd_out}
+\end{equation}
+where output projection matrices $\bm{W}_{\mathrm{cons}}$ and $\bm{W}_{\mathrm{asym}}$ are strictly zero-initialized.
+
+\subsection{VETU: Cross-Side Virtual-Evidence Endpoint Writeback}
+
+Vanilla NCNC freezes its endpoint interaction branch $\bm{h}_u\odot\bm{h}_v$ at the graph-level GCN output, leaving endpoints blind to query-specific virtual common-neighbor shifts. Without re-running the global GCN, VETU applies conditional symmetric modulation using each endpoint's cross-side observed and virtual witness summary:
+\begin{equation}
+\bm{g}_u = \bm{W}_{\mathrm{wb}}\mathrm{SiLU}\!\big(\bm{V}_{\mathrm{wb}}\mathrm{LN}_{\mathrm{wb}}(\bm{Z}_0 + \bm{Z}_R)\big),\qquad
+\bm{g}_v = \bm{W}_{\mathrm{wb}}\mathrm{SiLU}\!\big(\bm{V}_{\mathrm{wb}}\mathrm{LN}_{\mathrm{wb}}(\bm{Z}_0 + \bm{Z}_L)\big),
+\end{equation}
+\begin{equation}
+\tilde{\bm{h}}_u = \bm{h}_u\odot\big(\bm{1}+\tanh(\bm{g}_u)\big),\qquad
+\tilde{\bm{h}}_v = \bm{h}_v\odot\big(\bm{1}+\tanh(\bm{g}_v)\big),\qquad
+\tilde{\bm{h}}_{uv} = \tilde{\bm{h}}_u\odot\tilde{\bm{h}}_v,
+\end{equation}
+where $\bm{W}_{\mathrm{wb}}$ is zero-initialized. Endpoint $u$ absorbs semantic refinement solely from $v$'s observed and virtual witness set $(\bm{Z}_0+\bm{Z}_R)$ and vice versa, injecting local topological completion evidence into the pairwise interaction branch at $O(d)$ overhead.
+
+\subsection{RAVD: Regime-Aware Verified Decoding and Cold-Negative Margin Alignment}
+
+To coordinate stream allocation across cold-start ($c_0=0$) vs.\ warm-start ($c_0>0$) pairs and sparse vs.\ dense graphs, RAVD constructs a strictly permutation-invariant 8-dimensional debiased structural regime descriptor $\bm{\phi}_q\in\mathbb{R}^8$:
+\begin{equation}
+\begin{aligned}
+\bm{\phi}_q = \Big[&\mathbb{I}[c_0=0],\ \log(1+c_0),\ \log(1+m_L^{\mathrm{anc}}+m_R^{\mathrm{anc}}),\ -\frac{|m_L-m_R|}{m_L+m_R+\epsilon},\\
+&\frac{2\sqrt{m_Lm_R}}{m_L+m_R+\epsilon},\ \log(1+a_L+a_R),\ \frac{a_L+a_R}{k_L+k_R+\epsilon},\ \cos(\bm{Z}_L,\bm{Z}_R)\cdot w_{\mathrm{bridge}}\Big],
+\end{aligned}
+\end{equation}
+where $a_L,a_R$ count anchored candidates ($c_e>0$) on the left and right sides, and $\epsilon=10^{-6}$. Crucially, rather than feeding unanchored total mass $\log(1+m_L+m_R)$, the third coordinate uses \textbf{3-hop anchored mass} $\log(1+m_L^{\mathrm{anc}}+m_R^{\mathrm{anc}})$, preventing spurious mass from misleading the gating and residual branches. Lightweight two-layer MLPs map $\bm{\phi}_q$ to stream gates and a regime calibration residual:
+\begin{equation}
+\begin{aligned}
+&[\Delta g_{\mathrm{add}},\Delta g_{\mathrm{cons}},\Delta g_{\mathrm{asym}}] = \mathrm{MLP}_{\mathrm{gate}}(\bm{\phi}_q),\\
+&g_{\mathrm{add}}=1+0.5\tanh(\Delta g_{\mathrm{add}}),\quad
+g_{\mathrm{cons}}=1+\tanh(\Delta g_{\mathrm{cons}}),\quad
+g_{\mathrm{asym}}=1+\tanh(\Delta g_{\mathrm{asym}}),
+\end{aligned}
+\end{equation}
+\begin{equation}
+s_{\mathrm{regime}} = \mathrm{MLP}_{\mathrm{res}}(\bm{\phi}_q),\qquad
+s(u,v) = \mathrm{lin}\!\big(\beta\bm{H}_{\mathrm{cn}} + \mathrm{xijlin}(\tilde{\bm{h}}_{uv})\big) + s_{\mathrm{regime}},
+\end{equation}
+where the output layers of $\mathrm{MLP}_{\mathrm{gate}}$ and $\mathrm{MLP}_{\mathrm{res}}$ are zero-initialized.
+
+For training, standard binary cross-entropy (BCE) weights all random negatives uniformly and struggles during late-stage convergence to suppress high-scoring cold-start false positives from invading top ranks. We therefore incorporate a cold-negative top-rank margin alignment regularizer: within each mini-batch's negative pool $\mathcal{N}$, we filter cold negatives with $c_0=0$ (falling back to the full batch negative pool if fewer than 8 exist) and select the top-$K$ highest-scoring hard negatives $\mathcal{H}$ ($K=\max(8,\min(24,\lfloor|\mathcal{N}_{CN=0}|/25\rfloor))$) to form the joint objective:
+\begin{equation}
+\mathcal{L} = \underbrace{\frac{1}{|\mathcal{P}|}\sum_{i\in\mathcal{P}}\mathrm{softplus}(-s_i^+) + \frac{1}{|\mathcal{N}|}\sum_{j\in\mathcal{N}}\mathrm{softplus}(s_j^-)}_{\mathcal{L}_{\mathrm{BCE}}} + \mu\cdot\frac{1}{|\mathcal{P}||\mathcal{H}|}\sum_{i\in\mathcal{P}}\sum_{j\in\mathcal{H}}\mathrm{softplus}(s_j^- - s_i^+ + \delta),
+\label{eq:loss}
+\end{equation}
+with default margin $\delta=0.4$ and weight $\mu=0.08$. This regularizer solely aligns top-rank calibration; Section~\ref{sec:sensitivity} verifies via $\mu=0$ ablations that architectural gains do not depend on this loss term. Training adopts a two-stage warm-start fine-tuning schedule initialized from the unified host's pretrained weights: 3 epochs of backbone linear warmup (ramping the host learning rate from $0$ to $0.05\times$ the official baseline rate while training newly added operator parameters at $0.002$), followed by cosine annealing down to $0.1\times$ the peak learning rate. Algorithm~\ref{alg:verincn} and Appendix Table~\ref{tab:app_params} provide the complete inference pseudocode and per-module parameter breakdown, respectively.
+
+\subsection{Theoretical Properties and Complexity Analysis}
+
+VeriNCN satisfies three verifiable mathematical and engineering guarantees at the operator level:
+
+\begin{proposition}[Zero-Initialization Exact Identity Degeneration]
+When the newly introduced scalar parameters satisfy $\gamma_{\mathrm{topo}}=\gamma_{\mathrm{rel}}=\gamma_{\cos}=\gamma_{\mathrm{hub}}=\gamma_{\mathrm{cap}}=\gamma_{\mathrm{damp}}=0$, the zero-initialized projection matrices satisfy $\bm{W}_{\mathrm{cons}}=\bm{W}_{\mathrm{asym}}=\bm{W}_{\mathrm{wb}}=\bm{0}$, and the final layers (weights and biases) of $\mathrm{MLP}_{\mathrm{gate}}$ and $\mathrm{MLP}_{\mathrm{res}}$ are zero, then for any graph $\mathcal{G}^-$ and query pair $q=(u,v)$, VeriNCN's output score equals that of vanilla NCNC on the same host: $s_{\mathrm{VeriNCN}}(u,v) = s_{\mathrm{NCNC}}(u,v)$.
+\end{proposition}
+\begin{proof}
+At zero initialization, $\alpha_{\mathrm{topo}}=\mathrm{softplus}(0)-\log 2=0$, $\alpha_{\mathrm{hub}}=\mathrm{ReLU}(0)=0$, $\kappa=0$, and $\eta_{\mathrm{unanc}}=1-0.5\tanh(0)=1$. Hence $\tilde{\ell}_e=\ell_e$ and $p_e=p_e^{\mathrm{raw}}$, giving $\bm{Z}_L=\bm{Z}_L^{\mathrm{anc}}+\bm{Z}_L^{\mathrm{unanc}}=\bm{Z}_L^{\mathrm{raw}}$ and $\bm{Z}_R=\bm{Z}_R^{\mathrm{raw}}$. Meanwhile, $g_{\mathrm{add}}=1+0.5\tanh(0)=1$, $s_{\mathrm{regime}}=0$, and the two decoupled residual terms in Eq.~\eqref{eq:tvd_out} vanish identically because $\bm{W}_{\mathrm{cons}}=\bm{W}_{\mathrm{asym}}=\bm{0}$, yielding $\bm{H}_{\mathrm{cn}}=\mathrm{xcnlin}(\bm{Z}_0+\bm{Z}_L^{\mathrm{raw}}+\bm{Z}_R^{\mathrm{raw}})=\bm{H}_{\mathrm{cn}}^{\mathrm{NCNC}}$. At endpoint writeback, $\bm{g}_u=\bm{g}_v=\bm{0}$ implies $\tilde{\bm{h}}_{uv}=\bm{h}_u\odot\bm{h}_v$, reproducing vanilla NCNC edge-for-edge (verified by unit tests with maximum absolute error $<10^{-6}$).
+\end{proof}
+
+\begin{proposition}[Strict Undirected Endpoint Permutation Invariance]
+For any undirected query pair, permuting the input endpoints from $(u,v)$ to $(v,u)$ leaves the output score of VeriNCN strictly invariant: $s_{\mathrm{VeriNCN}}(u,v)=s_{\mathrm{VeriNCN}}(v,u)$.
+\end{proposition}
+\begin{proof}
+Swapping $u\leftrightarrow v$ leaves $\mathcal{C}_{11}$ invariant while exchanging $\mathcal{C}_{10}\leftrightarrow\mathcal{C}_{01}$. Consequently, $\bm{Z}_0$ is unchanged, whereas left and right weights, masses, counts, and aggregated vectors swap symmetrically: $\bm{Z}_L\leftrightarrow\bm{Z}_R$, $\bm{Z}_L^{\mathrm{anc}}\leftrightarrow\bm{Z}_R^{\mathrm{anc}}$, $m_L\leftrightarrow m_R$, $m_L^{\mathrm{anc}}\leftrightarrow m_R^{\mathrm{anc}}$, $k_L\leftrightarrow k_R$, and $a_L\leftrightarrow a_R$. Therefore, $\bm{Z}_{\mathrm{add}}$, both the element-wise product and $w_{\mathrm{bridge}}$ in $\bm{Z}_{\mathrm{cons}}$, $\bm{Z}_{\mathrm{asym}}=|\bm{Z}_L-\bm{Z}_R|$, and every coordinate of the 8-dimensional descriptor $\bm{\phi}_q$ remain invariant, ensuring identical $\bm{H}_{\mathrm{cn}}$ and $s_{\mathrm{regime}}$. Under endpoint writeback, $\bm{g}_u\leftrightarrow\bm{g}_v$ and $\bm{h}_u\leftrightarrow\bm{h}_v$ imply $\tilde{\bm{h}}_u\leftrightarrow\tilde{\bm{h}}_v$, so $\tilde{\bm{h}}_{uv}=\tilde{\bm{h}}_u\odot\tilde{\bm{h}}_v$ is strictly invariant (verified by preflight unit tests with maximum swap discrepancy $<10^{-5}$).
+\end{proof}
+
+\begin{proposition}[Sign-Constrained Monotonic Debiasing Guarantee]
+For any missing leg lacking 3-hop closure support ($c_e=0,\,a_e=0$), the partial derivative of its calibrated logit with respect to the candidate-pool size term is strictly non-positive, and in the mass-saturation regime ($m_q^{\mathrm{raw}}>B_{\max}$) the total mass scaling factor is monotonically non-increasing.
+\end{proposition}
+\begin{proof}
+By construction, $\alpha_{\mathrm{hub}}=\mathrm{ReLU}(\mathrm{softplus}(\gamma_{\mathrm{hub}})-\log 2)\ge 0$ and $\kappa=\mathrm{ReLU}(\mathrm{softplus}(\gamma_{\mathrm{cap}})-\log 2)\ge 0$. When $a_e=0$, $\partial \tilde{\ell}_e / \partial \log(1+|\mathcal{C}_q|) = -\alpha_{\mathrm{hub}}\le 0$, and whenever $m_q^{\mathrm{raw}}>B_{\max}$, the scaling denominator $1+\kappa(m_q^{\mathrm{raw}}/B_{\max}-1)\ge 1$ grows linearly and monotonically with the excess ratio, mathematically preventing the optimizer from up-weighting unanchored high-degree hub nodes.
+\end{proof}
+
+\noindent\textbf{Time and Space Complexity}: For a mini-batch of queries $\mathcal{B}$, let $\bar{d}_{\mathrm{cand}}$ denote the average one-hop candidate neighborhood size, $|\mathcal{E}_{\mathrm{leg}}|$ the number of evaluated missing legs, and $\bar{d}_{\mathrm{cn}}$ the average number of common neighbors per missing leg. Vanilla NCNC incurs complexity $O\big(|\mathcal{B}|\bar{d}_{\mathrm{cand}}d + |\mathcal{E}_{\mathrm{leg}}|\bar{d}_{\mathrm{cn}}d\big)$. VeriNCN reads 3-hop counts $c_e$ directly from the \texttt{adjoverlap} sparse matrix already constructed at \texttt{depth=0}, introducing zero extra graph traversal; SALC's leave-one-out means execute via a single \texttt{index\_add\_} in $O(|\mathcal{E}_{\mathrm{leg}}|)$ time; and TVD, VETU, and RAVD perform element-wise and bottleneck linear operations solely over query-level $\mathbb{R}^d$ and $\mathbb{R}^{d_h}$ vectors in $O(|\mathcal{B}|d\,d_h)$ time. Compared with structured partition-function models requiring $O(2^K)$ state enumeration or pairwise neighborhood attention models costing $O(\bar{d}_{\mathrm{cand}}^2 d)$, VeriNCN preserves the exact same linear-order sparse complexity as vanilla NCNC.
+
+% ======================================================================
+\section{Experimental Setup}
+% ======================================================================
+
+\subsection{Datasets and Strictly Consistent Split Protocol}
+
+To span diverse graph densities, application domains, and homophily levels, we conduct validation across \textbf{nine public benchmarks}: \textbf{seven standard link prediction datasets}---citation networks \texttt{Cora}, \texttt{CiteSeer}, and \texttt{PubMed}; e-commerce co-purchase networks \texttt{Amazon-Photo} and \texttt{Amazon-Computers}; academic co-authorship network \texttt{Coauthor-CS}; and the large-scale OGB temporal-split benchmark \texttt{ogbl-collab}~\cite{hu2020open}---together with \textbf{two low-homophily heterophilic benchmarks} (\texttt{Chameleon}, $h=0.230$; \texttt{Actor}, $h=0.220$). Dataset statistics, validation negative-pool sizes, and unified host hyperparameters are summarized in Table~\ref{tab:datasets}.
+
+\begin{table}[htbp]
+\centering
+\caption{Statistics, homophily ratios, validation split sizes, and unified host hyperparameters across all nine benchmarks.}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Category & Dataset & \makecell[r]{Homophily\\$h$} & \#Nodes & Feat.\ Dim. & \#Train Edges & \#Val Pos. & Val Global Neg. & \makecell[r]{Host Dim.\\$d / d_h$} & \makecell[r]{Host / FT\\Epochs} & Primary Metric \\
+\midrule
+\multirow{3}{*}{Citation}
+ & \texttt{Cora} & 0.81 & 2,708 & 1,433 & 3,696 & 527 & 1,055 & 256 / 64 & 100 / 25 & Hits@100 \\
+ & \texttt{CiteSeer} & 0.74 & 3,327 & 3,703 & 3,187 & 455 & 910 & 256 / 64 & 100 / 25 & Hits@100 \\
+ & \texttt{PubMed} & 0.80 & 19,717 & 500 & 31,028 & 4,432 & 8,864 & 256 / 64 & 100 / 25 & Hits@100 \\
+\midrule
+\multirow{2}{*}{Co-purchase}
+ & \texttt{Amazon-Photo} & 0.83 & 7,650 & 745 & 101,219 & 5,954 & 11,908\textsuperscript{*} & 128 / 48 & 50 / 20 & Hits@100 \\
+ & \texttt{Amazon-Computers} & 0.78 & 13,752 & 767 & 221,275 & 12,293 & 15,000\textsuperscript{*} & 128 / 48 & 50 / 20 & Hits@100 \\
+\midrule
+Co-author & \texttt{Coauthor-CS} & 0.81 & 18,333 & 6,805 & 73,706 & 4,094 & 8,188\textsuperscript{*} & 128 / 48 & 50 / 20 & Hits@100 \\
+Large OGB & \texttt{ogbl-collab} & 0.82 & 235,868 & 128 & 967,632 & 60,084 & 100,000 & 64 / 32 & 40 / 20 & Hits@50 \\
+\midrule
+\multirow{2}{*}{Heterophilic}
+ & \texttt{Chameleon} & 0.23 & 2,277 & 2,325 & 26,666 & 1,568 & 3,136\textsuperscript{*} & 128 / 48 & 60 / 25 & Hits@100 \\
+ & \texttt{Actor} & 0.22 & 7,600 & 932 & 21,327 & 2,665 & 5,330\textsuperscript{*} & 128 / 48 & 60 / 25 & Hits@100 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item[*] Note: The five datasets marked with \textsuperscript{*} additionally include a per-query $1:20$ negative pool (for exact evaluation of \texttt{1:20 qMRR}), whose global negative pool is formed by deduplicating the union of per-query negatives; \texttt{ogbl-collab} strictly follows the official temporal split (coalesced unique undirected training edges, with TLR removing all year-copies of selected target pairs) and the official 100,000 shared validation negatives. All experiments are executed across 3 random seeds (0/1/2) on Tesla V100-16GB GPUs with \texttt{test=False}, accessing no test-set labels.
+\end{tablenotes}
+\end{table}
+
+\subsection{Baselines and Fair Control Settings}
+
+To isolate the effect of the predictor operator under identical encoder capacity, data splits, and training budgets, we re-ran \textbf{13 methods} across all 9 datasets $\times$ 3 random seeds within the unified neural common neighbor predictor host ($27\times 13 = 351$ full training evaluations), and additionally evaluated \textbf{five 2024--2025 external strong baselines} on bit-level identical splits ($27\times 5 = 135$ leak-free comparative runs):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Six unified-host controlled baselines}: \texttt{GCN-GAE}~\cite{kipf2016variational} (pure endpoint inner-product \texttt{CN0} decoder), \texttt{RA-GNN}~\cite{zhou2009predicting,adamic2003friends} (Resource Allocation $1/d_w$ and Adamic-Adar $1/\log(1+d_w)$ weighted CN pooling plus structural-feature MLP), \texttt{BUDDY/ELPH}~\cite{chamberlain2023graph} (one-/two-hop degree-weighted neighborhood vectors combined with Jaccard/Salton/HPI/HDI structural counts), \texttt{OCN-Orth}~\cite{wang2025ocn} (OCN-style cross-order Gram-Schmidt orthogonal projection between one-hop CN vector $\bm{Z}_0$ and degree-normalized two-hop vectors), \texttt{NCN} (one-hop observed CN predictor), and \texttt{NCNC} (vanilla one-hop blind-summation completion host).
+  \item \textbf{Five 2024--2025 external strong baselines under identical splits (leak-free all-9-graph closure)}: \textbf{\texttt{PULL}}~\cite{pull2025aaai} (official AAAI 2025 implementation, iteratively completing latent expected edges under an EM framework using Top-100 high-degree anchors with original row-feature normalization); \textbf{\texttt{HL-GNN}}~\cite{zhang2024hlgnn} (official KDD 2024 implementation, deep $K=15\text{--}20$-hop KI/RWR heuristic propagation with MLP); \textbf{\texttt{MPLP+}}~\cite{dong2024pure} (official NeurIPS 2024 implementation, quasi-orthogonal Gaussian random node-signature message passing preserving joint positive/negative BatchNorm forward passes); \textbf{\texttt{OCN-Clean}}~\cite{wang2025ocn} (official NeurIPS 2025 \texttt{CNLinkPredictorOringin}, following official Table 60/61 settings on the three citation graphs and running an equivalent batched exact 2-hop sparse overlap operator without OOM on the remaining six graphs, while strictly enforcing mixed positive/negative mini-batch training and deterministically shuffled validation chunks to eliminate cross-query batch leakage caused by column zeroing along \texttt{dim=0} in the original codebase; see Section~7.1); and \textbf{\texttt{IECNC}}~\cite{zhou2025iecnc} (DSE 2025, full implementation of $-p\log p$ entropy reweighting and degree-normalized union/intersection/symmetric-difference logical neighborhoods inside the same GCN host under the identical warm-start schedule). For broader literature context, the top block of Table~\ref{tab:main_primary} separately lists published test-set reference numbers from 2024--2026 papers, clearly distinguished from our same-split controlled validation results.
+  \item \textbf{Fine-grained ablations and mechanistic controls for VeriNCN}: Alongside single-module ablations (\texttt{+SALC}, \texttt{+TVD}, \texttt{+VETU}) and our two primary variants (\texttt{VeriNCN} and \texttt{VeriNCN-H}), we construct a rigorous multi-tier control suite: (a) \textbf{\texttt{Pure-MLP} capacity control}, which feeds only the blind sum $\bm{Z}_0+\bm{Z}_L+\bm{Z}_R$ into a width-matched $3d_h$-hidden MLP while completely removing the 8-dimensional descriptor $\bm{\phi}_q$ residual bypass to isolate parameter-capacity effects; (b) \textbf{\texttt{ctrl\_mlp} descriptor control}, matching \texttt{Pure-MLP} width while additionally sharing access to $\bm{\phi}_q$; (c) \textbf{\texttt{ctrl\_shuffled} intra-query feature-channel permutation control}, preserving the norm of $\bm{Z}_R$ via a zero-cross-query half-width circular shift $\texttt{torch.roll}(\bm{Z}_R, d/2)$ to break channel alignment; and (d) \textbf{pure-BCE incremental ablation ladder ($\mu=0.0$)} alongside \textbf{7-component leave-one-out ablations of \texttt{SALC/TVD}}. In addition, Section~6 reports \textbf{cross-backbone generalization} (replacing the 2-layer GCN with 2-layer \texttt{GraphSAGE}~\cite{hamilton2017inductive} and 4-head \texttt{GAT}~\cite{velickovic2018graph}), \textbf{controlled edge-retention phase-transition experiments} (retaining $r\in\{20\%,35\%,50\%,65\%,80\%,100\%\}$ of training edges on \texttt{Amazon-Computers} and \texttt{Coauthor-CS} with leak-free validation graph reconstruction), and high-power statistical testing with \textbf{10 random seeds} on all eight non-OGB benchmarks and \textbf{5 random seeds} on \texttt{ogbl-collab}.
+\end{itemize}
+
+\subsection{Multi-Dimensional and Deconfounded Evaluation Metrics}
+
+Because recent studies show that a single high-threshold \texttt{Hits@100} metric is susceptible to hub-degree bias and the fraction of $CN=0$ negatives~\cite{aiyappa2024implicit,pnas2025bias}, we report three complementary suites of metrics across all evaluations:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Global ranking and top-rank precision metrics}: primary metric \texttt{Hits@100} (official \texttt{Hits@50} on \texttt{ogbl-collab}), top-rank \texttt{Hits@20} and \texttt{Hits@50}, \texttt{Global MRR}, per-query \texttt{1:20 qMRR}, average precision (\texttt{AP}), and partial area under the ROC curve at low false-positive rates (\texttt{pAUC@1\%}, $\mathrm{FPR}\le 0.01$).
+  \item \textbf{Cold-start stratified metrics}: \texttt{CN=0 Hits@100} and \texttt{CN=0 Hits@20}, evaluated exclusively on the challenging subset lacking observed common neighbors ($c_0=0$).
+  \item \textbf{Structurally deconfounded control metrics}: \textbf{\texttt{CN-Matched AP}} reweights the negative pool to match the $c_0=0$ vs.\ $c_0>0$ proportions of positive pairs, removing spurious separability induced when negatives are overwhelmingly $CN=0$; \textbf{\texttt{Deg-Matched H20}} partitions pairs into four quartile buckets by geometric-mean endpoint degree $\sqrt{\max(d_u,1)\max(d_v,1)}$, computes positive-vs.-negative ranks independently within each bucket, and aggregates them proportionally to the full negative pool, eliminating gains driven solely by high node degrees.
+\end{enumerate}
+For model selection, we report both \textbf{\texttt{Pure-Best}} (selecting the earliest checkpoint that maximizes the single primary metric) and \textbf{\texttt{Bal-Best}} (selected via $\text{Primary}+0.15\,\text{H20}+0.10\,\text{CN0-H20}+0.10\,\text{pAUC@1\%}+0.10\,\text{qMRR}$, reported as 3-seed mean $\pm$ standard deviation).

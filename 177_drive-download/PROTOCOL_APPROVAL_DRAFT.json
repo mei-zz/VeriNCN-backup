@@ -1,0 +1,116 @@
+{
+  "status": "DRAFT_PENDING_EXPLICIT_PROTOCOL_APPROVAL",
+  "version": "RACE_HETERO_TARGET_FACT_GROUP_V2_20261025",
+  "workspace": "E:\\我的资料库\\Documents\\Downloads\\DCDLP-main",
+  "allowed_servers": [
+    ".66",
+    ".78",
+    ".250"
+  ],
+  "forbidden_server": ".245",
+  "test_access": false,
+  "source_data_version": "Official HGB LP public *_ini.zip; hashes in GOOGLE_ACQUISITION_*.json",
+  "split": {
+    "scope": "NEW heterogeneous datasets only; four historical homogeneous splits untouched",
+    "target_holdout_fraction": 0.1,
+    "unit": "canonical undirected target fact for HGBl-PubMed; directed typed user-artist fact for LastFM",
+    "seed": 20261063,
+    "source": "upstream visible training link.dat only",
+    "auxiliary_relations": "retain source-visible non-target relations",
+    "self_loops": "exclude source self loops from pair prediction and explicit graph projection; preserve original files",
+    "require_one_edge_per_head": false
+  },
+  "negative_pool": {
+    "ratio": 1,
+    "tail_type_constrained": true,
+    "exclude_self": true,
+    "unique_tails_per_head": true,
+    "excluded_positives": "all target facts in public upstream training source, including the DRAFT validation part; reciprocal facts for symmetric target; NO test filtering",
+    "validation_seed": 20261163,
+    "train_seeds": [
+      20261063,
+      20261064,
+      20261065
+    ],
+    "train_schedule": "one stored draw per paired model seed; repeat fixed schedule, no tuning",
+    "note": "This offline benchmark-construction filter differs from native HGB uniform tails; explicit protocol approval is required."
+  },
+  "features": {
+    "HGBl_PubMed": "native 200-dimensional text-derived attributes, shared by all methods",
+    "HGBl_LastFM": "fixed unit-normalized Gaussian ID64 with seed20261063; zero learned feature parameters; shared by all methods",
+    "LastFM_semantic_attribute_evidence": "DISABLED: no semantic native attributes; random IDs cannot count as attribute compatibility",
+    "common_policy": "supplied native semantic attributes when present; otherwise one frozen label-independent ID convention; availability mask fixed by data schema, not validation outcomes"
+  },
+  "scoring": {
+    "target": "fixed single target relation per dataset, plus declared inverse consistency; not a generic relation-sensitive neural decoder",
+    "architecture": "unchanged original NCNC+L1+L2+scalar L3 formulas; typed input adapter/projected graph outside core",
+    "legacy_projection": "unweighted simple graph; retain typed triples/schema for query legality and masking",
+    "mask": "target + explicit inverse + all reciprocal copies of the same symmetric target fact; rebuild derived contexts/caches",
+    "ambiguous_parallel_relation": "fail, do not silently collapse"
+  },
+  "evaluation": {
+    "primary": "native HGB head-group MRR, first positive rank in each (source,relation) group",
+    "auxiliary": [
+      "group Hits@1/3/10",
+      "AUC",
+      "AP",
+      "candidate-positive reciprocal rank as separately named auxiliary"
+    ],
+    "ties": "use pinned native evaluate ordering/tie convention; preserve identical candidate row order across methods",
+    "bootstrap": "resample whole (source,relation) groups, same indices across all methods and aligned model seeds; do not multiply group count by seeds"
+  },
+  "baseline_reference_budget_proposal": {
+    "status": "NOT_AUTHORIZED_NOT_LAUNCHED",
+    "purpose": "prerequisite original L3 references only; no RACE residual head training",
+    "datasets": 2,
+    "paired_seeds": [
+      0,
+      1,
+      2
+    ],
+    "fixed_epochs": 20,
+    "fits_if_authorized": 6,
+    "precondition": "complete full L1/L2/L3 cache/target mask and one-seed GPU smoke checks before a reference queue"
+  },
+  "datasets": [
+    {
+      "dataset": "LastFM",
+      "node_count": 20612,
+      "node_types": 3,
+      "relation_types": 3,
+      "target_relation": 0,
+      "train_target_triples": 66840,
+      "validation_target_triples": 7427,
+      "validation_fact_groups": 7427,
+      "validation_head_groups": 1847,
+      "native_attribute_width": 0,
+      "target_self_loops_removed": 0,
+      "source_graph_self_loops_removed": 0,
+      "max_visible_projected_degree": 1092,
+      "isolated_nodes": 2739,
+      "validation_head_without_target_train_edges": 2,
+      "draft_approved": false,
+      "baseline_score_available": false
+    },
+    {
+      "dataset": "PubMed",
+      "node_count": 63109,
+      "node_types": 4,
+      "relation_types": 10,
+      "target_relation": 2,
+      "train_target_triples": 30188,
+      "validation_target_triples": 3356,
+      "validation_fact_groups": 1678,
+      "validation_head_groups": 2123,
+      "native_attribute_width": 200,
+      "target_self_loops_removed": 565,
+      "source_graph_self_loops_removed": 1793,
+      "max_visible_projected_degree": 14132,
+      "isolated_nodes": 582,
+      "validation_head_without_target_train_edges": 887,
+      "draft_approved": false,
+      "baseline_score_available": false
+    }
+  ],
+  "training_enabled": false
+}

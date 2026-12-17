@@ -1,0 +1,260 @@
+{
+  "primary_family": "F2-F0/F1/F3/F4 x Cora/PubMed/CiteSeer confirmation MRR (12 tests)",
+  "split_unit": "12 train-derived partitions; optimizer seeds paired and nested within split",
+  "exact_signflip_unit": "12 split-level mean paired deltas",
+  "bootstrap": "10,000 hierarchical resamples: split IDs outer, paired optimizer seeds inner, RNG=20261011",
+  "tests": [
+    {
+      "dataset": "cora",
+      "control": "F0",
+      "contrast": "F2-F0",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": -3.3265859654750075e-05,
+      "sd_across_12_split_means": 0.001597979302861338,
+      "split_wins": 6,
+      "split_ties": 0,
+      "optimizer_seed_wins": 60,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.0008819198098712038,
+        0.0008467053972262488
+      ],
+      "exact_two_sided_signflip_p": 0.94091796875,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 1.0,
+      "strict_contrast_pass": false,
+      "exploratory_positive": false
+    },
+    {
+      "dataset": "cora",
+      "control": "F1",
+      "contrast": "F2-F1",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": -0.00028079739190848646,
+      "sd_across_12_split_means": 0.0012114867731333435,
+      "split_wins": 5,
+      "split_ties": 0,
+      "optimizer_seed_wins": 50,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.0009518682192292952,
+        0.00034824835658169104
+      ],
+      "exact_two_sided_signflip_p": 0.4384765625,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 1.0,
+      "strict_contrast_pass": false,
+      "exploratory_positive": false
+    },
+    {
+      "dataset": "cora",
+      "control": "F3",
+      "contrast": "F2-F3",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": 0.00019657554379780748,
+      "sd_across_12_split_means": 0.0008076685443708172,
+      "split_wins": 6,
+      "split_ties": 4,
+      "optimizer_seed_wins": 60,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.00022414204879479975,
+        0.0006532921810700017
+      ],
+      "exact_two_sided_signflip_p": 0.390625,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 1.0,
+      "strict_contrast_pass": false,
+      "exploratory_positive": false
+    },
+    {
+      "dataset": "cora",
+      "control": "F4",
+      "contrast": "F2-F4",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": 0.0004893146642372855,
+      "sd_across_12_split_means": 0.0045950150260392645,
+      "split_wins": 8,
+      "split_ties": 0,
+      "optimizer_seed_wins": 80,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.0019666699043489003,
+        0.0029653652692982063
+      ],
+      "exact_two_sided_signflip_p": 0.7177734375,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 1.0,
+      "strict_contrast_pass": false,
+      "exploratory_positive": true
+    },
+    {
+      "dataset": "pubmed",
+      "control": "F0",
+      "contrast": "F2-F0",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": 0.005258349925991612,
+      "sd_across_12_split_means": 0.0015278784869772498,
+      "split_wins": 12,
+      "split_ties": 0,
+      "optimizer_seed_wins": 120,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        0.004396298117550676,
+        0.006055863611778234
+      ],
+      "exact_two_sided_signflip_p": 0.00048828125,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 0.005859375,
+      "strict_contrast_pass": true,
+      "exploratory_positive": true
+    },
+    {
+      "dataset": "pubmed",
+      "control": "F1",
+      "contrast": "F2-F1",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": 0.005146995931494804,
+      "sd_across_12_split_means": 0.0013841461418064576,
+      "split_wins": 12,
+      "split_ties": 0,
+      "optimizer_seed_wins": 120,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        0.004331054143932084,
+        0.005842662136080959
+      ],
+      "exact_two_sided_signflip_p": 0.00048828125,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 0.005859375,
+      "strict_contrast_pass": true,
+      "exploratory_positive": true
+    },
+    {
+      "dataset": "pubmed",
+      "control": "F3",
+      "contrast": "F2-F3",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": 0.000542030252636864,
+      "sd_across_12_split_means": 0.0007337918482711298,
+      "split_wins": 9,
+      "split_ties": 0,
+      "optimizer_seed_wins": 90,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        0.00015361778608937333,
+        0.000951780064038101
+      ],
+      "exact_two_sided_signflip_p": 0.0263671875,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 0.1845703125,
+      "strict_contrast_pass": false,
+      "exploratory_positive": true
+    },
+    {
+      "dataset": "pubmed",
+      "control": "F4",
+      "contrast": "F2-F4",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": 0.005900528183266224,
+      "sd_across_12_split_means": 0.002369679253807606,
+      "split_wins": 12,
+      "split_ties": 0,
+      "optimizer_seed_wins": 120,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        0.004646745617634002,
+        0.007201774767966123
+      ],
+      "exact_two_sided_signflip_p": 0.00048828125,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 0.005859375,
+      "strict_contrast_pass": true,
+      "exploratory_positive": true
+    },
+    {
+      "dataset": "citeseer",
+      "control": "F0",
+      "contrast": "F2-F0",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": -0.08873122773111569,
+      "sd_across_12_split_means": 0.040280977451281,
+      "split_wins": 0,
+      "split_ties": 0,
+      "optimizer_seed_wins": 0,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.10941690427795349,
+        -0.0654686372942795
+      ],
+      "exact_two_sided_signflip_p": 0.00048828125,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 0.005859375,
+      "strict_contrast_pass": false,
+      "exploratory_positive": false
+    },
+    {
+      "dataset": "citeseer",
+      "control": "F1",
+      "contrast": "F2-F1",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": -0.0876432127089622,
+      "sd_across_12_split_means": 0.04164267755021467,
+      "split_wins": 0,
+      "split_ties": 0,
+      "optimizer_seed_wins": 0,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.10875577293851706,
+        -0.06375637559439157
+      ],
+      "exact_two_sided_signflip_p": 0.00048828125,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 0.005859375,
+      "strict_contrast_pass": false,
+      "exploratory_positive": false
+    },
+    {
+      "dataset": "citeseer",
+      "control": "F3",
+      "contrast": "F2-F3",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": -0.0004387848411846103,
+      "sd_across_12_split_means": 0.0062581963360962434,
+      "split_wins": 5,
+      "split_ties": 0,
+      "optimizer_seed_wins": 50,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.0038175992995967104,
+        0.0029561076692418706
+      ],
+      "exact_two_sided_signflip_p": 0.81884765625,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 1.0,
+      "strict_contrast_pass": false,
+      "exploratory_positive": false
+    },
+    {
+      "dataset": "citeseer",
+      "control": "F4",
+      "contrast": "F2-F4",
+      "metric": "confirmation MRR",
+      "mean_equal_split_weighted_delta": -0.004259200605604863,
+      "sd_across_12_split_means": 0.019440488665426,
+      "split_wins": 5,
+      "split_ties": 0,
+      "optimizer_seed_wins": 50,
+      "optimizer_seed_n": 120,
+      "ci95_hierarchical_split_seed_bootstrap": [
+        -0.01431390076254796,
+        0.006349635883870774
+      ],
+      "exact_two_sided_signflip_p": 0.4541015625,
+      "holm_family_size": 12,
+      "holm_adjusted_p": 1.0,
+      "strict_contrast_pass": false,
+      "exploratory_positive": false
+    }
+  ]
+}

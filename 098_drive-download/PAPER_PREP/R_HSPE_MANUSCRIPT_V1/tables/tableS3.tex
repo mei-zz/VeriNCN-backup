@@ -1,0 +1,47 @@
+\textbf{Table S3. Novelty-risk comparison}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence / prior
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Overlap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Claim boundary
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Local heuristics & Adamic--Adar; Zhou et al. & Shared support and degree
+weighting & Classic statistics; no first-use claim \\
+Candidate decoding & SEAL; NCN/NCNC & Query-specific structural input &
+Candidate conditioning is established \\
+Incidence encoders & HGNN; HNHN & Incidence and cardinality
+normalization & Different representation unit, not new incidence
+learning \\
+Hyperedge-pair context & CCLPH & Incident intersections and size
+products & Close overlap; analytic community scorer \\
+Higher-order motifs & Antelmi et al. & Hyperedge correlation patterns &
+Different prediction task; fine-grained overlap partly unresolved \\
+Invariant aggregation & Deep Sets & Shared encoder and pooling &
+Standard architectural ingredient \\
+Size ranks & Frozen R-HSPE implementation & Training ECDF on effective
+cardinalities & Distinct construction; causal gain unestablished \\
+Residual integration & Frozen strong-host adapter & Zero-initialized
+scalar addition & Implementation contribution within one method \\
+GRAPH/MULT/HDP & V27--V29 and sprint controls & Topology and
+multiplicity features & No validated additional innovation \\
+\end{longtable}
+}
+
+Primary references are verified in references.bib. The historical
+focused novelty matrix contains partially accessible sources. Absence of
+an exact collision in that scope is not an exhaustive priority proof.

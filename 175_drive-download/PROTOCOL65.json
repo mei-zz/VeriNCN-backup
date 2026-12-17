@@ -1,0 +1,45 @@
+{
+  "task": "CONTEXT_2X2_ATTRIBUTION_STAGE_A",
+  "datasets": [
+    "cora",
+    "citeseer",
+    "pubmed",
+    "collab",
+    "hgb_pubmed"
+  ],
+  "epochs": 20,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "expected_cells": 60,
+  "reused": 39,
+  "new_fits": 21,
+  "factor_router": {
+    "off": "replace scalar r with endpoint cosine; preserve other router inputs",
+    "on": "original r"
+  },
+  "factor_head": {
+    "off": "[cos,cos]",
+    "on": "[cos,r]"
+  },
+  "primary": {
+    "cora": "MRR",
+    "citeseer": "MRR",
+    "pubmed": "MRR",
+    "collab": "Hits@50",
+    "hgb_pubmed": "fixed source-relation head-group MRR"
+  },
+  "effects": {
+    "router": "((M10-M00)+(M11-M01))/2",
+    "head": "((M01-M00)+(M11-M10))/2",
+    "interaction": "M11-M10-M01+M00"
+  },
+  "inference": "paired query bootstrap; same indices for all arms; keep all3seed columns; never pool queries xseeds; pointwise descriptive95%CIs",
+  "gates_or_rank_loss_training": false,
+  "test_opened": false,
+  "forbidden_server": ".245",
+  "lastfm": "deferred; not a six-network confirmation",
+  "stopping": "stop foreground after detached stability; report all adverse results; no automatic StageB/C"
+}

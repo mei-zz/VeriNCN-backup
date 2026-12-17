@@ -1,0 +1,79 @@
+{
+  "state": "COMPLETE",
+  "dataset": "cora",
+  "candidates": 432156,
+  "target_masked_candidates": 4488,
+  "seconds": 3.0379710365086794,
+  "feature_sha256": "18708ec8eaf47688fe81687b69900c2ced93133db700563108703ab2c07cdd9f",
+  "input_hashes": {
+    "x": "f0faab5177bcc12f5688f042c8e0ed24ffb9baa8efc3ae7cde440d42524c9075",
+    "train": "c1eb024bb65b4ca8aaafc9bba8cb0cdef541f001e98e97cb8c0a461eb7fe4da8",
+    "valid_pos": "a5e15513a852300d0d7306e6c380600bcba5df74ed2189d8fc69eb666662e3ea",
+    "valid_neg": "fdccfdf180daeee9a985a4423c501dc327a1e4e58b079b8d529baf4c01b92c2c"
+  },
+  "config": {
+    "hidden_channels": 1024,
+    "batch_size": 1024,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "use_feature": true,
+    "label_dropout": 0.5,
+    "sign_dropout": 0.5,
+    "sign_k": 0,
+    "propagate_embeddings": false,
+    "add_normed_features": false,
+    "use_RA": false,
+    "minhash_num_perm": 128,
+    "hll_p": 8,
+    "floor_sf": false,
+    "use_zero_one": false,
+    "max_hash_hops": 2,
+    "feature_dropout": 0.5
+  },
+  "schedules": {
+    "0": {
+      "source_sha256": "7c407480ee0f452a5a994353dae4cbc8de53d8178cfcf0b2eb0aef425de85ddd",
+      "first20_exact": true
+    },
+    "1": {
+      "source_sha256": "659e2b4a38f3f999afe50a5ae896324173c5fcb4ffb966198c547020b52f019a",
+      "first20_exact": true
+    },
+    "2": {
+      "source_sha256": "5292f122880f133c77c39f47a44995415ac4c2c895f1d390f01fa094af0e7a9a",
+      "first20_exact": true
+    },
+    "3": {
+      "source_sha256": "9cfa1cd30155b83fdf161c7f95e8233c56616855bb3abf4033c39290fe4fe905",
+      "first20_exact": true
+    },
+    "4": {
+      "source_sha256": "b8e22b639abf9b97b655673032739ebea1fae67f85aae5d55dc4264ae1320d17",
+      "first20_exact": true
+    },
+    "5": {
+      "source_sha256": "fc1ec84a544329d782a08997593c4e354d71460cd828b4a01f0909370d5df306",
+      "first20_exact": true
+    },
+    "6": {
+      "source_sha256": "35f4767e23d6db31b11997c71583caa1898622d5de7a74cb3ffaa4030e9f2e80",
+      "first20_exact": true
+    },
+    "7": {
+      "source_sha256": "301f16d80362c930393b05469bae46b65a4c0486ff18997b67eb175c94759dc6",
+      "first20_exact": true
+    },
+    "8": {
+      "source_sha256": "cd8038af0a7bc1fbbc5439d6cfb809b277067d9e5fe27f9756690a6ca47f5656",
+      "first20_exact": true
+    },
+    "9": {
+      "source_sha256": "3c29681cc323f9a611e777594f6eb37b605db0181eff0898182d80ddfba852b0",
+      "first20_exact": true
+    }
+  },
+  "labels_used_for_features": false,
+  "test_accessed": false,
+  "target_masking": "candidate-local deletion, exact closed-ball sketch registers and one-hop GCN normalization",
+  "upstream_graph_preprocessing_adapted": true
+}

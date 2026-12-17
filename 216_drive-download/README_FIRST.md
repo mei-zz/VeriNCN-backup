@@ -1,0 +1,11 @@
+# 先读这里
+
+本轮只做讨论、既有validation分数诊断及文献审查，未训练/访问test/改模型/改论文/画图。
+
+最终建议见SYNTHESIS_AND_NEXT_ACTION.md：当前RESP_SET可列为主要方法贡献之一，先固定并补Cora/PubMed覆盖；不优先重开collab优化搜索。
+
+三个agent的初稿与交叉审计均保留。OPTIMIZATION_PROPOSALS.md初稿曾优先推荐困难负例排序，后已被同agent在OPTIMIZATION_CROSS_EXAM.md撤回。不能单独根据初稿启动排序实验。
+
+若明确要先优化，冻结M0训练当前RESP头仅作为工程诊断。完整q/b共同见证配对是尚未推荐训练的结构备选，已有旧SHARED_COMPENSATION及文献近邻，不能当已通过创新。
+
+本轮C2C状态REVIEW_COMPLETE，下一步等待用户确定执行覆盖还是优化。

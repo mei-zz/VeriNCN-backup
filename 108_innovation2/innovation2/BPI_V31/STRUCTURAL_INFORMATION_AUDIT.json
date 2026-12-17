@@ -1,0 +1,52 @@
+{
+  "state": "PASS",
+  "datasets": {
+    "cora": {
+      "train": {
+        "all_candidates": 136749,
+        "P3_and_sum_branch_degrees": "EXACT",
+        "PBD_matches_verified_V30B_cache": "BITWISE_EXACT",
+        "BCR_computed_from_full_degree_sequences": "PASS",
+        "full_branch_sequences_including_isolated_neighbors": "PERSISTED_ALL_CANDIDATES",
+        "sequence_encoding": "zero_degree_counts[i,side] zeros followed by positive_degree_counts[i,side] entries of side_positive_degree_sequence starting at path_offsets[i]; remaining path-span padding ignored",
+        "seconds": 8.531148195266724,
+        "cache_sha256": "5d74dd3487df6e96e476c5bbb3ffb5eb6e3586f9b28f9fac09627fad05ba83f3"
+      },
+      "valid": {
+        "all_candidates": 5523,
+        "P3_and_sum_branch_degrees": "EXACT",
+        "PBD_matches_verified_V30B_cache": "BITWISE_EXACT",
+        "BCR_computed_from_full_degree_sequences": "PASS",
+        "full_branch_sequences_including_isolated_neighbors": "PERSISTED_ALL_CANDIDATES",
+        "sequence_encoding": "zero_degree_counts[i,side] zeros followed by positive_degree_counts[i,side] entries of side_positive_degree_sequence starting at path_offsets[i]; remaining path-span padding ignored",
+        "seconds": 0.017177104949951172,
+        "cache_sha256": "893ea87220d2490266fef3f8d321c8dc218fc6673edb757ccd4124bb501219da"
+      }
+    },
+    "pubmed": {
+      "train": {
+        "all_candidates": 1164748,
+        "P3_and_sum_branch_degrees": "EXACT",
+        "PBD_matches_verified_V30B_cache": "BITWISE_EXACT",
+        "BCR_computed_from_full_degree_sequences": "PASS",
+        "full_branch_sequences_including_isolated_neighbors": "PERSISTED_ALL_CANDIDATES",
+        "sequence_encoding": "zero_degree_counts[i,side] zeros followed by positive_degree_counts[i,side] entries of side_positive_degree_sequence starting at path_offsets[i]; remaining path-span padding ignored",
+        "seconds": 2.2260589599609375,
+        "cache_sha256": "b21087933983bed3e483c029a75d316bd5879e2b6c66ab68ad98470757a76f4a"
+      },
+      "valid": {
+        "all_candidates": 46534,
+        "P3_and_sum_branch_degrees": "EXACT",
+        "PBD_matches_verified_V30B_cache": "BITWISE_EXACT",
+        "BCR_computed_from_full_degree_sequences": "PASS",
+        "full_branch_sequences_including_isolated_neighbors": "PERSISTED_ALL_CANDIDATES",
+        "sequence_encoding": "zero_degree_counts[i,side] zeros followed by positive_degree_counts[i,side] entries of side_positive_degree_sequence starting at path_offsets[i]; remaining path-span padding ignored",
+        "seconds": 0.11153841018676758,
+        "cache_sha256": "35cf9d42e4cca6aa44bbb1c3ca83f82f3c05fb23b30a7ee1304d721a9bcac21f"
+      }
+    }
+  },
+  "mathematical_distinction": "C4 not determined by full branch degree sequences; explicit2K22 versus8cycle counterexample",
+  "control_scope": "Role-labeled binary bipartite realization, not claimed globally realizable when neighborhoods overlap",
+  "test_opened": false
+}

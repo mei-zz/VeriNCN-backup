@@ -1,0 +1,141 @@
+{
+  "status": "LOCKED_BEFORE_TRAINING",
+  "task": "DSR_ROUTING_FRESH_SPLIT_CONFIRMATION",
+  "workspace": "DCDLP-main",
+  "workspace_verification": "local Git root/commit + remote path marker + 37 frozen runtime source hashes",
+  "local_git_commit": "5da7af3d282f4378b128a0ef8fb7f2e3503a9c74",
+  "remote_path": "/home/ubuntu/lchr_v2",
+  "source_code_frozen": true,
+  "I1_modified": false,
+  "I2_modified": false,
+  "historical_test_opened": false,
+  "datasets": [
+    "cora",
+    "pubmed",
+    "citeseer"
+  ],
+  "split_seeds": [
+    91001,
+    91002,
+    91003,
+    91004,
+    91005,
+    91006,
+    91007,
+    91008,
+    91009,
+    91010,
+    91011,
+    91012
+  ],
+  "optimizer_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "partition": {
+    "inner_train_fraction": 0.8,
+    "discovery_fraction": 0.1,
+    "confirmation_fraction": "remaining after floors",
+    "source": "canonical undirected original training-positive edges only"
+  },
+  "evaluation": {
+    "negatives_per_positive": 20,
+    "negative_candidates": "uniform unique nonedges excluding full original source-training-positive set; discovery and confirmation negative pools disjoint",
+    "primary": "MRR",
+    "secondary": [
+      "CE",
+      "ROC-AUC",
+      "AP",
+      "Hits@10",
+      "Hits@20"
+    ],
+    "checkpoint": "epoch 5 final only"
+  },
+  "arms": {
+    "F0": {
+      "runtime": "A4",
+      "definition": "NCNC + fixed equal-weight R/G/P"
+    },
+    "F1": {
+      "runtime": "A5",
+      "definition": "NCNC + globally learned R/G/P weights"
+    },
+    "F2": {
+      "runtime": "A6",
+      "definition": "NCNC + frozen candidate-conditioned R/G/P DSR"
+    },
+    "F3": {
+      "runtime": "A9",
+      "definition": "NCNC + R/G/P, V32 label-free shuffled candidate-context control"
+    },
+    "F4": {
+      "runtime": "A7",
+      "definition": "NCNC + candidate-routed three independent GRAPH experts"
+    }
+  },
+  "fit_count": 1800,
+  "epochs": 5,
+  "no_tuning": true,
+  "train_negatives": "unchanged PyG negative_sampling on inner-train only; no held-out labels passed; possible unlabeled held-out-positive collision retained and audited post hoc",
+  "data_boundary": {
+    "training_job_inputs": [
+      "x",
+      "inner_train",
+      "discovery_positive",
+      "discovery_negative"
+    ],
+    "confirmation": "separate sealed files, opened only after all 1800 jobs and training lock",
+    "historical_validation": "never loaded",
+    "historical_test": "never loaded"
+  },
+  "pretraining_gates": {
+    "source_hashes": "all 37 HMC frozen runtime files exact; task-local V32/V30B source hashes pinned",
+    "target_masking": "sampled positive queries verified in adjacency; endpoint degrees removed; P3 brute-force DFS exact",
+    "DSR_CONTEXT": "finite/nonconstant; no validation-label normalization",
+    "F3_shuffle": "permutation within exact frozen degree/GRAPH/P3/P4 strata; >=10% discovery candidates and >=10% actual scheduled train occurrences change for each seed and split",
+    "parameter_counts": "308 declared each; active/disconnected reported from frozen forward input topology and update activity per job",
+    "dispatch": "F0->A4, F1->A5, F2->A6, F3->A9, F4->A7"
+  },
+  "confirmatory_family": [
+    "cora:F2-F0",
+    "cora:F2-F1",
+    "cora:F2-F3",
+    "cora:F2-F4",
+    "pubmed:F2-F0",
+    "pubmed:F2-F1",
+    "pubmed:F2-F3",
+    "pubmed:F2-F4",
+    "citeseer:F2-F0",
+    "citeseer:F2-F1",
+    "citeseer:F2-F3",
+    "citeseer:F2-F4"
+  ],
+  "statistics": {
+    "split_unit": "12 outer train-derived partitions; 10 paired optimizer-seed deltas averaged within split",
+    "test": "two-sided exact sign-flip test over 12 split means",
+    "multiplicity": "Holm over 12 primary contrasts",
+    "interval": "10,000 hierarchical bootstrap replicates, resample outer split IDs then paired optimizer-seed rows within split",
+    "bootstrap_seed": 20261011,
+    "scope": "conditional split sensitivity on one source graph per dataset; not independent graph generalization"
+  },
+  "promotion_gate": {
+    "each_control": "F2 must exceed F0,F1,F3,F4 by >=0.002 mean confirmation MRR on at least two datasets, >=10/12 split wins, 95% hierarchical interval wholly >0, Holm p<0.05",
+    "remaining_dataset": "F2 cannot trail F0 by more than 0.002"
+  },
+  "stopping": "if any pretraining control/source/data gate fails, no fit starts; if technical fit fails, retry once with same source/config/input and retain every seed; no control/model redesign",
+  "server": {
+    "environment": "conda activate mei_env",
+    "GPU": "Tesla V100-PCIE-16GB",
+    "torch": "2.8.0+cu128",
+    "torch_geometric": "2.5.3",
+    "execution": "isolated task-local copy; no overwrite of existing remote V30B runner or historical outputs"
+  }
+}

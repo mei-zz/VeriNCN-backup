@@ -1,0 +1,15 @@
+# Actor external-source locked data protocol
+
+This is a prospective missing-link transfer evaluation, not a new algorithm or an official Actor link-prediction benchmark. No historical test, node-classification labels or classification masks are used.
+
+Only two official Geom-GCN `new_data/film` raw text files are downloaded. URLs, byte counts and SHA256 hashes are recorded. Parse node IDs and keyword indices only; the category field is ignored. Remove self-loops, deduplicate and canonicalize undirected edges before RandomState(20261017) splits floor 80%, floor 10%, remainder sealed confirmation. Never split opposite directions across populations. Full node attributes remain transductively visible; only inner-training edges form features and message passing.
+
+For each discovery positive, RandomState(20261018) chooses an endpoint as anchor; its corresponding true partner and anchor orientation are shared by both evaluation populations. Uniform20 uses RandomState(20261019), no replacement within query, excluding self and every known positive from this new source graph. This complete-positive filter is evaluation-only. Hard20 uses the same eligible nodes. Compute RA = A D^-1 A on the inner-training graph and cosine of original binary keyword attributes (zero-norm cosine zero). Separately rank RA and cosine among eligible destinations with average ties, percentile `(rank-1)/(n_allowed-1)`, and average their two percentiles. Choose largest scores; exact final ties resolve by ascending destination ID. No model score or validation labels enter hardness selection. The known-positive exclusion is the only held-out-edge visibility in evaluation negative construction. Report overlap and RA/cosine distributions; these custom topology/attribute-hard candidates are not an official HeaRT reproduction. They intentionally challenge the tested cues, so uniform and hard outcomes must both be reported.
+
+Train negatives exactly reuse the existing global uniform rejection-sampling algorithm and RandomState(17000 + optimization_seed), with 100 epochs and one negative per training positive per epoch. Only inner-training positives and self-links are excluded; unknown held-out positives can therefore occur as noisy training negatives. Evaluation negatives never enter training.
+
+`common_inputs/actor.npz` contains only x/train/valid_pos/valid_neg (uniform). Hard candidates live separately in `hard_neg.npy`, in exactly the same discovery-positive order. Sealed confirmation positives live separately and are never scored during this screen. Generated training schedules are `negatives_seed{0,1,2}.npy`. Source class labels and official node masks are never arrays in these artifacts.
+
+Preparation must stop after 30 minutes, above 2 GiB campaign storage, below 5 GiB free disk, or above 1 GiB RA sparse storage. Resource failure does not authorize token truncation, alternative datasets, changed split seeds or performance tuning.
+
+Run `python prepare.py --download-only` to stage official raw files, then `python prepare.py` for the complete locked dataset. Training belongs to the separate supervisor and never starts from this script.

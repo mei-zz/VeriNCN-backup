@@ -1,0 +1,226 @@
+{
+  "state": "STABLE_RUNNING_FOREGROUND_STOP",
+  "status": {
+    "state": "RUNNING",
+    "completed": 2,
+    "total": 18,
+    "pending": 11,
+    "active": [
+      {
+        "pid": 3040787,
+        "dataset": "pubmed",
+        "arm": "ROLE_ADD_ONLY",
+        "seed": 0
+      },
+      {
+        "pid": 3040867,
+        "dataset": "pubmed",
+        "arm": "ROLE_SIZE_ONLY",
+        "seed": 0
+      },
+      {
+        "pid": 3041013,
+        "dataset": "citeseer",
+        "arm": "ROLE_ADD_ONLY",
+        "seed": 0
+      },
+      {
+        "pid": 3041097,
+        "dataset": "citeseer",
+        "arm": "ROLE_SIZE_ONLY",
+        "seed": 0
+      },
+      {
+        "pid": 3041225,
+        "dataset": "cora",
+        "arm": "ROLE_ADD_ONLY",
+        "seed": 1
+      }
+    ],
+    "max_workers": 5,
+    "epochs": 100,
+    "test_opened": false
+  },
+  "verified_at_utc": "2026-10-21T11:25:28Z",
+  "workspace": "DCDLP-main",
+  "server": "10.16.126.245",
+  "environment": "mei_env",
+  "progress": {
+    "results/citeseer/ROLE_SIZE_ONLY/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "citeseer",
+      "arm": "ROLE_SIZE_ONLY",
+      "seed": 0,
+      "epoch": 32,
+      "epochs": 100,
+      "loss": 0.2534135118126869,
+      "test_opened": false
+    },
+    "results/citeseer/ROLE_ADD_ONLY/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "citeseer",
+      "arm": "ROLE_ADD_ONLY",
+      "seed": 0,
+      "epoch": 37,
+      "epochs": 100,
+      "loss": 0.2208733305335045,
+      "test_opened": false
+    },
+    "results/cora/ROLE_SIZE_ONLY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/ROLE_ADD_ONLY/seed1/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "ROLE_ADD_ONLY",
+      "seed": 1,
+      "epoch": 60,
+      "epochs": 100,
+      "loss": 0.3123619059721629,
+      "test_opened": false
+    },
+    "results/cora/ROLE_ADD_ONLY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/ROLE_SIZE_ONLY/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "pubmed",
+      "arm": "ROLE_SIZE_ONLY",
+      "seed": 0,
+      "epoch": 17,
+      "epochs": 100,
+      "loss": 0.20254269490639368,
+      "test_opened": false
+    },
+    "results/pubmed/ROLE_ADD_ONLY/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "pubmed",
+      "arm": "ROLE_ADD_ONLY",
+      "seed": 0,
+      "epoch": 20,
+      "epochs": 100,
+      "loss": 0.18424391001462936,
+      "test_opened": false
+    }
+  },
+  "source_hashes_match": true,
+  "parameter_and_initialization_matched_to_frozen_full": true,
+  "preflight": {
+    "state": "PASS",
+    "real_all_candidate_full_role_exactness": true,
+    "head_params": 33,
+    "three_gradient_smokes": true,
+    "new_fits": 18,
+    "reused_full_not_retrained": true,
+    "test_opened": false
+  },
+  "ready": {
+    "citeseer": {
+      "state": "COMPLETE",
+      "seconds": 3.768409041687846,
+      "splits": {
+        "train": {
+          "candidates": 377857,
+          "keys_hash": "31222022d6387c4c656c78842c173ff268d0a4c31db19ed60a398a3d0b5a4738",
+          "role_error": 2.0816681711721685e-17,
+          "loo_error": 3.725290298461914e-09,
+          "endpoint_swap_exact": true,
+          "feature_std": [
+            0.0012642331421375275,
+            0.001968486700206995,
+            0.048458848148584366,
+            0.11181914806365967
+          ]
+        },
+        "valid": {
+          "candidates": 4766,
+          "keys_hash": "1c95a793294ba3f6030ab2c6a119318ac444e9a50d045c26b81185b6651812ce",
+          "role_error": 0.0,
+          "loo_error": 0.0,
+          "endpoint_swap_exact": true,
+          "feature_std": [
+            0.00225592078641057,
+            0.0032301864121109247,
+            0.09605265408754349,
+            0.19320152699947357
+          ]
+        }
+      },
+      "test_opened": false
+    },
+    "cora": {
+      "state": "COMPLETE",
+      "seconds": 14.599847765639424,
+      "splits": {
+        "train": {
+          "candidates": 427269,
+          "keys_hash": "097967335e2512e55d47601b80739d893514bd8ef5662fd5dd8927c4bb454771",
+          "role_error": 8.193041160422365e-18,
+          "loo_error": 5.551115123125783e-17,
+          "endpoint_swap_exact": true,
+          "feature_std": [
+            0.0012885634787380695,
+            0.0031006974168121815,
+            0.050496503710746765,
+            0.1585971564054489
+          ]
+        },
+        "valid": {
+          "candidates": 5523,
+          "keys_hash": "7a8c1daa6fa76aa96f785ef58233b8deaaa717aedc1ce888a0e7bea69d80b30c",
+          "role_error": 0.0,
+          "loo_error": 0.0,
+          "endpoint_swap_exact": true,
+          "feature_std": [
+            0.002299334155395627,
+            0.0038981675170361996,
+            0.08179289102554321,
+            0.2550058364868164
+          ]
+        }
+      },
+      "test_opened": false
+    },
+    "pubmed": {
+      "state": "COMPLETE",
+      "seconds": 15.035428795032203,
+      "splits": {
+        "train": {
+          "candidates": 3769133,
+          "keys_hash": "080ed94d83917b37347dea00afe2fd75810e47f9cc0d6c15dc46fe6b392d4b1e",
+          "role_error": 0.0,
+          "loo_error": 0.0,
+          "endpoint_swap_exact": true,
+          "feature_std": [
+            0.0007701942231506109,
+            0.0014480500249192119,
+            0.05672210454940796,
+            0.16317984461784363
+          ]
+        },
+        "valid": {
+          "candidates": 46534,
+          "keys_hash": "580cdf4839dd654bbae2a74bc8ce551f993b4031689822e718e9f6dbd897f3a8",
+          "role_error": 0.0,
+          "loo_error": 0.0,
+          "endpoint_swap_exact": true,
+          "feature_std": [
+            0.0015339081874117255,
+            0.002333833137527108,
+            0.121385857462883,
+            0.3170910179615021
+          ]
+        }
+      },
+      "test_opened": false
+    }
+  },
+  "gpu": "99, 6776, 9369",
+  "disk_free": 2375561216,
+  "errors": {},
+  "test_opened": false
+}

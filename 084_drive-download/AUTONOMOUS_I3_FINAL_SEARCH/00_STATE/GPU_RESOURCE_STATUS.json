@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-10-13T04:56:43Z",
+  "workspace": "DCDLP-main",
+  "remote_execution_root": "/home/ubuntu/DCDLP-main",
+  "remote_git_metadata": "absent; source-hash verification used",
+  "remote_git_commit": null,
+  "source_hash_match": true,
+  "final_post_stage0_read_only_sample": {
+    "gpu_model": "Tesla V100-PCIE-16GB",
+    "gpu_memory_used_mib": 14,
+    "gpu_utilization_percent": 0,
+    "python3_system_daemons": [
+      {"pid": 1019, "command": "/usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers"},
+      {"pid": 1144, "command": "/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"}
+    ],
+    "task_python_or_torchrun_processes": [],
+    "root_filesystem": {"size_gib": 219, "used_gib": 192, "free_gib": 16, "used_percent": 93}
+  },
+  "preflight_resources": {
+    "cpu_cores": 40,
+    "ram_total_gib": 125,
+    "ram_available_gib": 121,
+    "environment": {"conda_env": "mei_env", "torch": "2.8.0+cu128", "cuda_available": true}
+  },
+  "task_compute": {
+    "gpu_used": true,
+    "use": "frozen DSR inference for label-blind Stage 0 only",
+    "training_launched_by_this_task": false
+  },
+  "notes": [
+    "Read-only SSH sample at 2026-10-13T04:56:43Z found only two OS Python daemons; no task Python/torchrun process was running.",
+    "V100 reported 14 MiB and 0% utilization at the sample time.",
+    "No credentials were printed or persisted.",
+    "Remote root filesystem had only 16 GiB free; no cleanup was attempted.",
+    "Status is a point-in-time sample, not a continuing guarantee."
+  ]
+}

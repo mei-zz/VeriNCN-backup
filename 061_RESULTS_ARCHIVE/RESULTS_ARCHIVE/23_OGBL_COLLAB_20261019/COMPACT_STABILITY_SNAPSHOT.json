@@ -1,0 +1,288 @@
+{
+  "STATUS.json": {
+    "state": "COMPLETE",
+    "completed": 9,
+    "total": 9,
+    "test_opened": false,
+    "next_step": "REVIEW_COLLAB_FAILURES_AND_PREPARE_OFFICIAL_LINKMOE",
+    "adaptive_l3_implemented": false
+  },
+  "cache/proposed_progress.json": {
+    "state": "PREPARING_EXACT_FEATURES",
+    "done": 4636534,
+    "total": 4636534,
+    "seconds": 1140.5375750865787,
+    "compressed_unique_tokens": 165677389,
+    "original_token_multiplicity": 52322302428,
+    "test_opened": false
+  },
+  "cache/buddy_progress.json": {
+    "state": "TARGET_MASKED_SKETCH_PREPARATION",
+    "done": 4636534,
+    "total": 4636534,
+    "seconds": 1329.485869131051,
+    "test_opened": false
+  },
+  "reports/PROPOSED_SMOKE.json": {
+    "state": "PASS",
+    "real_graph_nodes": 235868,
+    "real_candidates": 64,
+    "updates": 2,
+    "added_parameters": 1781,
+    "finite_gradients": true,
+    "initial_uniform_gate": true,
+    "endpoint_swap": true,
+    "disposable_weights": true,
+    "test_opened": false
+  },
+  "reports/SANITY.json": {
+    "state": "PASS",
+    "candidate_checks": 196,
+    "token_multiset_exact": true,
+    "weighted_pooling_max_error": 2.384185791015625e-07,
+    "graph_exact": true,
+    "p3_p4_bruteforce": true,
+    "pbd_bruteforce": true,
+    "endpoint_swap_exact": true,
+    "test_opened": false
+  },
+  "cache/PROPOSED_READY.json": {
+    "state": "COMPLETE",
+    "pairs": 4636534,
+    "compressed_tokens": 165677389,
+    "full_multiplicity": 52322302428,
+    "seconds": 1166.0242052329704,
+    "compression": "exact identical-token multiplicity weights; unchanged learned encoder/weighted mean/max",
+    "test_opened": false
+  },
+  "cache/BUDDY_READY.json": {
+    "state": "COMPLETE",
+    "pairs": 4636534,
+    "seconds": 1330.128301016055,
+    "official_class": true,
+    "target_deleted": true,
+    "test_opened": false
+  },
+  "progress": {
+    "results/Proposed/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "Proposed",
+      "seed": 1,
+      "epoch": 20,
+      "validation": {
+        "5": {
+          "hits10": 0.4567106051527861,
+          "hits20": 0.5856467612009852,
+          "hits50": 0.6430830171093802,
+          "hits100": 0.6876872378669863,
+          "global_pool_mrr": 0.1633984356841461,
+          "ce": 0.5101877701054288,
+          "auc": 0.9767362659776313,
+          "ap": 0.9723116854088161
+        },
+        "20": {
+          "hits10": 0.4914785966313827,
+          "hits20": 0.5849976699287663,
+          "hits50": 0.6455628786365755,
+          "hits100": 0.689235070900739,
+          "global_pool_mrr": 0.15365960956477193,
+          "ce": 0.6531447402610893,
+          "auc": 0.9754852051294853,
+          "ap": 0.97129583764033
+        }
+      },
+      "test_opened": false
+    },
+    "results/Proposed/seed2/progress.json": {
+      "state": "TRAINING",
+      "arm": "Proposed",
+      "seed": 2,
+      "epoch": 20,
+      "validation": {
+        "5": {
+          "hits10": 0.46874375873776714,
+          "hits20": 0.5763930497303775,
+          "hits50": 0.6436988216496904,
+          "hits100": 0.6929465415085547,
+          "global_pool_mrr": 0.16713790698587433,
+          "ce": 0.4369349886330881,
+          "auc": 0.9763769981192996,
+          "ap": 0.9722344629193598
+        },
+        "20": {
+          "hits10": 0.49936755209373546,
+          "hits20": 0.5620464682777445,
+          "hits50": 0.6319153185540244,
+          "hits100": 0.6627221889354903,
+          "global_pool_mrr": 0.1790124021474788,
+          "ce": 0.5886287949852594,
+          "auc": 0.9744803336162706,
+          "ap": 0.9697019547767851
+        }
+      },
+      "test_opened": false
+    },
+    "results/Proposed/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "Proposed",
+      "seed": 0,
+      "epoch": 20,
+      "validation": {
+        "5": {
+          "hits10": 0.4609380201051861,
+          "hits20": 0.5704180813527728,
+          "hits50": 0.6498901537847014,
+          "hits100": 0.6938619266360428,
+          "global_pool_mrr": 0.15372441383012747,
+          "ce": 0.509342592249736,
+          "auc": 0.9755548965614806,
+          "ap": 0.9716593830299076
+        },
+        "20": {
+          "hits10": 0.5067738499434126,
+          "hits20": 0.5625457692563745,
+          "hits50": 0.6252080420744291,
+          "hits100": 0.6656514213434525,
+          "global_pool_mrr": 0.15379034181781776,
+          "ce": 0.5563783255525789,
+          "auc": 0.9758616452799413,
+          "ap": 0.971352059250268
+        }
+      },
+      "test_opened": false
+    },
+    "results/BUDDY/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "BUDDY",
+      "seed": 1,
+      "epoch": 20,
+      "loss": 0.03327080224451815,
+      "test_opened": false
+    },
+    "results/BUDDY/seed2/progress.json": {
+      "state": "TRAINING",
+      "arm": "BUDDY",
+      "seed": 2,
+      "epoch": 20,
+      "loss": 0.03384262925766884,
+      "test_opened": false
+    },
+    "results/BUDDY/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "BUDDY",
+      "seed": 0,
+      "epoch": 20,
+      "loss": 0.037670574317186026,
+      "test_opened": false
+    },
+    "results/NCNC/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "NCNC",
+      "seed": 1,
+      "epoch": 20,
+      "validation": {
+        "5": {
+          "hits10": 0.14637840356833767,
+          "hits20": 0.31299514013714136,
+          "hits50": 0.6099793622262166,
+          "hits100": 0.6774848545369816,
+          "global_pool_mrr": 0.06530994779483212,
+          "ce": 0.42159723995858367,
+          "auc": 0.9619273653551694,
+          "ap": 0.9567232824105565
+        },
+        "20": {
+          "hits10": 0.3624592237534119,
+          "hits20": 0.5116836428999401,
+          "hits50": 0.6460788229811597,
+          "hits100": 0.6897676586112775,
+          "global_pool_mrr": 0.16227755645133743,
+          "ce": 0.3826411916871971,
+          "auc": 0.9686673843286066,
+          "ap": 0.9629953082266807
+        }
+      },
+      "test_opened": false
+    },
+    "results/NCNC/seed2/progress.json": {
+      "state": "TRAINING",
+      "arm": "NCNC",
+      "seed": 2,
+      "epoch": 20,
+      "validation": {
+        "5": {
+          "hits10": 0.17931562479195792,
+          "hits20": 0.35427068770388126,
+          "hits50": 0.6285034285333866,
+          "hits100": 0.6831768856933627,
+          "global_pool_mrr": 0.06557925082098456,
+          "ce": 0.3723706553279459,
+          "auc": 0.9607287839524665,
+          "ap": 0.9545508920322704
+        },
+        "20": {
+          "hits10": 0.302809400173091,
+          "hits20": 0.5033619599227748,
+          "hits50": 0.6423507090073897,
+          "hits100": 0.6904666799813595,
+          "global_pool_mrr": 0.13543396127830135,
+          "ce": 0.3973763145144996,
+          "auc": 0.9691891045869117,
+          "ap": 0.9627360244659806
+        }
+      },
+      "test_opened": false
+    },
+    "results/NCNC/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "NCNC",
+      "seed": 0,
+      "epoch": 20,
+      "validation": {
+        "5": {
+          "hits10": 0.2343885227348379,
+          "hits20": 0.4559616536848412,
+          "hits50": 0.6224119565941016,
+          "hits100": 0.6892683576326476,
+          "global_pool_mrr": 0.07469982549345587,
+          "ce": 0.36783582956957406,
+          "auc": 0.9618389462252845,
+          "ap": 0.9566272041365713
+        },
+        "20": {
+          "hits10": 0.3305705345849145,
+          "hits20": 0.4947739830903402,
+          "hits50": 0.6324645496305172,
+          "hits100": 0.6850908727781106,
+          "global_pool_mrr": 0.16276626953389417,
+          "ce": 0.39688306189153305,
+          "auc": 0.9675818569003396,
+          "ap": 0.9612607812913977
+        }
+      },
+      "test_opened": false
+    }
+  },
+  "gpu": "0, 14, 16384",
+  "disk_free": 8819445760,
+  "ram_cache_used": 6196752384,
+  "tails": {
+    "BUDDY_seed1.log": " 0.05139468385604636\nEPOCH BUDDY 1 8 0.04850565294095784\nEPOCH BUDDY 1 9 0.046156285939672644\nEPOCH BUDDY 1 10 0.044563444610321155\nEPOCH BUDDY 1 11 0.04294500155014496\nEPOCH BUDDY 1 12 0.04151547731547784\nEPOCH BUDDY 1 13 0.0401460596587132\nEPOCH BUDDY 1 14 0.03898988319848006\nEPOCH BUDDY 1 15 0.03770796386860683\nEPOCH BUDDY 1 16 0.0366261222278857\nEPOCH BUDDY 1 17 0.035723742644763155\nEPOCH BUDDY 1 18 0.03458292409615883\nEPOCH BUDDY 1 19 0.0339479994124244\nEPOCH BUDDY 1 20 0.03327080224451815\n",
+    "NCNC_seed2.log": "\nEPOCH NCNC 2 7 0.06859899687391895\nEPOCH NCNC 2 8 0.06762082507456099\nEPOCH NCNC 2 9 0.06671271988978753\nEPOCH NCNC 2 10 0.06642720230913662\nEPOCH NCNC 2 11 0.0649688606235114\nEPOCH NCNC 2 12 0.06430903949833416\nEPOCH NCNC 2 13 0.0640179231710784\nEPOCH NCNC 2 14 0.06333674427929457\nEPOCH NCNC 2 15 0.06326930433303327\nEPOCH NCNC 2 16 0.06258128591246538\nEPOCH NCNC 2 17 0.06217629597945647\nEPOCH NCNC 2 18 0.06189139684909707\nEPOCH NCNC 2 19 0.06136779554865577\nEPOCH NCNC 2 20 0.06161795923864091\n",
+    "NCNC_seed1.log": "POCH NCNC 1 7 0.06804425003645304\nEPOCH NCNC 1 8 0.06749933700148876\nEPOCH NCNC 1 9 0.06681214637689657\nEPOCH NCNC 1 10 0.06641850151590534\nEPOCH NCNC 1 11 0.06582618747036774\nEPOCH NCNC 1 12 0.06525505282036909\nEPOCH NCNC 1 13 0.06433569262181962\nEPOCH NCNC 1 14 0.0640880355572367\nEPOCH NCNC 1 15 0.06324481224263465\nEPOCH NCNC 1 16 0.06302108339496426\nEPOCH NCNC 1 17 0.06302244494949187\nEPOCH NCNC 1 18 0.0627275340623789\nEPOCH NCNC 1 19 0.062244091756068744\nEPOCH NCNC 1 20 0.062158741369530875\n",
+    "BUDDY_seed0.log": "7 0.0577346347895165\nEPOCH BUDDY 0 8 0.05501527642354829\nEPOCH BUDDY 0 9 0.0522100155484829\nEPOCH BUDDY 0 10 0.05002472441541569\nEPOCH BUDDY 0 11 0.048161072684819936\nEPOCH BUDDY 0 12 0.046441432417791355\nEPOCH BUDDY 0 13 0.045055817241674914\nEPOCH BUDDY 0 14 0.043702901933460304\nEPOCH BUDDY 0 15 0.04237008996589309\nEPOCH BUDDY 0 16 0.04126182032965004\nEPOCH BUDDY 0 17 0.04041638817918\nEPOCH BUDDY 0 18 0.0396073271030713\nEPOCH BUDDY 0 19 0.03827275766308055\nEPOCH BUDDY 0 20 0.037670574317186026\n",
+    "Proposed_seed2.log": "7877016667\nEPOCH Proposed 2 9 0.011585249562285372\nEPOCH Proposed 2 10 0.011437735692890999\nEPOCH Proposed 2 11 0.011335945408140029\nEPOCH Proposed 2 12 0.011180133125712196\nEPOCH Proposed 2 13 0.011284145135823246\nEPOCH Proposed 2 14 0.011186172417202196\nEPOCH Proposed 2 15 0.010911922559949693\nEPOCH Proposed 2 16 0.011052135527915471\nEPOCH Proposed 2 17 0.011068491128410076\nEPOCH Proposed 2 18 0.01093073856489329\nEPOCH Proposed 2 19 0.010876223216992576\nEPOCH Proposed 2 20 0.01082359525941677\n",
+    "inputs.log": " did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "l3_fixed_checkpoint_diagnostic.log": ": 0.013780707010185744, \"global_pool_mrr\": 0.03459544263883932, \"ce\": -0.4927613564625638, \"auc\": 0.005373916683310109, \"ap\": 0.005249263771914592}, \"positive_head_quantiles\": [-2.07761549949646, 1.8460171222686768, 4.866064071655273, 6.136574649810791, 6.6822404861450195], \"negative_head_quantiles\": [-2.2339553833007812, -0.12433466911315912, 0.43348127603530884, 2.4061766386032106, 6.6822404861450195]}], \"seconds\": 3.335517601110041, \"test_opened\": false, \"adaptive_lambda_implemented\": false}\n",
+    "ncnc_smoke.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "buddy_features.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "NCNC_seed0.log": "POCH NCNC 0 7 0.06919865083548572\nEPOCH NCNC 0 8 0.06795797567371722\nEPOCH NCNC 0 9 0.06708955048368527\nEPOCH NCNC 0 10 0.06592012076944738\nEPOCH NCNC 0 11 0.06590291620655493\nEPOCH NCNC 0 12 0.06487218178548179\nEPOCH NCNC 0 13 0.06456691631070384\nEPOCH NCNC 0 14 0.0638224220463446\nEPOCH NCNC 0 15 0.06361106968113592\nEPOCH NCNC 0 16 0.06323025297451686\nEPOCH NCNC 0 17 0.06277650011169326\nEPOCH NCNC 0 18 0.062230811382715516\nEPOCH NCNC 0 19 0.06190792218475909\nEPOCH NCNC 0 20 0.06157430263978618\n",
+    "Proposed_seed0.log": "583634814\nEPOCH Proposed 0 9 0.01208103008542236\nEPOCH Proposed 0 10 0.011726273292141568\nEPOCH Proposed 0 11 0.011636018017111541\nEPOCH Proposed 0 12 0.011551487012082463\nEPOCH Proposed 0 13 0.011340852269994003\nEPOCH Proposed 0 14 0.011299750074040849\nEPOCH Proposed 0 15 0.011381474626413384\nEPOCH Proposed 0 16 0.011119182478844912\nEPOCH Proposed 0 17 0.011092374915374325\nEPOCH Proposed 0 18 0.010967253202611542\nEPOCH Proposed 0 19 0.010926565712226647\nEPOCH Proposed 0 20 0.010779029406424794\n",
+    "proposed_smoke.log": "it__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n{\"state\": \"PASS\", \"real_graph_nodes\": 235868, \"real_candidates\": 64, \"updates\": 2, \"added_parameters\": 1781, \"finite_gradients\": true, \"initial_uniform_gate\": true, \"endpoint_swap\": true, \"disposable_weights\": true, \"test_opened\": false}\n",
+    "sanity.log": "ered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n  err=float((x.mean(0)-weighted).abs().max());maxerror=max(maxerror,err);assert err<2e-6 and torch.allclose(x.max(0).values,compressed.max(0).values,atol=1e-7)\n{\"state\": \"PASS\", \"candidate_checks\": 196, \"token_multiset_exact\": true, \"weighted_pooling_max_error\": 2.384185791015625e-07, \"graph_exact\": true, \"p3_p4_bruteforce\": true, \"pbd_bruteforce\": true, \"endpoint_swap_exact\": true, \"test_opened\": false}\n",
+    "BUDDY_seed2.log": ".05151070182381948\nEPOCH BUDDY 2 8 0.04878504580445669\nEPOCH BUDDY 2 9 0.04647675648176354\nEPOCH BUDDY 2 10 0.04430019472698595\nEPOCH BUDDY 2 11 0.04300107617906602\nEPOCH BUDDY 2 12 0.04145240642314779\nEPOCH BUDDY 2 13 0.04014939005044663\nEPOCH BUDDY 2 14 0.03903415561194685\nEPOCH BUDDY 2 15 0.03808002496041969\nEPOCH BUDDY 2 16 0.03711637092452566\nEPOCH BUDDY 2 17 0.036176639915166134\nEPOCH BUDDY 2 18 0.035392276711011396\nEPOCH BUDDY 2 19 0.03455340124050392\nEPOCH BUDDY 2 20 0.03384262925766884\n",
+    "buddy_features_external.log": "Y_CACHE 4601856 4636534\nBUDDY_CACHE 4603904 4636534\nBUDDY_CACHE 4605952 4636534\nBUDDY_CACHE 4608000 4636534\nBUDDY_CACHE 4610048 4636534\nBUDDY_CACHE 4612096 4636534\nBUDDY_CACHE 4614144 4636534\nBUDDY_CACHE 4616192 4636534\nBUDDY_CACHE 4618240 4636534\nBUDDY_CACHE 4620288 4636534\nBUDDY_CACHE 4622336 4636534\nBUDDY_CACHE 4624384 4636534\nBUDDY_CACHE 4626432 4636534\nBUDDY_CACHE 4628480 4636534\nBUDDY_CACHE 4630528 4636534\nBUDDY_CACHE 4632576 4636534\nBUDDY_CACHE 4634624 4636534\nBUDDY_CACHE 4636534 4636534\n",
+    "Proposed_seed1.log": "75565034\nEPOCH Proposed 1 9 0.011356997271100958\nEPOCH Proposed 1 10 0.011231391824182722\nEPOCH Proposed 1 11 0.011230889916211574\nEPOCH Proposed 1 12 0.011106903049313313\nEPOCH Proposed 1 13 0.011056146835191892\nEPOCH Proposed 1 14 0.010995735801834534\nEPOCH Proposed 1 15 0.010876583583470616\nEPOCH Proposed 1 16 0.010799027670018531\nEPOCH Proposed 1 17 0.010681708603836857\nEPOCH Proposed 1 18 0.010730373331221876\nEPOCH Proposed 1 19 0.010730063096600604\nEPOCH Proposed 1 20 0.010642936970986477\n",
+    "features.log": "51963291011\nFEATURE_CHUNK 4608000 4636534 unique 164688164 T 52031092367\nFEATURE_CHUNK 4612096 4636534 unique 164773470 T 52039137685\nFEATURE_CHUNK 4616192 4636534 unique 164921542 T 52087854942\nFEATURE_CHUNK 4620288 4636534 unique 165047690 T 52120407216\nFEATURE_CHUNK 4624384 4636534 unique 165158880 T 52130925452\nFEATURE_CHUNK 4628480 4636534 unique 165277224 T 52155270531\nFEATURE_CHUNK 4632576 4636534 unique 165548194 T 52297098390\nFEATURE_CHUNK 4636534 4636534 unique 165677389 T 52322302428\n"
+  }
+}

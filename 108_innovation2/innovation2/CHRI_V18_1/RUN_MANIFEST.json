@@ -1,0 +1,98 @@
+{
+  "state": "REGISTERED",
+  "task": "CHRI_V18_1_STABILITY",
+  "created_at": 1791186521.487457,
+  "reproduction": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "epochs": 5,
+    "arms": {
+      "R0": "A1",
+      "R1": "A2",
+      "R2": "A3"
+    },
+    "ce_absolute_tolerance": 1e-05,
+    "mrr_absolute_tolerance": 0.0001,
+    "max_score_absolute_tolerance": 5e-05
+  },
+  "phase_a": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 5,
+    "primary_arms": [
+      "Z",
+      "RAW",
+      "V1",
+      "V2",
+      "V3",
+      "V3_NULL",
+      "V3_SHUFFLE"
+    ],
+    "additional_controls": "Only architecture-matched V1/V2 shuffle if that variant passes preliminary stability gates."
+  },
+  "phase_b": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 10,
+    "arms": [
+      "Z",
+      "RAW",
+      "SELECTED",
+      "SELECTED_NULL",
+      "SELECTED_SHUFFLE"
+    ]
+  },
+  "nuisance": [
+    321,
+    32,
+    32
+  ],
+  "correction": [
+    32,
+    32,
+    1
+  ],
+  "gate": [
+    353,
+    1
+  ],
+  "gate_initial_weight": 0,
+  "gate_initial_bias": -2,
+  "gate_initial_value": 0.11920292202211755,
+  "lambda_nuisance": 1,
+  "conditional_null_regularization": false,
+  "training_loss": "same V18 balanced positive+negative BCE sum, plus lambda1 nuisance MSE on detached Z/r",
+  "optimizer": "same V18 Adam, dataset predictor LR, weight_decay=0",
+  "base_head": "same V18 qZ decoder 353->64->32->1, reserved relation slots zero for V2/V3 base",
+  "raw_diagnostic_nuisance": "321->32->32, five epochs, train-only epoch1 candidates, no label inputs, same predictor LR",
+  "selection_order": [
+    "minimum paired CE improvement across all six seeds",
+    "total CE wins",
+    "mean paired CE improvement across datasets",
+    "mean paired MRR improvement",
+    "fewer added parameters"
+  ],
+  "phase_a_promising": "both CE>=2/3, meanCE>0, meanMRR>=0; minimum dataset win count improves over RAW; true beats architecture-matched shuffle in meanCE on both datasets",
+  "phase_b_gate": "both meanCE>0, medianCE>0, CE>=3/5, meanMRR>=0, true meanCE beats matched NULL and SHUFFLE",
+  "parallel_workers": 3,
+  "test_opened": false,
+  "citeseer": "NOT_RUN",
+  "I1_I2_complementarity": "NOT_RUN",
+  "innovation1": "FINAL_FROZEN",
+  "innovation3": "NOT_STARTED"
+}

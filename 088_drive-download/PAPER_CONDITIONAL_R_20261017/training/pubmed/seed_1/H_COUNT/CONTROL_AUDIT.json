@@ -1,0 +1,41 @@
+{
+  "arm": "H_COUNT",
+  "test_opened": false,
+  "count_control": {
+    "architecture": "2->16 ReLU->8 ReLU; concatenate(hidden,hidden,zT,zS)->1",
+    "parameters": 203,
+    "structurally_disconnected_parameters": 0,
+    "normalization_mean": [
+      1.0735815136761466,
+      0.8092961593337145
+    ],
+    "normalization_std": [
+      1.8143494725064413,
+      1.363974589369124
+    ],
+    "fit": "actual20epoch train occurrences only",
+    "features": "log1p(T),log1p(S)",
+    "initialization_seed": 350201,
+    "reference": "V34A C7 topology; fresh split/normalization; no old score comparison"
+  },
+  "cos_head_initial_hash": "940d916fe064c9519ad4318e92665e0d0cb3cfa60cfef05cea2cee1231f4a69b",
+  "cos_audit": {
+    "dataset": "pubmed",
+    "seed": 1,
+    "method": "H=NCNC+R-HSPE+standardized original endpoint cosine",
+    "mean": 0.17169023312045018,
+    "std": 0.16193385877487274,
+    "fit": "seed-specific actual training occurrences only over all20epochs",
+    "cosine": "float32 raw input attributes; L2 normalization; zero-vector cosine0",
+    "source_sha256": "69d530bae32c8eb0e05355dc0b6bec5edead2727bdd1ccb980f6389a69addab1",
+    "test_opened": false,
+    "candidate_innovation_claim": false,
+    "adapter_parameters": 33,
+    "input_hashes": {
+      "x": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+      "train": "477e45a55c14c7600fa634a426c3fb5587ffc430c54f02dbb4f15c60d0c885f9",
+      "valid_pos": "8b40c9f85f9d70265c2f6309f4118e2b1c33b939df1def6b00d96f0286362aa5",
+      "valid_neg": "c6aeb728c0b79691ab657307b62230713c3c6fd38eaf40c647f952e3f424ede7"
+    }
+  }
+}

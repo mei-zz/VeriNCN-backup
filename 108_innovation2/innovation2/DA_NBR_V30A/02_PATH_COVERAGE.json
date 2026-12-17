@@ -1,0 +1,538 @@
+{
+  "state": "PASS",
+  "datasets": {
+    "cora": {
+      "train": {
+        "candidate_count": 136749,
+        "T_eq0_fraction": 0.8838821490467937,
+        "P3_positive_fraction": 0.04811004102406599,
+        "P4_positive_fraction": 0.10924394328294905,
+        "T0_P3positive_fraction": 0.0,
+        "T0_P4positive_fraction": 0.0,
+        "quantile_levels": [
+          0,
+          0.5,
+          0.9,
+          0.99,
+          0.999,
+          1
+        ],
+        "path_count_quantiles": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            3.0,
+            12.0
+          ],
+          [
+            12.0,
+            49.0
+          ],
+          [
+            37.0,
+            200.0
+          ]
+        ],
+        "total_paths": [
+          16568,
+          73492
+        ],
+        "maximum_frontier": 498,
+        "preprocessing_seconds": 6.283213138580322,
+        "raw_path_node_cache_bytes": 1734928,
+        "counts_sha256": "de1da457e6ac2e3374ba2258f048774b7596cf51d5d40adb4c34807ca32a1b88",
+        "keys_sha256": "590580e875f8f4b52904ac7cdd3bd0b9f1c0c0d328d004738abc17484c5dcf82",
+        "predictability": {
+          "GRAPH": {
+            "log_count_R2": [
+              0.6203539250381989,
+              0.7998310019248881
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "MULT": {
+            "log_count_R2": [
+              0.7828168918203258,
+              0.8794527190839574
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "R_HSPE_counts": {
+            "log_count_R2": [
+              0.7945520477593101,
+              0.8303132875917749
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "ALL": {
+            "log_count_R2": [
+              0.8246709355510263,
+              0.9080308175246146
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          }
+        },
+        "degenerate": false,
+        "test_opened": false
+      },
+      "valid": {
+        "candidate_count": 5523,
+        "T_eq0_fraction": 0.8808618504435995,
+        "P3_positive_fraction": 0.053413000181061016,
+        "P4_positive_fraction": 0.11044722071338041,
+        "T0_P3positive_fraction": 0.0,
+        "T0_P4positive_fraction": 0.0,
+        "quantile_levels": [
+          0,
+          0.5,
+          0.9,
+          0.99,
+          0.999,
+          1
+        ],
+        "path_count_quantiles": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            4.0,
+            13.0
+          ],
+          [
+            9.0,
+            44.4340000000002
+          ],
+          [
+            34.0,
+            228.0
+          ]
+        ],
+        "total_paths": [
+          767,
+          3240
+        ],
+        "maximum_frontier": 498,
+        "preprocessing_seconds": 0.039342641830444336,
+        "raw_path_node_cache_bytes": 77072,
+        "counts_sha256": "4797e249dbaf62ccb4c62f23081c04f32956eb4fa5e4fd08dc60a76f2427a629",
+        "keys_sha256": "05c1a493cd5e5c64e334b7e1d9a0eb37802bd91066f3eeb6ba247f06f1c85f76",
+        "predictability": {
+          "GRAPH": {
+            "log_count_R2": [
+              0.527601153424837,
+              0.7024439399317619
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "MULT": {
+            "log_count_R2": [
+              0.8020235231790128,
+              0.8776035286803401
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "R_HSPE_counts": {
+            "log_count_R2": [
+              0.8282253622198197,
+              0.7717661641873954
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "ALL": {
+            "log_count_R2": [
+              0.8555280996386491,
+              0.884253240870736
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          }
+        },
+        "degenerate": false,
+        "test_opened": false
+      },
+      "seconds": 6.349821090698242
+    },
+    "pubmed": {
+      "train": {
+        "candidate_count": 1164748,
+        "T_eq0_fraction": 0.9093864080470625,
+        "P3_positive_fraction": 0.03232630577601335,
+        "P4_positive_fraction": 0.08673120709372328,
+        "T0_P3positive_fraction": 0.0,
+        "T0_P4positive_fraction": 0.0,
+        "quantile_levels": [
+          0,
+          0.5,
+          0.9,
+          0.99,
+          0.999,
+          1
+        ],
+        "path_count_quantiles": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            43.0
+          ],
+          [
+            61.0,
+            590.2530000000261
+          ],
+          [
+            233.0,
+            3430.0
+          ]
+        ],
+        "total_paths": [
+          379343,
+          3338034
+        ],
+        "maximum_frontier": 2513,
+        "preprocessing_seconds": 5.88350772857666,
+        "raw_path_node_cache_bytes": 72830168,
+        "counts_sha256": "0b403ddff9a76699a143f718b2fce75831c17beb403450c9b718683c65f14e7a",
+        "keys_sha256": "73399c54681065d2a35c851c71acafcb21c3d1cd6c5abe2bc846d93c7d672294",
+        "predictability": {
+          "GRAPH": {
+            "log_count_R2": [
+              0.695133262883477,
+              0.9312501950054465
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "MULT": {
+            "log_count_R2": [
+              0.8054846920767643,
+              0.9345475776598718
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "R_HSPE_counts": {
+            "log_count_R2": [
+              0.8234581024001211,
+              0.9367204314955142
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "ALL": {
+            "log_count_R2": [
+              0.8257010115523812,
+              0.9491090158510399
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          }
+        },
+        "degenerate": false,
+        "test_opened": false
+      },
+      "valid": {
+        "candidate_count": 46534,
+        "T_eq0_fraction": 0.8997722095671982,
+        "P3_positive_fraction": 0.04188335410667469,
+        "P4_positive_fraction": 0.0954355954785748,
+        "T0_P3positive_fraction": 0.0,
+        "T0_P4positive_fraction": 0.0,
+        "quantile_levels": [
+          0,
+          0.5,
+          0.9,
+          0.99,
+          0.999,
+          1
+        ],
+        "path_count_quantiles": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            12.0,
+            84.0
+          ],
+          [
+            74.46699999999691,
+            708.603999999963
+          ],
+          [
+            192.0,
+            2045.0
+          ]
+        ],
+        "total_paths": [
+          22441,
+          194262
+        ],
+        "maximum_frontier": 2513,
+        "preprocessing_seconds": 0.49189138412475586,
+        "raw_path_node_cache_bytes": 4244296,
+        "counts_sha256": "af6b276e7b040aa7ffeeed328354dc7f542c0af0e3cbb39c17316f8f53d2acc5",
+        "keys_sha256": "af243b8bac654ab5b989f848a31ddb80212948147b46a4182eb2675778fabdac",
+        "predictability": {
+          "GRAPH": {
+            "log_count_R2": [
+              0.7568312925712624,
+              0.9297171259662631
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "MULT": {
+            "log_count_R2": [
+              0.8517727082634162,
+              0.9302290116510344
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "R_HSPE_counts": {
+            "log_count_R2": [
+              0.8580160463490097,
+              0.9366594866929769
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "ALL": {
+            "log_count_R2": [
+              0.8613189814695531,
+              0.9468077572617528
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          }
+        },
+        "degenerate": false,
+        "test_opened": false
+      },
+      "seconds": 6.592331171035767
+    },
+    "citeseer": {
+      "train": {
+        "candidate_count": 118793,
+        "T_eq0_fraction": 0.961630735817767,
+        "P3_positive_fraction": 0.021836303485895634,
+        "P4_positive_fraction": 0.03272920121555984,
+        "T0_P3positive_fraction": 0.0,
+        "T0_P4positive_fraction": 0.0,
+        "quantile_levels": [
+          0,
+          0.5,
+          0.9,
+          0.99,
+          0.999,
+          1
+        ],
+        "path_count_quantiles": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            8.0
+          ],
+          [
+            30.0,
+            189.0
+          ],
+          [
+            108.0,
+            713.0
+          ]
+        ],
+        "total_paths": [
+          15529,
+          87415
+        ],
+        "maximum_frontier": 442,
+        "preprocessing_seconds": 0.6324677467346191,
+        "raw_path_node_cache_bytes": 1996764,
+        "counts_sha256": "6183ec2621830aeb42d49d5abf4dc54fe55234f6346277a37afa7757b71204d6",
+        "keys_sha256": "2d63c46825e77914d70b877636bbe794f10b51d60b0686db353d437621d72839",
+        "predictability": {
+          "GRAPH": {
+            "log_count_R2": [
+              0.729564330904086,
+              0.8820167407295323
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "MULT": {
+            "log_count_R2": [
+              0.8605400938111318,
+              0.8663662585647567
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "R_HSPE_counts": {
+            "log_count_R2": [
+              0.8429542355050519,
+              0.8710029415699665
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "ALL": {
+            "log_count_R2": [
+              0.8801937637824196,
+              0.9204577415104931
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          }
+        },
+        "degenerate": false,
+        "test_opened": false
+      },
+      "valid": {
+        "candidate_count": 4766,
+        "T_eq0_fraction": 0.9532102391942929,
+        "P3_positive_fraction": 0.028955098615190935,
+        "P4_positive_fraction": 0.03797733948804029,
+        "T0_P3positive_fraction": 0.0,
+        "T0_P4positive_fraction": 0.0,
+        "quantile_levels": [
+          0,
+          0.5,
+          0.9,
+          0.99,
+          0.999,
+          1
+        ],
+        "path_count_quantiles": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            11.0
+          ],
+          [
+            27.0,
+            173.17499999999836
+          ],
+          [
+            56.0,
+            338.0
+          ]
+        ],
+        "total_paths": [
+          776,
+          3742
+        ],
+        "maximum_frontier": 442,
+        "preprocessing_seconds": 0.03524589538574219,
+        "raw_path_node_cache_bytes": 87256,
+        "counts_sha256": "f67263fd5faddf2d57f817f3d2eb7b1b32e8900d242d1d4eef873fc523a17c46",
+        "keys_sha256": "76f82b483347c5d0b279d620bcb18b3bed37adde9fb8fe82826ffbef369b9930",
+        "predictability": {
+          "GRAPH": {
+            "log_count_R2": [
+              0.7806406648615839,
+              0.728469511101945
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "MULT": {
+            "log_count_R2": [
+              0.9185643434785752,
+              0.7745492392011895
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "R_HSPE_counts": {
+            "log_count_R2": [
+              0.8872653975792746,
+              0.7545544646121038
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          },
+          "ALL": {
+            "log_count_R2": [
+              0.9176023515626044,
+              0.8068345821209686
+            ],
+            "split": "Deterministic candidate-key hash 80/20; structural targets only, no link labels",
+            "model": "Fixed linear ridge alpha1, no sweep; not proof of nonrecoverability"
+          }
+        },
+        "degenerate": false,
+        "test_opened": false
+      },
+      "seconds": 0.6921312808990479
+    }
+  },
+  "interpretation": "Nonconstant exact P3/P4; none rescue T=0, so no new-coverage mechanism claimed. Linear structural predictability is diagnostic only. MULT is the exact V27/V28 endpoint-exclusive incidence multiplicity/support log-count pair; R-counts use frozen T/S, a different context.",
+  "test_opened": false
+}

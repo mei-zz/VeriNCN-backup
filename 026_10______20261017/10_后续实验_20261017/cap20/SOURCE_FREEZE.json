@@ -1,0 +1,35 @@
+{
+  "task": "CAP20_20261017",
+  "created_local": "2026-10-18T00:54:01",
+  "files": {
+    "cap20_common.py": "8952ac83e84513fa5f4e4545406cf0cc10cecb4162a59358213531ffbffeb3a9",
+    "runner.py": "887351f50fc22ee1cf285e3753d6a488cde36439ac75ea1e0b3bd4ab3ffdb69e",
+    "controller.py": "e101f5bc144c4c2fe0230b2b8566a344895e20c2fd122c364434458715eb066b",
+    "PROTOCOL.md": "731a84ce8ec178bae268e8e2f16f4aa453c8036e5c61936f6cff26ae379476f5"
+  },
+  "epochs": 20,
+  "arms": [
+    "ROUTER_SHUFFLE_CONTEXT",
+    "GLOBAL_CAP_CONTEXT"
+  ],
+  "datasets": [
+    "cora",
+    "pubmed",
+    "citeseer"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "test_access": false,
+  "new_split": false,
+  "reference": "ROUTER_SHUFFLE_CONTEXT uses the mechanism ROUTER_SHUFFLE 5-epoch ref; GLOBAL_CAP_CONTEXT uses the formal D_CONTEXT 5-epoch ref for init/trace only; 20-epoch full and BUDGET20 controls are read-only references"
+}

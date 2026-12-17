@@ -1,0 +1,27 @@
+{
+  "state": "RUNNING_RESUMED",
+  "trigger": "User reported experiment end; server inspection found previous supervisor FAILED before completing the planned screen.",
+  "failure": "PubMed seed0 COS completed20 epochs but its historical first5 validation metrics differed; initial runner incorrectly raised before writing result and killed remaining jobs.",
+  "diagnostics": {
+    "same_shared_key_COS_values": true,
+    "same_seed_train_only_normalizers": true,
+    "same_backbone_initial_hash": true,
+    "same_negative_schedule_and_rng_trace_expected": "to be compared in result when job completes",
+    "historical_metric_delta": {
+      "mrr": 0.0005909077885611902,
+      "hits10": 0.0004512635379061436,
+      "hits20": 0.0,
+      "ce": 0.0013594084740661816,
+      "auc": 9.18156325228694e-05
+    },
+    "interpretation": "small deterministic trajectory discrepancy is retained as a caveat; no metric/feature/hyperparameter changes"
+  },
+  "completed_results_at_resume": 11,
+  "verified_after_restart": {
+    "live_pubmed_workers": 4,
+    "gpu_memory_MiB": 7006,
+    "gpu_utilization_percent": 99,
+    "test_opened": false
+  },
+  "status_note": "progress.json may show epoch20 from the aborted prior process until resumed workers overwrite it; supervisor active PIDs and GPU were separately verified."
+}

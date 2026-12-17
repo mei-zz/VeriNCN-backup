@@ -1,0 +1,330 @@
+{
+  "status": {
+    "state": "PREPARE_pubmed",
+    "pid": 2736518,
+    "test_opened": false
+  },
+  "gpu": "0, 14, 16131",
+  "disk_free": 3660136448,
+  "progress": {},
+  "preparation": {
+    "cache/cora/progress.json": {
+      "split": "valid",
+      "done": 5523,
+      "total": 5523,
+      "seconds": 26.009074604138732
+    },
+    "cache/pubmed/progress.json": {
+      "split": "train",
+      "done": 3769133,
+      "total": 3769133,
+      "seconds": 31.17263940628618
+    }
+  },
+  "ready": {
+    "cache/cora/READY.json": {
+      "state": "COMPLETE",
+      "dataset": "cora",
+      "seconds": 26.06293575465679,
+      "splits": {
+        "train": {
+          "n": 427269,
+          "keys_hash": "097967335e2512e55d47601b80739d893514bd8ef5662fd5dd8927c4bb454771",
+          "raw_hash": "c4c34b8419b699c392cae42ab03e16debbec35a5c0c7ddc6ba83a23317aa8627",
+          "candidate_diagnostics": {
+            "SIGNED_COORD": {
+              "std": [
+                0.026749997793657526,
+                0.09268026348024636
+              ],
+              "nonzero_fraction": 0.9969901865101376,
+              "shuffle_change": 0.9987665849851031
+            },
+            "NEIGHBOR_DOMINANCE": {
+              "std": [
+                0.3756620289510974,
+                0.5683025471732029
+              ],
+              "nonzero_fraction": 0.9859362602950367,
+              "shuffle_change": 0.8245812357086519
+            },
+            "DIRECTION_ENERGY_RANK": {
+              "std": [
+                0.3975135184475221,
+                0.21092377144248475
+              ],
+              "nonzero_fraction": 0.934816239886348,
+              "shuffle_change": 0.9367822144831476
+            },
+            "IDENTITY_RESIDUAL_METRIC": {
+              "std": [
+                0.16569549254584834,
+                0.22104909347555182
+              ],
+              "nonzero_fraction": 0.9987759467688974,
+              "shuffle_change": 0.9988555219311488
+            },
+            "SEMANTIC_P3": {
+              "std": [
+                0.018144411493861128,
+                0.03382825185443446
+              ],
+              "nonzero_fraction": 0.03627223131095399,
+              "shuffle_change": 0.06859378986072007
+            },
+            "ENDPOINT_COV_EXCESS": {
+              "std": [
+                0.005316632812885961,
+                0.025981431689846696
+              ],
+              "nonzero_fraction": 0.5524646066061427,
+              "shuffle_change": 0.7113785460681679
+            },
+            "CROSS_BRANCH_EXCESS": {
+              "std": [
+                0.00044049133728813996,
+                0.05741348925231847
+              ],
+              "nonzero_fraction": 0.006899634656387428,
+              "shuffle_change": 0.013162668014763533
+            },
+            "LOCAL_SPAN_RIDGE16": {
+              "std": [
+                0.09342362724759472,
+                0.5072146406013086
+              ],
+              "nonzero_fraction": 0.9999859573243086,
+              "shuffle_change": 0.9999391484053372
+            },
+            "LOO_INFLUENCE": {
+              "std": [
+                0.021085534370046254,
+                0.05508272301832039
+              ],
+              "nonzero_fraction": 0.9969152922397834,
+              "shuffle_change": 0.9987408400796688
+            },
+            "EGO_SUPPORT_ORGANIZATION": {
+              "std": [
+                0.2898226001234433,
+                0.424123168369911
+              ],
+              "nonzero_fraction": 0.6658662341522553,
+              "shuffle_change": 0.8096000411918487
+            }
+          },
+          "endpoint_swap": true
+        },
+        "valid": {
+          "n": 5523,
+          "keys_hash": "7a8c1daa6fa76aa96f785ef58233b8deaaa717aedc1ce888a0e7bea69d80b30c",
+          "raw_hash": "b9afe845fbfa5fa735770bfe90835a294c40fbcaada084570228d7f6d9076ee1",
+          "candidate_diagnostics": {
+            "SIGNED_COORD": {
+              "std": [
+                0.028415780206807,
+                0.09404760088366444
+              ],
+              "nonzero_fraction": 0.9961977186311787,
+              "shuffle_change": 0.995473474560927
+            },
+            "NEIGHBOR_DOMINANCE": {
+              "std": [
+                0.3815547426555517,
+                0.5627629799366995
+              ],
+              "nonzero_fraction": 0.9826181423139598,
+              "shuffle_change": 0.8231033858410284
+            },
+            "DIRECTION_ENERGY_RANK": {
+              "std": [
+                0.4080757028873899,
+                0.21298892561408417
+              ],
+              "nonzero_fraction": 0.9299293862031505,
+              "shuffle_change": 0.9290240811153359
+            },
+            "IDENTITY_RESIDUAL_METRIC": {
+              "std": [
+                0.16551671283049907,
+                0.2121882718612225
+              ],
+              "nonzero_fraction": 0.9992757559297484,
+              "shuffle_change": 0.9956545355784899
+            },
+            "SEMANTIC_P3": {
+              "std": [
+                0.02276837190736351,
+                0.04642273344025164
+              ],
+              "nonzero_fraction": 0.053413000181061016,
+              "shuffle_change": 0.09378960709759189
+            },
+            "ENDPOINT_COV_EXCESS": {
+              "std": [
+                0.006108466144535683,
+                0.028290173702187348
+              ],
+              "nonzero_fraction": 0.55893536121673,
+              "shuffle_change": 0.7133804091978997
+            },
+            "CROSS_BRANCH_EXCESS": {
+              "std": [
+                0.000784022410591467,
+                0.08151261005503485
+              ],
+              "nonzero_fraction": 0.015571247510411008,
+              "shuffle_change": 0.027340213652000723
+            },
+            "LOCAL_SPAN_RIDGE16": {
+              "std": [
+                0.09254750554103694,
+                0.5022472477816969
+              ],
+              "nonzero_fraction": 1.0,
+              "shuffle_change": 0.9961977186311787
+            },
+            "LOO_INFLUENCE": {
+              "std": [
+                0.022319743400612255,
+                0.05561837496714419
+              ],
+              "nonzero_fraction": 0.9960166576136158,
+              "shuffle_change": 0.995473474560927
+            },
+            "EGO_SUPPORT_ORGANIZATION": {
+              "std": [
+                0.28779395589468915,
+                0.42516133213270396
+              ],
+              "nonzero_fraction": 0.668296215824733,
+              "shuffle_change": 0.8107912366467499
+            }
+          },
+          "endpoint_swap": true
+        }
+      },
+      "projections": "fixed Rademacher16 seed20261041; no search; no RFF/MMD trial",
+      "test_opened": false
+    }
+  },
+  "preflight": null,
+  "smoke": {
+    "smoke/cora/IDENTITY_RESIDUAL_METRIC/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 832034,
+      "new_parameters": 41,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.393657922744751,
+          "seconds": 0.18383272178471088,
+          "head_gradient_l2": 0.23363910615444183,
+          "metric_gradient_l2": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 3.039537191390991,
+          "seconds": 0.048521917313337326,
+          "head_gradient_l2": 1.3259190320968628,
+          "metric_gradient_l2": 0.000431071559432894
+        }
+      ],
+      "swap_nonzero_head": true,
+      "test_opened": false
+    },
+    "smoke/cora/SIGNED_COORD/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 832026,
+      "new_parameters": 33,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.393657922744751,
+          "seconds": 0.18677711579948664,
+          "head_gradient_l2": 0.3009506165981293
+        },
+        {
+          "epoch": 2,
+          "loss": 3.0386970043182373,
+          "seconds": 0.04101293347775936,
+          "head_gradient_l2": 1.3336701393127441
+        }
+      ],
+      "swap_nonzero_head": true,
+      "test_opened": false
+    },
+    "smoke/cora/SEMANTIC_P3/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 832026,
+      "new_parameters": 33,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.393657922744751,
+          "seconds": 0.1700225230306387,
+          "head_gradient_l2": 0.19023098051548004
+        },
+        {
+          "epoch": 2,
+          "loss": 3.041768789291382,
+          "seconds": 0.04223873931914568,
+          "head_gradient_l2": 1.1804723739624023
+        }
+      ],
+      "swap_nonzero_head": true,
+      "test_opened": false
+    },
+    "smoke/cora/DIRECTION_ENERGY_RANK/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 832026,
+      "new_parameters": 33,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.393657922744751,
+          "seconds": 0.16845594253391027,
+          "head_gradient_l2": 0.3644804358482361
+        },
+        {
+          "epoch": 2,
+          "loss": 3.043792486190796,
+          "seconds": 0.0413049990311265,
+          "head_gradient_l2": 1.0105253458023071
+        }
+      ],
+      "swap_nonzero_head": true,
+      "test_opened": false
+    },
+    "smoke/cora/NEIGHBOR_DOMINANCE/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 832026,
+      "new_parameters": 33,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.393657922744751,
+          "seconds": 0.16928075067698956,
+          "head_gradient_l2": 0.29028990864753723
+        },
+        {
+          "epoch": 2,
+          "loss": 3.0389740467071533,
+          "seconds": 0.042130270041525364,
+          "head_gradient_l2": 1.3614057302474976
+        }
+      ],
+      "swap_nonzero_head": true,
+      "test_opened": false
+    }
+  },
+  "controller_tail": "Traceback (most recent call last):\n  File \"/home/ubuntu/DCDLP-main/L3_TEN_CANDIDATES_20261020/controller.py\", line 67, in <module>\n    try:main()\n        ^^^^^^\n  File \"/home/ubuntu/DCDLP-main/L3_TEN_CANDIDATES_20261020/controller.py\", line 61, in main\n    with (HERE/'logs/sanity.log').open('w') as z:assert subprocess.call([sys.executable,str(HERE/'sanity.py')],stdout=z,stderr=subprocess.STDOUT,env=env,cwd=str(ROOT))==0,'TOY_SANITY_FAILED'\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: TOY_SANITY_FAILED\n",
+  "log_tails": {
+    "PREPARE_pubmed.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "PREPARE_cora.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "sanity.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nTEN_TOY_SANITY_PASS 84\n",
+    "SMOKE_ENDPOINT_COV_EXCESS.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "SMOKE_SEMANTIC_P3.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nTEN_L3_EPOCH cora SEMANTIC_P3 0 1 1.393657922744751\nTEN_L3_EPOCH cora SEMANTIC_P3 0 2 3.041768789291382\n",
+    "SMOKE_IDENTITY_RESIDUAL_METRIC.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nTEN_L3_EPOCH cora IDENTITY_RESIDUAL_METRIC 0 1 1.393657922744751\nTEN_L3_EPOCH cora IDENTITY_RESIDUAL_METRIC 0 2 3.039537191390991\n"
+  }
+}

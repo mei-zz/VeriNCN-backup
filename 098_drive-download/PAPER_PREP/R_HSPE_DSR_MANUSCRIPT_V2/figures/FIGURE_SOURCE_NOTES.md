@@ -1,0 +1,1 @@
+Figures 1, 2 and 4 are authored as native draw.io XML and rendered from the same original semantic scene by this Python script. No draw.io Desktop CLI is installed. The XML remains editable; SVG text and PDF are vector exports. Figure 3 is plotted from stored per-seed scalar records. All PNGs are exported at 400 dpi. No figure is copied from another paper.

@@ -1,0 +1,39 @@
+# Prior-Art Database — Structural Link Prediction
+
+Targeted mechanism-level screen updated 2026-10-09; not an exhaustive systematic review.
+
+| Work | Relevant mechanism | Risk / comparison |
+|---|---|---|
+| Zhang & Chen, SEAL, NeurIPS 2018. [Proceedings](https://proceedings.neurips.cc/paper/2018/hash/53f0d7c537d99b3824f0f99d62ea2428-Abstract.html) | Target-enclosing subgraphs with endpoint-distance labels learn link heuristics | Strong prior art for candidate-specific local structure; generic role/subgraph encoding is not new |
+| Wang et al., NCNC, ICLR 2024. [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2024/hash/3efb4bdc6bfe13e1ff95b4407c37961d-Abstract-Conference.html) | Node representations with common-neighbor completion | V34A host; GRAPH is established topology |
+| Chamberlain et al., ELPH/BUDDY, 2022. [arXiv](https://arxiv.org/abs/2209.15486) | Local-subgraph sketches and precomputed link features | Structural sketches/counts are known |
+| Yun et al., Neo-GNN, NeurIPS 2021. [Proceedings](https://papers.nips.cc/paper/2021/hash/71ddb91e8fa0541e426a54e538075a5a-Abstract.html) | Learned neighborhood-overlap features | Strong overlap risk for graph-neighborhood feature branches |
+| Shomer et al., LPFormer, 2024. [arXiv](https://arxiv.org/abs/2310.11009) | Pair-conditioned graph structural encodings | Candidate-conditioned interaction is known |
+| Ma et al., Link-MoE, NeurIPS 2024. [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/hash/1d0bcb52067128f826c86db234280dce-Abstract-Conference.html) | Mixture of link predictors | Generic adaptive routing is not novel |
+| Zaheer et al., Deep Sets, NeurIPS 2017. [Paper](https://papers.nips.cc/paper/2017/file/f22e4747da1aa27e363d86d40ff442fe-Paper.pdf) | Permutation-invariant set aggregation | R-HSPE mean/max pooling is a known set-encoding pattern |
+| Lee et al., Set Transformer, ICML 2019. [PMLR](https://proceedings.mlr.press/v97/lee19d.html) | Set attention and element interactions | Generic hierarchical/grouped set processing is prior art |
+| Chai et al., graph-derived hypergraph multi-view attention for LP, Pattern Recognition 149 (2024), 110292. [DOI](https://doi.org/10.1016/j.patcog.2024.110292) | Node/hyperedge attention over a structural hypergraph for graph LP | Close to graph-derived hypergraph use; compare exact candidate operator |
+| Ma et al., Directed Hypergraph Representation Learning for LP, AISTATS 2024. [PMLR](https://proceedings.mlr.press/v238/ma24b.html) | Directed hypergraph convolution for link prediction | Relevant hypergraph LP prior art; task/operator differ |
+| Prediction of Pairwise Links from Hypergraphs without Graph Transformation, IEEE Access 12 (2024), 51208–51222. [DOI](https://doi.org/10.1109/ACCESS.2024.3385320) | Extends CN/JC/AA/RA/Katz-like measures to pairwise hypergraph LP | Direct prior art on hypergraph-aware pairwise structural scores |
+| Hypergraph Link Prediction via Hyperedge Copying, 2025. [arXiv](https://arxiv.org/abs/2502.02386) | Low-parameter higher-order hyperedge prediction | Different target, but generic hypergraph-LP novelty risk |
+| Li et al., HeaRT benchmark analysis, 2023. [arXiv](https://arxiv.org/abs/2306.10453) | Heuristic-related hard negatives and LP evaluation pitfalls | V34A 1:20 random negatives are a screening protocol, not broad benchmark robustness |
+| Predicting missing links via effective paths, Physica A 413 (2014), 515–522. [DOI](https://doi.org/10.1016/j.physa.2014.07.029) | Effective endpoint influence and path connectivity | Path heterogeneity in LP is established |
+| Link prediction based on interactions among paths, Physica A (2019). [ScienceDirect](https://www.sciencedirect.com/science/article/abs/pii/S0378437118307751) | Path-dependent score models interactions among paths | Direct risk for path-interaction ideas |
+| Path diversity improves identification of influential spreaders (2013). [arXiv](https://arxiv.org/abs/1305.7480) | Combines path number and diversity | Path diversity itself is established, even if task differs |
+| Topological Perspective on Demystifying GNN LP, ICLR 2024. [Proceedings](https://proceedings.iclr.cc/paper_files/paper/2024/hash/5b1b0c8d00e64a408bfcbed2a26c6718-Abstract-Conference.html) | Topological concentration and local-neighborhood overlap | Avoid broad unexplored-neighborhood-concentration claims |
+| Xiao et al., hypergraph random-walk hyperlink prediction, 2025. [Springer](https://link.springer.com/article/10.1007/s40747-025-02118-x) | Hypergraph weighted random walk | Broad higher-order path evidence is established |
+
+
+| Sun, Tian, Liu, Wang, Jia & Zhang, “Link prediction algorithm based on connected coupling degree of nodes and preference degree of topology connectivity between predicted nodes,” Alexandria Engineering Journal 129 (2025), 649–657. [ScienceDirect / DOI](https://doi.org/10.1016/j.aej.2025.06.045) | Generalized local second-order paths, connected-edge coupling, and length-weighted connectivity preference through order five | Direct overlap risk for any path/connectivity candidate; the reported operator aggregates generalized path counts and local coupling, whereas I3-E1 (if continued) uses matching/min-cut bottleneck structure on exclusive branch vertices. This distinction needs full-paper verification and does not establish novelty. |
+| Menger’s theorem (classical graph theory). [Whitman College graph theory text](https://www.whitman.edu/mathematics/cgt_online/book/section05.07.html) | Maximum internally vertex-disjoint paths equals minimum vertex-separator size | Mathematical interpretation for I3-E1 is established; the theorem itself is not link-prediction novelty. |
+
+| Abuoda, De Francisci Morales & Aboulnaga, higher-order motif features for LP (2019). [arXiv](https://arxiv.org/abs/1902.06679) | Uses 3-, 4- and 5-node motif patterns as supervised link-prediction features | Broad prior-art overlap for manual candidate-local motif counts. |
+| BLANT-Predict, graphlet- and motif-based LP (Patterns 2026). [DOI](https://doi.org/10.1016/j.patter.2026.101586) | Uses graphlet orbit-pair frequencies for topology-only link prediction | Recent direct overlap for graphlet/motif feature branches; not evidence this exact CSIC operator was tested. |
+| Higher-order motif analysis in hypergraphs, Communications Physics (2022). [Article](https://www.nature.com/articles/s42005-022-00858-7) | Defines and analyzes connected hypergraph motifs and nested structure | High-level prior art for incidence and cross-support motif constructions. |
+| Yan et al., persistent-homology link prediction, ICML/PMLR (2021). [PMLR](https://proceedings.mlr.press/v139/yan21b.html) | Encodes multi-hop pair structure via extended persistence | Existing topological alternative; no new candidate from this family was defined. |
+| Chai et al., second-order edge-pair spectral perturbation for link predictability, Physica A (2026). [DOI](https://doi.org/10.1016/j.physa.2026.131838) | Measures cooperative/competitive spectral effects of edge-pair perturbations | Recent overlap for spectral-response proposals; task framing differs from candidate scoring. |
+| Sun et al., connected-coupling and topology-connectivity link predictor, Alexandria Engineering Journal (2025). [DOI](https://doi.org/10.1016/j.aej.2025.06.045) | Uses generalized local paths and connectivity preference | Direct overlap risk for path/connectivity variants; I3-E1 was not tested for predictive gain. |
+
+## Novelty implication
+
+The real-candidate I3-A support partition, I3-E1 disjoint-path packing and I3-E2 cross-support incidence concordance all failed their pre-training coverage or identifiability gates. Remaining broad families (local enclosing-subgraphs, graphlets/motifs, hypergraph motifs, adaptive routing, spectral response and persistent topology) have substantial prior art; no distinct executable operator was identified. No novelty or priority claim is made.

@@ -1,0 +1,766 @@
+{
+  "state": "COMPLETE",
+  "idea_id": "I3-E1",
+  "seed": "I3-E1-20261009-v1",
+  "test_data_used": false,
+  "labels_used_for_features_or_controls": false,
+  "historical_test_accessed": false,
+  "datasets": {
+    "cora": {
+      "node_count": 2708,
+      "inner_train_edges": 3590,
+      "train_graph_sha256": "d449c4eb7128fe6622d24d6bcca6c9735c58a91d3ec6f8921c4f20474239526a",
+      "discovery_positive_pair_ids_hash_verified": true,
+      "confirmation_positive_pair_ids_hash_verified": true,
+      "candidate_pair_pools_are_unlabeled_after_union": true,
+      "populations": {
+        "train": {
+          "unique_candidate_pairs": 7180,
+          "candidate_pair_ids_hash": "a895b7b56e6197c8a65fba6adf1e5d57426dd689928bcb2679c7ef13518174a4",
+          "matching_diagnostics": {
+            "candidate_count": 7180,
+            "matching_nonzero_fraction": 0.1374651810584958,
+            "matching_ge_2_fraction": 0.02200557103064067,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3,
+              5
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              2.0,
+              5.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.1374651810584958,
+            "c4_nonzero_fraction": 0.0023676880222841226,
+            "pearson_matching_vs_p3": 0.6687933149544175,
+            "pearson_matching_vs_pbd_mean": 0.7169663771338485,
+            "pearson_matching_vs_c4": 0.210842023752157,
+            "pearson_matching_vs_exclusive_p3": 0.8514912165323002,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 1125,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 1279,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 20,
+            "eligible_fraction": 0.1,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 5.25,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        },
+        "discovery": {
+          "unique_candidate_pairs": 9408,
+          "candidate_pair_ids_hash": "d591ecaf4d1cda5c0a082bcf306fde57b25dc7fdbb303b86c05d29155abbf916",
+          "matching_diagnostics": {
+            "candidate_count": 9408,
+            "matching_nonzero_fraction": 0.03188775510204082,
+            "matching_ge_2_fraction": 0.002657312925170068,
+            "matching_unique_values": [
+              0,
+              1,
+              2
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              2.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.03188775510204082,
+            "c4_nonzero_fraction": 0.0,
+            "pearson_matching_vs_p3": 0.6631715849968676,
+            "pearson_matching_vs_pbd_mean": 0.7562570302502049,
+            "pearson_matching_vs_c4": null,
+            "pearson_matching_vs_exclusive_p3": 0.8064520576720147,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 416,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 437,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 2,
+            "eligible_fraction": 0.01,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 0.0,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        },
+        "confirmation": {
+          "unique_candidate_pairs": 9450,
+          "candidate_pair_ids_hash": "f227d3cebbabb3b523106e9e2e5358175d1f5fa920740cdeabe6f156cff03b93",
+          "matching_diagnostics": {
+            "candidate_count": 9450,
+            "matching_nonzero_fraction": 0.02486772486772487,
+            "matching_ge_2_fraction": 0.0027513227513227515,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              3.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.02486772486772487,
+            "c4_nonzero_fraction": 0.0004232804232804233,
+            "pearson_matching_vs_p3": 0.6647941260126263,
+            "pearson_matching_vs_pbd_mean": 0.7387103208191839,
+            "pearson_matching_vs_c4": 0.19078838739658815,
+            "pearson_matching_vs_exclusive_p3": 0.8298395617663643,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 373,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 395,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 0,
+            "eligible_fraction": 0.0,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 0.0,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 2.21402645111084
+    },
+    "pubmed": {
+      "node_count": 19717,
+      "inner_train_edges": 30140,
+      "train_graph_sha256": "64489e79d18db6208f8cc2e5fbba0d8685db09fc7a435df6cd6d1af18968946e",
+      "discovery_positive_pair_ids_hash_verified": true,
+      "confirmation_positive_pair_ids_hash_verified": true,
+      "candidate_pair_pools_are_unlabeled_after_union": true,
+      "populations": {
+        "train": {
+          "unique_candidate_pairs": 60280,
+          "candidate_pair_ids_hash": "4a942751a5f2c17962beb70eee22e80d9fd850b398a0c2fd0820c834ca8e127b",
+          "matching_diagnostics": {
+            "candidate_count": 60280,
+            "matching_nonzero_fraction": 0.23835434638354347,
+            "matching_ge_2_fraction": 0.13482083609820836,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              21
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0,
+              4.0,
+              8.0,
+              21.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.23835434638354347,
+            "c4_nonzero_fraction": 0.04221964167219642,
+            "pearson_matching_vs_p3": 0.8274094350625014,
+            "pearson_matching_vs_pbd_mean": 0.8827712184750247,
+            "pearson_matching_vs_c4": 0.26108332430119424,
+            "pearson_matching_vs_exclusive_p3": 0.8484306037865759,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 11510,
+              "buckets_with_multiple_matching_ranks": 6,
+              "contexts_in_informative_buckets": 12,
+              "fraction_contexts_in_informative_buckets": 0.00019907100199071002,
+              "max_matching_ranks_per_signature": 2
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 1702,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 32,
+            "eligible_fraction": 0.16,
+            "matching_changed_count": 4,
+            "matching_changed_fraction_of_eligible": 0.125,
+            "mean_accepted_swaps": 11.78125,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        },
+        "discovery": {
+          "unique_candidate_pairs": 79107,
+          "candidate_pair_ids_hash": "a8c2554768bb04cd45d9b9a04a7bf085c0124c191cc22ac007163d7e4ec19c5b",
+          "matching_diagnostics": {
+            "candidate_count": 79107,
+            "matching_nonzero_fraction": 0.029466418900982214,
+            "matching_ge_2_fraction": 0.01363975375124831,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0,
+              18.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.029466418900982214,
+            "c4_nonzero_fraction": 0.00404515403188087,
+            "pearson_matching_vs_p3": 0.8376108697054993,
+            "pearson_matching_vs_pbd_mean": 0.8942122640300382,
+            "pearson_matching_vs_c4": 0.3088169872750989,
+            "pearson_matching_vs_exclusive_p3": 0.8613687288413499,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 2525,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 508,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 3,
+            "eligible_fraction": 0.015,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 8.0,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        },
+        "confirmation": {
+          "unique_candidate_pairs": 79149,
+          "candidate_pair_ids_hash": "3c078459f22a96a8779187605c2d21540bd53e7cedc2db9f7c0d7106c6713aa3",
+          "matching_diagnostics": {
+            "candidate_count": 79149,
+            "matching_nonzero_fraction": 0.030221481004181986,
+            "matching_ge_2_fraction": 0.014074719832215189,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              17,
+              19,
+              21
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0,
+              21.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.030221481004181986,
+            "c4_nonzero_fraction": 0.004422039444591846,
+            "pearson_matching_vs_p3": 0.8556598652817403,
+            "pearson_matching_vs_pbd_mean": 0.9065919633915565,
+            "pearson_matching_vs_c4": 0.3080521940581571,
+            "pearson_matching_vs_exclusive_p3": 0.8719896322908202,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 2515,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 481,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 3,
+            "eligible_fraction": 0.015,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 16.0,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 17.695072889328003
+    },
+    "citeseer": {
+      "node_count": 3327,
+      "inner_train_edges": 3096,
+      "train_graph_sha256": "12263ab81d5dfa90c4abc23d756c64f08895881b324366d0b49b4d518636dd18",
+      "discovery_positive_pair_ids_hash_verified": true,
+      "confirmation_positive_pair_ids_hash_verified": true,
+      "candidate_pair_pools_are_unlabeled_after_union": true,
+      "populations": {
+        "train": {
+          "unique_candidate_pairs": 6192,
+          "candidate_pair_ids_hash": "0b02b2ad16f979c7417b2403e417e98b5406296a9ff09ae63f5954b083e77a8c",
+          "matching_diagnostics": {
+            "candidate_count": 6192,
+            "matching_nonzero_fraction": 0.13162144702842377,
+            "matching_ge_2_fraction": 0.04198966408268734,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              3.0,
+              10.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.13162144702842377,
+            "c4_nonzero_fraction": 0.013404392764857881,
+            "pearson_matching_vs_p3": 0.7653182709303441,
+            "pearson_matching_vs_pbd_mean": 0.8218224164833059,
+            "pearson_matching_vs_c4": 0.43663313420537764,
+            "pearson_matching_vs_exclusive_p3": 0.8393413690209325,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 845,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 889,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 16,
+            "eligible_fraction": 0.08,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 10.5,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        },
+        "discovery": {
+          "unique_candidate_pairs": 8127,
+          "candidate_pair_ids_hash": "884905d10e4fc150355d02470ee2c601c56d758002d66929bf23e02f894dd237",
+          "matching_diagnostics": {
+            "candidate_count": 8127,
+            "matching_nonzero_fraction": 0.018333948566506705,
+            "matching_ge_2_fraction": 0.005291005291005291,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              7.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.018333948566506705,
+            "c4_nonzero_fraction": 0.0018456995201181247,
+            "pearson_matching_vs_p3": 0.7683408298141374,
+            "pearson_matching_vs_pbd_mean": 0.8135154604013666,
+            "pearson_matching_vs_c4": 0.5218124186002531,
+            "pearson_matching_vs_exclusive_p3": 0.8707766294044275,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 270,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 244,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 1,
+            "eligible_fraction": 0.005,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 0.0,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        },
+        "confirmation": {
+          "unique_candidate_pairs": 8127,
+          "candidate_pair_ids_hash": "9ba5504a86deac96b2d91ae734746a5231321054f1f6c33e842c75c22cb0b56b",
+          "matching_diagnostics": {
+            "candidate_count": 8127,
+            "matching_nonzero_fraction": 0.017595668758459457,
+            "matching_ge_2_fraction": 0.00516795865633075,
+            "matching_unique_values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              12
+            ],
+            "matching_quantiles_0_25_50_75_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              12.0
+            ],
+            "exclusive_three_hop_edge_nonzero_fraction": 0.017595668758459457,
+            "c4_nonzero_fraction": 0.0012304663467454166,
+            "pearson_matching_vs_p3": 0.7978169098048574,
+            "pearson_matching_vs_pbd_mean": 0.8414668457323761,
+            "pearson_matching_vs_c4": 0.31520383142305836,
+            "pearson_matching_vs_exclusive_p3": 0.8558615371554268,
+            "low_order_exact_identifiability": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4",
+              "signature_bucket_count": 266,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "exact_P3_P4_conditioned_identifiability_on_hash_sample": {
+            "sample_size": 5000,
+            "summary": {
+              "summary_definition": "sorted endpoint degree pair, CN, exact simple P3, exact rational PBD pair, unordered left/right exclusive branch-degree multisets, C4, exact simple P4",
+              "signature_bucket_count": 239,
+              "buckets_with_multiple_matching_ranks": 0,
+              "contexts_in_informative_buckets": 0,
+              "fraction_contexts_in_informative_buckets": 0.0,
+              "max_matching_ranks_per_signature": 1
+            }
+          },
+          "degree_preserving_C4_P4_matched_rewire_control": {
+            "sample_size": 200,
+            "eligible_with_at_least_two_edges": 3,
+            "eligible_fraction": 0.015,
+            "matching_changed_count": 0,
+            "matching_changed_fraction_of_eligible": 0.0,
+            "mean_accepted_swaps": 13.666666666666666,
+            "control_invariants": [
+              "candidate-masked endpoint degrees",
+              "CN",
+              "P3",
+              "PBD/BCR",
+              "exclusive branch degree sequences",
+              "C4",
+              "exact simple P4"
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 1.5534648895263672
+    }
+  },
+  "toy": {
+    "state": "PASS",
+    "graph_nodes": 16,
+    "candidate_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "same_graph_counterexample": true,
+    "matching_ranks": [
+      2,
+      3
+    ],
+    "matched_simple_signature": {
+      "endpoint_degrees": [
+        3,
+        3
+      ],
+      "cn": 0,
+      "simple_p3": 4,
+      "simple_p4": 0,
+      "pbd": [
+        2.6666666666666665,
+        2.6666666666666665
+      ],
+      "left_branch_degree_multiset": [
+        1,
+        1,
+        2
+      ],
+      "right_branch_degree_multiset": [
+        1,
+        1,
+        2
+      ],
+      "c4": 0
+    },
+    "tests": [
+      "maximum matching vs exhaustive matching",
+      "P3/P4 vs brute-force simple path DFS",
+      "endpoint-swap invariance",
+      "node-relabeling invariance",
+      "target-edge masking"
+    ],
+    "test_data_used": false,
+    "labels_used": false
+  },
+  "sampling": {
+    "p4_max_per_population": 5000,
+    "rewire_max_per_population": 200,
+    "rewire_proposals": 160,
+    "rewire_accept_goal": 24,
+    "candidate_sampling": "Deterministic hash ordering over pooled train/discovery/confirmation pair IDs; positive/negative class assignment discarded before feature construction."
+  },
+  "feature_csv_sha256": "be877bd6aeef9b2f0d9f1ba1a7fdfc034b6d635ed8f7e65ac5fbbff408fab5d5",
+  "elapsed_seconds": 21.521589756011963
+}

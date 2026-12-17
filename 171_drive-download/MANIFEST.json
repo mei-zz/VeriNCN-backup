@@ -1,0 +1,146 @@
+{
+  "created": "2026-10-18T10:02:27",
+  "destination": "E:\\Z\\后续实验结果_20261018",
+  "source_archive": "E:/Z/论文与实验完整总结_20261017",
+  "server_paths": [
+    "/home/ubuntu/DCDLP-main/BUDGET20_20261017/",
+    "/home/ubuntu/DCDLP-main/CAP20_20261017/",
+    "/home/ubuntu/DCDLP-main/TEST20_20261018/",
+    "/home/ubuntu/DCDLP-main/CLASSICAL_TEST_20261018/"
+  ],
+  "folders": {
+    "01_BUDGET20_20epoch_validation": {
+      "files": 850,
+      "bytes": 31541136,
+      "result_json": 210,
+      "scores_npz": 0,
+      "validation_epoch_npz": 420
+    },
+    "02_CAP20_capacity_routing": {
+      "files": 250,
+      "bytes": 9081121,
+      "result_json": 60,
+      "scores_npz": 0,
+      "validation_epoch_npz": 120
+    },
+    "03_TEST20_20epoch_test": {
+      "files": 550,
+      "bytes": 37105567,
+      "result_json": 270,
+      "scores_npz": 270,
+      "validation_epoch_npz": 0
+    },
+    "04_CLASSICAL_TEST_CN_AA_RA": {
+      "files": 25,
+      "bytes": 53225,
+      "result_json": 9,
+      "scores_npz": 9,
+      "validation_epoch_npz": 0
+    },
+    "05_paper_analysis": {
+      "files": 4,
+      "bytes": 39894,
+      "result_json": 0,
+      "scores_npz": 0,
+      "validation_epoch_npz": 0
+    },
+    "06_V4_2_manuscript": {
+      "files": 85,
+      "bytes": 5203498,
+      "result_json": 0,
+      "scores_npz": 0,
+      "validation_epoch_npz": 0
+    },
+    "07_run_audit_records": {
+      "files": 25,
+      "bytes": 134872,
+      "result_json": 0,
+      "scores_npz": 0,
+      "validation_epoch_npz": 0
+    }
+  },
+  "counts": {
+    "result_json": 549,
+    "scores_npz": 279,
+    "validation_epoch_npz": 540,
+    "budget_runs": 210,
+    "cap_runs": 60,
+    "test_checkpoints": 270,
+    "classical_results": 9
+  },
+  "key_results": {
+    "test20_complete_mrr": {
+      "cora": 0.815154,
+      "pubmed": 0.941374,
+      "citeseer": 0.91204
+    },
+    "test5_complete_mrr": {
+      "cora": 0.735255,
+      "pubmed": 0.90143,
+      "citeseer": 0.885437
+    },
+    "test20_minus_test5": {
+      "cora": 0.079899,
+      "pubmed": 0.039944,
+      "citeseer": 0.026603
+    },
+    "test20_full_minus_dcos": {
+      "cora": 0.013252,
+      "pubmed": 0.006743,
+      "citeseer": 0.010162
+    },
+    "test20_full_minus_dsr": {
+      "cora": 0.017844,
+      "pubmed": 0.009097,
+      "citeseer": 0.026791
+    },
+    "test20_full_minus_count": {
+      "cora": -0.000229,
+      "pubmed": 0.000329,
+      "citeseer": 0.001185
+    },
+    "lpformer100_test_mrr": {
+      "cora": 0.753097,
+      "pubmed": 0.906113,
+      "citeseer": 0.852296
+    },
+    "classical_test_mrr": {
+      "cora": {
+        "CN": 0.46882,
+        "AA": 0.481154,
+        "RA": 0.480205
+      },
+      "pubmed": {
+        "CN": 0.344143,
+        "AA": 0.345482,
+        "RA": 0.345369
+      },
+      "citeseer": {
+        "CN": 0.401002,
+        "AA": 0.402467,
+        "RA": 0.402467
+      }
+    },
+    "cap20_validation": {
+      "full_minus_router_shuffle": {
+        "cora": 0.003251,
+        "pubmed": 0.001062,
+        "citeseer": 0.002442
+      },
+      "full_minus_global_cap": {
+        "cora": 0.0037,
+        "pubmed": 0.002563,
+        "citeseer": 0.008103
+      }
+    }
+  },
+  "boundaries": [
+    "20-epoch negatives are a fixed-candidate-pool extension, not native 20-epoch resampling",
+    "20-epoch test is a reuse of the original canonical test candidates; not a fresh blind holdout",
+    "5-epoch test remains the frozen original protocol; 5 and 20 epoch results are reported separately",
+    "CN/AA/RA are deterministic; no seed SD; raw-score CE is not calibrated",
+    "V4.2 is a working draft, not a submission-ready PDF; references/table numbering/figures pending"
+  ],
+  "checkpoints_not_copied": true,
+  "original_archive_unchanged": true
+}

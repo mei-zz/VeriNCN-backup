@@ -1,0 +1,3425 @@
+[
+  {
+    "records": [
+      {
+        "dataset": "cora",
+        "seed": 0,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 4488,
+        "train_events": 2,
+        "valid_queries": 263,
+        "valid_events": 7,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "cora",
+        "seed": 0,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 4488,
+        "train_events": 2,
+        "valid_queries": 263,
+        "valid_events": 7,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "cora",
+        "seed": 0,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 4488,
+        "train_events": 3,
+        "valid_queries": 263,
+        "valid_events": 2,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "cora",
+        "seed": 0,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 4488,
+        "train_events": 3,
+        "valid_queries": 263,
+        "valid_events": 2,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.03067612648010254,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "cora",
+        "seed": 1,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 4488,
+        "train_events": 6,
+        "valid_queries": 263,
+        "valid_events": 7,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 4488,
+          "positives": 6,
+          "prevalence": 0.001336898395721925,
+          "auc": 0.9551911349100104,
+          "ap": 0.017750335231478447
+        },
+        "validation": {
+          "queries": 263,
+          "positives": 7,
+          "prevalence": 0.026615969581749048,
+          "auc": 0.6768973214285714,
+          "ap": 0.07841248618895533
+        },
+        "validation_reference_wrong": {
+          "queries": 62,
+          "positives": 7,
+          "prevalence": 0.11290322580645161,
+          "auc": 0.48831168831168836,
+          "ap": 0.14172884019859028
+        },
+        "validation_reference_correct": {
+          "queries": 201,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -0.3109141181271572,
+            -0.4710020793216343,
+            -0.5816041598896888,
+            4.57301996770042,
+            -5.838102301082764,
+            -1.2822523682539135,
+            -3.5583409135187467,
+            -1.1068187496702209,
+            -0.2711212688729401,
+            0.39983462101304457,
+            -3.9584659582183686,
+            -0.5412546042142945,
+            -0.6410134960520946,
+            -0.7038820193462204,
+            -0.7381762791977664,
+            2.8478084372065013,
+            -0.9086680973658715,
+            -0.48952859392663556,
+            -4.522876596521103,
+            2.094446720071471,
+            -1.9004801462668832,
+            5.3426368417803465
+          ]
+        ],
+        "intercept": [
+          -15.619599223740293
+        ]
+      },
+      {
+        "dataset": "cora",
+        "seed": 1,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 4488,
+        "train_events": 6,
+        "valid_queries": 263,
+        "valid_events": 7,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 4488,
+          "positives": 6,
+          "prevalence": 0.001336898395721925,
+          "auc": 0.9957608210620258,
+          "ap": 0.29533097808959874
+        },
+        "validation": {
+          "queries": 263,
+          "positives": 7,
+          "prevalence": 0.026615969581749048,
+          "auc": 0.8186383928571429,
+          "ap": 0.21936952837561358
+        },
+        "validation_reference_wrong": {
+          "queries": 62,
+          "positives": 7,
+          "prevalence": 0.11290322580645161,
+          "auc": 0.6649350649350649,
+          "ap": 0.27827150564659364
+        },
+        "validation_reference_correct": {
+          "queries": 201,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -10.93062657866681
+          ]
+        ],
+        "intercept": [
+          -24.36774760408238
+        ]
+      },
+      {
+        "dataset": "cora",
+        "seed": 1,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 4488,
+        "train_events": 3,
+        "valid_queries": 263,
+        "valid_events": 6,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "cora",
+        "seed": 1,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 4488,
+        "train_events": 3,
+        "valid_queries": 263,
+        "valid_events": 6,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.14108514785766602,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "cora",
+        "seed": 2,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 4488,
+        "train_events": 9,
+        "valid_queries": 263,
+        "valid_events": 6,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 4488,
+          "positives": 9,
+          "prevalence": 0.002005347593582888,
+          "auc": 0.7193073850809952,
+          "ap": 0.010564178134102695
+        },
+        "validation": {
+          "queries": 263,
+          "positives": 6,
+          "prevalence": 0.022813688212927757,
+          "auc": 0.7224383916990921,
+          "ap": 0.054761389415527086
+        },
+        "validation_reference_wrong": {
+          "queries": 69,
+          "positives": 6,
+          "prevalence": 0.08695652173913043,
+          "auc": 0.47883597883597884,
+          "ap": 0.09736229032178098
+        },
+        "validation_reference_correct": {
+          "queries": 194,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -0.9416363403891819,
+            -1.8908524477915023,
+            -2.6259033249423003,
+            5.673638249551543,
+            -0.12192271489977029,
+            -0.24113136789965683,
+            1.5707141015298764,
+            -5.054725245973354,
+            -3.1682184452163136,
+            2.7743773111423327,
+            -3.363632517041036,
+            -2.336255735862555,
+            0.38557323169514224,
+            2.198779601291958,
+            -2.0149343991872684,
+            -2.4422535510634993,
+            1.684122573380036,
+            -0.1271217370471219,
+            1.1858156230449923,
+            0.31785943632246166,
+            -2.18004498796275,
+            2.5372947846683207
+          ]
+        ],
+        "intercept": [
+          -11.4575143115465
+        ]
+      },
+      {
+        "dataset": "cora",
+        "seed": 2,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 4488,
+        "train_events": 9,
+        "valid_queries": 263,
+        "valid_events": 6,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 4488,
+          "positives": 9,
+          "prevalence": 0.002005347593582888,
+          "auc": 0.9985859938974474,
+          "ap": 0.5160271276969569
+        },
+        "validation": {
+          "queries": 263,
+          "positives": 6,
+          "prevalence": 0.022813688212927757,
+          "auc": 0.8054474708171208,
+          "ap": 0.1357191822710639
+        },
+        "validation_reference_wrong": {
+          "queries": 69,
+          "positives": 6,
+          "prevalence": 0.08695652173913043,
+          "auc": 0.6851851851851852,
+          "ap": 0.19529527938142757
+        },
+        "validation_reference_correct": {
+          "queries": 194,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -12.520329538637732
+          ]
+        ],
+        "intercept": [
+          -24.176290468421463
+        ]
+      },
+      {
+        "dataset": "cora",
+        "seed": 2,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 4488,
+        "train_events": 5,
+        "valid_queries": 263,
+        "valid_events": 6,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "cora",
+        "seed": 2,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 4488,
+        "train_events": 5,
+        "valid_queries": 263,
+        "valid_events": 6,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.13191986083984375,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "citeseer",
+        "seed": 0,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 3870,
+        "train_events": 7,
+        "valid_queries": 227,
+        "valid_events": 20,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 3870,
+          "positives": 7,
+          "prevalence": 0.0018087855297157622,
+          "auc": 0.7184275729447875,
+          "ap": 0.02675073427280459
+        },
+        "validation": {
+          "queries": 227,
+          "positives": 20,
+          "prevalence": 0.0881057268722467,
+          "auc": 0.73743961352657,
+          "ap": 0.20443203333826582
+        },
+        "validation_reference_wrong": {
+          "queries": 36,
+          "positives": 20,
+          "prevalence": 0.5555555555555556,
+          "auc": 0.434375,
+          "ap": 0.5583267333835953
+        },
+        "validation_reference_correct": {
+          "queries": 191,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            0.49728200166028014,
+            -0.006740759057831433,
+            -1.1450946583610193,
+            3.2277054028233554,
+            -0.7725276924781679,
+            -2.609301782898877,
+            3.0092484002096693,
+            -2.42477593967819,
+            2.552635353912406,
+            0.3427986402242475,
+            -7.368734413358421,
+            0.49428317211706846,
+            -0.007936848398236388,
+            -1.1442935134398606,
+            -2.9271066962123373,
+            0.37809590346198924,
+            -3.6062367229039043,
+            1.643487624436141,
+            -2.441344026253466,
+            1.3148215798236949,
+            1.6053129618690876,
+            4.914163726996959
+          ]
+        ],
+        "intercept": [
+          -7.531052643074209
+        ]
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 0,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 3870,
+        "train_events": 7,
+        "valid_queries": 227,
+        "valid_events": 20,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 3870,
+          "positives": 7,
+          "prevalence": 0.0018087855297157622,
+          "auc": 0.9977071853851558,
+          "ap": 0.39312384044526894
+        },
+        "validation": {
+          "queries": 227,
+          "positives": 20,
+          "prevalence": 0.0881057268722467,
+          "auc": 0.8772946859903381,
+          "ap": 0.3627364610242206
+        },
+        "validation_reference_wrong": {
+          "queries": 36,
+          "positives": 20,
+          "prevalence": 0.5555555555555556,
+          "auc": 0.5062500000000001,
+          "ap": 0.6106657031326587
+        },
+        "validation_reference_correct": {
+          "queries": 191,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -8.590021605897881
+          ]
+        ],
+        "intercept": [
+          -19.358269702534706
+        ]
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 0,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 3870,
+        "train_events": 5,
+        "valid_queries": 227,
+        "valid_events": 3,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 0,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 3870,
+        "train_events": 5,
+        "valid_queries": 227,
+        "valid_events": 3,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.13344812393188477,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "citeseer",
+        "seed": 1,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 3870,
+        "train_events": 2,
+        "valid_queries": 227,
+        "valid_events": 8,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 1,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 3870,
+        "train_events": 2,
+        "valid_queries": 227,
+        "valid_events": 8,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 1,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 3870,
+        "train_events": 3,
+        "valid_queries": 227,
+        "valid_events": 18,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 1,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 3870,
+        "train_events": 3,
+        "valid_queries": 227,
+        "valid_events": 18,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.0290372371673584,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "citeseer",
+        "seed": 2,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 3870,
+        "train_events": 6,
+        "valid_queries": 227,
+        "valid_events": 14,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 3870,
+          "positives": 6,
+          "prevalence": 0.0015503875968992248,
+          "auc": 0.7413733609385783,
+          "ap": 0.00755757666135822
+        },
+        "validation": {
+          "queries": 227,
+          "positives": 14,
+          "prevalence": 0.06167400881057269,
+          "auc": 0.790073775989269,
+          "ap": 0.21505568567147343
+        },
+        "validation_reference_wrong": {
+          "queries": 34,
+          "positives": 14,
+          "prevalence": 0.4117647058823529,
+          "auc": 0.5857142857142857,
+          "ap": 0.5201936328042034
+        },
+        "validation_reference_correct": {
+          "queries": 193,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -0.017737768426027003,
+            0.002195327230444145,
+            0.026575215931070272,
+            3.1377030343838768,
+            -1.4326108838142675,
+            -2.687769739139557,
+            -3.371205152731664,
+            -0.9440788950278374,
+            -2.0420717371887633,
+            4.695767167538824,
+            1.6040040953665227,
+            -0.4589963425503945,
+            -0.24008236510196043,
+            -0.06109670092356782,
+            -0.1613887162331749,
+            1.5932743668146494,
+            0.2760007460411405,
+            0.46295417203262773,
+            1.227742058400734,
+            -2.6814395016720596,
+            -2.7946684574977043,
+            -4.953216759975224
+          ]
+        ],
+        "intercept": [
+          -11.238846483621419
+        ]
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 2,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 3870,
+        "train_events": 6,
+        "valid_queries": 227,
+        "valid_events": 14,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 3870,
+          "positives": 6,
+          "prevalence": 0.0015503875968992248,
+          "auc": 0.9967218771566598,
+          "ap": 0.29922791580400276
+        },
+        "validation": {
+          "queries": 227,
+          "positives": 14,
+          "prevalence": 0.06167400881057269,
+          "auc": 0.9372904091213949,
+          "ap": 0.6119716186774521
+        },
+        "validation_reference_wrong": {
+          "queries": 34,
+          "positives": 14,
+          "prevalence": 0.4117647058823529,
+          "auc": 0.8142857142857143,
+          "ap": 0.8187725874048679
+        },
+        "validation_reference_correct": {
+          "queries": 193,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -8.97899138952691
+          ]
+        ],
+        "intercept": [
+          -19.702503456979684
+        ]
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 2,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 3870,
+        "train_events": 2,
+        "valid_queries": 227,
+        "valid_events": 6,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "citeseer",
+        "seed": 2,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 3870,
+        "train_events": 2,
+        "valid_queries": 227,
+        "valid_events": 6,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.1282176971435547,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "pubmed",
+        "seed": 0,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 37676,
+        "train_events": 50,
+        "valid_queries": 2216,
+        "valid_events": 39,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 50,
+          "prevalence": 0.0013271047881940757,
+          "auc": 0.9269994152979323,
+          "ap": 0.039251903851874534
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 39,
+          "prevalence": 0.01759927797833935,
+          "auc": 0.8597458275914868,
+          "ap": 0.12547785245772416
+        },
+        "validation_reference_wrong": {
+          "queries": 208,
+          "positives": 39,
+          "prevalence": 0.1875,
+          "auc": 0.7029282354726142,
+          "ap": 0.3842621229862039
+        },
+        "validation_reference_correct": {
+          "queries": 2008,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            5.176775973382424,
+            -5.335639362454499,
+            -10.791398167803504,
+            1.2036501481224104,
+            -2.236036376030268,
+            -1.9258537401833855,
+            -9.483212385082858,
+            -4.866284544981079,
+            7.290421354810761,
+            -5.225747251198222,
+            -4.95826036449315,
+            3.594653163201883,
+            -0.3095516780824094,
+            0.2766959891799737,
+            -0.6518471435927212,
+            1.573541655286295,
+            4.502830819608155,
+            1.0076761273995376,
+            0.7797879386497593,
+            -2.3029652628166084,
+            2.7496085773481265,
+            3.1434471177411005
+          ]
+        ],
+        "intercept": [
+          -7.490733483603205
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 0,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 37676,
+        "train_events": 50,
+        "valid_queries": 2216,
+        "valid_events": 39,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 50,
+          "prevalence": 0.0013271047881940757,
+          "auc": 0.9937606973901025,
+          "ap": 0.16147880945034304
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 39,
+          "prevalence": 0.01759927797833935,
+          "auc": 0.9155977998421729,
+          "ap": 0.20910743397905973
+        },
+        "validation_reference_wrong": {
+          "queries": 208,
+          "positives": 39,
+          "prevalence": 0.1875,
+          "auc": 0.6604460628129267,
+          "ap": 0.33856955825615676
+        },
+        "validation_reference_correct": {
+          "queries": 2008,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -6.67149122975284
+          ]
+        ],
+        "intercept": [
+          -14.046300473889163
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 0,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 37676,
+        "train_events": 76,
+        "valid_queries": 2216,
+        "valid_events": 37,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 76,
+          "prevalence": 0.002017199278054995,
+          "auc": 0.8253744400895856,
+          "ap": 0.009563863694052252
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 37,
+          "prevalence": 0.016696750902527077,
+          "auc": 0.7418230529749575,
+          "ap": 0.04023593521315946
+        },
+        "validation_reference_wrong": {
+          "queries": 208,
+          "positives": 18,
+          "prevalence": 0.08653846153846154,
+          "auc": 0.6523391812865497,
+          "ap": 0.1444703959273232
+        },
+        "validation_reference_correct": {
+          "queries": 2008,
+          "positives": 19,
+          "prevalence": 0.009462151394422311,
+          "auc": 0.7341165886057526,
+          "ap": 0.02348856946515386
+        },
+        "coefficients": [
+          [
+            1.1084490729533,
+            5.829171972515887,
+            -2.9031016435183914,
+            0.32514996533202717,
+            -0.9274306940482152,
+            -1.9858454909198817,
+            2.0207296568611874,
+            -6.229776934187749,
+            1.4394230861470674,
+            -0.09270314809098484,
+            -1.9717334059215301,
+            -5.049693753295544,
+            1.5929102071871273,
+            -4.610015568869919,
+            -0.139993950855296,
+            1.5223874356173228,
+            2.8403290216635724,
+            -1.7151840233004572,
+            4.067203826951536,
+            -1.5276565641534126,
+            0.21864921926827016,
+            1.560854668237843
+          ]
+        ],
+        "intercept": [
+          -2.4814376061536696
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 0,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 37676,
+        "train_events": 76,
+        "valid_queries": 2216,
+        "valid_events": 37,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 76,
+          "prevalence": 0.002017199278054995,
+          "auc": 0.9947228443449049,
+          "ap": 0.2862715968615672
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 37,
+          "prevalence": 0.016696750902527077,
+          "auc": 0.8906639544546843,
+          "ap": 0.1272994642703745
+        },
+        "validation_reference_wrong": {
+          "queries": 208,
+          "positives": 18,
+          "prevalence": 0.08653846153846154,
+          "auc": 0.44385964912280695,
+          "ap": 0.07926851608410622
+        },
+        "validation_reference_correct": {
+          "queries": 2008,
+          "positives": 19,
+          "prevalence": 0.009462151394422311,
+          "auc": 0.984625969146093,
+          "ap": 0.3177115950094533
+        },
+        "coefficients": [
+          [
+            -7.785383683309759
+          ]
+        ],
+        "intercept": [
+          -16.76652671250117
+        ]
+      }
+    ],
+    "seconds": 2.4048221111297607,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "pubmed",
+        "seed": 1,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 37676,
+        "train_events": 79,
+        "valid_queries": 2216,
+        "valid_events": 46,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 79,
+          "prevalence": 0.00209682556534664,
+          "auc": 0.9556630393685465,
+          "ap": 0.1276424403553032
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 46,
+          "prevalence": 0.02075812274368231,
+          "auc": 0.7955319575235424,
+          "ap": 0.13641206186238033
+        },
+        "validation_reference_wrong": {
+          "queries": 219,
+          "positives": 46,
+          "prevalence": 0.2100456621004566,
+          "auc": 0.6295551646142247,
+          "ap": 0.36495235783272895
+        },
+        "validation_reference_correct": {
+          "queries": 1997,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            5.834451428406649,
+            -2.9501136896777793,
+            -7.084016175931842,
+            1.8896205314362535,
+            -2.595579478220035,
+            -2.0550221516459826,
+            -3.2704164140781917,
+            -6.865025298176967,
+            6.589677000365445,
+            0.8080796375885735,
+            -2.8776800248690977,
+            0.15344837899273317,
+            -1.7129522187179387,
+            4.895999760583583,
+            -1.1832803934640928,
+            1.9363235532252192,
+            3.460117952133134,
+            -2.7685661469220726,
+            2.6280492448489223,
+            -1.4351724995156583,
+            -1.0683414701954883,
+            1.9293056118002114
+          ]
+        ],
+        "intercept": [
+          -5.799866964381601
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 1,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 37676,
+        "train_events": 79,
+        "valid_queries": 2216,
+        "valid_events": 46,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 79,
+          "prevalence": 0.00209682556534664,
+          "auc": 0.9942114288003722,
+          "ap": 0.21920538231385722
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 46,
+          "prevalence": 0.02075812274368231,
+          "auc": 0.9135744339811661,
+          "ap": 0.2395049041437003
+        },
+        "validation_reference_wrong": {
+          "queries": 219,
+          "positives": 46,
+          "prevalence": 0.2100456621004566,
+          "auc": 0.7127418949484795,
+          "ap": 0.4147401300806114
+        },
+        "validation_reference_correct": {
+          "queries": 1997,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -7.745159943499325
+          ]
+        ],
+        "intercept": [
+          -16.26625110710217
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 1,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 37676,
+        "train_events": 34,
+        "valid_queries": 2216,
+        "valid_events": 32,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 34,
+          "prevalence": 0.0009024312559719716,
+          "auc": 0.8004239632200577,
+          "ap": 0.0058059173705171125
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 32,
+          "prevalence": 0.01444043321299639,
+          "auc": 0.726419413919414,
+          "ap": 0.041668733529392876
+        },
+        "validation_reference_wrong": {
+          "queries": 219,
+          "positives": 11,
+          "prevalence": 0.0502283105022831,
+          "auc": 0.6621503496503497,
+          "ap": 0.08493373848857791
+        },
+        "validation_reference_correct": {
+          "queries": 1997,
+          "positives": 21,
+          "prevalence": 0.010515773660490736,
+          "auc": 0.6892712550607287,
+          "ap": 0.030684305819870222
+        },
+        "coefficients": [
+          [
+            5.0245223213400685,
+            1.6596473601090267,
+            -3.254895397471737,
+            1.2923332429519199,
+            -1.0025348411812014,
+            -2.403139784342479,
+            -1.1771628875191118,
+            -6.507676564755764,
+            2.1268801707347413,
+            -0.669949855601351,
+            -2.9977740463565596,
+            -1.5840722191883894,
+            -2.9649386873033747,
+            -5.270121504352057,
+            -0.9687385425337035,
+            1.2121148818076748,
+            1.7499829949842085,
+            5.06495064412903,
+            4.2268362400455395,
+            -5.058244045454426,
+            1.7325418896982152,
+            2.009127356988874
+          ]
+        ],
+        "intercept": [
+          -4.939923094522151
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 1,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 37676,
+        "train_events": 34,
+        "valid_queries": 2216,
+        "valid_events": 32,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 34,
+          "prevalence": 0.0009024312559719716,
+          "auc": 0.9945742709176546,
+          "ap": 0.12709261127837915
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 32,
+          "prevalence": 0.01444043321299639,
+          "auc": 0.9388593177655677,
+          "ap": 0.1495423055351582
+        },
+        "validation_reference_wrong": {
+          "queries": 219,
+          "positives": 11,
+          "prevalence": 0.0502283105022831,
+          "auc": 0.48863636363636365,
+          "ap": 0.050029678209552064
+        },
+        "validation_reference_correct": {
+          "queries": 1997,
+          "positives": 21,
+          "prevalence": 0.010515773660490736,
+          "auc": 0.9868903026797764,
+          "ap": 0.36784207694269155
+        },
+        "coefficients": [
+          [
+            -10.24492977094885
+          ]
+        ],
+        "intercept": [
+          -22.44855303869109
+        ]
+      }
+    ],
+    "seconds": 2.2834696769714355,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "pubmed",
+        "seed": 2,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 37676,
+        "train_events": 31,
+        "valid_queries": 2216,
+        "valid_events": 24,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 31,
+          "prevalence": 0.000822804968680327,
+          "auc": 0.9273064580396659,
+          "ap": 0.027380415434499237
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 24,
+          "prevalence": 0.010830324909747292,
+          "auc": 0.7371312347931873,
+          "ap": 0.03082321592332688
+        },
+        "validation_reference_wrong": {
+          "queries": 200,
+          "positives": 24,
+          "prevalence": 0.12,
+          "auc": 0.5255681818181819,
+          "ap": 0.12950218069954225
+        },
+        "validation_reference_correct": {
+          "queries": 2016,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -4.006669351374659,
+            -2.8602932893381374,
+            -1.4509398286439374,
+            3.325229040866159,
+            -2.2872491211448422,
+            -3.415159060170214,
+            1.1740940262418853,
+            -2.3493953460681247,
+            0.5776154853132666,
+            2.22673437818808,
+            -4.38348994685057,
+            -2.854207103546316,
+            0.5773882997150247,
+            -0.8682357649218992,
+            -3.0523097194761895,
+            2.2070706760437155,
+            -10.644093799580185,
+            5.204898818075805,
+            3.57775013024657,
+            3.8116683890844554,
+            -4.350457192598345,
+            4.613505605391093
+          ]
+        ],
+        "intercept": [
+          -10.390009806096282
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 2,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 37676,
+        "train_events": 31,
+        "valid_queries": 2216,
+        "valid_events": 24,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 31,
+          "prevalence": 0.000822804968680327,
+          "auc": 0.9972827647076464,
+          "ap": 0.1776320393603921
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 24,
+          "prevalence": 0.010830324909747292,
+          "auc": 0.9023722627737226,
+          "ap": 0.29345738370756813
+        },
+        "validation_reference_wrong": {
+          "queries": 200,
+          "positives": 24,
+          "prevalence": 0.12,
+          "auc": 0.7329545454545453,
+          "ap": 0.4133163021631637
+        },
+        "validation_reference_correct": {
+          "queries": 2016,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -17.159344292223114
+          ]
+        ],
+        "intercept": [
+          -40.755735517170805
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 2,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 37676,
+        "train_events": 47,
+        "valid_queries": 2216,
+        "valid_events": 23,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 47,
+          "prevalence": 0.0012474785009024313,
+          "auc": 0.8125466833808013,
+          "ap": 0.008678066558421346
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 23,
+          "prevalence": 0.010379061371841155,
+          "auc": 0.7885763000852515,
+          "ap": 0.030666120947319665
+        },
+        "validation_reference_wrong": {
+          "queries": 200,
+          "positives": 11,
+          "prevalence": 0.055,
+          "auc": 0.7239057239057238,
+          "ap": 0.13243186289274939
+        },
+        "validation_reference_correct": {
+          "queries": 2016,
+          "positives": 12,
+          "prevalence": 0.005952380952380952,
+          "auc": 0.7688789088489687,
+          "ap": 0.015286328265695221
+        },
+        "coefficients": [
+          [
+            -2.996784114370093,
+            1.360842823271433,
+            -0.8498860235946367,
+            1.7711881733817956,
+            -1.1529859423419928,
+            -1.3596597892791527,
+            0.28886218111613093,
+            3.605135028559389,
+            -5.331378757994403,
+            -0.49158667814410684,
+            -3.028335026912002,
+            -1.6422209457647645,
+            2.44892889695834,
+            0.24828609275572852,
+            -1.1012600558508785,
+            1.446098896603223,
+            1.7814370383338387,
+            0.7763268557736698,
+            -3.385831784477443,
+            3.2110044755943066,
+            1.8298758992067217,
+            1.9794341283261423
+          ]
+        ],
+        "intercept": [
+          -2.964927579899429
+        ]
+      },
+      {
+        "dataset": "pubmed",
+        "seed": 2,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 37676,
+        "train_events": 47,
+        "valid_queries": 2216,
+        "valid_events": 23,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 37676,
+          "positives": 47,
+          "prevalence": 0.0012474785009024313,
+          "auc": 0.9969251872848183,
+          "ap": 0.2354299681452915
+        },
+        "validation": {
+          "queries": 2216,
+          "positives": 23,
+          "prevalence": 0.010379061371841155,
+          "auc": 0.9435555819901267,
+          "ap": 0.1572425364882893
+        },
+        "validation_reference_wrong": {
+          "queries": 200,
+          "positives": 11,
+          "prevalence": 0.055,
+          "auc": 0.5781625781625781,
+          "ap": 0.08127043794568771
+        },
+        "validation_reference_correct": {
+          "queries": 2016,
+          "positives": 12,
+          "prevalence": 0.005952380952380952,
+          "auc": 0.9886892880904857,
+          "ap": 0.5095717454568262
+        },
+        "coefficients": [
+          [
+            -16.12204233304812
+          ]
+        ],
+        "intercept": [
+          -37.71432921553564
+        ]
+      }
+    ],
+    "seconds": 2.1590354442596436,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "collab",
+        "seed": 0,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1179052,
+        "train_events": 13509,
+        "valid_queries": 60084,
+        "valid_events": 348,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 13509,
+          "prevalence": 0.011457509931707847,
+          "auc": 0.9384934792880059,
+          "ap": 0.08463899900396106
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 348,
+          "prevalence": 0.0057918913521070505,
+          "auc": 0.6714022061053309,
+          "ap": 0.007891675293509025
+        },
+        "validation_reference_wrong": {
+          "queries": 22179,
+          "positives": 348,
+          "prevalence": 0.015690518057622074,
+          "auc": 0.22482588294511077,
+          "ap": 0.009247509344158349
+        },
+        "validation_reference_correct": {
+          "queries": 37905,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            2.9649770725207913,
+            -5.056257035195421,
+            -2.950158571862888,
+            1.3507015959213455,
+            -0.675327466603491,
+            -0.4511951813340214,
+            -0.9964977791264676,
+            -0.8037594872875585,
+            1.6400687422908242,
+            -0.10843471289645387,
+            -0.7901208970420172,
+            7.54145676719482e-08,
+            -5.090483317855643e-07,
+            4.242069431546106e-08,
+            -0.6326232456894461,
+            0.6326232456894461,
+            0.6326232456894461,
+            -0.6326232456894461,
+            0.6326232456894461,
+            -0.6326232456885638,
+            0.0,
+            -0.6326233211041287
+          ]
+        ],
+        "intercept": [
+          -0.6534560183108231
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 0,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1179052,
+        "train_events": 13509,
+        "valid_queries": 60084,
+        "valid_events": 348,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 13509,
+          "prevalence": 0.011457509931707847,
+          "auc": 0.9647209010457083,
+          "ap": 0.1281712880511466
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 348,
+          "prevalence": 0.0057918913521070505,
+          "auc": 0.651082314867409,
+          "ap": 0.008059691693001182
+        },
+        "validation_reference_wrong": {
+          "queries": 22179,
+          "positives": 348,
+          "prevalence": 0.015690518057622074,
+          "auc": 0.04525918010716597,
+          "ap": 0.00805969169300118
+        },
+        "validation_reference_correct": {
+          "queries": 37905,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -3.8385887284608913
+          ]
+        ],
+        "intercept": [
+          -5.34192194516787
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 0,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1179052,
+        "train_events": 4924,
+        "valid_queries": 60084,
+        "valid_events": 688,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 4924,
+          "prevalence": 0.004176236501867602,
+          "auc": 0.9496567703761608,
+          "ap": 0.0575689659921389
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 688,
+          "prevalence": 0.011450635776579456,
+          "auc": 0.7311923802323232,
+          "ap": 0.020549509713907125
+        },
+        "validation_reference_wrong": {
+          "queries": 22179,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 37905,
+          "positives": 688,
+          "prevalence": 0.018150639757287958,
+          "auc": 0.9129828649510633,
+          "ap": 0.13835389110407748
+        },
+        "coefficients": [
+          [
+            5.656194320135597,
+            -11.133536466688568,
+            0.22534783416464313,
+            1.060377094326329,
+            -0.2198940108325127,
+            2.5711967357303247,
+            -2.2488254416091418,
+            1.1665836775850682,
+            -0.5207727566452218,
+            0.11874626941341541,
+            -1.2235549447224188,
+            6.426772301466208e-08,
+            -4.338071303487891e-07,
+            3.615059419576932e-08,
+            -0.5391167354225784,
+            0.5391167354225784,
+            0.5391167354225784,
+            -0.5391167354225784,
+            0.5391167354225784,
+            -0.5391167354233494,
+            0.0,
+            -0.5391167996912756
+          ]
+        ],
+        "intercept": [
+          -0.550871105392902
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 0,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1179052,
+        "train_events": 4924,
+        "valid_queries": 60084,
+        "valid_events": 688,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 4924,
+          "prevalence": 0.004176236501867602,
+          "auc": 0.9223640108681156,
+          "ap": 0.02580799332780148
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 688,
+          "prevalence": 0.011450635776579456,
+          "auc": 0.6135908773318068,
+          "ap": 0.014489725453805868
+        },
+        "validation_reference_wrong": {
+          "queries": 22179,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 37905,
+          "positives": 688,
+          "prevalence": 0.018150639757287958,
+          "auc": 0.9792525929010936,
+          "ap": 0.40467035192321876
+        },
+        "coefficients": [
+          [
+            -2.6051381074720714
+          ]
+        ],
+        "intercept": [
+          -2.4195452720251587
+        ]
+      }
+    ],
+    "seconds": 70.43656921386719,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "collab",
+        "seed": 1,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1179052,
+        "train_events": 41728,
+        "valid_queries": 60084,
+        "valid_events": 1124,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 41728,
+          "prevalence": 0.03539114475018913,
+          "auc": 0.9034559854167916,
+          "ap": 0.17978148522569823
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 1124,
+          "prevalence": 0.018707143332667597,
+          "auc": 0.6283386981704225,
+          "ap": 0.022351786601672096
+        },
+        "validation_reference_wrong": {
+          "queries": 21945,
+          "positives": 1124,
+          "prevalence": 0.05121895648211438,
+          "auc": 0.20560162363450124,
+          "ap": 0.02976104548489005
+        },
+        "validation_reference_correct": {
+          "queries": 38139,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            0.31873565293061173,
+            -0.6484602853632426,
+            -2.3149575222395553,
+            0.42517581677833544,
+            -0.5396100790803496,
+            -0.4674613118486763,
+            -0.3760343391246564,
+            0.5078355511407778,
+            0.37227615889535015,
+            -0.0043409530899361426,
+            -1.1881917990833935,
+            0.30594097640813533,
+            7.294201288417228e-08,
+            -4.558875805260616e-08,
+            0.30594097640813533,
+            -0.30594097640813533,
+            -0.30594097640813533,
+            -0.30594097640813533,
+            -1.4588402576834456e-07,
+            -0.30594097640813533,
+            0.0,
+            -9.117751610521232e-08
+          ]
+        ],
+        "intercept": [
+          -0.30640275514302084
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 1,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1179052,
+        "train_events": 41728,
+        "valid_queries": 60084,
+        "valid_events": 1124,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 41728,
+          "prevalence": 0.03539114475018913,
+          "auc": 0.9594819653468449,
+          "ap": 0.2791489456550792
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 1124,
+          "prevalence": 0.018707143332667597,
+          "auc": 0.6780765021946238,
+          "ap": 0.027165067144111116
+        },
+        "validation_reference_wrong": {
+          "queries": 21945,
+          "positives": 1124,
+          "prevalence": 0.05121895648211438,
+          "auc": 0.08839107484727045,
+          "ap": 0.027165067144111123
+        },
+        "validation_reference_correct": {
+          "queries": 38139,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -4.320454334610849
+          ]
+        ],
+        "intercept": [
+          -5.211125895715463
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 1,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1179052,
+        "train_events": 7580,
+        "valid_queries": 60084,
+        "valid_events": 475,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 7580,
+          "prevalence": 0.006428893721396512,
+          "auc": 0.929872548403843,
+          "ap": 0.05228360782107276
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 475,
+          "prevalence": 0.007905598828307037,
+          "auc": 0.8128829009395437,
+          "ap": 0.022330719913109545
+        },
+        "validation_reference_wrong": {
+          "queries": 21945,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 38139,
+          "positives": 475,
+          "prevalence": 0.01245444295865125,
+          "auc": 0.9319428296740151,
+          "ap": 0.18877738975708636
+        },
+        "coefficients": [
+          [
+            11.555240209583259,
+            -20.355351949686657,
+            5.563890159563483,
+            1.2220914963687268,
+            -0.3155382172027222,
+            0.055707038983323104,
+            -1.947026438531618,
+            -0.21108861503404536,
+            1.0642510570321968,
+            -0.3655449949010903,
+            -1.6727654552189484,
+            0.5703144825571853,
+            1.3597356857232697e-07,
+            -8.4983480357563e-08,
+            0.5703144825571853,
+            -0.5703144825571853,
+            -0.5703144825571853,
+            -0.5703144825571853,
+            -2.7194713714465394e-07,
+            -0.5703144825571853,
+            0.0,
+            -1.69966960715126e-07
+          ]
+        ],
+        "intercept": [
+          -0.5782484952228971
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 1,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1179052,
+        "train_events": 7580,
+        "valid_queries": 60084,
+        "valid_events": 475,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 7580,
+          "prevalence": 0.006428893721396512,
+          "auc": 0.8489178226186207,
+          "ap": 0.019693663381046847
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 475,
+          "prevalence": 0.007905598828307037,
+          "auc": 0.617824789792428,
+          "ap": 0.01013410526505611
+        },
+        "validation_reference_wrong": {
+          "queries": 21945,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 38139,
+          "positives": 475,
+          "prevalence": 0.01245444295865125,
+          "auc": 0.9778015583776773,
+          "ap": 0.29139889945983527
+        },
+        "coefficients": [
+          [
+            -2.0033303351179517
+          ]
+        ],
+        "intercept": [
+          -1.2992887474707697
+        ]
+      }
+    ],
+    "seconds": 45.87146258354187,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "collab",
+        "seed": 2,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1179052,
+        "train_events": 8297,
+        "valid_queries": 60084,
+        "valid_events": 653,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 8297,
+          "prevalence": 0.0070370093939877126,
+          "auc": 0.9342058165629512,
+          "ap": 0.058074305099068455
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 653,
+          "prevalence": 0.010868117968177885,
+          "auc": 0.7301310825585041,
+          "ap": 0.018944322718631147
+        },
+        "validation_reference_wrong": {
+          "queries": 22208,
+          "positives": 653,
+          "prevalence": 0.029403818443804033,
+          "auc": 0.48363273835975706,
+          "ap": 0.026081207131689634
+        },
+        "validation_reference_correct": {
+          "queries": 37876,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -1.1661488710540107,
+            0.44612467831518215,
+            -4.215115659248056,
+            1.1515620373679138,
+            -1.1365132116994565,
+            -0.2096885611066074,
+            -1.0576751251274465,
+            0.08321297538274458,
+            1.798881888598197,
+            -0.6801723655437926,
+            -1.0679072945994597,
+            -4.104785152672234e-07,
+            4.6645285825760923e-07,
+            1.3993585747739802e-08,
+            -0.626062428544354,
+            -0.626062428544354,
+            0.626062428544354,
+            -0.626062428544354,
+            -4.477947439276737e-07,
+            -0.626062428544354,
+            0.0,
+            -3.358460579453985e-07
+          ]
+        ],
+        "intercept": [
+          -0.633860922169704
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 2,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1179052,
+        "train_events": 8297,
+        "valid_queries": 60084,
+        "valid_events": 653,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 8297,
+          "prevalence": 0.0070370093939877126,
+          "auc": 0.9713179301987972,
+          "ap": 0.10070509237220271
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 653,
+          "prevalence": 0.010868117968177885,
+          "auc": 0.6543369570379312,
+          "ap": 0.015187826453950832
+        },
+        "validation_reference_wrong": {
+          "queries": 22208,
+          "positives": 653,
+          "prevalence": 0.029403818443804033,
+          "auc": 0.04694501014712532,
+          "ap": 0.015187826453950833
+        },
+        "validation_reference_correct": {
+          "queries": 37876,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -4.522806771208745
+          ]
+        ],
+        "intercept": [
+          -6.984499591028402
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 2,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1179052,
+        "train_events": 19492,
+        "valid_queries": 60084,
+        "valid_events": 561,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 19492,
+          "prevalence": 0.016531925648741532,
+          "auc": 0.9575397878678721,
+          "ap": 0.22180410567861059
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 561,
+          "prevalence": 0.009336928300379469,
+          "auc": 0.6679748684154297,
+          "ap": 0.012676194904269116
+        },
+        "validation_reference_wrong": {
+          "queries": 22208,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 37876,
+          "positives": 561,
+          "prevalence": 0.01481149012567325,
+          "auc": 0.9084398301973635,
+          "ap": 0.11076427495673298
+        },
+        "coefficients": [
+          [
+            7.799628228872923,
+            -13.544798156147733,
+            3.552489579820593,
+            0.8854874686755948,
+            -0.1505747808203699,
+            2.328286764651329,
+            -1.6288859286767692,
+            -1.3090323090039415,
+            -0.027191234991796303,
+            0.5140825830696374,
+            -1.8797542991874714,
+            -3.9838164859846165e-07,
+            4.527064188618849e-07,
+            1.3581192565869341e-08,
+            -0.607612269906894,
+            -0.607612269906894,
+            0.607612269906894,
+            -0.607612269906894,
+            -4.345981621078189e-07,
+            -0.607612269906894,
+            0.0,
+            -3.259486215788814e-07
+          ]
+        ],
+        "intercept": [
+          -0.6187764202400212
+        ]
+      },
+      {
+        "dataset": "collab",
+        "seed": 2,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1179052,
+        "train_events": 19492,
+        "valid_queries": 60084,
+        "valid_events": 561,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1179052,
+          "positives": 19492,
+          "prevalence": 0.016531925648741532,
+          "auc": 0.9102432776915663,
+          "ap": 0.09114071058050935
+        },
+        "validation": {
+          "queries": 60084,
+          "positives": 561,
+          "prevalence": 0.009336928300379469,
+          "auc": 0.6158601404037919,
+          "ap": 0.01193124844363385
+        },
+        "validation_reference_wrong": {
+          "queries": 22208,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 37876,
+          "positives": 561,
+          "prevalence": 0.01481149012567325,
+          "auc": 0.9823889357431301,
+          "ap": 0.38183634993873283
+        },
+        "coefficients": [
+          [
+            -2.2360030484050473
+          ]
+        ],
+        "intercept": [
+          -1.9143632508545718
+        ]
+      }
+    ],
+    "seconds": 45.223005294799805,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 0,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 11304,
+        "train_events": 214,
+        "valid_queries": 2123,
+        "valid_events": 41,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 214,
+          "prevalence": 0.018931351733899506,
+          "auc": 0.9195616999401667,
+          "ap": 0.16435258076332476
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 41,
+          "prevalence": 0.019312293923692887,
+          "auc": 0.8593753660879548,
+          "ap": 0.08241589563894748
+        },
+        "validation_reference_wrong": {
+          "queries": 296,
+          "positives": 41,
+          "prevalence": 0.13851351351351351,
+          "auc": 0.5791487326637972,
+          "ap": 0.1653870477053176
+        },
+        "validation_reference_correct": {
+          "queries": 1827,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            0.47470271370544515,
+            -1.7596570366755702,
+            -2.6977297443794397,
+            4.180611317737347,
+            -1.840820151960786,
+            -1.5504490382338336,
+            1.0874220845255973,
+            -5.69477978936801,
+            0.8989140826515416,
+            0.0921259763197966,
+            0.11401338649732366,
+            1.6637436287050007,
+            -2.268307357968927,
+            0.9416024467144273,
+            -1.8010495521451708,
+            0.34967706384671793,
+            0.061232711120899196,
+            -0.21001085924023502,
+            2.9526868838898954,
+            0.18074703263415226,
+            0.7225094865255124,
+            -0.17537152801385242
+          ]
+        ],
+        "intercept": [
+          -4.307380316478982
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 0,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 11304,
+        "train_events": 214,
+        "valid_queries": 2123,
+        "valid_events": 41,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 214,
+          "prevalence": 0.018931351733899506,
+          "auc": 0.9051290208405316,
+          "ap": 0.11688364575334743
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 41,
+          "prevalence": 0.019312293923692887,
+          "auc": 0.8950001171481456,
+          "ap": 0.1326644863956858
+        },
+        "validation_reference_wrong": {
+          "queries": 296,
+          "positives": 41,
+          "prevalence": 0.13851351351351351,
+          "auc": 0.7406982305117168,
+          "ap": 0.2940237919226299
+        },
+        "validation_reference_correct": {
+          "queries": 1827,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -7.925202757664521
+          ]
+        ],
+        "intercept": [
+          -6.929433677620606
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 0,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 11304,
+        "train_events": 272,
+        "valid_queries": 2123,
+        "valid_events": 56,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 272,
+          "prevalence": 0.024062278839348902,
+          "auc": 0.8701901287164613,
+          "ap": 0.13822523796159497
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 56,
+          "prevalence": 0.0263777673104098,
+          "auc": 0.7925651392632524,
+          "ap": 0.08013215672955132
+        },
+        "validation_reference_wrong": {
+          "queries": 296,
+          "positives": 2,
+          "prevalence": 0.006756756756756757,
+          "auc": 0.2755102040816326,
+          "ap": 0.007089439871511744
+        },
+        "validation_reference_correct": {
+          "queries": 1827,
+          "positives": 54,
+          "prevalence": 0.029556650246305417,
+          "auc": 0.8411459965323473,
+          "ap": 0.11419230723255112
+        },
+        "coefficients": [
+          [
+            -0.8027148697829346,
+            1.6503115139738995,
+            0.544179375257039,
+            -2.5565315851047288,
+            -0.2752135140028972,
+            3.0066617536381415,
+            -2.0796042687142826,
+            -4.367697578039496,
+            4.707220963996911,
+            0.6835588470913239,
+            -0.1456486573811371,
+            1.1034637783967955,
+            -3.4288022142227055,
+            -0.35948081379049285,
+            1.9226205860987617,
+            -0.9347175419710607,
+            0.05372936854824297,
+            0.10597399716138078,
+            3.79140421711521,
+            -3.264484562949988,
+            0.9790871303357629,
+            0.028186052701206298
+          ]
+        ],
+        "intercept": [
+          -2.04336341309462
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 0,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 11304,
+        "train_events": 272,
+        "valid_queries": 2123,
+        "valid_events": 56,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 272,
+          "prevalence": 0.024062278839348902,
+          "auc": 0.8899543240519558,
+          "ap": 0.13275297206905706
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 56,
+          "prevalence": 0.0263777673104098,
+          "auc": 0.911759624023775,
+          "ap": 0.16645272070625264
+        },
+        "validation_reference_wrong": {
+          "queries": 296,
+          "positives": 2,
+          "prevalence": 0.006756756756756757,
+          "auc": 0.34353741496598644,
+          "ap": 0.0077071577071577075
+        },
+        "validation_reference_correct": {
+          "queries": 1827,
+          "positives": 54,
+          "prevalence": 0.029556650246305417,
+          "auc": 0.9502412734223225,
+          "ap": 0.30548966463874183
+        },
+        "coefficients": [
+          [
+            -5.5044563140013425
+          ]
+        ],
+        "intercept": [
+          -4.481670112126092
+        ]
+      }
+    ],
+    "seconds": 1.474717617034912,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 1,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 11304,
+        "train_events": 255,
+        "valid_queries": 2123,
+        "valid_events": 94,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 255,
+          "prevalence": 0.022558386411889595,
+          "auc": 0.9439977710696913,
+          "ap": 0.3778195977707766
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 94,
+          "prevalence": 0.044276966556759306,
+          "auc": 0.8613298658808972,
+          "ap": 0.24744882674449023
+        },
+        "validation_reference_wrong": {
+          "queries": 290,
+          "positives": 94,
+          "prevalence": 0.32413793103448274,
+          "auc": 0.580601389491967,
+          "ap": 0.4560800562476415
+        },
+        "validation_reference_correct": {
+          "queries": 1833,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -3.1133398874800005,
+            -0.14916024957379112,
+            1.6067930589227633,
+            4.081259572974461,
+            -3.7890119438784766,
+            2.6028496504527,
+            -1.1696028039764672,
+            -1.8422494662443298,
+            -1.3095963308328311,
+            2.4342919735051987,
+            -0.3310092352788876,
+            1.8103228476864206,
+            -1.2720118463994732,
+            -1.3281157519819828,
+            -1.385297419969032,
+            1.6135414417304292,
+            0.26589886173933186,
+            -1.1431369873102755,
+            0.3494786594574027,
+            0.7079817633294075,
+            -1.7541904911246646,
+            0.12232019232364938
+          ]
+        ],
+        "intercept": [
+          -3.901391866259055
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 1,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 11304,
+        "train_events": 255,
+        "valid_queries": 2123,
+        "valid_events": 94,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 255,
+          "prevalence": 0.022558386411889595,
+          "auc": 0.8823692677360563,
+          "ap": 0.1265540230927925
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 94,
+          "prevalence": 0.044276966556759306,
+          "auc": 0.8665572601533089,
+          "ap": 0.20412646997830042
+        },
+        "validation_reference_wrong": {
+          "queries": 290,
+          "positives": 94,
+          "prevalence": 0.32413793103448274,
+          "auc": 0.648936170212766,
+          "ap": 0.45657310741745427
+        },
+        "validation_reference_correct": {
+          "queries": 1833,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -4.343579898671343
+          ]
+        ],
+        "intercept": [
+          -3.2840127971993724
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 1,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 11304,
+        "train_events": 171,
+        "valid_queries": 2123,
+        "valid_events": 82,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 171,
+          "prevalence": 0.015127388535031847,
+          "auc": 0.8092526144547872,
+          "ap": 0.06169031187566666
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 82,
+          "prevalence": 0.038624587847385775,
+          "auc": 0.6908139243077879,
+          "ap": 0.06254469979062931
+        },
+        "validation_reference_wrong": {
+          "queries": 290,
+          "positives": 1,
+          "prevalence": 0.0034482758620689655,
+          "auc": 0.22491349480968859,
+          "ap": 0.0044444444444444444
+        },
+        "validation_reference_correct": {
+          "queries": 1833,
+          "positives": 81,
+          "prevalence": 0.044189852700491,
+          "auc": 0.725421387902362,
+          "ap": 0.08144489233533472
+        },
+        "coefficients": [
+          [
+            -0.7547073728475215,
+            -0.2754129798523783,
+            -0.05489943275885446,
+            1.9329311317349211,
+            0.9986753819625194,
+            -1.1799074501612188,
+            -0.4359954577314307,
+            -2.1714814240085056,
+            2.9207995000454203,
+            1.904764831016154,
+            -0.3315745135610841,
+            2.960600289861135,
+            -4.259521872728716,
+            1.189209163699101,
+            -0.05764973151229772,
+            -1.5804087829051672,
+            -1.59399370388141,
+            -3.456462116363263,
+            1.775918762265104,
+            3.1905778741734,
+            -1.755456661805571,
+            0.2103658949313955
+          ]
+        ],
+        "intercept": [
+          -1.023570309824062
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 1,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 11304,
+        "train_events": 171,
+        "valid_queries": 2123,
+        "valid_events": 82,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 171,
+          "prevalence": 0.015127388535031847,
+          "auc": 0.8876689237990631,
+          "ap": 0.08468336840147961
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 82,
+          "prevalence": 0.038624587847385775,
+          "auc": 0.8631111004887609,
+          "ap": 0.14026003848038301
+        },
+        "validation_reference_wrong": {
+          "queries": 290,
+          "positives": 1,
+          "prevalence": 0.0034482758620689655,
+          "auc": 0.8373702422145328,
+          "ap": 0.020833333333333332
+        },
+        "validation_reference_correct": {
+          "queries": 1833,
+          "positives": 81,
+          "prevalence": 0.044189852700491,
+          "auc": 0.9064631602683353,
+          "ap": 0.23040208718908092
+        },
+        "coefficients": [
+          [
+            -4.8063003135422075
+          ]
+        ],
+        "intercept": [
+          -3.772501835679795
+        ]
+      }
+    ],
+    "seconds": 1.8489735126495361,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 2,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 11304,
+        "train_events": 134,
+        "valid_queries": 2123,
+        "valid_events": 68,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 134,
+          "prevalence": 0.011854210898796886,
+          "auc": 0.9243329012947795,
+          "ap": 0.11444690260035861
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 68,
+          "prevalence": 0.03203014601978332,
+          "auc": 0.7668312580506657,
+          "ap": 0.07138001753497605
+        },
+        "validation_reference_wrong": {
+          "queries": 309,
+          "positives": 68,
+          "prevalence": 0.22006472491909385,
+          "auc": 0.39528923602636074,
+          "ap": 0.18652414111677232
+        },
+        "validation_reference_correct": {
+          "queries": 1814,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -1.7920634174205337,
+            -2.6843364340530114,
+            -6.697937118550781,
+            3.0198599501627905,
+            -3.2857986748094037,
+            -1.9283521567724253,
+            3.2563482237476316,
+            -4.012425745903091,
+            0.783190152544311,
+            1.4690748522533021,
+            -0.07378227492515006,
+            -0.14219992823541977,
+            5.492351848487925,
+            -4.716847853986084,
+            0.11510162773332708,
+            1.3434432967893086,
+            -0.7102411718183741,
+            -2.191052960250279,
+            -2.6302647099366268,
+            2.8789965186612054,
+            -0.967994335041953,
+            0.023422197977716778
+          ]
+        ],
+        "intercept": [
+          -7.612047467675253
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 2,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 11304,
+        "train_events": 134,
+        "valid_queries": 2123,
+        "valid_events": 68,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 134,
+          "prevalence": 0.011854210898796886,
+          "auc": 0.8976923796416306,
+          "ap": 0.06538311668126069
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 68,
+          "prevalence": 0.03203014601978332,
+          "auc": 0.860612566194361,
+          "ap": 0.1508496006488258
+        },
+        "validation_reference_wrong": {
+          "queries": 309,
+          "positives": 68,
+          "prevalence": 0.22006472491909385,
+          "auc": 0.7263241396143519,
+          "ap": 0.4205867629033898
+        },
+        "validation_reference_correct": {
+          "queries": 1814,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -3.9484062048124
+          ]
+        ],
+        "intercept": [
+          -3.747880440562114
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 2,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 11304,
+        "train_events": 162,
+        "valid_queries": 2123,
+        "valid_events": 125,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 162,
+          "prevalence": 0.014331210191082803,
+          "auc": 0.7605351567087941,
+          "ap": 0.050042402131952275
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 125,
+          "prevalence": 0.05887894488930758,
+          "auc": 0.6934054054054055,
+          "ap": 0.09799861848604258
+        },
+        "validation_reference_wrong": {
+          "queries": 309,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 1814,
+          "positives": 125,
+          "prevalence": 0.0689084895259096,
+          "auc": 0.6828892835997631,
+          "ap": 0.10926724616897603
+        },
+        "coefficients": [
+          [
+            -2.2482278743287454,
+            1.1052073753398144,
+            -0.5197849833585649,
+            1.578358707775622,
+            1.7961279381721387,
+            -4.033241714353291,
+            0.7129343737288829,
+            -3.4406186733342263,
+            6.9942618634518805,
+            1.3614825437369003,
+            0.10674338119041721,
+            2.0463643381351098,
+            -2.0832899383776695,
+            0.43776955436052195,
+            0.15373941236293215,
+            -1.4395337777829447,
+            -1.5939905938152514,
+            -1.337959060700108,
+            2.624946337991269,
+            0.0637757319302888,
+            -0.42195314969445047,
+            -0.16454548579531297
+          ]
+        ],
+        "intercept": [
+          -0.7154550310406808
+        ]
+      },
+      {
+        "dataset": "hgb_pubmed",
+        "seed": 2,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 11304,
+        "train_events": 162,
+        "valid_queries": 2123,
+        "valid_events": 125,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 11304,
+          "positives": 162,
+          "prevalence": 0.014331210191082803,
+          "auc": 0.887585290669716,
+          "ap": 0.06541076289119037
+        },
+        "validation": {
+          "queries": 2123,
+          "positives": 125,
+          "prevalence": 0.05887894488930758,
+          "auc": 0.8430110110110108,
+          "ap": 0.1827350783326188
+        },
+        "validation_reference_wrong": {
+          "queries": 309,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "validation_reference_correct": {
+          "queries": 1814,
+          "positives": 125,
+          "prevalence": 0.0689084895259096,
+          "auc": 0.8848407341622262,
+          "ap": 0.2685789868943528
+        },
+        "coefficients": [
+          [
+            -3.983462392909052
+          ]
+        ],
+        "intercept": [
+          -3.682844963221603
+        ]
+      }
+    ],
+    "seconds": 1.4631266593933105,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "lastfm",
+        "seed": 0,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1888,
+        "train_events": 6,
+        "valid_queries": 1847,
+        "valid_events": 10,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1888,
+          "positives": 6,
+          "prevalence": 0.0031779661016949155,
+          "auc": 0.46041445270988307,
+          "ap": 0.0035266803529026207
+        },
+        "validation": {
+          "queries": 1847,
+          "positives": 10,
+          "prevalence": 0.005414185165132647,
+          "auc": 0.28862275449101793,
+          "ap": 0.004509293767709484
+        },
+        "validation_reference_wrong": {
+          "queries": 45,
+          "positives": 10,
+          "prevalence": 0.2222222222222222,
+          "auc": 0.24285714285714285,
+          "ap": 0.17437844028289906
+        },
+        "validation_reference_correct": {
+          "queries": 1802,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -2.107398367315134,
+            -0.16526695436214128,
+            2.4797077269145658,
+            -2.177575235860794,
+            -2.373223624060653,
+            0.7063745998620141,
+            1.2475473230824787,
+            0.10463900410412309,
+            3.5443723356390793,
+            0.2527293723997247,
+            -0.3634493625411688,
+            -3.3426410508104283,
+            -2.5561385337258575,
+            -1.9731143121794588,
+            2.708654241319143,
+            1.2714455537360043,
+            -4.72712240052092,
+            1.6959297785795397,
+            -2.563759424955208,
+            -1.014958122977707,
+            -3.7452370741107446,
+            -0.6024825505819037
+          ]
+        ],
+        "intercept": [
+          -4.4248619726744085
+        ]
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 0,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1888,
+        "train_events": 6,
+        "valid_queries": 1847,
+        "valid_events": 10,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1888,
+          "positives": 6,
+          "prevalence": 0.0031779661016949155,
+          "auc": 0.6546227417640808,
+          "ap": 0.005364138587139029
+        },
+        "validation": {
+          "queries": 1847,
+          "positives": 10,
+          "prevalence": 0.005414185165132647,
+          "auc": 0.8667936853565597,
+          "ap": 0.031232348579736446
+        },
+        "validation_reference_wrong": {
+          "queries": 45,
+          "positives": 10,
+          "prevalence": 0.2222222222222222,
+          "auc": 0.84,
+          "ap": 0.6601540616246498
+        },
+        "validation_reference_correct": {
+          "queries": 1802,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -2.798254403731697
+          ]
+        ],
+        "intercept": [
+          -0.8522729060030789
+        ]
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 0,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1888,
+        "train_events": 4,
+        "valid_queries": 1847,
+        "valid_events": 9,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 0,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1888,
+        "train_events": 4,
+        "valid_queries": 1847,
+        "valid_events": 9,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.5669071674346924,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "lastfm",
+        "seed": 1,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1888,
+        "train_events": 7,
+        "valid_queries": 1847,
+        "valid_events": 7,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1888,
+          "positives": 7,
+          "prevalence": 0.003707627118644068,
+          "auc": 0.3481430849851902,
+          "ap": 0.0033316020454279183
+        },
+        "validation": {
+          "queries": 1847,
+          "positives": 7,
+          "prevalence": 0.003789929615592853,
+          "auc": 0.6930124223602485,
+          "ap": 0.011108000819968367
+        },
+        "validation_reference_wrong": {
+          "queries": 44,
+          "positives": 7,
+          "prevalence": 0.1590909090909091,
+          "auc": 0.6525096525096524,
+          "ap": 0.30685777636997147
+        },
+        "validation_reference_correct": {
+          "queries": 1803,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            2.1820212950472464,
+            -0.10206765991147788,
+            -3.436520382041529,
+            -0.3254354036556289,
+            -0.7231715375212149,
+            2.778951053878686,
+            -0.6586679458659732,
+            1.3561737099487496,
+            -1.6460666051417678,
+            -0.28097790926396027,
+            -0.47991022324725086,
+            2.661889817948871,
+            1.8740036764797066,
+            -2.64309948136949,
+            5.036347758051667,
+            -0.16040258013296768,
+            -0.6374701379879237,
+            -0.20116424834420749,
+            -3.4832192039190675,
+            0.38830115532587184,
+            4.570723938850058,
+            -0.7097297685537556
+          ]
+        ],
+        "intercept": [
+          -3.2085046076834973
+        ]
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 1,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1888,
+        "train_events": 7,
+        "valid_queries": 1847,
+        "valid_events": 7,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1888,
+          "positives": 7,
+          "prevalence": 0.003707627118644068,
+          "auc": 0.3909014961646541,
+          "ap": 0.0040744264779591826
+        },
+        "validation": {
+          "queries": 1847,
+          "positives": 7,
+          "prevalence": 0.003789929615592853,
+          "auc": 0.7696428571428571,
+          "ap": 0.009810284416046137
+        },
+        "validation_reference_wrong": {
+          "queries": 44,
+          "positives": 7,
+          "prevalence": 0.1590909090909091,
+          "auc": 0.7567567567567568,
+          "ap": 0.38239141810570376
+        },
+        "validation_reference_correct": {
+          "queries": 1803,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -0.08315392804958231
+          ]
+        ],
+        "intercept": [
+          -0.0020396994589697982
+        ]
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 1,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1888,
+        "train_events": 5,
+        "valid_queries": 1847,
+        "valid_events": 8,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 1,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1888,
+        "train_events": 5,
+        "valid_queries": 1847,
+        "valid_events": 8,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.6914520263671875,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  },
+  {
+    "records": [
+      {
+        "dataset": "lastfm",
+        "seed": 2,
+        "target": "help",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1888,
+        "train_events": 7,
+        "valid_queries": 1847,
+        "valid_events": 10,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1888,
+          "positives": 7,
+          "prevalence": 0.003707627118644068,
+          "auc": 0.9626338573706995,
+          "ap": 0.08409524290076187
+        },
+        "validation": {
+          "queries": 1847,
+          "positives": 10,
+          "prevalence": 0.005414185165132647,
+          "auc": 0.7834512792596625,
+          "ap": 0.02725486177248131
+        },
+        "validation_reference_wrong": {
+          "queries": 45,
+          "positives": 10,
+          "prevalence": 0.2222222222222222,
+          "auc": 0.56,
+          "ap": 0.33060287245641934
+        },
+        "validation_reference_correct": {
+          "queries": 1802,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            -1.134496891579982,
+            -0.7863096355247479,
+            -0.5349535913229716,
+            2.5071915772990527,
+            1.2782118900665655,
+            0.6616431897623323,
+            -0.4733063687743462,
+            -4.575810972736165,
+            1.8029468240299127,
+            2.1912546688831025,
+            -1.292484212685767,
+            0.22411090442930226,
+            0.07570833992380853,
+            0.0034984919504117695,
+            0.6222742916053016,
+            -0.29766501136083034,
+            -1.0144176819608657,
+            -0.4331301383918888,
+            -1.5801327472789681,
+            -1.7273123319917851,
+            -3.6054255109456896,
+            0.11318304460219122
+          ]
+        ],
+        "intercept": [
+          -9.37516266481295
+        ]
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 2,
+        "target": "help",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1888,
+        "train_events": 7,
+        "valid_queries": 1847,
+        "valid_events": 10,
+        "status": "FITTED_FULL_QUERY_CPU_ONLY",
+        "neural_training": 0,
+        "validation_used_for_fit": false,
+        "oof": {
+          "queries": 1888,
+          "positives": 7,
+          "prevalence": 0.003707627118644068,
+          "auc": 0.32209311156679576,
+          "ap": 0.00374015959444832
+        },
+        "validation": {
+          "queries": 1847,
+          "positives": 10,
+          "prevalence": 0.005414185165132647,
+          "auc": 0.26298312465977136,
+          "ap": 0.003745248367851253
+        },
+        "validation_reference_wrong": {
+          "queries": 45,
+          "positives": 10,
+          "prevalence": 0.2222222222222222,
+          "auc": 0.34,
+          "ap": 0.1803677801054432
+        },
+        "validation_reference_correct": {
+          "queries": 1802,
+          "positives": 0,
+          "prevalence": 0.0,
+          "auc": null,
+          "ap": null
+        },
+        "coefficients": [
+          [
+            0.20749812776966106
+          ]
+        ],
+        "intercept": [
+          -0.05422197412242247
+        ]
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 2,
+        "target": "harm",
+        "model": "STRUCTURE_ONLY",
+        "train_queries": 1888,
+        "train_events": 4,
+        "valid_queries": 1847,
+        "valid_events": 11,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      },
+      {
+        "dataset": "lastfm",
+        "seed": 2,
+        "target": "harm",
+        "model": "REFERENCE_MARGIN_ONLY",
+        "train_queries": 1888,
+        "train_events": 4,
+        "valid_queries": 1847,
+        "valid_events": 11,
+        "status": "INSUFFICIENT_TRAIN_EVENTS",
+        "neural_training": 0,
+        "validation_used_for_fit": false
+      }
+    ],
+    "seconds": 0.5558853149414062,
+    "supersedes": "Active-change-subset help/harm AUC in CPU_PROBE/RESULT.json is confounded by reference correctness; do not use as mechanism evidence",
+    "scope": "Diagnostic risk model, never a validation-tuned deployed gate; frozen host not cross-fitted",
+    "neural_training": 0,
+    "test_opened": false
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "state": "PASS",
+  "all_dense_feature_checks": true,
+  "all_real_gradient_and_validation_smokes": true,
+  "profile": {
+    "M0": {
+      "state": "PASS",
+      "parameters": 1479384,
+      "new_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.13589538540691137,
+          "head_gradient": 0.0,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.00637149810791,
+          "seconds": 0.0372103052213788,
+          "head_gradient": 0.0,
+          "input_gradient": 0.0
+        }
+      ],
+      "validation": {
+        "mrr": 0.6350110810079646,
+        "hits10": 0.8458149779735683,
+        "hits20": 0.9823788546255506,
+        "ce": 0.21437419757898443,
+        "auc": 0.8209789633022181,
+        "ap": 0.5126688612517184
+      },
+      "peak_gpu_mib": 315.6142578125,
+      "seconds": 0.3711489662528038,
+      "test_opened": false
+    },
+    "RG": {
+      "state": "PASS",
+      "parameters": 1480553,
+      "new_parameters": 1169,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.2127116061747074,
+          "head_gradient": 0.3510456085205078,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.014948844909668,
+          "seconds": 0.06018103752285242,
+          "head_gradient": 1.0092779397964478,
+          "input_gradient": 0.002859497908502817
+        }
+      ],
+      "validation": {
+        "mrr": 0.6369806875869258,
+        "hits10": 0.8458149779735683,
+        "hits20": 0.9823788546255506,
+        "ce": 0.21410035506555314,
+        "auc": 0.8158216732325487,
+        "ap": 0.5148511203239915
+      },
+      "peak_gpu_mib": 402.33251953125,
+      "seconds": 0.5309456307440996,
+      "test_opened": false
+    },
+    "RAW_G": {
+      "state": "PASS",
+      "parameters": 1480553,
+      "new_parameters": 1169,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.22693918738514185,
+          "head_gradient": 0.350119948387146,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.015077590942383,
+          "seconds": 0.07121996209025383,
+          "head_gradient": 1.00175142288208,
+          "input_gradient": 0.002399638993665576
+        }
+      ],
+      "validation": {
+        "mrr": 0.6366047949707474,
+        "hits10": 0.8502202643171806,
+        "hits20": 0.9823788546255506,
+        "ce": 0.21410192765875075,
+        "auc": 0.8171422888082438,
+        "ap": 0.5143758147623517
+      },
+      "peak_gpu_mib": 402.33251953125,
+      "seconds": 0.6283745961263776,
+      "test_opened": false
+    },
+    "RESP_SET": {
+      "state": "PASS",
+      "parameters": 1480553,
+      "new_parameters": 1169,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.22121764160692692,
+          "head_gradient": 0.35090357065200806,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.015356540679932,
+          "seconds": 0.06421798840165138,
+          "head_gradient": 1.024658441543579,
+          "input_gradient": 0.003836315590888262
+        }
+      ],
+      "validation": {
+        "mrr": 0.6437352813789987,
+        "hits10": 0.8590308370044053,
+        "hits20": 0.9911894273127754,
+        "ce": 0.21406324604884316,
+        "auc": 0.8257980942770091,
+        "ap": 0.5143357860204302
+      },
+      "peak_gpu_mib": 402.29345703125,
+      "seconds": 0.5569496424868703,
+      "test_opened": false
+    }
+  },
+  "admitted_workers": 6,
+  "admission_policy": "workers=min(6,floor(12000/(peakMiB+512)));free4000MiB;7secstagger",
+  "test_opened": false
+}

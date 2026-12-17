@@ -1,0 +1,367 @@
+{
+  "state": "PASS",
+  "checks": {
+    "informative_occurrence_fraction": true,
+    "conditional_RMS": true,
+    "meaningful_stratum_weight_fraction": true
+  },
+  "gate_source": "TRAIN_ONLY; per-dataset fixed thresholds preregistered before any diagnostics",
+  "train": {
+    "unique_P3_ge2_fraction": 0.018089259931068552,
+    "scheduled_P3_ge2_fraction": 0.2262927136172388,
+    "unique_BCR_nonzero_fraction": 0.016861883426888605,
+    "scheduled_BCR_nonzero_fraction": 0.21336164523612913,
+    "exact_P3_strata": {
+      "strata_with_observations": 150,
+      "strata_with_distinct_BCR": 127,
+      "weighted_conditional_variance_per_coordinate": [
+        0.01928757679860336,
+        0.09963937475011496
+      ],
+      "weighted_conditional_RMS": 0.3448578715191497,
+      "weighted_fraction_with_distinct_BCR_same_stratum": 0.9985012641511073,
+      "weighted_fraction_in_meaningful_strata": 0.9969981841403338,
+      "unique_fraction_with_distinct_BCR_same_stratum": 0.998654656059897,
+      "mean_BCR_by_stratum": "weighted on observed train or pooled validation candidates; no link labels"
+    },
+    "exact_GRAPH_P3_strata": {
+      "strata_with_observations": 13711,
+      "strata_with_distinct_BCR": 1057,
+      "weighted_conditional_variance_per_coordinate": [
+        0.0041960664878842825,
+        0.021009865707911694
+      ],
+      "weighted_conditional_RMS": 0.15876376222487285,
+      "weighted_fraction_with_distinct_BCR_same_stratum": 0.18657740862055483,
+      "weighted_fraction_in_meaningful_strata": 0.18566513462557668,
+      "unique_fraction_with_distinct_BCR_same_stratum": 0.1922087037903603,
+      "mean_BCR_by_stratum": "weighted on observed train or pooled validation candidates; no link labels"
+    },
+    "correlation_with_P3": {
+      "BCR0": {
+        "pearson": 0.29719054432193226,
+        "spearman": 0.8170665739162698
+      },
+      "BCR1": {
+        "pearson": 0.20521556100145555,
+        "spearman": 0.7920739858440694
+      }
+    },
+    "correlation_with_old_PBD": {
+      "BCR0_PBD0": {
+        "pearson": 0.6376493029182566,
+        "spearman": 0.8166053887113554
+      },
+      "BCR0_PBD1": {
+        "pearson": 0.6761407222245797,
+        "spearman": 0.9686234022314989
+      },
+      "BCR1_PBD0": {
+        "pearson": 0.513440331802536,
+        "spearman": 0.7917433437943583
+      },
+      "BCR1_PBD1": {
+        "pearson": 0.6185131207433078,
+        "spearman": 0.9997406225292741
+      }
+    },
+    "distinct_BCR_identical_P3_fraction_of_informative": 0.998654656059897,
+    "link_labels_used": false
+  },
+  "validation": {
+    "unique_P3_ge2_fraction": 0.03387665811003907,
+    "scheduled_P3_ge2_fraction": 0.03387665811003907,
+    "unique_BCR_nonzero_fraction": 0.03109470037050619,
+    "scheduled_BCR_nonzero_fraction": 0.03109470037050619,
+    "exact_P3_strata": {
+      "strata_with_observations": 98,
+      "strata_with_distinct_BCR": 76,
+      "weighted_conditional_variance_per_coordinate": [
+        0.02336498031549583,
+        0.11640361143209497
+      ],
+      "weighted_conditional_RMS": 0.3738563785032842,
+      "weighted_fraction_with_distinct_BCR_same_stratum": 0.9917879805897724,
+      "weighted_fraction_in_meaningful_strata": 0.9873086972751026,
+      "unique_fraction_with_distinct_BCR_same_stratum": 0.9917879805897724,
+      "mean_BCR_by_stratum": "weighted on observed train or pooled validation candidates; no link labels"
+    },
+    "exact_GRAPH_P3_strata": {
+      "strata_with_observations": 2505,
+      "strata_with_distinct_BCR": 51,
+      "weighted_conditional_variance_per_coordinate": [
+        0.0019167874938951577,
+        0.00853206132521442
+      ],
+      "weighted_conditional_RMS": 0.10221961073644127,
+      "weighted_fraction_with_distinct_BCR_same_stratum": 0.04329973870847331,
+      "weighted_fraction_in_meaningful_strata": 0.04329973870847331,
+      "unique_fraction_with_distinct_BCR_same_stratum": 0.04329973870847331,
+      "mean_BCR_by_stratum": "weighted on observed train or pooled validation candidates; no link labels"
+    },
+    "correlation_with_P3": {
+      "BCR0": {
+        "pearson": 0.28786569106419724,
+        "spearman": 0.7593018580446358
+      },
+      "BCR1": {
+        "pearson": 0.2095610316716411,
+        "spearman": 0.7340718364592519
+      }
+    },
+    "correlation_with_old_PBD": {
+      "BCR0_PBD0": {
+        "pearson": 0.6289652353405913,
+        "spearman": 0.7585438427365369
+      },
+      "BCR0_PBD1": {
+        "pearson": 0.6715567130120746,
+        "spearman": 0.966106941749877
+      },
+      "BCR1_PBD0": {
+        "pearson": 0.5230590122614255,
+        "spearman": 0.7335355953506341
+      },
+      "BCR1_PBD1": {
+        "pearson": 0.6249034694102777,
+        "spearman": 0.9996773152416076
+      }
+    },
+    "distinct_BCR_identical_P3_fraction_of_informative": 0.9917879805897724,
+    "link_labels_used": false
+  },
+  "probes": {
+    "P3": {
+      "Ridge_alpha1": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.002203441926258206,
+            0.009187349131853338
+          ],
+          "R2_per_coordinate": [
+            0.31537875265098403,
+            0.1816349501161444
+          ],
+          "RMSE_joint": 0.10672764898615328,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.05646303050112271,
+            0.24280724190705824
+          ],
+          "R2_per_coordinate": [
+            -0.8175940942306263,
+            -0.4973567954418141
+          ],
+          "RMSE_joint": 0.5470560048186849,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 541859
+      },
+      "ExtraTrees_fixed32": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.0008124296433255304,
+            0.004041814502032679
+          ],
+          "R2_per_coordinate": [
+            0.7475737439827299,
+            0.6399745259370573
+          ],
+          "RMSE_joint": 0.06967240591050526,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.023910046383663522,
+            0.11913862349450281
+          ],
+          "R2_per_coordinate": [
+            0.2303147968853172,
+            0.2652895107743004
+          ],
+          "RMSE_joint": 0.37821775457818785,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 100000
+      }
+    },
+    "GRAPH": {
+      "Ridge_alpha1": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.002295495754084267,
+            0.009057051866531805
+          ],
+          "R2_per_coordinate": [
+            0.28677713366638435,
+            0.19324120633915975
+          ],
+          "RMSE_joint": 0.10654833466843146,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.05190351855394751,
+            0.2283600761603333
+          ],
+          "R2_per_coordinate": [
+            -0.6708194362959121,
+            -0.40826323449269997
+          ],
+          "RMSE_joint": 0.5293992772135988,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 541859
+      },
+      "ExtraTrees_fixed32": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.0022681921185631736,
+            0.008929160759799134
+          ],
+          "R2_per_coordinate": [
+            0.29526051994711877,
+            0.20463313348146384
+          ],
+          "RMSE_joint": 0.10581754522933476,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.033556398822750994,
+            0.15786078062123005
+          ],
+          "R2_per_coordinate": [
+            -0.08020968379773707,
+            0.02649562368725622
+          ],
+          "RMSE_joint": 0.4375124906148178,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 100000
+      }
+    },
+    "GRAPH_P3": {
+      "Ridge_alpha1": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.0021266175337383356,
+            0.008857336222511596
+          ],
+          "R2_per_coordinate": [
+            0.3392485042459805,
+            0.2110309191970855
+          ],
+          "RMSE_joint": 0.1048043594334221,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.05346174378602358,
+            0.2318176046235871
+          ],
+          "R2_per_coordinate": [
+            -0.7209800627122767,
+            -0.4295853075051197
+          ],
+          "RMSE_joint": 0.534115482278515,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 541859
+      },
+      "ExtraTrees_fixed32": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.0007205471457988475,
+            0.0036627718590032513
+          ],
+          "R2_per_coordinate": [
+            0.7761221297226176,
+            0.6737378288244387
+          ],
+          "RMSE_joint": 0.06620663867620905,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.021052082884272558,
+            0.10738706263652871
+          ],
+          "R2_per_coordinate": [
+            0.32231512934916573,
+            0.33775967010534313
+          ],
+          "RMSE_joint": 0.3583840754285844,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 100000
+      }
+    },
+    "GRAPH_P3_DEGREE": {
+      "Ridge_alpha1": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.0022959999657707433,
+            0.00967036708985181
+          ],
+          "R2_per_coordinate": [
+            0.2866204723858624,
+            0.13861002425132352
+          ],
+          "RMSE_joint": 0.10939089109986513,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.051802329460091535,
+            0.22343671995230796
+          ],
+          "R2_per_coordinate": [
+            -0.6675620712951171,
+            -0.37790161588295
+          ],
+          "RMSE_joint": 0.5246322992462431,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 541859
+      },
+      "ExtraTrees_fixed32": {
+        "validation_all": {
+          "MSE_per_coordinate": [
+            0.0006341894489115445,
+            0.003107390763070492
+          ],
+          "R2_per_coordinate": [
+            0.8029539302146653,
+            0.7232085163703987
+          ],
+          "RMSE_joint": 0.061168457655739826,
+          "n": 79081
+        },
+        "validation_P3_ge2": {
+          "MSE_per_coordinate": [
+            0.018545193888340705,
+            0.09117664678443653
+          ],
+          "R2_per_coordinate": [
+            0.40301406799020945,
+            0.4377269369068789
+          ],
+          "RMSE_joint": 0.33124287263694785,
+          "n": 2679
+        },
+        "fit": "train only structural targets; no validation or test link labels",
+        "train_unique_rows": 100000
+      }
+    }
+  }
+}

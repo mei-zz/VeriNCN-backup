@@ -1,0 +1,2393 @@
+{
+  "state": "PASS",
+  "added": {
+    "A0": 75,
+    "A1": 225,
+    "A2": 225,
+    "A3": 225,
+    "A4": 225
+  },
+  "matched": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "architecture": "Three independently initialized 75parameter templates R/GRAPH/X; 6\u21928 ReLU, mean/max concatenation with two count slots,18\u21921 zero head. R frozen pooling; other slots one 2feature padded token; count slots zero. A0 lower capacity reference75; A1-A4 exactly225 added parameters",
+  "slot_initialization": "PASS",
+  "gradient_activity": [
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "A0",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "A0",
+      "gradient": {
+        "0": {
+          "encoder.weight": 10,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 10,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 10,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 10,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 10,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "A0",
+      "gradient": {
+        "0": {
+          "encoder.weight": 20,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 20,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 20,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 20,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 20,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "A0",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "A0",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "A0",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "SCREEN",
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 10,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 10,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 10,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 10,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 11,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 21,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 11,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 21,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 11,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 21,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 11,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 21,
+          "encoder.bias": 7,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 12,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 12,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 12,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "cora",
+      "seed": 12,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 10,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 10,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 10,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 10,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 11,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 11,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 11,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 11,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 12,
+          "encoder.bias": 4,
+          "head.weight": 10,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 12,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 12,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 12,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "REPLICATION",
+      "dataset": "pubmed",
+      "seed": 12,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 18,
+          "encoder.bias": 6,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 13,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 14,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 13,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 14,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 13,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 14,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 13,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 14,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 14,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 24,
+          "encoder.bias": 8,
+          "head.weight": 18,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 14,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 24,
+          "encoder.bias": 8,
+          "head.weight": 18,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 14,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 24,
+          "encoder.bias": 8,
+          "head.weight": 18,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 14,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 24,
+          "encoder.bias": 8,
+          "head.weight": 18,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 15,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 15,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 15,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "cora",
+      "seed": 15,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 13,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 13,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 13,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 13,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 9,
+          "encoder.bias": 3,
+          "head.weight": 8,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 12,
+          "encoder.bias": 6,
+          "head.weight": 12,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 14,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 6,
+          "encoder.bias": 2,
+          "head.weight": 6,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 14,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 6,
+          "encoder.bias": 2,
+          "head.weight": 6,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 14,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 6,
+          "encoder.bias": 2,
+          "head.weight": 6,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 14,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 6,
+          "encoder.bias": 2,
+          "head.weight": 6,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 14,
+          "encoder.bias": 7,
+          "head.weight": 14,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 15,
+      "arm": "A1",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 15,
+      "arm": "A2",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 15,
+      "arm": "A3",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    },
+    {
+      "phase": "INNER",
+      "dataset": "pubmed",
+      "seed": 15,
+      "arm": "A4",
+      "gradient": {
+        "0": {
+          "encoder.weight": 15,
+          "encoder.bias": 5,
+          "head.weight": 12,
+          "head.bias": 1
+        },
+        "1": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        },
+        "2": {
+          "encoder.weight": 16,
+          "encoder.bias": 8,
+          "head.weight": 16,
+          "head.bias": 1
+        }
+      }
+    }
+  ],
+  "limitation": "Nominal template parameters matched. Scalar adapters use two input coordinates, duplicated mean/max, zero count slots; zero-coordinate weights are inert for ALL G/PATH/PBD adapters. R branch common. Input rank and functional capacity can differ; no added dummy module. A0 lowercapacity reference."
+}

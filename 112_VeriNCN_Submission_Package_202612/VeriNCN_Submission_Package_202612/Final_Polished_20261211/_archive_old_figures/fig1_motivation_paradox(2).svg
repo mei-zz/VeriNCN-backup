@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 770" width="1580" height="770">
+<defs>
+  <style>
+    text { font-family: 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #242C37; }
+    .sub { font-size: 12.5px; font-weight: 600; fill: #242C37; }
+    .lbl { font-size: 12px; fill: #242C37; }
+    .mut { font-size: 11.5px; fill: #5B6778; }
+    .node { font-size: 15px; font-weight: 700; fill: #242C37; }
+    .badge { font-size: 11.5px; font-weight: 700; }
+    .val { font-size: 12px; font-weight: 700; fill: #242C37; }
+    .tick { font-size: 11px; fill: #5B6778; }
+    .barlbl { font-size: 11.5px; font-weight: 600; fill: #242C37; }
+  </style>
+  <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#242C37"/>
+  </marker>
+  <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B7A6E"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8553D"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1580" height="770" fill="#FFFFFF"/>
+<rect x="18" y="16" width="460" height="390" rx="10" fill="#F2F6FB" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="18" y="16" width="460" height="38" rx="10" fill="#1D4E89" opacity="0.12"/>
+<line x1="18" y1="54" x2="478" y2="54" stroke="#1D4E89" stroke-width="1.6" opacity="0.5"/>
+<text x="248.0" y="41" text-anchor="middle" class="title" fill="#1D4E89">(a) 稀疏同配图：有效补全</text>
+<rect x="496" y="16" width="510" height="390" rx="10" fill="#FDF4F2" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="496" y="16" width="510" height="38" rx="10" fill="#C8553D" opacity="0.12"/>
+<line x1="496" y1="54" x2="1006" y2="54" stroke="#C8553D" stroke-width="1.6" opacity="0.5"/>
+<text x="751.0" y="41" text-anchor="middle" class="title" fill="#C8553D">(b) 枢纽／异配图：NCNC 盲加过补全</text>
+<rect x="1024" y="16" width="538" height="390" rx="10" fill="#F0F8F6" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="1024" y="16" width="538" height="38" rx="10" fill="#1B7A6E" opacity="0.12"/>
+<line x1="1024" y1="54" x2="1562" y2="54" stroke="#1B7A6E" stroke-width="1.6" opacity="0.5"/>
+<text x="1293.0" y="41" text-anchor="middle" class="title" fill="#1B7A6E">(c) VeriNCN (SALC=clean)：两层协同校验</text>
+<line x1="86" y1="195" x2="186" y2="118" stroke="#242C37" stroke-width="2.6"/>
+<line x1="186" y1="118" x2="308" y2="118" stroke="#242C37" stroke-width="2.6"/>
+<line x1="308" y1="118" x2="408" y2="195" stroke="#242C37" stroke-width="2.6"/>
+<line x1="186" y1="118" x2="408" y2="195" stroke="#1B7A6E" stroke-width="2.2" stroke-dasharray="7,4"/>
+<line x1="308" y1="118" x2="86" y2="195" stroke="#1D4E89" stroke-width="2.0" stroke-dasharray="7,4"/>
+<line x1="108" y1="195" x2="386" y2="195" stroke="#C68B2C" stroke-width="2.2" stroke-dasharray="3,4"/>
+<circle cx="86" cy="195" r="22" fill="#E2ECF7" stroke="#1D4E89" stroke-width="2.2"/>
+<text x="86" y="200" text-anchor="middle" class="node">u</text>
+<circle cx="408" cy="195" r="22" fill="#E2ECF7" stroke="#1D4E89" stroke-width="2.2"/>
+<text x="408" y="200" text-anchor="middle" class="node">v</text>
+<circle cx="186" cy="118" r="17" fill="#FFFFFF" stroke="#242C37" stroke-width="2.2"/>
+<text x="186" y="123" text-anchor="middle" class="node">w</text>
+<circle cx="308" cy="118" r="17" fill="#FFFFFF" stroke="#242C37" stroke-width="2.2"/>
+<text x="308" y="123" text-anchor="middle" class="node">z</text>
+<text x="247" y="88" text-anchor="middle" class="sub">观测 3-hop 路径 u–w–z–v</text>
+<text x="247" y="182" text-anchor="middle" class="lbl" fill="#1B7A6E" font-weight="700">候选缺失腿 w–v (c<tspan baseline-shift="sub" font-size="74%">e</tspan> ≥ 1)</text>
+<text x="247" y="218" text-anchor="middle" class="mut">c<tspan baseline-shift="sub" font-size="74%">0</tspan> = 0</text>
+<rect x="78" y="254" width="142" height="36" rx="6" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5"/>
+<text x="149" y="277" text-anchor="middle" class="sub" fill="#1D4E89">Z<tspan baseline-shift="sub" font-size="74%">L</tspan> (c<tspan baseline-shift="sub" font-size="74%">e</tspan> ≥ 1)</text>
+<rect x="274" y="254" width="142" height="36" rx="6" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.5"/>
+<text x="345" y="277" text-anchor="middle" class="sub" fill="#1B7A6E">Z<tspan baseline-shift="sub" font-size="74%">R</tspan> (c<tspan baseline-shift="sub" font-size="74%">e</tspan> ≥ 1)</text>
+<line x1="220" y1="272" x2="270" y2="272" stroke="#1B7A6E" stroke-width="2" marker-end="url(#arrTeal)" marker-start="url(#arrTeal)"/>
+<rect x="44" y="346" width="408" height="38" rx="6" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.2"/>
+<text x="248" y="370" text-anchor="middle" class="sub" fill="#1D4E89">双侧获 3-hop 闭合支撑 → 补全有效</text>
+<line x1="594" y1="174" x2="544" y2="104" stroke="#242C37" stroke-width="1.8"/>
+<line x1="544" y1="104" x2="910" y2="174" stroke="#C8553D" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.85"/>
+<circle cx="544" cy="104" r="11" fill="#FDE8E4" stroke="#C8553D" stroke-width="1.6"/>
+<line x1="594" y1="174" x2="602" y2="92" stroke="#242C37" stroke-width="1.8"/>
+<line x1="602" y1="92" x2="910" y2="174" stroke="#C8553D" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.85"/>
+<circle cx="602" cy="92" r="11" fill="#FDE8E4" stroke="#C8553D" stroke-width="1.6"/>
+<line x1="594" y1="174" x2="664" y2="96" stroke="#242C37" stroke-width="1.8"/>
+<line x1="664" y1="96" x2="910" y2="174" stroke="#C8553D" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.85"/>
+<circle cx="664" cy="96" r="11" fill="#FDE8E4" stroke="#C8553D" stroke-width="1.6"/>
+<line x1="594" y1="174" x2="722" y2="108" stroke="#242C37" stroke-width="1.8"/>
+<line x1="722" y1="108" x2="910" y2="174" stroke="#C8553D" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.85"/>
+<circle cx="722" cy="108" r="11" fill="#FDE8E4" stroke="#C8553D" stroke-width="1.6"/>
+<line x1="594" y1="174" x2="752" y2="224" stroke="#242C37" stroke-width="2.2"/>
+<line x1="910" y1="174" x2="752" y2="224" stroke="#242C37" stroke-width="2.2"/>
+<line x1="616" y1="174" x2="888" y2="174" stroke="#C68B2C" stroke-width="2.0" stroke-dasharray="3,4"/>
+<circle cx="752" cy="224" r="13" fill="#FFFFFF" stroke="#242C37" stroke-width="2.0"/>
+<circle cx="594" cy="174" r="22" fill="#FDE8E4" stroke="#C8553D" stroke-width="2.2"/>
+<text x="594" y="179" text-anchor="middle" class="node">u</text>
+<circle cx="910" cy="174" r="22" fill="#FDE8E4" stroke="#C8553D" stroke-width="2.2"/>
+<text x="910" y="179" text-anchor="middle" class="node">v</text>
+<text x="815" y="88" text-anchor="middle" class="sub" fill="#C8553D">单侧枢纽/异配候选 (c<tspan baseline-shift="sub" font-size="74%">e</tspan> = 0)</text>
+<text x="752" y="255" text-anchor="middle" class="mut">观测共同邻居 Z<tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+<text x="751" y="286" text-anchor="middle" class="sub">NCNC 盲加算子：Z<tspan baseline-shift="sub" font-size="74%">0</tspan> + Z<tspan baseline-shift="sub" font-size="74%">L</tspan> + Z<tspan baseline-shift="sub" font-size="74%">R</tspan></text>
+<rect x="526" y="298" width="60" height="32" rx="4" fill="#6B7A8C" stroke="#242C37" stroke-width="1"/>
+<text x="556" y="319" text-anchor="middle" class="badge" fill="#FFFFFF">Z<tspan baseline-shift="sub" font-size="74%">0</tspan></text>
+<rect x="590" y="298" width="322" height="32" rx="4" fill="#C8553D" stroke="#242C37" stroke-width="1"/>
+<text x="751" y="319" text-anchor="middle" class="badge" fill="#FFFFFF">无锚定单侧溢出 Z<tspan baseline-shift="sub" font-size="74%">L</tspan></text>
+<rect x="916" y="298" width="60" height="32" rx="4" fill="#E6A99C" stroke="#242C37" stroke-width="1"/>
+<text x="946" y="319" text-anchor="middle" class="badge" fill="#242C37">Z<tspan baseline-shift="sub" font-size="74%">R</tspan></text>
+<rect x="522" y="346" width="458" height="38" rx="6" fill="#FFFFFF" stroke="#C8553D" stroke-width="1.2"/>
+<text x="751" y="370" text-anchor="middle" class="sub" fill="#C8553D">单侧虚拟质量膨胀 → 淹没真实信号，前排假阳性激增</text>
+<rect x="1040" y="66" width="506" height="196" rx="8" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="1052" y="86" class="badge" fill="#1D4E89">前端证据构建层：SALC (3-hop + LOO) + TVD/VETU</text>
+<line x1="1076" y1="158" x2="1152" y2="118" stroke="#242C37" stroke-width="2.0"/>
+<line x1="1152" y1="118" x2="1248" y2="118" stroke="#242C37" stroke-width="2.0"/>
+<line x1="1248" y1="118" x2="1324" y2="158" stroke="#242C37" stroke-width="2.0"/>
+<line x1="1152" y1="118" x2="1324" y2="158" stroke="#1B7A6E" stroke-width="2.2" stroke-dasharray="6,3"/>
+<line x1="1076" y1="158" x2="1152" y2="206" stroke="#5B6778" stroke-width="1.5"/>
+<line x1="1152" y1="206" x2="1324" y2="158" stroke="#C8553D" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.7"/>
+<circle cx="1076" cy="158" r="16" fill="#E0F2EF" stroke="#1B7A6E" stroke-width="1.8"/>
+<text x="1076" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#242C37">u</text>
+<circle cx="1324" cy="158" r="16" fill="#E0F2EF" stroke="#1B7A6E" stroke-width="1.8"/>
+<text x="1324" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#242C37">v</text>
+<circle cx="1152" cy="118" r="12" fill="#FFFFFF" stroke="#242C37" stroke-width="1.8"/>
+<text x="1152" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#242C37">w</text>
+<circle cx="1248" cy="118" r="12" fill="#FFFFFF" stroke="#242C37" stroke-width="1.8"/>
+<text x="1248" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#242C37">z</text>
+<circle cx="1152" cy="206" r="11" fill="#FDE8E4" stroke="#C8553D" stroke-width="1.8"/>
+<text x="1152" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#242C37">×</text>
+<text x="1200" y="101" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1B7A6E">3-hop 锚定 (c<tspan baseline-shift="sub" font-size="74%">e</tspan> ≥ 1)</text>
+<text x="1238" y="230" text-anchor="middle" font-size="10.8" fill="#C8553D">非锚定 (c<tspan baseline-shift="sub" font-size="74%">e</tspan> = 0)</text>
+<line x1="1344" y1="158" x2="1374" y2="158" stroke="#242C37" stroke-width="1.6" marker-end="url(#arrDark)"/>
+<rect x="1380" y="98" width="154" height="30" rx="5" fill="#F2F6FB" stroke="#1D4E89" stroke-width="1.3"/>
+<text x="1457.0" y="117.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4E89">加性流 Z<tspan baseline-shift="sub" font-size="74%">add</tspan></text>
+<rect x="1380" y="134" width="154" height="30" rx="5" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.3"/>
+<text x="1457.0" y="153.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B7A6E">共鸣流 Z<tspan baseline-shift="sub" font-size="74%">cons</tspan></text>
+<rect x="1380" y="170" width="154" height="30" rx="5" fill="#FCF8EE" stroke="#C68B2C" stroke-width="1.3"/>
+<text x="1457.0" y="189.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C68B2C">失衡流 Z<tspan baseline-shift="sub" font-size="74%">asym</tspan></text>
+<rect x="1380" y="212" width="154" height="32" rx="5" fill="#EDF2F7" stroke="#242C37" stroke-width="1.3"/>
+<text x="1457.0" y="232.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#242C37">8 维状态 φ<tspan baseline-shift="sub" font-size="74%">q</tspan></text>
+<rect x="1040" y="280" width="506" height="106" rx="8" fill="#FFFFFF" stroke="#1B7A6E" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="1052" y="300" class="badge" fill="#1B7A6E">后端状态调节层：RAVD 体制门控</text>
+<line x1="1457" y1="244" x2="1457" y2="278" stroke="#1B7A6E" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<rect x="1054" y="314" width="318" height="54" rx="6" fill="#F0F8F6" stroke="#1B7A6E" stroke-width="1.4"/>
+<text x="1213" y="337" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1B7A6E">动态门控 (g<tspan baseline-shift="sub" font-size="74%">add</tspan>, g<tspan baseline-shift="sub" font-size="74%">cons</tspan>, g<tspan baseline-shift="sub" font-size="74%">asym</tspan>) + s<tspan baseline-shift="sub" font-size="74%">regime</tspan></text>
+<text x="1213" y="356" text-anchor="middle" font-size="10.8" fill="#5B6778">SALC (3-hop + LOO) ↔ RAVD (7/8 scalar stats)</text>
+<line x1="1374" y1="341" x2="1402" y2="341" stroke="#1B7A6E" stroke-width="2.0" marker-end="url(#arrTeal)"/>
+<rect x="1408" y="314" width="126" height="54" rx="6" fill="#1D4E89" stroke="#242C37" stroke-width="1.3"/>
+<text x="1471" y="346" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">校准得分 s(u,v)</text>
+<line x1="250" y1="426" x2="290" y2="426" stroke="#242C37" stroke-width="2.6"/>
+<text x="298" y="430" class="lbl">观测边</text>
+<line x1="470" y1="426" x2="510" y2="426" stroke="#1B7A6E" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="518" y="430" class="lbl">3-hop 锚定候选腿 (c<tspan baseline-shift="sub" font-size="74%">e</tspan> ≥ 1)</text>
+<line x1="805" y1="426" x2="845" y2="426" stroke="#C8553D" stroke-width="2.0" stroke-dasharray="4,4"/>
+<text x="853" y="430" class="lbl">无锚定噪声腿 (c<tspan baseline-shift="sub" font-size="74%">e</tspan> = 0)</text>
+<line x1="1125" y1="426" x2="1165" y2="426" stroke="#C68B2C" stroke-width="2.2" stroke-dasharray="3,4"/>
+<text x="1173" y="430" class="lbl">待预测目标对 (u,v)</text>
+<rect x="18" y="452" width="500" height="300" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="268.0" y="476" text-anchor="middle" class="title">(d) Amazon-Photo (测试集 Hits@20)</text>
+<line x1="84" y1="710.0" x2="496" y2="710.0" stroke="#E5E9F0" stroke-width="1"/>
+<text x="76" y="714.0" text-anchor="end" class="tick">0</text>
+<line x1="84" y1="659.0" x2="496" y2="659.0" stroke="#E5E9F0" stroke-width="1"/>
+<text x="76" y="663.0" text-anchor="end" class="tick">10</text>
+<line x1="84" y1="608.1" x2="496" y2="608.1" stroke="#E5E9F0" stroke-width="1"/>
+<text x="76" y="612.1" text-anchor="end" class="tick">20</text>
+<line x1="84" y1="557.1" x2="496" y2="557.1" stroke="#E5E9F0" stroke-width="1"/>
+<text x="76" y="561.1" text-anchor="end" class="tick">30</text>
+<line x1="84" y1="506.2" x2="496" y2="506.2" stroke="#E5E9F0" stroke-width="1"/>
+<text x="76" y="510.2" text-anchor="end" class="tick">40</text>
+<line x1="84" y1="496" x2="84" y2="710" stroke="#242C37" stroke-width="1.2"/>
+<line x1="84" y1="710" x2="496" y2="710" stroke="#242C37" stroke-width="1.2"/>
+<text x="36" y="603.0" text-anchor="middle" class="mut" transform="rotate(-90 36 603.0)">独立测试集得分 (%)</text>
+<line x1="84" y1="556.5" x2="496" y2="556.5" stroke="#6B7A8C" stroke-width="1.4" stroke-dasharray="5,4"/>
+<rect x="107.5" y="556.5" width="56" height="153.5" rx="3" fill="#6B7A8C" stroke="#242C37" stroke-width="0.9"/>
+<text x="135.5" y="550.5" text-anchor="middle" class="val">30.12</text>
+<text x="135.5" y="730.0" text-anchor="middle" class="barlbl">NCN</text>
+<rect x="210.5" y="606.1" width="56" height="103.9" rx="3" fill="#C8553D" stroke="#242C37" stroke-width="0.9"/>
+<text x="238.5" y="600.1" text-anchor="middle" class="val">20.40</text>
+<text x="238.5" y="730.0" text-anchor="middle" class="barlbl">NCNC</text>
+<rect x="313.5" y="542.4" width="56" height="167.6" rx="3" fill="#1D4E89" stroke="#242C37" stroke-width="0.9"/>
+<text x="341.5" y="536.4" text-anchor="middle" class="val">32.90</text>
+<text x="341.5" y="730.0" text-anchor="middle" class="barlbl">VeriNCN</text>
+<rect x="416.5" y="540.1" width="56" height="169.9" rx="3" fill="#1B7A6E" stroke="#242C37" stroke-width="0.9"/>
+<text x="444.5" y="534.1" text-anchor="middle" class="val">33.34</text>
+<text x="444.5" y="730.0" text-anchor="middle" class="barlbl">VeriNCN-H</text>
+<line x1="135.5" y1="534.5" x2="238.5" y2="534.5" stroke="#C8553D" stroke-width="1.8" marker-end="url(#arrRed)"/>
+<text x="187.0" y="528.5" text-anchor="middle" class="badge" fill="#C8553D">-9.72 pp</text>
+<line x1="248.5" y1="518.1" x2="444.5" y2="518.1" stroke="#1B7A6E" stroke-width="1.8" marker-end="url(#arrTeal)"/>
+<text x="347.5" y="512.1" text-anchor="middle" class="badge" fill="#1B7A6E">+12.94 pp</text>
+<rect x="540" y="452" width="500" height="300" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="790.0" y="476" text-anchor="middle" class="title">(e) Coauthor-CS (测试集 Hits@100)</text>
+<line x1="606" y1="710.0" x2="1018" y2="710.0" stroke="#E5E9F0" stroke-width="1"/>
+<text x="598" y="714.0" text-anchor="end" class="tick">76</text>
+<line x1="606" y1="654.2" x2="1018" y2="654.2" stroke="#E5E9F0" stroke-width="1"/>
+<text x="598" y="658.2" text-anchor="end" class="tick">79</text>
+<line x1="606" y1="598.3" x2="1018" y2="598.3" stroke="#E5E9F0" stroke-width="1"/>
+<text x="598" y="602.3" text-anchor="end" class="tick">82</text>
+<line x1="606" y1="542.5" x2="1018" y2="542.5" stroke="#E5E9F0" stroke-width="1"/>
+<text x="598" y="546.5" text-anchor="end" class="tick">85</text>
+<line x1="606" y1="496" x2="606" y2="710" stroke="#242C37" stroke-width="1.2"/>
+<line x1="606" y1="710" x2="1018" y2="710" stroke="#242C37" stroke-width="1.2"/>
+<text x="558" y="603.0" text-anchor="middle" class="mut" transform="rotate(-90 558 603.0)">独立测试集得分 (%)</text>
+<line x1="606" y1="574.7" x2="1018" y2="574.7" stroke="#6B7A8C" stroke-width="1.4" stroke-dasharray="5,4"/>
+<rect x="629.5" y="574.7" width="56" height="135.3" rx="3" fill="#6B7A8C" stroke="#242C37" stroke-width="0.9"/>
+<text x="657.5" y="568.7" text-anchor="middle" class="val">83.27</text>
+<text x="657.5" y="730.0" text-anchor="middle" class="barlbl">NCN</text>
+<rect x="732.5" y="629.8" width="56" height="80.2" rx="3" fill="#C8553D" stroke="#242C37" stroke-width="0.9"/>
+<text x="760.5" y="623.8" text-anchor="middle" class="val">80.31</text>
+<text x="760.5" y="730.0" text-anchor="middle" class="barlbl">NCNC</text>
+<rect x="835.5" y="558.5" width="56" height="151.5" rx="3" fill="#1D4E89" stroke="#242C37" stroke-width="0.9"/>
+<text x="863.5" y="552.5" text-anchor="middle" class="val">84.14</text>
+<text x="863.5" y="730.0" text-anchor="middle" class="barlbl">VeriNCN</text>
+<rect x="938.5" y="550.3" width="56" height="159.7" rx="3" fill="#1B7A6E" stroke="#242C37" stroke-width="0.9"/>
+<text x="966.5" y="544.3" text-anchor="middle" class="val">84.58</text>
+<text x="966.5" y="730.0" text-anchor="middle" class="barlbl">VeriNCN-H</text>
+<line x1="657.5" y1="552.7" x2="760.5" y2="552.7" stroke="#C8553D" stroke-width="1.8" marker-end="url(#arrRed)"/>
+<text x="709.0" y="546.7" text-anchor="middle" class="badge" fill="#C8553D">-2.96 pp</text>
+<line x1="770.5" y1="528.3" x2="966.5" y2="528.3" stroke="#1B7A6E" stroke-width="1.8" marker-end="url(#arrTeal)"/>
+<text x="869.5" y="522.3" text-anchor="middle" class="badge" fill="#1B7A6E">+4.27 pp</text>
+<rect x="1062" y="452" width="500" height="300" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1312.0" y="476" text-anchor="middle" class="title">(f) Actor (测试集 Hits@20)</text>
+<line x1="1128" y1="710.0" x2="1540" y2="710.0" stroke="#E5E9F0" stroke-width="1"/>
+<text x="1120" y="714.0" text-anchor="end" class="tick">10</text>
+<line x1="1128" y1="650.6" x2="1540" y2="650.6" stroke="#E5E9F0" stroke-width="1"/>
+<text x="1120" y="654.6" text-anchor="end" class="tick">15</text>
+<line x1="1128" y1="591.1" x2="1540" y2="591.1" stroke="#E5E9F0" stroke-width="1"/>
+<text x="1120" y="595.1" text-anchor="end" class="tick">20</text>
+<line x1="1128" y1="531.7" x2="1540" y2="531.7" stroke="#E5E9F0" stroke-width="1"/>
+<text x="1120" y="535.7" text-anchor="end" class="tick">25</text>
+<line x1="1128" y1="496" x2="1128" y2="710" stroke="#242C37" stroke-width="1.2"/>
+<line x1="1128" y1="710" x2="1540" y2="710" stroke="#242C37" stroke-width="1.2"/>
+<text x="1080" y="603.0" text-anchor="middle" class="mut" transform="rotate(-90 1080 603.0)">独立测试集得分 (%)</text>
+<line x1="1128" y1="579.7" x2="1540" y2="579.7" stroke="#6B7A8C" stroke-width="1.4" stroke-dasharray="5,4"/>
+<rect x="1151.5" y="579.7" width="56" height="130.3" rx="3" fill="#6B7A8C" stroke="#242C37" stroke-width="0.9"/>
+<text x="1179.5" y="573.7" text-anchor="middle" class="val">20.96</text>
+<text x="1179.5" y="730.0" text-anchor="middle" class="barlbl">NCN</text>
+<rect x="1254.5" y="625.7" width="56" height="84.3" rx="3" fill="#C8553D" stroke="#242C37" stroke-width="0.9"/>
+<text x="1282.5" y="619.7" text-anchor="middle" class="val">17.09</text>
+<text x="1282.5" y="730.0" text-anchor="middle" class="barlbl">NCNC</text>
+<rect x="1357.5" y="585.3" width="56" height="124.7" rx="3" fill="#1D4E89" stroke="#242C37" stroke-width="0.9"/>
+<text x="1385.5" y="579.3" text-anchor="middle" class="val">20.49</text>
+<text x="1385.5" y="730.0" text-anchor="middle" class="barlbl">VeriNCN</text>
+<rect x="1460.5" y="558.3" width="56" height="151.7" rx="3" fill="#1B7A6E" stroke="#242C37" stroke-width="0.9"/>
+<text x="1488.5" y="552.3" text-anchor="middle" class="val">22.76</text>
+<text x="1488.5" y="730.0" text-anchor="middle" class="barlbl">VeriNCN-H</text>
+<line x1="1179.5" y1="557.7" x2="1282.5" y2="557.7" stroke="#C8553D" stroke-width="1.8" marker-end="url(#arrRed)"/>
+<text x="1231.0" y="551.7" text-anchor="middle" class="badge" fill="#C8553D">-3.87 pp</text>
+<line x1="1292.5" y1="536.3" x2="1488.5" y2="536.3" stroke="#1B7A6E" stroke-width="1.8" marker-end="url(#arrTeal)"/>
+<text x="1391.5" y="530.3" text-anchor="middle" class="badge" fill="#1B7A6E">+5.67 pp</text>
+</svg>

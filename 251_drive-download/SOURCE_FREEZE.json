@@ -1,0 +1,45 @@
+{
+  "task": "L3_ROLE_BACKGROUND200_20261020",
+  "workspace": "DCDLP-main",
+  "local_commit": "5da7af3d282f4378b128a0ef8fb7f2e3503a9c74",
+  "workspace_verification": "LOCAL_GIT_AND_REMOTE_PATH_SOURCE_HASHES",
+  "remote_git_commit": null,
+  "parent_hashes": {
+    "SOC_ATTRIBUTION100_20261020/runner.py": "7e40b29f9fb611062593e43c5b5bf76a28d2f991e6ac8316945089c31dbe3e67",
+    "SOC_EXTERNAL_LONG100_20261020/runner.py": "490d1727d4e7c13c5d231e53c8a747c2d594feb422045ccd9ebb6ea548997f05",
+    "L3_SECOND_ORDER_CONTRAST_COLLAB_20261019/runner.py": "1757e484e7e09a35c82a246bb9c1b160a25ccbb90f9df191fcaf0472abcf4c30",
+    "L2_JOINT_OPTIMIZATION_20261019/runner.py": "28784fbbc0f12684dde2019ed679a4720c5f23f5b1942284515736fec96220e9",
+    "PAPER_THREE_INNOVATIONS_FINAL_20261017/common.py": "a2f78292c308fce802c90c67f1b6f26dd49700d222bb48eba75df14117636ec9"
+  },
+  "files": {
+    "controller.py": "2b751f9198b5124a757bcee8c639661cf15025c0c2e3d7c0e7a5325b1024d3bb",
+    "PROTOCOL.md": "4526b3fa1b23f7423e2009315be67153a0d3dbe9df1a54245f59916a22f84673",
+    "role_features.py": "cb435c8680320599ae2c01b70e29f92fd10207245cfc4ab05d8596b827397118",
+    "runner.py": "b2b74a43bfeafb09d4aa68136f0fbfefedef4202b2eb000182c78540204019ce",
+    "sanity.py": "7fe06d7d68952ec54d2bbae474abfbe595a8dd8e89a8eeb4acb8723773f98a61"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "datasets": [
+    "cora",
+    "pubmed",
+    "citeseer"
+  ],
+  "arms": [
+    "NO_SOC",
+    "CAPACITY",
+    "ROLE",
+    "RAW_ROLE",
+    "ROLE_SHUFFLE"
+  ],
+  "epochs": 200,
+  "total_trajectories": 45,
+  "new_trajectories": 27,
+  "resumed_trajectories": 18,
+  "primary_checkpoint": 200,
+  "test_opened": false,
+  "infrastructure_correction": "Rename new features module role_features to avoid legacy generic module collision; features/protocol unchanged"
+}

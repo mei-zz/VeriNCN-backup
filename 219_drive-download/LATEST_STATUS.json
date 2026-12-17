@@ -1,0 +1,440 @@
+{
+  "status": {
+    "state": "COMPLETE",
+    "completed": 9,
+    "total": 9,
+    "epochs": 100,
+    "corrected_eval": true,
+    "test_opened": false,
+    "next_step": "COLLECT_AND_RESEARCH_REVIEW"
+  },
+  "active": null,
+  "preparation": {
+    "stage": "COMPLETE",
+    "done": 4636534,
+    "total": 4636534,
+    "events": 117547022,
+    "seconds": 124.17308743111789,
+    "test_opened": false
+  },
+  "preflight": {
+    "state": "PASS",
+    "smokes": {
+      "M0": {
+        "state": "PASS",
+        "arm": "M0",
+        "loss": 1.4440076351165771,
+        "gradient_l2": 2.842071533203125,
+        "peak_gpu_mib": 2320.9501953125,
+        "old_head_zero": true,
+        "base_init_sha256": "dea08ac8c4475b604a2f45c9d3831cfe1d231d5bdcee3143198acda02eb53e77",
+        "initial_fusion_sha256": "5b00cc6a478e7414d52e7132d189945b834ea54aabcf73782911ba76a7f9df82",
+        "initial_response_sha256": null,
+        "parameters": 31511,
+        "response_parameters": 0,
+        "test_opened": false
+      },
+      "RESP_SET": {
+        "state": "PASS",
+        "arm": "RESP_SET",
+        "loss": 1.4440076351165771,
+        "gradient_l2": 2.846971035003662,
+        "peak_gpu_mib": 6180.40185546875,
+        "old_head_zero": true,
+        "base_init_sha256": "dea08ac8c4475b604a2f45c9d3831cfe1d231d5bdcee3143198acda02eb53e77",
+        "initial_fusion_sha256": "5b00cc6a478e7414d52e7132d189945b834ea54aabcf73782911ba76a7f9df82",
+        "initial_response_sha256": "835932e617833a88755e9485a7e16ac8255a03ce2c6b869e0bc92227d23054b5",
+        "parameters": 32680,
+        "response_parameters": 1169,
+        "test_opened": false
+      },
+      "RAW_SET": {
+        "state": "PASS",
+        "arm": "RAW_SET",
+        "loss": 1.4440076351165771,
+        "gradient_l2": 2.8490803241729736,
+        "peak_gpu_mib": 6180.40185546875,
+        "old_head_zero": true,
+        "base_init_sha256": "dea08ac8c4475b604a2f45c9d3831cfe1d231d5bdcee3143198acda02eb53e77",
+        "initial_fusion_sha256": "5b00cc6a478e7414d52e7132d189945b834ea54aabcf73782911ba76a7f9df82",
+        "initial_response_sha256": "835932e617833a88755e9485a7e16ac8255a03ce2c6b869e0bc92227d23054b5",
+        "parameters": 32680,
+        "response_parameters": 1169,
+        "test_opened": false
+      }
+    },
+    "max_peak_mib": 6180.40185546875,
+    "admitted_workers": 1,
+    "disk_free": 3050237952,
+    "shm_free": 57497350144,
+    "reason": "single V100 worker keeps the 3.8GB exact event bank resident and avoids duplicate full-graph allocations",
+    "test_opened": false
+  },
+  "progress": {
+    "results/RESP_SET/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "RESP_SET",
+      "seed": 1,
+      "epoch": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.47814726050196393,
+          "hits20": 0.5749284335263963,
+          "hits50": 0.623893216164037,
+          "hits100": 0.6637207908927502,
+          "global_pool_mrr": 0.1756725104591141,
+          "ce": 0.6744980162472021,
+          "auc": 0.9756006200485987,
+          "ap": 0.9713068566598829
+        },
+        "50": {
+          "hits10": 0.4737866986219293,
+          "hits20": 0.5738299713734105,
+          "hits50": 0.6275048265761267,
+          "hits100": 0.6624226083483123,
+          "global_pool_mrr": 0.19667924467423684,
+          "ce": 0.6714449020773134,
+          "auc": 0.9751385842320752,
+          "ap": 0.9704798883909306
+        },
+        "100": {
+          "hits10": 0.48854936422342055,
+          "hits20": 0.5657080087876972,
+          "hits50": 0.6180347513481126,
+          "hits100": 0.6685640103854603,
+          "global_pool_mrr": 0.16156425226008575,
+          "ce": 0.6244932016588784,
+          "auc": 0.9743987212901937,
+          "ap": 0.9694050221175947
+        }
+      },
+      "test_opened": false
+    },
+    "results/RESP_SET/seed2/progress.json": {
+      "state": "TRAINING",
+      "arm": "RESP_SET",
+      "seed": 2,
+      "epoch": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.47458558018773717,
+          "hits20": 0.5676719259703082,
+          "hits50": 0.6200485986285866,
+          "hits100": 0.6527528127288463,
+          "global_pool_mrr": 0.18325675127210728,
+          "ce": 0.6211635338415366,
+          "auc": 0.975066790659743,
+          "ap": 0.9705349956115183
+        },
+        "50": {
+          "hits10": 0.48909859529991345,
+          "hits20": 0.5623294054989681,
+          "hits50": 0.6246588109979362,
+          "hits100": 0.6632880633779376,
+          "global_pool_mrr": 0.20038709324872908,
+          "ce": 0.607160671305546,
+          "auc": 0.9757147268823647,
+          "ap": 0.9707214846073446
+        },
+        "100": {
+          "hits10": 0.47491844750682377,
+          "hits20": 0.5528926170028626,
+          "hits50": 0.6193828639904134,
+          "hits100": 0.6563977098728447,
+          "global_pool_mrr": 0.1767941380955136,
+          "ce": 0.6580294696714979,
+          "auc": 0.9747955051261566,
+          "ap": 0.9692481787058445
+        }
+      },
+      "test_opened": false
+    },
+    "results/RESP_SET/seed0/progress.json": {
+      "state": "COMPLETE",
+      "arm": "RESP_SET",
+      "seed": 0,
+      "epoch": 100,
+      "epochs": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.4863524399174489,
+          "hits20": 0.5659077291791492,
+          "hits50": 0.6279042673590307,
+          "hits100": 0.6704779974702084,
+          "global_pool_mrr": 0.132070218730026,
+          "ce": 0.5859970717204653,
+          "auc": 0.9765292182611011,
+          "ap": 0.9721057184905089
+        },
+        "50": {
+          "hits10": 0.5013647560082551,
+          "hits20": 0.5736302509819586,
+          "hits50": 0.623693495772585,
+          "hits100": 0.6636542174289328,
+          "global_pool_mrr": 0.12045680319105155,
+          "ce": 0.6018703368175424,
+          "auc": 0.9762879402170295,
+          "ap": 0.9709902353840033
+        },
+        "100": {
+          "hits10": 0.4598229145862459,
+          "hits20": 0.5740962652286798,
+          "hits50": 0.6373909859529991,
+          "hits100": 0.6741395379801611,
+          "global_pool_mrr": 0.12509910570561497,
+          "ce": 0.6654161992616132,
+          "auc": 0.9758982653451835,
+          "ap": 0.9707094798461887
+        }
+      },
+      "evaluation_repaired": true,
+      "test_opened": false
+    },
+    "results/M0/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "M0",
+      "seed": 1,
+      "epoch": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.48568670527927565,
+          "hits20": 0.5728313694161508,
+          "hits50": 0.6283869249717062,
+          "hits100": 0.668747087410958,
+          "global_pool_mrr": 0.167664761683404,
+          "ce": 0.6435362304185666,
+          "auc": 0.9754402526462951,
+          "ap": 0.971087656381638
+        },
+        "50": {
+          "hits10": 0.4758504760002663,
+          "hits20": 0.5778077358364956,
+          "hits50": 0.6289860861460622,
+          "hits100": 0.6627721190333533,
+          "global_pool_mrr": 0.15995355383125065,
+          "ce": 0.65413380411095,
+          "auc": 0.9740255051261567,
+          "ap": 0.969103091866869
+        },
+        "100": {
+          "hits10": 0.4859363557685906,
+          "hits20": 0.5621796152053792,
+          "hits50": 0.624043006457626,
+          "hits100": 0.6702782770787564,
+          "global_pool_mrr": 0.18004892438730843,
+          "ce": 0.6385737856303055,
+          "auc": 0.9748240527428268,
+          "ap": 0.9701695994450039
+        }
+      },
+      "test_opened": false
+    },
+    "results/M0/seed2/progress.json": {
+      "state": "TRAINING",
+      "arm": "M0",
+      "seed": 2,
+      "epoch": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.4963717462219559,
+          "hits20": 0.5594334598229146,
+          "hits50": 0.6177185273949803,
+          "hits100": 0.6496571466613408,
+          "global_pool_mrr": 0.16711014800943877,
+          "ce": 0.6070056450405735,
+          "auc": 0.9744295002829373,
+          "ap": 0.9696699074553651
+        },
+        "50": {
+          "hits10": 0.4858697823047733,
+          "hits20": 0.5531755542240863,
+          "hits50": 0.6190167099394182,
+          "hits100": 0.6630384128886226,
+          "global_pool_mrr": 0.1659357101721177,
+          "ce": 0.5874258996511911,
+          "auc": 0.975651057353039,
+          "ap": 0.9708886808385075
+        },
+        "100": {
+          "hits10": 0.4515511617069436,
+          "hits20": 0.5437886958258438,
+          "hits50": 0.6278876239930764,
+          "hits100": 0.668846947606684,
+          "global_pool_mrr": 0.14850297440644972,
+          "ce": 0.6486141057994574,
+          "auc": 0.9741312758804341,
+          "ap": 0.9693029551239187
+        }
+      },
+      "test_opened": false
+    },
+    "results/M0/seed0/progress.json": {
+      "state": "COMPLETE",
+      "arm": "M0",
+      "seed": 0,
+      "epoch": 100,
+      "epochs": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.47273816656680645,
+          "hits20": 0.5755109513347979,
+          "hits50": 0.6312495839158512,
+          "hits100": 0.674738699154517,
+          "global_pool_mrr": 0.17797160289131164,
+          "ce": 0.5590760316325049,
+          "auc": 0.9752485034285334,
+          "ap": 0.9710468872499949
+        },
+        "50": {
+          "hits10": 0.4867352373343985,
+          "hits20": 0.5432561081153052,
+          "hits50": 0.6296018906863724,
+          "hits100": 0.674189468078024,
+          "global_pool_mrr": 0.1406449688307023,
+          "ce": 0.5902825678315282,
+          "auc": 0.9744522837194595,
+          "ap": 0.9699898227037222
+        },
+        "100": {
+          "hits10": 0.5013813993742094,
+          "hits20": 0.564942413953798,
+          "hits50": 0.6378570001997204,
+          "hits100": 0.6853238799014713,
+          "global_pool_mrr": 0.1938226288315089,
+          "ce": 0.6671066213351654,
+          "auc": 0.9737026641035884,
+          "ap": 0.9694268406024797
+        }
+      },
+      "evaluation_repaired": false,
+      "test_opened": false
+    },
+    "results/RAW_SET/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "RAW_SET",
+      "seed": 1,
+      "epoch": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.4775314559616537,
+          "hits20": 0.5700186405698688,
+          "hits50": 0.6317821716263897,
+          "hits100": 0.6675487650622461,
+          "global_pool_mrr": 0.1491922671978323,
+          "ce": 0.7785928359113024,
+          "auc": 0.9720807417948205,
+          "ap": 0.9669682661191915
+        },
+        "50": {
+          "hits10": 0.4816090806204647,
+          "hits20": 0.5651088476133413,
+          "hits50": 0.6259736369083283,
+          "hits100": 0.6642367352373344,
+          "global_pool_mrr": 0.1139461005006453,
+          "ce": 0.7988477402417974,
+          "auc": 0.9716764493875241,
+          "ap": 0.9662128168161002
+        },
+        "100": {
+          "hits10": 0.47703215498302376,
+          "hits20": 0.5506124758671194,
+          "hits50": 0.626506224618867,
+          "hits100": 0.6579788296385061,
+          "global_pool_mrr": 0.13075667295284407,
+          "ce": 0.7696337131803674,
+          "auc": 0.9719708320018641,
+          "ap": 0.9661147584327365
+        }
+      },
+      "test_opened": false
+    },
+    "results/RAW_SET/seed2/progress.json": {
+      "state": "TRAINING",
+      "arm": "RAW_SET",
+      "seed": 2,
+      "epoch": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.4458924172824712,
+          "hits20": 0.5714499700419413,
+          "hits50": 0.6326809133879235,
+          "hits100": 0.6656014912455895,
+          "global_pool_mrr": 0.14573876480425801,
+          "ce": 0.7497190993639558,
+          "auc": 0.9720683812662273,
+          "ap": 0.9672515226367204
+        },
+        "50": {
+          "hits10": 0.4726549497370348,
+          "hits20": 0.5531422674921777,
+          "hits50": 0.6211969908794355,
+          "hits100": 0.6492077757805739,
+          "global_pool_mrr": 0.13290253222229353,
+          "ce": 0.765646041838296,
+          "auc": 0.970170828090673,
+          "ap": 0.9645466340188372
+        },
+        "100": {
+          "hits10": 0.4132547766460289,
+          "hits20": 0.5582018507422941,
+          "hits50": 0.623693495772585,
+          "hits100": 0.6505059583250117,
+          "global_pool_mrr": 0.14114995879682246,
+          "ce": 0.7833531272392534,
+          "auc": 0.9687986723586979,
+          "ap": 0.963219129865615
+        }
+      },
+      "test_opened": false
+    },
+    "results/RAW_SET/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "RAW_SET",
+      "seed": 0,
+      "epoch": 100,
+      "validation": {
+        "20": {
+          "hits10": 0.4696591438652553,
+          "hits20": 0.5699853538379602,
+          "hits50": 0.6306004926436323,
+          "hits100": 0.6733073696824445,
+          "global_pool_mrr": 0.14487388241620114,
+          "ce": 0.7141144141361894,
+          "auc": 0.9723559655648759,
+          "ap": 0.9677164245419144
+        },
+        "50": {
+          "hits10": 0.4570767592037814,
+          "hits20": 0.5596165368484122,
+          "hits50": 0.6223953132281472,
+          "hits100": 0.6680314226749218,
+          "global_pool_mrr": 0.16245401343447619,
+          "ce": 0.7951086443284632,
+          "auc": 0.9731864395679382,
+          "ap": 0.9676298179693069
+        },
+        "100": {
+          "hits10": 0.4767325743958458,
+          "hits20": 0.5504793289394847,
+          "hits50": 0.6151720924039678,
+          "hits100": 0.6571633047067439,
+          "global_pool_mrr": 0.11042956386814935,
+          "ce": 0.8476058847746292,
+          "auc": 0.9720178101491246,
+          "ap": 0.9660995736068079
+        }
+      },
+      "test_opened": false
+    }
+  },
+  "gpu": "0, 14, 16131",
+  "gpu_apps": "",
+  "disk_free": 18800979968,
+  "shm_free": 57497350144,
+  "logs": {
+    "resume_RAW_SET_seed2_attempt0.log": "\nRESP_SET_COLLAB RAW_SET 2 81 0.007218172431799707\nRESP_SET_COLLAB RAW_SET 2 82 0.007195554803926628\nRESP_SET_COLLAB RAW_SET 2 83 0.007177813620130707\nRESP_SET_COLLAB RAW_SET 2 84 0.007233434255801506\nRESP_SET_COLLAB RAW_SET 2 85 0.007131494324445933\nRESP_SET_COLLAB RAW_SET 2 86 0.007218446732348912\nRESP_SET_COLLAB RAW_SET 2 87 0.007131281888464114\nRESP_SET_COLLAB RAW_SET 2 88 0.0072017726748921235\nRESP_SET_COLLAB RAW_SET 2 89 0.00721191463444929\nRESP_SET_COLLAB RAW_SET 2 90 0.007116358880266235\nRESP_SET_COLLAB RAW_SET 2 91 0.007041665176711195\nRESP_SET_COLLAB RAW_SET 2 92 0.007077229766083972\nRESP_SET_COLLAB RAW_SET 2 93 0.007140194104945327\nRESP_SET_COLLAB RAW_SET 2 94 0.007001137235560096\nRESP_SET_COLLAB RAW_SET 2 95 0.007080466994507747\nRESP_SET_COLLAB RAW_SET 2 96 0.007121219309502757\nRESP_SET_COLLAB RAW_SET 2 97 0.00702433573681262\nRESP_SET_COLLAB RAW_SET 2 98 0.007016413447844399\nRESP_SET_COLLAB RAW_SET 2 99 0.00696890324784013\nRESP_SET_COLLAB RAW_SET 2 100 0.006988345261116128\n",
+    "resume_RESP_SET_seed2_attempt0.log": " RESP_SET 2 81 0.00902701885654376\nRESP_SET_COLLAB RESP_SET 2 82 0.008990647723911317\nRESP_SET_COLLAB RESP_SET 2 83 0.009097383009152605\nRESP_SET_COLLAB RESP_SET 2 84 0.009045865429057316\nRESP_SET_COLLAB RESP_SET 2 85 0.008971204297369594\nRESP_SET_COLLAB RESP_SET 2 86 0.009154926223511045\nRESP_SET_COLLAB RESP_SET 2 87 0.00893122175304623\nRESP_SET_COLLAB RESP_SET 2 88 0.009021543946533978\nRESP_SET_COLLAB RESP_SET 2 89 0.008886360013010826\nRESP_SET_COLLAB RESP_SET 2 90 0.008880346720399973\nRESP_SET_COLLAB RESP_SET 2 91 0.00893234663766685\nRESP_SET_COLLAB RESP_SET 2 92 0.008895706020660334\nRESP_SET_COLLAB RESP_SET 2 93 0.008910151556707345\nRESP_SET_COLLAB RESP_SET 2 94 0.00885134006987189\nRESP_SET_COLLAB RESP_SET 2 95 0.0088664077587061\nRESP_SET_COLLAB RESP_SET 2 96 0.008905609636534969\nRESP_SET_COLLAB RESP_SET 2 97 0.008839485186666668\nRESP_SET_COLLAB RESP_SET 2 98 0.008862153311110251\nRESP_SET_COLLAB RESP_SET 2 99 0.008776832059338376\nRESP_SET_COLLAB RESP_SET 2 100 0.008799166874504173\n",
+    "resume_RAW_SET_seed1_attempt0.log": "P_SET_COLLAB RAW_SET 1 81 0.0071280715023199995\nRESP_SET_COLLAB RAW_SET 1 82 0.0071261235336948945\nRESP_SET_COLLAB RAW_SET 1 83 0.0072087289576607564\nRESP_SET_COLLAB RAW_SET 1 84 0.0072838029192461\nRESP_SET_COLLAB RAW_SET 1 85 0.007234538524326953\nRESP_SET_COLLAB RAW_SET 1 86 0.0071966895455872265\nRESP_SET_COLLAB RAW_SET 1 87 0.007187199668138178\nRESP_SET_COLLAB RAW_SET 1 88 0.007265029204813959\nRESP_SET_COLLAB RAW_SET 1 89 0.007082595812300077\nRESP_SET_COLLAB RAW_SET 1 90 0.007174873678990594\nRESP_SET_COLLAB RAW_SET 1 91 0.007194257530194896\nRESP_SET_COLLAB RAW_SET 1 92 0.007147720130811726\nRESP_SET_COLLAB RAW_SET 1 93 0.007254896379382043\nRESP_SET_COLLAB RAW_SET 1 94 0.007151022457380916\nRESP_SET_COLLAB RAW_SET 1 95 0.007088362613784058\nRESP_SET_COLLAB RAW_SET 1 96 0.00719896260440558\nRESP_SET_COLLAB RAW_SET 1 97 0.007084377110004425\nRESP_SET_COLLAB RAW_SET 1 98 0.0070285583468531814\nRESP_SET_COLLAB RAW_SET 1 99 0.007016946957283816\nRESP_SET_COLLAB RAW_SET 1 100 0.007062452828993539\n",
+    "resume_RESP_SET_seed1_attempt0.log": "RESP_SET 1 81 0.009073998665085414\nRESP_SET_COLLAB RESP_SET 1 82 0.009163418413511107\nRESP_SET_COLLAB RESP_SET 1 83 0.009056234214506992\nRESP_SET_COLLAB RESP_SET 1 84 0.00903532715266818\nRESP_SET_COLLAB RESP_SET 1 85 0.009133840888295766\nRESP_SET_COLLAB RESP_SET 1 86 0.00904934480135049\nRESP_SET_COLLAB RESP_SET 1 87 0.00909550943887317\nRESP_SET_COLLAB RESP_SET 1 88 0.009022353448208186\nRESP_SET_COLLAB RESP_SET 1 89 0.008994629596835458\nRESP_SET_COLLAB RESP_SET 1 90 0.008937968888769408\nRESP_SET_COLLAB RESP_SET 1 91 0.009015480307145761\nRESP_SET_COLLAB RESP_SET 1 92 0.008957708293532991\nRESP_SET_COLLAB RESP_SET 1 93 0.008917949996055006\nRESP_SET_COLLAB RESP_SET 1 94 0.009048602960586965\nRESP_SET_COLLAB RESP_SET 1 95 0.008934451101048218\nRESP_SET_COLLAB RESP_SET 1 96 0.00900674371335369\nRESP_SET_COLLAB RESP_SET 1 97 0.00891459534609026\nRESP_SET_COLLAB RESP_SET 1 98 0.008902199693362822\nRESP_SET_COLLAB RESP_SET 1 99 0.008815093952641411\nRESP_SET_COLLAB RESP_SET 1 100 0.008898296989370268\n"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "datasets": {
+    "cora": {
+      "n": 2708,
+      "train_edges": 4488,
+      "validation_queries": 263,
+      "negatives_per_query": 20,
+      "hashes": {
+        "x": "f0faab5177bcc12f5688f042c8e0ed24ffb9baa8efc3ae7cde440d42524c9075",
+        "train": "c1eb024bb65b4ca8aaafc9bba8cb0cdef541f001e98e97cb8c0a461eb7fe4da8",
+        "valid_pos": "a5e15513a852300d0d7306e6c380600bcba5df74ed2189d8fc69eb666662e3ea",
+        "valid_neg": "fdccfdf180daeee9a985a4423c501dc327a1e4e58b079b8d529baf4c01b92c2c"
+      },
+      "hash_matches_formal": true,
+      "validation_positive_train_intersection": 0,
+      "negative_train_intersections": 0,
+      "negative_validation_positive_intersections": 0,
+      "negative_self_loops": 0,
+      "within_query_duplicate_occurrences": 0,
+      "queries_with_duplicate_negatives": 0,
+      "negative_unique_pairs": 5260,
+      "negative_occurrences": 5260,
+      "negative_shared_endpoint_fraction": 0.0007604562737642585,
+      "identical_unordered_negative_groups": 0,
+      "caches": {
+        "R_GRAPH_shared": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/data/FINAL/cora/train_features.npz": 5029866,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/data/FINAL/cora/valid_features.npz": 72408
+          },
+          "bytes": 5102274,
+          "recorded_timing": {}
+        },
+        "PBD": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/features/FINAL/cora/train.npz": 2293209,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/features/FINAL/cora/valid.npz": 34591
+          },
+          "bytes": 2327800,
+          "recorded_timing": {
+            "seconds": 11.79639196395874
+          }
+        },
+        "router": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/router_features/FINAL/cora/train_context_raw.npz": 4120604,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/router_features/FINAL/cora/valid_context_raw.npz": 60207
+          },
+          "bytes": 4180811,
+          "recorded_timing": {}
+        },
+        "semantic": {
+          "files": {
+            "PAPER_THREE_INNOVATIONS_FINAL_20261017/context_cache/cora/train.npz": 8953545,
+            "PAPER_THREE_INNOVATIONS_FINAL_20261017/context_cache/cora/valid.npz": 122290
+          },
+          "bytes": 9075835,
+          "recorded_timing": {
+            "seconds": 30.803800242953002
+          }
+        }
+      }
+    },
+    "pubmed": {
+      "n": 19717,
+      "train_edges": 37676,
+      "validation_queries": 2216,
+      "negatives_per_query": 20,
+      "hashes": {
+        "x": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+        "train": "ddc4018b501bdbadb891d8759d854e45b91926570bc7c95ebd4d42406191f1c8",
+        "valid_pos": "749f12b35b6512237bd319685040f98df63fcba9c67d447bb520e184d6540098",
+        "valid_neg": "2f75dfa7ecec8a8994c772f8e4df4f372f94e62b27e224b24c23fba362f1dacd"
+      },
+      "hash_matches_formal": true,
+      "validation_positive_train_intersection": 0,
+      "negative_train_intersections": 0,
+      "negative_validation_positive_intersections": 2,
+      "negative_self_loops": 0,
+      "within_query_duplicate_occurrences": 0,
+      "queries_with_duplicate_negatives": 0,
+      "negative_unique_pairs": 44320,
+      "negative_occurrences": 44320,
+      "negative_shared_endpoint_fraction": 0.00020306859205776175,
+      "identical_unordered_negative_groups": 0,
+      "caches": {
+        "R_GRAPH_shared": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/data/FINAL/pubmed/train_features.npz": 64249116,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/data/FINAL/pubmed/valid_features.npz": 1560978
+          },
+          "bytes": 65810094,
+          "recorded_timing": {}
+        },
+        "PBD": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/features/FINAL/pubmed/train.npz": 22964141,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/features/FINAL/pubmed/valid.npz": 324526
+          },
+          "bytes": 23288667,
+          "recorded_timing": {
+            "seconds": 35.7229700088501
+          }
+        },
+        "router": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/router_features/FINAL/pubmed/train_context_raw.npz": 39066514,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/router_features/FINAL/pubmed/valid_context_raw.npz": 517047
+          },
+          "bytes": 39583561,
+          "recorded_timing": {}
+        },
+        "semantic": {
+          "files": {
+            "PAPER_THREE_INNOVATIONS_FINAL_20261017/context_cache/pubmed/train.npz": 92424012,
+            "PAPER_THREE_INNOVATIONS_FINAL_20261017/context_cache/pubmed/valid.npz": 1160847
+          },
+          "bytes": 93584859,
+          "recorded_timing": {
+            "seconds": 104.52535147499293
+          }
+        }
+      }
+    },
+    "citeseer": {
+      "n": 3327,
+      "train_edges": 3870,
+      "validation_queries": 227,
+      "negatives_per_query": 20,
+      "hashes": {
+        "x": "cb9a425333dd8d1ae650e0eb4f3d65b14920aa6d5f0d4efa56d60f18f8d8c600",
+        "train": "fca0b81f4e5b52bbf3cbe062957d1cf243a0a96b829aea1a1daba6b2023499f7",
+        "valid_pos": "72c00d0ee63b50af5e477ca279775285d64883bab7ff586b73b179bad6bdbe2e",
+        "valid_neg": "0df45e399b75bb979369578ff7508fd6cfb5281b5f5cb7203c5ee54085da57e1"
+      },
+      "hash_matches_formal": true,
+      "validation_positive_train_intersection": 0,
+      "negative_train_intersections": 0,
+      "negative_validation_positive_intersections": 1,
+      "negative_self_loops": 0,
+      "within_query_duplicate_occurrences": 0,
+      "queries_with_duplicate_negatives": 0,
+      "negative_unique_pairs": 4540,
+      "negative_occurrences": 4540,
+      "negative_shared_endpoint_fraction": 0.0011013215859030838,
+      "identical_unordered_negative_groups": 0,
+      "caches": {
+        "R_GRAPH_shared": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/data/FINAL/citeseer/train_features.npz": 4017798,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/data/FINAL/citeseer/valid_features.npz": 58204
+          },
+          "bytes": 4076002,
+          "recorded_timing": {}
+        },
+        "PBD": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/features/FINAL/citeseer/train.npz": 1934292,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/features/FINAL/citeseer/valid.npz": 29268
+          },
+          "bytes": 1963560,
+          "recorded_timing": {
+            "seconds": 3.066545248031616
+          }
+        },
+        "router": {
+          "files": {
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/router_features/FINAL/citeseer/train_context_raw.npz": 3260561,
+            "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/router_features/FINAL/citeseer/valid_context_raw.npz": 47276
+          },
+          "bytes": 3307837,
+          "recorded_timing": {}
+        },
+        "semantic": {
+          "files": {
+            "PAPER_THREE_INNOVATIONS_FINAL_20261017/context_cache/citeseer/train.npz": 7930737,
+            "PAPER_THREE_INNOVATIONS_FINAL_20261017/context_cache/citeseer/valid.npz": 105965
+          },
+          "bytes": 8036702,
+          "recorded_timing": {
+            "seconds": 61.08566225878894
+          }
+        }
+      }
+    }
+  },
+  "test_arrays_opened": false,
+  "new_model_evaluation": false,
+  "source_snapshot_exists": false,
+  "snapshot_files": []
+}

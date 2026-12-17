@@ -1,0 +1,62 @@
+{
+  "state": "PASS",
+  "checks": [
+    {
+      "state": "COMPLETE",
+      "job_id": "MAIN_cora_s0_e20",
+      "method": "MAIN",
+      "dataset": "cora",
+      "seed": 0,
+      "epoch": 20,
+      "split": "validation",
+      "metrics": {
+        "mrr": 0.8238877213519352,
+        "hits10": 0.9847908745247148,
+        "hits20": 1.0,
+        "ce": 0.2746015429972115,
+        "auc": 0.9580563547253826,
+        "ap": 0.703171918313225
+      },
+      "checkpoint_sha256": "0c163e258e0498778c76e15300f400b6ebc1c5f40b15a30955146d2e7acee5fa",
+      "candidate_hashes": {
+        "positive": "a5e15513a852300d0d7306e6c380600bcba5df74ed2189d8fc69eb666662e3ea",
+        "negative": "fdccfdf180daeee9a985a4423c501dc327a1e4e58b079b8d529baf4c01b92c2c"
+      },
+      "queries": 263,
+      "negatives_per_query": 20,
+      "seconds": 4.171570549719036,
+      "test_opened": false,
+      "no_tuning": true,
+      "validation_replay_max_abs_score_error": 0.0
+    },
+    {
+      "state": "COMPLETE",
+      "job_id": "ELPH_cora_s0_e20",
+      "method": "ELPH",
+      "dataset": "cora",
+      "seed": 0,
+      "epoch": 20,
+      "split": "validation",
+      "metrics": {
+        "mrr": 0.8293854043518548,
+        "hits10": 0.9771863117870723,
+        "hits20": 1.0,
+        "ce": 0.13064795130032272,
+        "auc": 0.958560916017291,
+        "ap": 0.7402837571540627
+      },
+      "checkpoint_sha256": "7e6bc0c94718811ffa86243d263a628b7ca71c74a8b4b538c97d6be04bbc15e2",
+      "candidate_hashes": {
+        "positive": "a5e15513a852300d0d7306e6c380600bcba5df74ed2189d8fc69eb666662e3ea",
+        "negative": "fdccfdf180daeee9a985a4423c501dc327a1e4e58b079b8d529baf4c01b92c2c"
+      },
+      "queries": 263,
+      "negatives_per_query": 20,
+      "seconds": 4.214563570916653,
+      "test_opened": false,
+      "no_tuning": true,
+      "validation_replay_max_abs_score_error": 3.814697265625e-06
+    }
+  ],
+  "test_opened": false
+}

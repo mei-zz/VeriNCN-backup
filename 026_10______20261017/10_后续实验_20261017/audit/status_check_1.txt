@@ -1,0 +1,17 @@
+===== ps -eo pid,etime,cmd | grep -E 'BUDGET20|controller.py|runner.py' | grep -v grep =====
+
+===== ls -la /home/ubuntu/DCDLP-main/BUDGET20_20261017 =====
+
+--- stderr ---
+ls: cannot access '/home/ubuntu/DCDLP-main/BUDGET20_20261017': No such file or directory
+
+===== cat /home/ubuntu/DCDLP-main/BUDGET20_20261017/STATUS.json 2>/dev/null =====
+
+===== tail -60 /home/ubuntu/DCDLP-main/BUDGET20_20261017/controller.log 2>/dev/null =====
+
+===== nvidia-smi --query-gpu=memory.free,memory.used --format=csv,noheader,nounits =====
+16131, 14
+
+===== df -h /home/ubuntu | tail -1 =====
+/dev/sda2       219G  202G  5.8G  98% /
+

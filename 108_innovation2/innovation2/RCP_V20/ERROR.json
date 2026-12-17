@@ -1,0 +1,7 @@
+{
+  "state": "EXECUTION_FAILED",
+  "error": "RuntimeError(\"JOB_FAILED ('diagnose', 'cora', 1) /home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/RCP_V20/logs/diagnose_cora_1.log\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/RCP_V20/scripts/rcp20.py\", line 354, in supervise\n    data=summary();batch([('diagnose',ds,s) for ds in ('cora','pubmed') for s in range(3)],'CONCENTRATION_DIAGNOSTICS',workers=3)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/RCP_V20/scripts/rcp20.py\", line 210, in batch\n    if p.returncode:raise RuntimeError(f'JOB_FAILED {args} {log}')\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: JOB_FAILED ('diagnose', 'cora', 1) /home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/RCP_V20/logs/diagnose_cora_1.log\n",
+  "ended_at": 1791205180.246083,
+  "test_opened": false
+}

@@ -1,0 +1,156 @@
+{
+  "state": "STABLE_FOREGROUND_STOP",
+  "verified_at_utc": "2026-10-21T07:10:44Z",
+  "workspace": "DCDLP-main",
+  "server": "10.16.126.245",
+  "environment": "mei_env",
+  "status": {
+    "state": "RUNNING",
+    "completed": 8,
+    "total": 243,
+    "pending": 230,
+    "active": [
+      {
+        "pid": 2919244,
+        "dataset": "cora",
+        "arm": "PAIR_SYNERGY",
+        "seed": 0
+      },
+      {
+        "pid": 2919347,
+        "dataset": "cora",
+        "arm": "EGO_INFLUENCE",
+        "seed": 0
+      },
+      {
+        "pid": 2919494,
+        "dataset": "cora",
+        "arm": "SIGNED_REDUNDANCY__SHUFFLE",
+        "seed": 0
+      },
+      {
+        "pid": 2919581,
+        "dataset": "cora",
+        "arm": "SHARED_ID_PERM",
+        "seed": 0
+      },
+      {
+        "pid": 2919756,
+        "dataset": "cora",
+        "arm": "DIRECTIONAL_LEVERAGE__SHUFFLE",
+        "seed": 0
+      }
+    ],
+    "max_workers": 5,
+    "epochs": 100,
+    "test_opened": false
+  },
+  "progress": {
+    "results/cora/ROLE_COALITION/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/EGO_INFLUENCE/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "EGO_INFLUENCE",
+      "seed": 0,
+      "epoch": 73,
+      "epochs": 100,
+      "loss": 0.3198842704296112,
+      "test_opened": false
+    },
+    "results/cora/SHARED_ID_PERM/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "SHARED_ID_PERM",
+      "seed": 0,
+      "epoch": 40,
+      "epochs": 100,
+      "loss": 0.40805402398109436,
+      "test_opened": false
+    },
+    "results/cora/DIRECTIONAL_LEVERAGE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/SIGNED_REDUNDANCY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/SHARED_COMPENSATION/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/CROSS_SELF_CANCELLATION/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/TAYLOR_REMAINDER/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/SIGNED_REDUNDANCY__SHUFFLE/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "SIGNED_REDUNDANCY__SHUFFLE",
+      "seed": 0,
+      "epoch": 54,
+      "epochs": 100,
+      "loss": 0.3442293306191762,
+      "test_opened": false
+    },
+    "results/cora/PAIR_SYNERGY/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "PAIR_SYNERGY",
+      "seed": 0,
+      "epoch": 97,
+      "epochs": 100,
+      "loss": 0.2984156509240468,
+      "test_opened": false
+    },
+    "results/cora/MATCHED_REPLACEMENT/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/PROVENANCE_INFLUENCE/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    }
+  },
+  "all_ten_candidates_started": true,
+  "all_14_gradient_smokes_passed": true,
+  "all_parent_and_new_sources_match": true,
+  "legacy_loo_max_errors": {
+    "citeseer": {
+      "train": 1.4901161193847656e-08,
+      "valid": 0.0
+    },
+    "cora": {
+      "train": 3.3306690738754696e-16,
+      "valid": 1.0408340855860843e-17
+    },
+    "pubmed": {
+      "train": 0.0,
+      "valid": 0.0
+    }
+  },
+  "gpu": "100, 3404, 12741",
+  "disk_free": 3550064640,
+  "errors": {},
+  "epochs": 100,
+  "total_new_fits": 243,
+  "max_gpu_workers": 5,
+  "foreground_monitoring_ends": true,
+  "test_opened": false,
+  "old_methods_modified": false
+}

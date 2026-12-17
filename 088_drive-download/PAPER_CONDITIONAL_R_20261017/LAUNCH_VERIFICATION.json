@@ -1,0 +1,101 @@
+{
+  "state": "RUNNING",
+  "pid": 467485,
+  "complete": 9,
+  "expected": 36,
+  "running": [
+    "cora_seed0_LPFORMER100",
+    "cora_seed1_LPFORMER100",
+    "pubmed_seed0_C",
+    "pubmed_seed0_H_SHUFFLE"
+  ],
+  "failed": [],
+  "progress": [
+    {
+      "file": "training/cora/seed_0/H_COUNT/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_0/C/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_0/H_SHUFFLE/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_1/H_COUNT/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_1/C/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_1/H_SHUFFLE/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_2/H_COUNT/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_2/C/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/cora/seed_2/H_SHUFFLE/progress.json",
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null
+    },
+    {
+      "file": "training/pubmed/seed_0/C/progress.json",
+      "state": "RUNNING",
+      "epoch": 11,
+      "loss": 0.3064425949539457
+    },
+    {
+      "file": "lpformer_budget/runtime/training/cora/seed_0/progress.json",
+      "state": "RUNNING",
+      "epoch": 64,
+      "loss": 0.02880505396751687
+    },
+    {
+      "file": "lpformer_budget/runtime/training/cora/seed_1/progress.json",
+      "state": "RUNNING",
+      "epoch": 29,
+      "loss": 0.02960041433107108
+    }
+  ],
+  "source_hashes_match": true,
+  "gpu": "3934 MiB, 100 %",
+  "live_processes": [
+    " 467485       1       01:36 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u PAPER_CONDITIONAL_R_20261017/supervise.py",
+    " 467494  467485       01:35 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/PAPER_CONDITIONAL_R_20261017/lpformer_budget.py --dataset cora --seed 0",
+    " 467909  467485       00:59 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/PAPER_CONDITIONAL_R_20261017/lpformer_budget.py --dataset cora --seed 1",
+    " 468190  467485       00:35 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/PAPER_CONDITIONAL_R_20261017/runner.py train --dataset pubmed --seed 0 --arm C",
+    " 468359  467485       00:14 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/PAPER_CONDITIONAL_R_20261017/runner.py train --dataset pubmed --seed 0 --arm H_SHUFFLE",
+    " 468534  468532       00:00 bash -c cd /home/ubuntu/DCDLP-main && /home/ubuntu/anaconda3/envs/mei_env/bin/python - <<'PY' import pathlib,json,hashlib,time,subprocess,shutil r=pathlib.Path.cwd();t=r/'PAPER_CONDITIONAL_R_20261017';d=json.loads((t/'runtime/RUN_STATUS.json').read_text());f=json.loads((t/'SOURCE_FREEZE.json').read_text());ok=all(hashlib.sha256((r/k).read_bytes()).hexdigest()==v for k,v in f['files'].items());pro=[] for base in ('training','lpformer_budget/runtime/training'):  for p in (t/base).rglob('progress.json'):   x=json.loads(p.read_text());pro.append({'file':str(p.relative_to(t)),**{k:x.get(k) for k in ('state','epoch','loss')}}) ps=subprocess.check_output(['ps','-eo','pid,ppid,etime,args'],text=True).splitlines();live=[x for x in ps if '/home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/PAPER_CONDITIONAL_R_20261017/' in x or '/home/ubuntu/anaconda3/envs/mei_env/bin/python -u PAPER_CONDITIONAL_R_20261017/supervise.py' in x] print(json.dumps({'state':d['state'],'pid':d['pid'],'complete':d.get('complete'),'expected':36,'running':d.get('running'),'failed':d.get('failed'),'progress':pro,'source_hashes_match':ok,'gpu':subprocess.check_output(['nvidia-smi','--query-gpu=memory.used,utilization.gpu','--format=csv,noheader'],text=True).strip(),'live_processes':live,'disk_free_bytes':shutil.disk_usage(t).free,'verified_unix':time.time(),'test_opened':False,'confirmation_opened':False})) PY"
+  ],
+  "disk_free_bytes": 14272942080,
+  "verified_unix": 1792209896.9105084,
+  "test_opened": false,
+  "confirmation_opened": false
+}

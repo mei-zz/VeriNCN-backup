@@ -1,0 +1,186 @@
+{
+  "state": "COMPLETE",
+  "dataset": "cora",
+  "seed": 0,
+  "epochs": 20,
+  "curve": {
+    "5": {
+      "mrr": 0.7121347411706525,
+      "hits10": 0.953125,
+      "hits20": 0.9955357142857143,
+      "ce": 0.15469923473539807,
+      "auc": 0.9123320910395409
+    },
+    "20": {
+      "mrr": 0.7169674959029434,
+      "hits10": 0.9464285714285714,
+      "hits20": 0.9933035714285714,
+      "ce": 0.24517988347682823,
+      "auc": 0.9103271484375001
+    }
+  },
+  "config": {
+    "dim": 256,
+    "num_heads": 1,
+    "gnn_layers": 1,
+    "trans_layers": 1,
+    "gcn_cache": false,
+    "residual": false,
+    "layer_norm": false,
+    "relu": false,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "dropout": 0.1,
+    "gnn_drop": 0.0,
+    "pred_dropout": 0.3,
+    "att_drop": 0.0,
+    "feat_drop": 0.0,
+    "thresh_cn": 0.0,
+    "thresh_1hop": 0.01,
+    "thresh_non1hop": 0.01,
+    "decay": 0.975,
+    "batch": 512,
+    "eps": 1e-07
+  },
+  "wall_seconds": 34.20148539543152,
+  "epoch_train_seconds": [
+    1.90850830078125,
+    1.5730533599853516,
+    1.4968760013580322,
+    1.442779541015625,
+    1.4417333602905273,
+    1.4229347705841064,
+    1.5533552169799805,
+    1.6091721057891846,
+    1.5573163032531738,
+    1.4343688488006592,
+    1.4522905349731445,
+    1.4677040576934814,
+    1.4561219215393066,
+    1.4393973350524902,
+    1.442218542098999,
+    1.4442849159240723,
+    1.422290325164795,
+    1.4397473335266113,
+    1.4536499977111816,
+    1.3843145370483398
+  ],
+  "parameters": 1664541,
+  "peak_gpu_mb": 423.82373046875,
+  "input_sha256": "f005ca070b7ec2e1a53ec064baea245cc6cf0805a99d216e97454d9d0f403438",
+  "upstream_commit": "3ca80aba3bd1ba4903ec5c042608e4a034110c9f",
+  "official_source_sha256": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/run.py": "2c22b74cb501d15b21494fa06f2962ebd79fbe910cbda7f5ca1c20523339d651",
+    "src/modules/node_encoder.py": "93a7d3fe3357cfc39a1c877b02b820667c42fed447b596f940249583307998ff",
+    "src/modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/modules/layers.py": "7149dcd5971e975e32e712bb373081c10fc274a71cd0dd7bdd349ab7467b960f",
+    "src/util/read_datasets.py": "9353ab585759eca5f9e4e690450837105b65c0ff81ddc15d358d3df619de03d7",
+    "src/util/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/util/calc_ppr_scores.py": "0c5a1a6516b96d9b9eec54e2a30db93d56418f262be6302e0e67da20cef7fa48",
+    "src/util/utils.py": "cfb4d6b07e1d680893c6dfb6e1c0cad68e635ceec83d00c2ee22cd1e21bfab0e",
+    "src/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/models/link_transformer.py": "b0dbd6e03f83d0a03757199486b0e6f70b95d6728de4bff7998c1fb9e527b8b1",
+    "src/models/other_models.py": "52ec7f7460b2c454bce744894c7fc71cd400fbf8d5acdab3b6c1001c1ca61086",
+    "src/train/testing.py": "4a41b16cd5744352120cfab1fdf4b2e79775265b7aabb7a7a003cecebf2fc5f6",
+    "src/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/train/evaluation.py": "188ee6811a944beef5e22a830349909adffde14742137db0919b243d05e423a1",
+    "src/train/eval.py": "db34cbe8c4fbf76f76473c70967eff5e0d92e380ff6715c9057e44ad84704b82",
+    "src/train/train_model.py": "4c6ec5d5346e6eb8aff058d9f514f5bc6ff132719f5f2ff483801ab8f86b5ef8"
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "negative_sha256": "5e137f1168ed517f780980d29e782716282543975d840664c317fe55b3c6c4e6"
+    },
+    {
+      "epoch": 2,
+      "negative_sha256": "44d4c0e4c86686ed86835aaa637a44597a80ac8af367e9603e5f494302a628f8"
+    },
+    {
+      "epoch": 3,
+      "negative_sha256": "ac8bf5b56eadd557799206825c71de78bb4832cef5fb2c05a2d117d027d8f88a"
+    },
+    {
+      "epoch": 4,
+      "negative_sha256": "076f3a88ecb6af712717b3ef97d16a09a5e638c536117aa807796f0173de3f56"
+    },
+    {
+      "epoch": 5,
+      "negative_sha256": "ec7fe396a1642af3bafe2d90bda49b8a4788aa64b4d96a62a7bec4472d4f1378"
+    },
+    {
+      "epoch": 6,
+      "negative_sha256": "37a8355ad95cfe0bcb47a63ea2b8211f10f39a2926feef23aca85ff7b6f65847"
+    },
+    {
+      "epoch": 7,
+      "negative_sha256": "21373f6c5ef8393269e1a3b47b707f31c4637bdf12d4e5831b9cab476fa452e2"
+    },
+    {
+      "epoch": 8,
+      "negative_sha256": "0220ae49558fdb0eca50092a4b71a8dfc5d85a1fb6aff2e53a71f41399067194"
+    },
+    {
+      "epoch": 9,
+      "negative_sha256": "493244a858c9256f8f830ec4563aa77d17bac7f0c91513eb179e900ccb49a715"
+    },
+    {
+      "epoch": 10,
+      "negative_sha256": "3eb589317f86db4c27084463550ad50e79330e85e52662cccdcc1b7a97b168d6"
+    },
+    {
+      "epoch": 11,
+      "negative_sha256": "742cedf034a953809fc8d1bd0f11e313ff6be617d89d84c1c20bfa5a1f3a4447"
+    },
+    {
+      "epoch": 12,
+      "negative_sha256": "ff3354fca91d28baf9e9c4bd2eef8c62b531ca9dfff2b0c949a259fd42a28b00"
+    },
+    {
+      "epoch": 13,
+      "negative_sha256": "954d6cc24b040214247ca644a3b03f11a88869fabd71cba665b93b9639c3ca72"
+    },
+    {
+      "epoch": 14,
+      "negative_sha256": "7ba7c086968b82922bfa6d2336aecabbe01734363be053ca80b82f5a05b56cde"
+    },
+    {
+      "epoch": 15,
+      "negative_sha256": "7bf8c6baf2f1f4ae8fd13d4ad972e072b3dc239f10c300668f83f1a1ea11c4af"
+    },
+    {
+      "epoch": 16,
+      "negative_sha256": "dc8c52ea934c69cf3ff66dcb2001320e6fc37fc56fa075058621cb5394cf5f0c"
+    },
+    {
+      "epoch": 17,
+      "negative_sha256": "cc1c297bfa4085249d3f24a4d5ddc3c250df373f372e8aa8037bba4cde38f56b"
+    },
+    {
+      "epoch": 18,
+      "negative_sha256": "1613707ac91dbb7dc175fd514efff08576f751be992ff61dddb3e38613a408b6"
+    },
+    {
+      "epoch": 19,
+      "negative_sha256": "66ba5d69d4f37bf5639b892994fe5b923c06f42b941f9eee1721e62238e3d3f9"
+    },
+    {
+      "epoch": 20,
+      "negative_sha256": "3d2357f29b10e4a1eb58754ac66ac23d4b13d42221dfa649657c519dd398b432"
+    }
+  ],
+  "ppr_training_target_masked": false,
+  "adj_batch_masked": true,
+  "comparison_scope": "matched_discovery_population_official_recipe_not_identical_training",
+  "compatibility_patch": "get_ppr_vals coordinate-aligned sparse lookup; fixes upstream explicit-zero indexing bug under torch2.8; no model equations changed",
+  "compatibility_sha256": "40290563b8bce0909ece21afc667060f0f056483370b2950726ef9466689079b",
+  "protocol_differences": [
+    "official model and HeaRT dataset configs; 20 rather than official 100 epochs",
+    "BCE uses fixed sampled nonedges instead of official unrestricted randint",
+    "batch targets removed from propagation and pair adjacency for BOTH positive/negative forwards; official global train PPR remains unchanged",
+    "validation negatives and pooled CE/tie-averaged rank metrics shared; fixed epochs 5/20, no best-checkpoint selection"
+  ],
+  "test_opened": false,
+  "old_test_accessed": false
+}

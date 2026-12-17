@@ -1,0 +1,41 @@
+{
+  "arm": "H_COUNT",
+  "test_opened": false,
+  "count_control": {
+    "architecture": "2->16 ReLU->8 ReLU; concatenate(hidden,hidden,zT,zS)->1",
+    "parameters": 203,
+    "structurally_disconnected_parameters": 0,
+    "normalization_mean": [
+      0.7737252888488091,
+      0.5542337956335551
+    ],
+    "normalization_std": [
+      1.2603575690077282,
+      0.9288751080702143
+    ],
+    "fit": "actual20epoch train occurrences only",
+    "features": "log1p(T),log1p(S)",
+    "initialization_seed": 350202,
+    "reference": "V34A C7 topology; fresh split/normalization; no old score comparison"
+  },
+  "cos_head_initial_hash": "f961648f27e78ee0bdf4afa7d23747114776e2a4605a90890a3fdf4469c2a41b",
+  "cos_audit": {
+    "dataset": "cora",
+    "seed": 2,
+    "method": "H=NCNC+R-HSPE+standardized original endpoint cosine",
+    "mean": 0.11288558522573981,
+    "std": 0.11560068156178245,
+    "fit": "seed-specific actual training occurrences only over all20epochs",
+    "cosine": "float32 raw input attributes; L2 normalization; zero-vector cosine0",
+    "source_sha256": "69d530bae32c8eb0e05355dc0b6bec5edead2727bdd1ccb980f6389a69addab1",
+    "test_opened": false,
+    "candidate_innovation_claim": false,
+    "adapter_parameters": 33,
+    "input_hashes": {
+      "x": "f0faab5177bcc12f5688f042c8e0ed24ffb9baa8efc3ae7cde440d42524c9075",
+      "train": "c683719a4252a0b00a797bc2fea50ab47addec28b2a54dfaa27562c0ec576089",
+      "valid_pos": "0dc61104c72538b756a74570d772a97a7a42185e5ac338e09a00c349958ff56f",
+      "valid_neg": "3c3d6e73e2f3390ce1eb986ef75293d79757a2a5575e3a28ebc30fbdf22c01c5"
+    }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "state": "COMPLETE",
+  "sign_convention": "DeltaCE=CE(comparator)-CE(RAW); DeltaMRR=MRR(RAW)-MRR(comparator); positive means RAW is better.",
+  "datasets": {
+    "cora": {
+      "dataset": "cora",
+      "per_seed": [
+        {
+          "seed": 0,
+          "RAW_vs_Z": {
+            "delta_CE": 0.0016003022818061874,
+            "delta_MRR": 0.007347363240899463,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_SHUFFLE": {
+            "delta_CE": 0.0013138215448111334,
+            "delta_MRR": 0.000250540048683634,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_NULL": {
+            "delta_CE": 0.001247115293111778,
+            "delta_MRR": 0.0053194798441946745,
+            "raw_better_on_CE": true
+          }
+        },
+        {
+          "seed": 1,
+          "RAW_vs_Z": {
+            "delta_CE": 0.0022843012809263263,
+            "delta_MRR": -0.002064095600217253,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_SHUFFLE": {
+            "delta_CE": 0.0013567069083142425,
+            "delta_MRR": -0.0014303820387471244,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_NULL": {
+            "delta_CE": 0.002133297301462611,
+            "delta_MRR": -0.00016295491580664567,
+            "raw_better_on_CE": true
+          }
+        },
+        {
+          "seed": 2,
+          "RAW_vs_Z": {
+            "delta_CE": 0.003067391469719294,
+            "delta_MRR": -0.004859362226282471,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_SHUFFLE": {
+            "delta_CE": 0.0020155519504920227,
+            "delta_MRR": -0.0009686764439617024,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_NULL": {
+            "delta_CE": 0.0021326585336842174,
+            "delta_MRR": -0.000866966789020096,
+            "raw_better_on_CE": true
+          }
+        }
+      ],
+      "aggregate": {
+        "RAW_vs_Z": {
+          "delta_CE": {
+            "mean": 0.002317331677483936,
+            "median": 0.0022843012809263263,
+            "sample_std": 0.0007341021227632088,
+            "wins": 3,
+            "per_seed": [
+              0.0016003022818061874,
+              0.0022843012809263263,
+              0.003067391469719294
+            ]
+          },
+          "delta_MRR": {
+            "mean": 0.00014130180479991297,
+            "median": -0.002064095600217253,
+            "sample_std": 0.006395222431106625,
+            "wins": 1,
+            "per_seed": [
+              0.007347363240899463,
+              -0.002064095600217253,
+              -0.004859362226282471
+            ]
+          },
+          "raw_better_on_CE": {
+            "mean": 1.0,
+            "median": 1.0,
+            "sample_std": 0.0,
+            "wins": 3,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "RAW_vs_SHUFFLE": {
+          "delta_CE": {
+            "mean": 0.0015620268012057996,
+            "median": 0.0013567069083142425,
+            "sample_std": 0.0003933491888602501,
+            "wins": 3,
+            "per_seed": [
+              0.0013138215448111334,
+              0.0013567069083142425,
+              0.0020155519504920227
+            ]
+          },
+          "delta_MRR": {
+            "mean": -0.0007161728113417309,
+            "median": -0.0009686764439617024,
+            "sample_std": 0.0008684430490065861,
+            "wins": 1,
+            "per_seed": [
+              0.000250540048683634,
+              -0.0014303820387471244,
+              -0.0009686764439617024
+            ]
+          },
+          "raw_better_on_CE": {
+            "mean": 1.0,
+            "median": 1.0,
+            "sample_std": 0.0,
+            "wins": 3,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "RAW_vs_NULL": {
+          "delta_CE": {
+            "mean": 0.0018376903760862022,
+            "median": 0.0021326585336842174,
+            "sample_std": 0.0005114531244197797,
+            "wins": 3,
+            "per_seed": [
+              0.001247115293111778,
+              0.002133297301462611,
+              0.0021326585336842174
+            ]
+          },
+          "delta_MRR": {
+            "mean": 0.0014298527131226442,
+            "median": -0.00016295491580664567,
+            "sample_std": 0.003386858071057171,
+            "wins": 1,
+            "per_seed": [
+              0.0053194798441946745,
+              -0.00016295491580664567,
+              -0.000866966789020096
+            ]
+          },
+          "raw_better_on_CE": {
+            "mean": 1.0,
+            "median": 1.0,
+            "sample_std": 0.0,
+            "wins": 3,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "pubmed": {
+      "dataset": "pubmed",
+      "per_seed": [
+        {
+          "seed": 0,
+          "RAW_vs_Z": {
+            "delta_CE": 0.0005916115200118172,
+            "delta_MRR": 0.0032306968001916125,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_SHUFFLE": {
+            "delta_CE": 0.004956807337504615,
+            "delta_MRR": 0.0030244048971488358,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_NULL": {
+            "delta_CE": 0.0025081057108732596,
+            "delta_MRR": 0.0038697801897262796,
+            "raw_better_on_CE": true
+          }
+        },
+        {
+          "seed": 1,
+          "RAW_vs_Z": {
+            "delta_CE": 0.012725431303255971,
+            "delta_MRR": 0.002502884700538166,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_SHUFFLE": {
+            "delta_CE": 0.0010579407646461036,
+            "delta_MRR": 0.0016413815827173162,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_NULL": {
+            "delta_CE": 0.011183398884022491,
+            "delta_MRR": 0.0029274826657499364,
+            "raw_better_on_CE": true
+          }
+        },
+        {
+          "seed": 2,
+          "RAW_vs_Z": {
+            "delta_CE": 0.0019079721458584997,
+            "delta_MRR": 0.0032116549715828224,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_SHUFFLE": {
+            "delta_CE": 0.005864238726199816,
+            "delta_MRR": 0.002411573835310321,
+            "raw_better_on_CE": true
+          },
+          "RAW_vs_NULL": {
+            "delta_CE": -0.004942717435181682,
+            "delta_MRR": 0.0016805822536870574,
+            "raw_better_on_CE": false
+          }
+        }
+      ],
+      "aggregate": {
+        "RAW_vs_Z": {
+          "delta_CE": {
+            "mean": 0.005075004989708763,
+            "median": 0.0019079721458584997,
+            "sample_std": 0.0066580754282736625,
+            "wins": 3,
+            "per_seed": [
+              0.0005916115200118172,
+              0.012725431303255971,
+              0.0019079721458584997
+            ]
+          },
+          "delta_MRR": {
+            "mean": 0.002981745490770867,
+            "median": 0.0032116549715828224,
+            "sample_std": 0.00041481488657702095,
+            "wins": 3,
+            "per_seed": [
+              0.0032306968001916125,
+              0.002502884700538166,
+              0.0032116549715828224
+            ]
+          },
+          "raw_better_on_CE": {
+            "mean": 1.0,
+            "median": 1.0,
+            "sample_std": 0.0,
+            "wins": 3,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "RAW_vs_SHUFFLE": {
+          "delta_CE": {
+            "mean": 0.003959662276116845,
+            "median": 0.004956807337504615,
+            "sample_std": 0.002553595255496916,
+            "wins": 3,
+            "per_seed": [
+              0.004956807337504615,
+              0.0010579407646461036,
+              0.005864238726199816
+            ]
+          },
+          "delta_MRR": {
+            "mean": 0.002359120105058824,
+            "median": 0.002411573835310321,
+            "sample_std": 0.0006930021049233971,
+            "wins": 3,
+            "per_seed": [
+              0.0030244048971488358,
+              0.0016413815827173162,
+              0.002411573835310321
+            ]
+          },
+          "raw_better_on_CE": {
+            "mean": 1.0,
+            "median": 1.0,
+            "sample_std": 0.0,
+            "wins": 3,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "RAW_vs_NULL": {
+          "delta_CE": {
+            "mean": 0.0029162623865713563,
+            "median": 0.0025081057108732596,
+            "sample_std": 0.008070802363400027,
+            "wins": 2,
+            "per_seed": [
+              0.0025081057108732596,
+              0.011183398884022491,
+              -0.004942717435181682
+            ]
+          },
+          "delta_MRR": {
+            "mean": 0.002825948369721091,
+            "median": 0.0029274826657499364,
+            "sample_std": 0.0010981251343731972,
+            "wins": 3,
+            "per_seed": [
+              0.0038697801897262796,
+              0.0029274826657499364,
+              0.0016805822536870574
+            ]
+          },
+          "raw_better_on_CE": {
+            "mean": 0.6666666666666666,
+            "median": 1.0,
+            "sample_std": 0.5773502691896257,
+            "wins": 2,
+            "per_seed": [
+              1.0,
+              1.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "test_accessed": false
+}

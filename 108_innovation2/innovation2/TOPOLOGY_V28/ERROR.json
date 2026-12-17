@@ -1,0 +1,6 @@
+{
+  "state": "EXECUTION_FAILED",
+  "error": "AssertionError(\"JOB_FAILED ('data', 'inner', 'cora', 4, 10) /home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/TOPOLOGY_V28/logs/data_inner_cora_4_10.log\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/TOPOLOGY_V28/scripts/topology28.py\", line 318, in supervise\n    create_inner();batch([('data','inner',ds,s,10) for ds,items in eligible.items() if items for s in (3,4,5)],'INNER_TRAIN_BACKBONE_AND_CACHE',workers=2);batch([('features','inner',ds,s,1) for ds,items in eligible.items() if items for s in (3,4,5)],'INNER_FEATURES')\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/TOPOLOGY_V28/scripts/topology28.py\", line 136, in batch\n    if p.poll() is not None:active.remove((p,args,log));assert p.returncode==0,f'JOB_FAILED {args} {log}';done+=1\n                                                               ^^^^^^^^^^^^^^^\nAssertionError: JOB_FAILED ('data', 'inner', 'cora', 4, 10) /home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/TOPOLOGY_V28/logs/data_inner_cora_4_10.log\n",
+  "test_opened": false
+}

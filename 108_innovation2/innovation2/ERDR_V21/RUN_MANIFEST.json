@@ -1,0 +1,49 @@
+{
+  "state": "REGISTERED",
+  "created_at": 1791207227.6529486,
+  "workspace": "DCDLP-main",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "precheck": {
+    "dataset": "pubmed",
+    "seed": 0,
+    "variants": [
+      "DUP",
+      "CC",
+      "AA"
+    ],
+    "replicates": 2,
+    "epochs": 5
+  },
+  "phase_A1": {
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "variants": [
+      "Z",
+      "RAW",
+      "DUP",
+      "CC",
+      "AA"
+    ],
+    "epochs": 5
+  },
+  "phase_A2": "GATED_ON_ALL_A1_CRITERIA",
+  "initialization": {
+    "role": 21001,
+    "extended_decoder": 21002,
+    "canonical_first353_columns": "COPIED_EXACTLY"
+  },
+  "context": "same fixed projected nodes, fixed canonical normalization, mean/max/log1p size, same encoder weights; target mask first then focal exclusion",
+  "training": "canonical Adam/BCE/LR/batch/microbatch/fixedfinal5",
+  "workers": 6,
+  "cpu_threads_per_worker": 2,
+  "test_opened": false,
+  "innovation1_modified": false,
+  "historical_results_modified": false
+}

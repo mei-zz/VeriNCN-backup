@@ -1,0 +1,52 @@
+{
+  "state": {
+    "state": "RUNNING",
+    "completed": 2,
+    "total": 9,
+    "pending": 5,
+    "active": [
+      {
+        "pid": 1827269,
+        "dataset": "pubmed",
+        "seed": 0,
+        "arm": "COUNT_NEW_FUSION"
+      },
+      {
+        "pid": 1827271,
+        "dataset": "citeseer",
+        "seed": 0,
+        "arm": "COUNT_NEW_FUSION"
+      }
+    ],
+    "test_opened": false
+  },
+  "controller_alive": true,
+  "progress": {
+    "results/citeseer/seed_0/COUNT_NEW_FUSION/progress.json": {
+      "state": "RUNNING",
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "COUNT_NEW_FUSION",
+      "epoch": 12,
+      "epochs": 20,
+      "loss": 0.38623019158840177,
+      "seconds": 14.583850549533963,
+      "test_opened": false
+    },
+    "results/cora/seed_0/COUNT_NEW_FUSION/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    },
+    "results/cora/seed_1/COUNT_NEW_FUSION/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    }
+  },
+  "errors": {},
+  "controller_tail": "",
+  "gpu": "99, 2742, 16384",
+  "apps": "1827271, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 774\n1827269, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 1954",
+  "free_bytes": 2446581760
+}

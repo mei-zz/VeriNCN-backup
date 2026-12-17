@@ -1,0 +1,29 @@
+{
+  "status": "LOCKED_BEFORE_FINAL_TEST_ACCESS",
+  "locked_on": "2026-10-07",
+  "test_opened_at_lock": false,
+  "primary_metric": "MRR",
+  "confirmatory_main_contrasts": [
+    "M1-M0",
+    "M2-M0",
+    "M3-M0",
+    "M3-M2"
+  ],
+  "paired_unit": "seed 0..9 within dataset",
+  "primary_test": "exact two-sided paired sign-flip permutation test on the 10 per-seed MRR differences; enumerate all 2^10 sign assignments",
+  "multiple_comparison_policy": "Holm correction across the 12 confirmatory contrasts (4 contrasts x 3 datasets)",
+  "confidence_interval": "95% percentile paired bootstrap CI for mean per-seed DeltaMRR; resample the 10 paired seed differences with replacement",
+  "bootstrap_resamples": 10000,
+  "bootstrap_rng_seed": 20261007,
+  "secondary_metrics": [
+    "CE",
+    "Hits@10",
+    "Hits@20",
+    "ROC-AUC",
+    "AP"
+  ],
+  "secondary_metric_inference": "descriptive only; no confirmatory significance claims",
+  "ablation_inference": "validation-only descriptive summaries; no post-hoc test-directed model changes",
+  "missing_seed_policy": "do not impute; mark contrast incomplete and do not compute a paired test",
+  "test_policy": "one frozen test pass after all 891 validation ledger rows; test cannot trigger model, feature, hyperparameter, or epoch changes"
+}

@@ -1,0 +1,822 @@
+{
+  "state": "PARTIAL_DATASETS_COMPLETE",
+  "task": "AUTONOMOUS_I3_FINAL_SEARCH_CANDIDATE1_STAGE0",
+  "workspace": "DCDLP-main",
+  "completed_datasets": [
+    "cora",
+    "pubmed",
+    "citeseer"
+  ],
+  "datasets": {
+    "cora": {
+      "dataset": "cora",
+      "checkpoint": {
+        "path": "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/training/FINAL/cora/seed_0/B6/final.pt",
+        "sha256": "65c278e6544f12e099ab4f81b5a30e0128536a8ef477723a9c9ebdb84a0e92bc",
+        "epoch": 5,
+        "arm": "A6/B6 full DSR"
+      },
+      "input_hashes": {
+        "x_sha256": "f0faab5177bcc12f5688f042c8e0ed24ffb9baa8efc3ae7cde440d42524c9075",
+        "train_edges_sha256": "c1eb024bb65b4ca8aaafc9bba8cb0cdef541f001e98e97cb8c0a461eb7fe4da8",
+        "sealed_archive_sha256": "d528c8ec3313db23427b0b9b0ab996f267ff71c6b11f8c62bebbb773e5136249"
+      },
+      "train_only_cache_sha256": {
+        "train_candidate_features": "bfedf8f8b31aef62b703be6e505ebb96565b5f09d6795b675cf844dea78aedc6",
+        "train_path_features": "755723dec23346ed54838261f2142e18f1793bcf90093e80d39bf72928f38e81",
+        "train_router_context": "91e315abba4bc04f945c5ba3a0203c8e919c24d745cec2375efe21a5f5b05d70",
+        "train_router_scaler_seed0": "fbaa3db278e9ed67a569878eb967fa8b0433420e927ee4dd3b93eb9acccec35a"
+      },
+      "population": {
+        "source": "training-only candidate keys",
+        "unique_candidates": 427269,
+        "validation_or_test_arrays_loaded": false,
+        "candidate_labels_loaded": false
+      },
+      "inference_only": true,
+      "elapsed_inference_seconds": 1.2963411370292306,
+      "router_alpha_mean": [
+        0.358029772865578,
+        0.32053931197843927,
+        0.3214309110928635
+      ],
+      "router_alpha_std": [
+        0.009706288142279133,
+        0.004949150201437694,
+        0.004760101110992265
+      ],
+      "expert_logit_mean": [
+        0.02938167512793967,
+        0.00783127148257861,
+        -0.009728300742172243
+      ],
+      "expert_logit_std": [
+        0.09100217973295592,
+        0.025605904578601818,
+        0.018804453044917787
+      ],
+      "NCNC_host_score_std": 0.618976761658964,
+      "M3_score_std": 0.6537265337100543,
+      "context_score_correlation_matrix": [
+        [
+          1.0,
+          0.9810876912025333,
+          0.8265189458526687,
+          0.9144129333032648,
+          0.2217014458313849,
+          0.1092976231757275,
+          0.8263241131656723
+        ],
+        [
+          0.9810876912025334,
+          1.0,
+          0.753035282710151,
+          0.8932342941935217,
+          0.20262026249097154,
+          0.09267901702317051,
+          0.7662887384592398
+        ],
+        [
+          0.8265189458526687,
+          0.753035282710151,
+          1.0,
+          0.7255116019562343,
+          0.1959434723809051,
+          0.11592293830960743,
+          0.8193343541497667
+        ],
+        [
+          0.9144129333032648,
+          0.8932342941935217,
+          0.7255116019562344,
+          0.9999999999999999,
+          0.24321584753585956,
+          0.12027067829624026,
+          0.6778133814248647
+        ],
+        [
+          0.2217014458313849,
+          0.20262026249097154,
+          0.19594347238090512,
+          0.2432158475358596,
+          0.9999999999999998,
+          0.6523067359573854,
+          0.2917975792987386
+        ],
+        [
+          0.10929762317572748,
+          0.09267901702317051,
+          0.11592293830960741,
+          0.12027067829624026,
+          0.6523067359573854,
+          1.0,
+          0.19537407661885656
+        ],
+        [
+          0.8263241131656723,
+          0.7662887384592397,
+          0.8193343541497669,
+          0.6778133814248646,
+          0.2917975792987387,
+          0.19537407661885658,
+          1.0
+        ]
+      ],
+      "endpoint_swap_max_abs_error": {
+        "alpha": 0.0,
+        "branches": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "products": {
+        "R_G": {
+          "std": 0.21422309951653032,
+          "unique_fraction_1e-6": 0.04583763390276383,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.7581719738101996,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 427269,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 341728,
+                "test_n": 85541,
+                "target_train_std": 0.21436810686018173
+              },
+              {
+                "fold": 1,
+                "train_n": 341675,
+                "test_n": 85594,
+                "target_train_std": 0.2141878433530693
+              },
+              {
+                "fold": 2,
+                "train_n": 341677,
+                "test_n": 85592,
+                "target_train_std": 0.2140325933988185
+              },
+              {
+                "fold": 3,
+                "train_n": 342329,
+                "test_n": 84940,
+                "target_train_std": 0.21427467641114126
+              },
+              {
+                "fold": 4,
+                "train_n": 341667,
+                "test_n": 85602,
+                "target_train_std": 0.21425190705536687
+              }
+            ],
+            "fold_assignment_sha256": "ff047f971c9e1c4000921b3dc8d6530b9e655c27aaa45bfe6d791424fa3849a4",
+            "target_variance": 0.04589153636646925,
+            "oof_mse": 0.001296895927546257,
+            "oof_residual_mse_over_target_variance": 0.028260024183758573,
+            "oof_r2": 0.9717399758162414,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        },
+        "R_P": {
+          "std": 0.1857725958370021,
+          "unique_fraction_1e-6": 0.025714479636950026,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.8277007142469609,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 427269,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 341728,
+                "test_n": 85541,
+                "target_train_std": 0.18596215821902165
+              },
+              {
+                "fold": 1,
+                "train_n": 341675,
+                "test_n": 85594,
+                "target_train_std": 0.18591591557656165
+              },
+              {
+                "fold": 2,
+                "train_n": 341677,
+                "test_n": 85592,
+                "target_train_std": 0.1855640712728503
+              },
+              {
+                "fold": 3,
+                "train_n": 342329,
+                "test_n": 84940,
+                "target_train_std": 0.18577431387300872
+              },
+              {
+                "fold": 4,
+                "train_n": 341667,
+                "test_n": 85602,
+                "target_train_std": 0.18564611392746364
+              }
+            ],
+            "fold_assignment_sha256": "ff047f971c9e1c4000921b3dc8d6530b9e655c27aaa45bfe6d791424fa3849a4",
+            "target_variance": 0.034511457364018124,
+            "oof_mse": 0.00036604908678121217,
+            "oof_residual_mse_over_target_variance": 0.010606596033317834,
+            "oof_r2": 0.9893934039666822,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        },
+        "G_P": {
+          "std": 0.177047785739003,
+          "unique_fraction_1e-6": 0.006216224439404684,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.8503850148104417,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 427269,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 341728,
+                "test_n": 85541,
+                "target_train_std": 0.17712771099195282
+              },
+              {
+                "fold": 1,
+                "train_n": 341675,
+                "test_n": 85594,
+                "target_train_std": 0.1772422252954378
+              },
+              {
+                "fold": 2,
+                "train_n": 341677,
+                "test_n": 85592,
+                "target_train_std": 0.17684644311468564
+              },
+              {
+                "fold": 3,
+                "train_n": 342329,
+                "test_n": 84940,
+                "target_train_std": 0.17712517143603437
+              },
+              {
+                "fold": 4,
+                "train_n": 341667,
+                "test_n": 85602,
+                "target_train_std": 0.17689682931131448
+              }
+            ],
+            "fold_assignment_sha256": "ff047f971c9e1c4000921b3dc8d6530b9e655c27aaa45bfe6d791424fa3849a4",
+            "target_variance": 0.03134591843508392,
+            "oof_mse": 0.00028092489728713164,
+            "oof_residual_mse_over_target_variance": 0.008962088568848774,
+            "oof_r2": 0.9910379114311513,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        }
+      }
+    },
+    "pubmed": {
+      "dataset": "pubmed",
+      "checkpoint": {
+        "path": "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/training/FINAL/pubmed/seed_0/B6/final.pt",
+        "sha256": "19e39f116458193e552752d52a59010942c5e40ec2b6a18b9e10924f66d6793d",
+        "epoch": 5,
+        "arm": "A6/B6 full DSR"
+      },
+      "input_hashes": {
+        "x_sha256": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+        "train_edges_sha256": "ddc4018b501bdbadb891d8759d854e45b91926570bc7c95ebd4d42406191f1c8",
+        "sealed_archive_sha256": "8cb52fb27f1d3736dbed4028fc6ef963d337a9b98a4190b83ca39358b8ea2c1b"
+      },
+      "train_only_cache_sha256": {
+        "train_candidate_features": "b06f22d69f9cdb3840b709bfbb4f1cf2e6f7362b1b1c1ce0d371f89f3c2cda8d",
+        "train_path_features": "363b0b551027deadaba4d7b24ec7c474bff8b3b70500612f620b28e6193434b5",
+        "train_router_context": "9d23f92b5163a55ec4af6280747b5f6734362bf6bb2671f2c5670fb1dc2c5a45",
+        "train_router_scaler_seed0": "de308520a80c19cf12278a7d798084b4fdbee27fa862941ff21dea7f29987166"
+      },
+      "population": {
+        "source": "training-only candidate keys",
+        "unique_candidates": 3769133,
+        "validation_or_test_arrays_loaded": false,
+        "candidate_labels_loaded": false
+      },
+      "inference_only": true,
+      "elapsed_inference_seconds": 9.07119374256581,
+      "router_alpha_mean": [
+        0.3903383087189934,
+        0.3136024663569607,
+        0.296059215739351
+      ],
+      "router_alpha_std": [
+        0.06709672469153258,
+        0.0348014461817888,
+        0.03256713561403246
+      ],
+      "expert_logit_mean": [
+        0.1735145206172817,
+        -0.23748659835162017,
+        -0.11934908125041173
+      ],
+      "expert_logit_std": [
+        0.5861691280535876,
+        0.08610618980949114,
+        0.10121035752222111
+      ],
+      "NCNC_host_score_std": 2.077690328072874,
+      "M3_score_std": 2.2416466745260135,
+      "context_score_correlation_matrix": [
+        [
+          1.0,
+          0.9884646080083697,
+          0.8008187574724782,
+          0.9658176051405521,
+          0.2950129274803622,
+          0.19375640543730951,
+          0.48323011754364453
+        ],
+        [
+          0.9884646080083695,
+          1.0,
+          0.7476787114503779,
+          0.9589259285010038,
+          0.2897458728163525,
+          0.18832691831413167,
+          0.4778753527215413
+        ],
+        [
+          0.8008187574724782,
+          0.7476787114503779,
+          1.0,
+          0.7383986342088021,
+          0.21769552416285898,
+          0.1410538705812154,
+          0.37217562442606583
+        ],
+        [
+          0.9658176051405521,
+          0.9589259285010038,
+          0.7383986342088021,
+          0.9999999999999998,
+          0.2925623587510591,
+          0.18839109206563878,
+          0.46129360601382613
+        ],
+        [
+          0.2950129274803622,
+          0.2897458728163525,
+          0.21769552416285895,
+          0.2925623587510591,
+          1.0,
+          0.8711862453579547,
+          0.5354287260930457
+        ],
+        [
+          0.19375640543730951,
+          0.18832691831413167,
+          0.1410538705812154,
+          0.18839109206563878,
+          0.8711862453579546,
+          1.0,
+          0.49570046532143563
+        ],
+        [
+          0.48323011754364453,
+          0.47787535272154136,
+          0.37217562442606583,
+          0.46129360601382613,
+          0.5354287260930457,
+          0.49570046532143563,
+          0.9999999999999998
+        ]
+      ],
+      "endpoint_swap_max_abs_error": {
+        "alpha": 0.0,
+        "branches": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "products": {
+        "R_G": {
+          "std": 0.20473781166004676,
+          "unique_fraction_1e-6": 0.03019898740638762,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.45775220266105776,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 3769133,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 3015629,
+                "test_n": 753504,
+                "target_train_std": 0.2046973498231341
+              },
+              {
+                "fold": 1,
+                "train_n": 3013937,
+                "test_n": 755196,
+                "target_train_std": 0.2046779333704513
+              },
+              {
+                "fold": 2,
+                "train_n": 3015991,
+                "test_n": 753142,
+                "target_train_std": 0.20474108895264306
+              },
+              {
+                "fold": 3,
+                "train_n": 3014314,
+                "test_n": 754819,
+                "target_train_std": 0.20483474776517482
+              },
+              {
+                "fold": 4,
+                "train_n": 3016661,
+                "test_n": 752472,
+                "target_train_std": 0.20473789713649151
+              }
+            ],
+            "fold_assignment_sha256": "b1e7ff3804097fb740e19c5ad0fe14b9653b8d8d5f75d6e1cd5606fc2df461a1",
+            "target_variance": 0.04191757152334478,
+            "oof_mse": 0.0007957810618206898,
+            "oof_residual_mse_over_target_variance": 0.018984426647366787,
+            "oof_r2": 0.9810155733526332,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        },
+        "R_P": {
+          "std": 0.13707257458666347,
+          "unique_fraction_1e-6": 0.002331040056161457,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.31607733788769493,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 3769133,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 3015629,
+                "test_n": 753504,
+                "target_train_std": 0.13705729137784275
+              },
+              {
+                "fold": 1,
+                "train_n": 3013937,
+                "test_n": 755196,
+                "target_train_std": 0.1371619888472673
+              },
+              {
+                "fold": 2,
+                "train_n": 3015991,
+                "test_n": 753142,
+                "target_train_std": 0.13706799883896506
+              },
+              {
+                "fold": 3,
+                "train_n": 3014314,
+                "test_n": 754819,
+                "target_train_std": 0.1371051070960265
+              },
+              {
+                "fold": 4,
+                "train_n": 3016661,
+                "test_n": 752472,
+                "target_train_std": 0.13697050516212592
+              }
+            ],
+            "fold_assignment_sha256": "b1e7ff3804097fb740e19c5ad0fe14b9653b8d8d5f75d6e1cd5606fc2df461a1",
+            "target_variance": 0.018788890703816417,
+            "oof_mse": 0.0002066342502015948,
+            "oof_residual_mse_over_target_variance": 0.010997682271876915,
+            "oof_r2": 0.9890023177281231,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        },
+        "G_P": {
+          "std": 0.13300377295577645,
+          "unique_fraction_1e-6": 0.002808338150975304,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.3374102992737639,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 3769133,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 3015629,
+                "test_n": 753504,
+                "target_train_std": 0.13299681533303606
+              },
+              {
+                "fold": 1,
+                "train_n": 3013937,
+                "test_n": 755196,
+                "target_train_std": 0.13309083274348352
+              },
+              {
+                "fold": 2,
+                "train_n": 3015991,
+                "test_n": 753142,
+                "target_train_std": 0.1329924738317536
+              },
+              {
+                "fold": 3,
+                "train_n": 3014314,
+                "test_n": 754819,
+                "target_train_std": 0.13302303821440273
+              },
+              {
+                "fold": 4,
+                "train_n": 3016661,
+                "test_n": 752472,
+                "target_train_std": 0.13291572517682979
+              }
+            ],
+            "fold_assignment_sha256": "b1e7ff3804097fb740e19c5ad0fe14b9653b8d8d5f75d6e1cd5606fc2df461a1",
+            "target_variance": 0.017690003620471732,
+            "oof_mse": 0.0001665217507643629,
+            "oof_residual_mse_over_target_variance": 0.009413324854928568,
+            "oof_r2": 0.9905866751450715,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        }
+      }
+    },
+    "citeseer": {
+      "dataset": "citeseer",
+      "checkpoint": {
+        "path": "result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/training/FINAL/citeseer/seed_0/B6/final.pt",
+        "sha256": "474cb55efca7accc71b53bb0c8a8ba1f28cea910db814a9ede7bace40ffa480b",
+        "epoch": 5,
+        "arm": "A6/B6 full DSR"
+      },
+      "input_hashes": {
+        "x_sha256": "cb9a425333dd8d1ae650e0eb4f3d65b14920aa6d5f0d4efa56d60f18f8d8c600",
+        "train_edges_sha256": "fca0b81f4e5b52bbf3cbe062957d1cf243a0a96b829aea1a1daba6b2023499f7",
+        "sealed_archive_sha256": "5eecb52939e67d9117a817a81ff68dc9dbfc855dccceb71d43e808d544aec4ba"
+      },
+      "train_only_cache_sha256": {
+        "train_candidate_features": "a66db2be03d13284c0b4090547dfac7029a57a7e940eda33290d991286394bdd",
+        "train_path_features": "06e00c0c34a92294650ff62cac57c38f366908dc83179b4b1919617e1ecf2203",
+        "train_router_context": "323274ebd1e4bc648c4a16ac8ec2b6a112826198964f700de329d2ef1a6f2480",
+        "train_router_scaler_seed0": "02da9aff59baca1e1bc0448d5ca703204c5f3d7c863e89a63d5d21d3cdaba293"
+      },
+      "population": {
+        "source": "training-only candidate keys",
+        "unique_candidates": 377857,
+        "validation_or_test_arrays_loaded": false,
+        "candidate_labels_loaded": false
+      },
+      "inference_only": true,
+      "elapsed_inference_seconds": 0.8455472784116864,
+      "router_alpha_mean": [
+        0.5008929771124679,
+        0.2657981714760577,
+        0.2333088703891928
+      ],
+      "router_alpha_std": [
+        0.10012613088661149,
+        0.05061116553755706,
+        0.04981171005078647
+      ],
+      "expert_logit_mean": [
+        0.164910320247145,
+        -0.7488001082843533,
+        -0.07924563879436489
+      ],
+      "expert_logit_std": [
+        0.766096682200592,
+        0.35671487488774684,
+        0.16729208797182013
+      ],
+      "NCNC_host_score_std": 0.7230703410738786,
+      "M3_score_std": 1.1735428319638446,
+      "context_score_correlation_matrix": [
+        [
+          1.0,
+          0.9830649694419816,
+          0.8715242757077901,
+          0.9311400372363203,
+          0.21877183543137393,
+          0.12068222908588495,
+          0.774645830916325
+        ],
+        [
+          0.9830649694419817,
+          1.0,
+          0.816162055807668,
+          0.9175268912986052,
+          0.21201269595782138,
+          0.11518194682532738,
+          0.7687431015564278
+        ],
+        [
+          0.8715242757077901,
+          0.816162055807668,
+          0.9999999999999998,
+          0.8320626052493554,
+          0.19005630323174066,
+          0.10942874371892168,
+          0.6047658243052624
+        ],
+        [
+          0.9311400372363203,
+          0.9175268912986053,
+          0.8320626052493554,
+          0.9999999999999998,
+          0.22669707875700476,
+          0.12775191016866433,
+          0.6912078236117439
+        ],
+        [
+          0.21877183543137393,
+          0.21201269595782138,
+          0.19005630323174064,
+          0.22669707875700476,
+          1.0,
+          0.6996837224996963,
+          0.16818212486492234
+        ],
+        [
+          0.12068222908588495,
+          0.1151819468253274,
+          0.10942874371892168,
+          0.12775191016866433,
+          0.6996837224996963,
+          1.0,
+          0.10073112068407813
+        ],
+        [
+          0.774645830916325,
+          0.7687431015564278,
+          0.6047658243052624,
+          0.6912078236117439,
+          0.16818212486492234,
+          0.10073112068407812,
+          0.9999999999999998
+        ]
+      ],
+      "endpoint_swap_max_abs_error": {
+        "alpha": 0.0,
+        "branches": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "products": {
+        "R_G": {
+          "std": 0.1535663285738621,
+          "unique_fraction_1e-6": 0.004753120889648729,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.7876811970068552,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 377857,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 302148,
+                "test_n": 75709,
+                "target_train_std": 0.15344041286703372
+              },
+              {
+                "fold": 1,
+                "train_n": 302432,
+                "test_n": 75425,
+                "target_train_std": 0.153511825226118
+              },
+              {
+                "fold": 2,
+                "train_n": 302297,
+                "test_n": 75560,
+                "target_train_std": 0.15366322404432958
+              },
+              {
+                "fold": 3,
+                "train_n": 302333,
+                "test_n": 75524,
+                "target_train_std": 0.15320688588315629
+              },
+              {
+                "fold": 4,
+                "train_n": 302218,
+                "test_n": 75639,
+                "target_train_std": 0.15400813690688975
+              }
+            ],
+            "fold_assignment_sha256": "c12bedd026ad1292e76592271402cf2e363e00b2b0951c1c75a0eb7b48cefde3",
+            "target_variance": 0.023582617271655372,
+            "oof_mse": 0.0002588634312928941,
+            "oof_residual_mse_over_target_variance": 0.010976874547509598,
+            "oof_r2": 0.9890231254524904,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        },
+        "R_P": {
+          "std": 0.11093934246713898,
+          "unique_fraction_1e-6": 0.0004975427211881744,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.6159370223717586,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 377857,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 302148,
+                "test_n": 75709,
+                "target_train_std": 0.11068042935238213
+              },
+              {
+                "fold": 1,
+                "train_n": 302432,
+                "test_n": 75425,
+                "target_train_std": 0.1111632627703058
+              },
+              {
+                "fold": 2,
+                "train_n": 302297,
+                "test_n": 75560,
+                "target_train_std": 0.11088364457260717
+              },
+              {
+                "fold": 3,
+                "train_n": 302333,
+                "test_n": 75524,
+                "target_train_std": 0.1110461443703738
+              },
+              {
+                "fold": 4,
+                "train_n": 302218,
+                "test_n": 75639,
+                "target_train_std": 0.11092234463015231
+              }
+            ],
+            "fold_assignment_sha256": "c12bedd026ad1292e76592271402cf2e363e00b2b0951c1c75a0eb7b48cefde3",
+            "target_variance": 0.012307537707041146,
+            "oof_mse": 1.7514891132364876e-05,
+            "oof_residual_mse_over_target_variance": 0.0014231027805297399,
+            "oof_r2": 0.9985768972194703,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        },
+        "G_P": {
+          "std": 0.11101448068576691,
+          "unique_fraction_1e-6": 0.0014767491405478792,
+          "fraction_abs_gt_1e-3": 1.0,
+          "correlation_with_M3_score": 0.6190258413906339,
+          "oof_absorption": {
+            "state": "PASS",
+            "n": 377857,
+            "folds": [
+              {
+                "fold": 0,
+                "train_n": 302148,
+                "test_n": 75709,
+                "target_train_std": 0.11075338509770068
+              },
+              {
+                "fold": 1,
+                "train_n": 302432,
+                "test_n": 75425,
+                "target_train_std": 0.11123976827797225
+              },
+              {
+                "fold": 2,
+                "train_n": 302297,
+                "test_n": 75560,
+                "target_train_std": 0.11095982811899575
+              },
+              {
+                "fold": 3,
+                "train_n": 302333,
+                "test_n": 75524,
+                "target_train_std": 0.11112218820849094
+              },
+              {
+                "fold": 4,
+                "train_n": 302218,
+                "test_n": 75639,
+                "target_train_std": 0.11099633741180533
+              }
+            ],
+            "fold_assignment_sha256": "c12bedd026ad1292e76592271402cf2e363e00b2b0951c1c75a0eb7b48cefde3",
+            "target_variance": 0.012324214921930515,
+            "oof_mse": 1.6576762522272346e-05,
+            "oof_residual_mse_over_target_variance": 0.0013450562674604586,
+            "oof_r2": 0.9986549437325395,
+            "surrogate": "degree-2 polynomial features of six router-context coordinates plus frozen M3 score; fixed ridge=1; fold-local scaling; deterministic key-hash 5-fold"
+          }
+        }
+      }
+    }
+  },
+  "validation_opened": false,
+  "test_opened": false,
+  "labels_loaded": false
+}

@@ -1,0 +1,52 @@
+{
+  "state": {
+    "state": "RUNNING",
+    "phase": "A_SEEDS_0_2",
+    "pending": 5,
+    "active": [
+      {
+        "dataset": "pubmed",
+        "seed": 0,
+        "pid": 1780003
+      },
+      {
+        "dataset": "cora",
+        "seed": 1,
+        "pid": 1780380
+      }
+    ],
+    "completed": 2,
+    "test_opened": false
+  },
+  "controller_alive": true,
+  "progress": {
+    "results/citeseer/seed_0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 194,
+      "test_opened": false
+    },
+    "results/cora/seed_0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 269,
+      "test_opened": false
+    },
+    "results/pubmed/seed_0/progress.json": {
+      "state": "GATE_TRAINING",
+      "dataset": "pubmed",
+      "seed": 0,
+      "epoch": 120,
+      "active": [
+        "LM3_BAL",
+        "LM4_NULL",
+        "LM4_SHUFFLE"
+      ],
+      "seconds": 39.59611572697759,
+      "test_opened": false
+    }
+  },
+  "errors": {},
+  "controller_tail": "2691382056273226, 0.20649442576535126], \"all_missing\": 0.7308617943726774, \"any_missing\": 0.7935055742346487, \"shuffle_change\": 0.24102813661298886, \"patterns\": {\"0\": 82602, \"3\": 7080, \"7\": 23338}, \"donor_sha256\": \"0d01776454af1952ed63199f88e937232688348944e50fa0abc94821b6262897\"}, \"valid\": {\"n\": 46536, \"availability\": [0.10024497163486333, 0.10024497163486333, 0.04190304280556988], \"all_missing\": 0.8997550283651367, \"any_missing\": 0.9580969571944301, \"shuffle_change\": 0.1534940691077875, \"patterns\": {\"0\": 41871, \"3\": 2715, \"7\": 1950}, \"donor_sha256\": \"618720b4816a8bb964440daee303fe685bd5345fe74aef529f147f63d0b22774\"}}\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n{\"dataset\": \"citeseer\", \"feature_cache_sha256\": \"5cd00d1fa3cb61b385a1eb92722f1e01f070331ce6fd7c8bf74b411c880d4aff\", \"labels_used_for_design\": false, \"pool\": {\"n\": 11606, \"availability\": [0.19791487161812854, 0.19791487161812854, 0.14725142167844218], \"all_missing\": 0.8020851283818714, \"any_missing\": 0.8527485783215578, \"shuffle_change\": 0.2385834912976047, \"patterns\": {\"0\": 9309, \"3\": 588, \"7\": 1709}, \"donor_sha256\": \"b3c29baca187c04ce26ce9f6172f00fee2815fc4d8febef40ad1157adf7bdf00\"}, \"valid\": {\"n\": 4767, \"availability\": [0.04698972099853157, 0.04698972099853157, 0.029158800083910218], \"all_missing\": 0.9530102790014684, \"any_missing\": 0.9708411999160897, \"shuffle_change\": 0.07845605202433396, \"patterns\": {\"0\": 4543, \"3\": 85, \"7\": 139}, \"donor_sha256\": \"2daa81f5ce94f564e9ebf772d3aa68b07217392733e5fe35adccb26b2f38a37c\"}}\n",
+  "gpu": "13, 1460, 16384",
+  "apps": "1780003, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 1010\n1780380, /home/ubuntu/anaconda3/envs/mei_env/bin/python, 436",
+  "free_bytes": 2698280960
+}

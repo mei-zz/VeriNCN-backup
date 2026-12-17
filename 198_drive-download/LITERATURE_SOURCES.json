@@ -1,0 +1,58 @@
+[
+  {
+    "name": "HeIHNN",
+    "url": "https://arxiv.org/pdf/2401.15587",
+    "location": "§4.1.2 Eq2, §4.3 Eq11",
+    "formula": "A_he=H^T H; normalized hyperedge-graph convolution",
+    "collision": "超边重叠关系与关系传播已有明确先行；候选条件冻结残差与其全局编码器不同，不能据此声称完整公式相同或完全不重复。"
+  },
+  {
+    "name": "Shapley-Taylor Interaction Index",
+    "url": "https://proceedings.mlr.press/v119/sundararajan20a/sundararajan20a.pdf",
+    "location": "Eq2–6",
+    "formula": "delta_ij F(T)=F(T+ij)-F(T+i)-F(T+j)+F(T); weighted subset aggregation",
+    "collision": "四项二阶差分是成熟算子。COSI若用该式不构成新算子；不做其加权聚合也不能自称Shapley-Taylor指数。"
+  },
+  {
+    "name": "A Game-Theoretic Algorithm for Link Prediction",
+    "url": "https://arxiv.org/html/1912.12846v1",
+    "location": "§2.1 Eq1; §2.2 Eq2–4",
+    "formula": "group closeness nu(S)=sum f(dist(S,v)); semivalue averaging of non-additive pair marginal contributions",
+    "collision": "协同/博弈交互用于链接预测已有直接先行。其玩家和价值函数与候选支撑残差不同；具体F和rho需另比，不能仅凭研究任务称新。"
+  },
+  {
+    "name": "OCN",
+    "url": "https://arxiv.org/html/2505.19719v1",
+    "location": "§4.1–4.2, §6",
+    "formula": "higher-order CN vectors from powers of A; Gram-Schmidt / polynomial filtering plus normalization",
+    "collision": "多阶支撑冗余及高阶CN结构已有针对性处理。不是同一离散二阶残差；但“更多高阶邻居/去冗余”本身不能成为新主张。"
+  },
+  {
+    "name": "NCN / NCNC",
+    "url": "https://arxiv.org/pdf/2302.00890",
+    "location": "Eq6,8–11",
+    "formula": "endpoint Hadamard plus common-neighbor embedding sum; NCNC uses predicted soft completion weights P_uij",
+    "collision": "候选结构集合池化、节点属性及缺失邻居补全已有先行；预测的补全权重不是读取隐藏真边。未见论文这些式子等同于本轮特定rho差分，但不能从此推断完整新颖。"
+  },
+  {
+    "name": "Link-MoE",
+    "url": "https://arxiv.org/html/2402.08583v1",
+    "location": "§4 Eq1–3",
+    "formula": "Y_ij=sigmoid(sum_o G(h_ij)_o E_o(A,X)_ij); two-branch softmax gate",
+    "collision": "候选条件多证据加权融合及冻结专家后训练门已有先行。COSI若仅重命名自适应加权，不能称特殊非加性；显式关系乘积也仍需普通双线性强控制。"
+  },
+  {
+    "name": "Factorization Machines / bilinear",
+    "url": "https://www.ismll.uni-hildesheim.de/pub/pdfs/Rendle2010FM.pdf",
+    "location": "§III-A Eq1–3",
+    "formula": "bias + sum_i w_i x_i + sum_{i<j}<v_i,v_j>x_i x_j",
+    "collision": "二阶乘积及低秩参数化已有。sum rho_ij z_i^T W z_j属于结构掩码双线性家族；新价值若有，只能来自明确的支撑/关系构造及超过M2的证据。"
+  },
+  {
+    "name": "Set Attention / Set Transformer",
+    "url": "https://proceedings.mlr.press/v97/lee19d/lee19d.pdf",
+    "location": "§2 Eq3–5; §3.1 Eq6–10; §3.2 Eq11",
+    "formula": "MAB; SAB(X)=MAB(X,X); induced attention and pooling",
+    "collision": "集合成员间显式关系建模、配对及更高阶交互不新。这里Set Attention指文中的SAB模块，不虚构另一篇同名论文；结构rho与非加性F需单独规定后才能判完整碰撞。"
+  }
+]

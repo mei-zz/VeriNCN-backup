@@ -1,0 +1,80 @@
+{
+  "state": "LOCKED_BEFORE_CONFIRMATION_FEATURES_OR_METRICS",
+  "family_size": 15,
+  "contrasts": [
+    {
+      "dataset": "cora",
+      "contrast": "C1-C2"
+    },
+    {
+      "dataset": "cora",
+      "contrast": "C1-C4"
+    },
+    {
+      "dataset": "cora",
+      "contrast": "C1-C7"
+    },
+    {
+      "dataset": "cora",
+      "contrast": "C1-C0"
+    },
+    {
+      "dataset": "cora",
+      "contrast": "C1-C5"
+    },
+    {
+      "dataset": "pubmed",
+      "contrast": "C1-C2"
+    },
+    {
+      "dataset": "pubmed",
+      "contrast": "C1-C4"
+    },
+    {
+      "dataset": "pubmed",
+      "contrast": "C1-C7"
+    },
+    {
+      "dataset": "pubmed",
+      "contrast": "C1-C0"
+    },
+    {
+      "dataset": "pubmed",
+      "contrast": "C1-C5"
+    },
+    {
+      "dataset": "citeseer",
+      "contrast": "C1-C2"
+    },
+    {
+      "dataset": "citeseer",
+      "contrast": "C1-C4"
+    },
+    {
+      "dataset": "citeseer",
+      "contrast": "C1-C7"
+    },
+    {
+      "dataset": "citeseer",
+      "contrast": "C1-C0"
+    },
+    {
+      "dataset": "citeseer",
+      "contrast": "C1-C5"
+    }
+  ],
+  "seeds": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "primary_metric": "discovery-independent confirmation MRR",
+  "test": "exact two-sided paired sign-flip over 5 seed differences",
+  "interval": "paired percentile bootstrap 95%; 10000 draws; seed 345999",
+  "multiplicity": "Holm step-down across all 15 p-values",
+  "positive_direction": "C1 minus comparator > 0",
+  "no_validation_selection": true,
+  "test_accessed": false
+}

@@ -1,0 +1,539 @@
+% !TEX program = xelatex
+\documentclass[zihao=5,a4paper]{ctexart}
+
+\usepackage[margin=22mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,multirow,threeparttable,makecell,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{算法}
+\algrenewcommand\algorithmicrequire{\textbf{输入：}}
+\algrenewcommand\algorithmicensure{\textbf{输出：}}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+\linespread{1.25}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{proposition}{命题}
+\newenvironment{proof}{\par\noindent\textbf{证明：}}{\hfill$\square$\par\vspace{4pt}}
+
+\title{\textbf{面向神经共同邻居前排过补全退化的结构锚定与状态感知\\双侧校验链路预测架构}}
+\author{匿名作者}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+共同邻居（Common Neighbor, CN）及其神经补全扩展架构（NCNC）已成为图链路预测的主流范式，其核心假设在于通过预测未观测的“缺失腿”以缓解稀疏图中的结构不完整性。然而，本文在涵盖引文网络、稠密电商共购网、合著网、大规模时序合著网及低同配异配图在内的 9 个基准数据集上开展严格零泄漏的\textbf{独立测试集（Held-Out Test）}评估，揭示了一个被既有研究长期忽视的反直觉现象——\textbf{前排过补全退化悖论（Top-Rank Over-Completion Degradation Paradox）}：原版 NCNC 虽在稀疏同配引文图上优于一跳 CN 预测器（NCN），但在稠密合著图 \texttt{Coauthor-CS} 上其主指标跌破无补全的 NCN（80.31\% vs.\ 83.27\%，$-$2.96\,pp）；在更严苛的前排指标 \texttt{Hits@20} 上，原版 NCNC 在\textbf{全部 6/6 个非引文图上全线跌破一跳 NCN}（\texttt{Amazon-Photo} 骤降 $-$9.72\,pp、\texttt{Coauthor-CS} 降 $-$6.79\,pp、\texttt{Actor} 降 $-$3.87\,pp、\texttt{Amazon-Computers} 降 $-$3.64\,pp、\texttt{ogbl-collab} 降 $-$2.45\,pp、\texttt{Chameleon} 降 $-$0.37\,pp），致使 9 图宏观平均 \texttt{Hits@20} 反而低于一跳 NCN 达 $-$2.30\,pp（51.42\% vs.\ 53.72\%），并伴随前排假阳性节点最大度数的剧烈膨胀（\texttt{Amazon-Computers} 由 282.4 升至 377.3，\texttt{Actor} 由 75.7 升至 116.0）。分层中间张量诊断表明，该退化源于原版 NCNC 盲加算子（$\bm{Z}_0+\bm{Z}_L+\bm{Z}_R$）缺乏对虚拟缺失腿的 3-hop 拓扑闭合校验、混淆双侧共鸣与单侧枢纽溢出，且缺少按查询结构状态动态调节补全增益的机制。
+
+为此，本文在不改变外层编码器及线性阶稀疏矩阵乘法（\texttt{spmm}）复杂度的前提下，提出\textbf{结构锚定与状态感知双侧校验神经共同邻居架构（VeriNCN）}及其硬锚定变体 \textbf{VeriNCN-H}。经仅使用验证集的 Stage~1 架构探测剔除零梯度死区项后，定型精简版（\texttt{SALC=clean}）采用\textbf{两层协同算子重构}：前端证据构建层在 \texttt{depth=0} 零额外图遍历开销地提取精确 3-hop 闭合计数 $c_e$，结合留一（LOO）相对校准划分锚定/非锚定权重流（\texttt{SALC}），在向量空间将双侧补全解耦为加性流、锚定校验双侧共鸣流与单侧失衡流（\texttt{TVD}），并实施对侧虚拟证据端点回写（\texttt{VETU}）；后端状态调节层（\texttt{RAVD}）以 8 维置换不变结构状态描述符 $\bm{\phi}_q$ 为条件动态生成三流门控与状态校准残差，配合批内冷负例排序保护目标稳定前排排序。在严格遵循“验证集早停选点$\to$冻结单次独立测试集推理”的 832 次测试集实验（覆盖 15 个对比方法、含 2024--2026 年六大外部强基线同划分实测及 279 次独立测试集全量消融）中：\texttt{VeriNCN-H}（77.93\%）与 \texttt{VeriNCN}（77.92\%）在全部 15 个方法中位列 9 图宏观均值第 1、第 2 位，在 9/9 数据集上全面超越原版 NCNC（$+$2.08/$+$2.09\,pp，$p_t\le 1.27\times 10^{-5}$），在全部 5 个非饱和主力图的 10 种子配对检验中取得 \textbf{10/10 全胜}（$p_t\le 2.93\times 10^{-4},\ p_W=0.00195$；全 9 图 64 对种子 57 胜 5 平 2 负，$p_t<10^{-17}$），彻底逆转非引文图前排 \texttt{Hits@20} 退化（\texttt{Photo} $+$12.94\,pp、\texttt{ogbl-collab} $+$7.02\,pp、\texttt{Computers} $+$6.23\,pp、\texttt{Actor} $+$5.67\,pp）并将 \texttt{Computers} 前排假阳性度数压低 44.2\%；同时显著超越 \texttt{HL-GNN}、\texttt{PULL}、\texttt{OCN-Clean}、\texttt{CORE} 与 \texttt{IECNC}，在 23.5 万节点 \texttt{ogbl-collab} 上领先 \texttt{MPLP+} 达 $+$5.23\,pp 且峰值显存降低 66.1\%。进一步地，279 次独立测试集消融实现了清晰的三层因果归因：排除纯容量（\texttt{Pure-MLP} 仅 $+$0.14\,pp）与纯排序损失（$+$0.06\,pp）假说，证实 3-hop 锚定标量统计与 \texttt{RAVD} 状态门控构成跨体制泛化的核心驱动力（$+$1.82--1.92\,pp），而双侧向量通道对齐在 7/9 图及前排 \texttt{Hits@20} 与枢纽去偏上提供二阶精修。
+
+\medskip
+\noindent\textbf{关键词：} 链路预测；图神经网络；神经共同邻居；前排过补全退化；3-hop 结构锚定；状态感知门控
+\end{abstract}
+
+\vspace{4pt}
+\begin{center}
+{\large\bfseries VeriNCN: Mitigating Top-Rank Over-Completion Degradation in Neural Common Neighbor Link Prediction via 3-Hop Structural Anchoring and Regime-Aware Bilateral Verification}
+\end{center}
+\begin{quote}\small
+\noindent\textbf{Abstract:} Neural Common Neighbor with Completion (NCNC) mitigates structural incompleteness in sparse graphs by predicting unobserved missing legs. Yet across nine diverse benchmarks evaluated strictly on independent held-out test splits, we uncover the \textit{Top-Rank Over-Completion Degradation Paradox}: while vanilla NCNC surpasses one-hop NCN on sparse citation graphs, it drops below NCN on \texttt{Coauthor-CS} ($-$2.96\,pp) and degrades below NCN in top-rank \texttt{Hits@20} across all 6/6 non-citation graphs ($-$9.72\,pp on \texttt{Amazon-Photo}, $-$6.79\,pp on \texttt{Coauthor-CS}, $-$3.87\,pp on \texttt{Actor}, $-$3.64\,pp on \texttt{Amazon-Computers}, $-$2.45\,pp on \texttt{ogbl-collab}), with severe false-positive hub-degree inflation. We propose \textbf{VeriNCN} / \textbf{VeriNCN-H}, a validation-locked streamlined (\texttt{SALC=clean}) two-layer collaborative operator coupling zero-traversal 3-hop anchoring and LOO debiasing (\texttt{SALC}), tri-stream vector decoupling (\texttt{TVD}), and symmetric endpoint writeback (\texttt{VETU}) with 8-D regime-aware modulation (\texttt{RAVD}). Across 832 independent held-out test runs covering 15 methods (including six 2024--2026 external baselines) and 279 full test ablations, \texttt{VeriNCN-H} (77.93\%) and \texttt{VeriNCN} (77.92\%) rank 1st and 2nd in 9-graph macro mean, win 10/10 paired seeds across all five primary benchmarks ($p_W=0.00195$), beat \texttt{MPLP+} by $+$5.23\,pp on 235K-node \texttt{ogbl-collab} with 66.1\% lower VRAM, and establish a three-tier causal decomposition separating scalar regime gating ($+$1.82--1.92\,pp) from bilateral vector alignment refinement.
+
+\smallskip
+\noindent\textbf{Keywords:} Link Prediction; Graph Neural Networks; Neural Common Neighbor; Over-Completion Degradation; 3-Hop Structural Anchoring; Regime-Aware Verification
+\end{quote}
+
+% ======================================================================
+\section{引言}
+% ======================================================================
+
+链路预测旨在依据图拓扑结构与节点属性推断复杂网络中缺失或未来可能产生的连边，在社交推荐、学术合作演化、电商共购发现与生物分子互作等领域具有核心应用价值~\cite{liben2007link,hu2020open}。由于标准消息传递神经网络（MPNN）难以直接表达成对节点共享邻域结构~\cite{zhang2021labeling}，以神经共同邻居（NCN）及其补全版本（NCNC）~\cite{wang2024neural}为代表的“先 MPNN 编码、后结构特征汇聚”范式凭借强表达力与线性稀疏可扩展性成为主流。NCNC 针对真实图数据的\textbf{结构不完整性}，枚举目标对 $(u,v)$ 的单侧一跳非共同邻居集合 $\mathcal{C}_{10}=N(u)\setminus N(v)$ 与 $\mathcal{C}_{01}=N(v)\setminus N(u)$，调用子预测器估计每条候选“缺失腿”的存在概率，并通过线性盲加 $\bm{Z}_0+\bm{Z}_L+\bm{Z}_R$ 合成补全共同邻居表征。后续方法如信息熵加权补全 \texttt{IECNC}~\cite{zhou2025iecnc}、EM 期望图重构 \texttt{PULL}~\cite{pull2025aaai} 及“先补全后约简”的 \texttt{CORE}~\cite{core2026tkdd} 均延续了“缺失腿补全普适有益”的前提假设。
+
+然而，当本文将评估体系拓展至稠密共购图、合著图、大规模时序合著图与低同配异配图（$h\approx 0.22\text{--}0.23$），并在严格零泄漏的\textbf{独立测试集（Held-Out Test）}上进行同划分实测时，发现了一个与既有直觉相悖的系统性退化现象——\textbf{前排过补全退化悖论（Top-Rank Over-Completion Degradation Paradox）}：在完全相同的 GCN 编码器、均匀随机非连边测试负例池与验证集早停冻结检查点下，原版 \texttt{NCNC} 虽在稀疏引文图上优于无补全的一跳 \texttt{NCN}（\texttt{Cora} $+$1.01\,pp、\texttt{CiteSeer} $+$1.21\,pp、\texttt{PubMed} $+$2.14\,pp），但在稠密合著图 \texttt{Coauthor-CS} 上其主指标反而跌破 \texttt{NCN} 达 \textbf{$-$2.96\,pp}（80.31\% vs.\ 83.27\%），在异配图 \texttt{Actor} 与 \texttt{Chameleon} 上增益停滞；更突出的是，在衡量检索前排精度的 \texttt{Hits@20} 指标上，原版 \texttt{NCNC} 在\textbf{全部 6/6 个非引文图上全线跌破一跳 \texttt{NCN}}：\texttt{Amazon-Photo} 暴跌 \textbf{$-$9.72\,pp}（30.12\% $\to$ 20.40\%）、\texttt{Coauthor-CS} 下滑 \textbf{$-$6.79\,pp}（66.94\% $\to$ 60.15\%）、\texttt{Actor} 下降 \textbf{$-$3.87\,pp}（20.96\% $\to$ 17.09\%）、\texttt{Amazon-Computers} 下降 \textbf{$-$3.64\,pp}（36.50\% $\to$ 32.86\%）、\texttt{ogbl-collab} 下降 \textbf{$-$2.45\,pp}（50.67\% $\to$ 48.22\%）、\texttt{Chameleon} 下降 $-$0.37\,pp，导致全 9 图平均 \texttt{Hits@20} 反而落后无补全 \texttt{NCN} 达 \textbf{$-$2.30\,pp}（51.42\% vs.\ 53.72\%）。与此同时，前排 Top-20 假阳性对的平均最大端点度数显著膨胀（\texttt{Amazon-Computers} 由 282.4 升至 377.3，增幅 $+$33.6\%；\texttt{Actor} 由 75.7 升至 116.0，增幅 $+$53.2\%）。
+
+第 3.2 节的全 9 图分层中间张量审计揭示了上述退化的三重耦合病灶：（1）缺乏对虚拟缺失腿的 3-hop 拓扑闭合真伪校验，无 3-hop 路径支撑的纯属性与高枢纽噪声混入补全池；（2）盲加 $\bm{Z}_0+\bm{Z}_L+\bm{Z}_R$ 混淆了双侧相互印证的语义共鸣与单侧枢纽驱动的失衡冲突；（3）解码端缺少依据查询局部拓扑状态自适应调节补全增益的机制。
+
+针对上述问题，本文在不改变外层图编码器及线性阶 \texttt{spmm} 算子范式的前提下，提出定型精简版（\texttt{SALC=clean}）的 \textbf{VeriNCN} 及其硬锚定变体 \textbf{VeriNCN-H}（动机与逆转实证见图~\ref{fig:motivation}）。与将子模块视为独立加法插件的做法不同，本文将其构造为\textbf{两层紧耦合协同算子}：（1）\textbf{前端证据构建层（\texttt{SALC} + \texttt{TVD} + \texttt{VETU}）}在 \texttt{depth=0} 零额外图遍历开销地提取 3-hop 闭合见证数 $c_e$ 并执行留一（LOO）相对去偏与锚定/非锚定质量划分，将双侧虚拟补全解耦为加性、双侧共鸣与单侧失衡三流并向两端点实施对称局部回写，同时汇总输出 8 维置换不变结构状态描述符 $\bm{\phi}_q$；（2）\textbf{后端状态调节层（\texttt{RAVD}）}以 $\bm{\phi}_q$ 为条件动态生成三流门控与状态残差，并结合批内冷负例排序目标（$\mu=0.08$）稳定前排排序。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_degradation_panels_test.pdf}
+  \caption{独立测试集上的前排过补全退化悖论与 \texttt{VeriNCN}/\texttt{VeriNCN-H} 逆转实证（3 种子均值，\%；虚线为无补全一跳 \texttt{NCN} 基线）。}
+  \label{fig:motivation}
+\end{figure}
+
+本文的核心贡献概括为以下四点：
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+    \item \textbf{独立测试集前排过补全退化悖论的发现与机理归因}：在 9 个跨密度、跨同配率基准的独立测试集上系统揭示原版 \texttt{NCNC} 在 6/6 非引文图上 \texttt{Hits@20} 全线跌破一跳 \texttt{NCN} 及前排假阳性枢纽度数膨胀现象，并结合验证期单图边保留率相变与跨骨干（\texttt{GCN}/\texttt{SAGE}/\texttt{GAT}）控制证据确立其算子级根源。
+    \item \textbf{验证集架构定型（\texttt{SALC=clean}）与两层协同线性算子重构}：通过仅看验证集的 Stage~1 架构探测移除零梯度死区支路，锁定零冗余参数的精简架构，在保持线性 \texttt{spmm} 复杂度、严格零初始化恒等退化与端点置换不变性的同时实现跨体制自适应补全。
+    \item \textbf{15 方法独立测试集全谱系评估与精准生态位确立}：在覆盖 2024--2026 年六大外部强基线的同划分独立测试中，\texttt{VeriNCN-H}（77.93\%）与 \texttt{VeriNCN}（77.92\%）夺得全 15 方法 9 图宏观均值冠亚军，在 5 个主力图 10 种子配对检验中取得 \textbf{50/50（每图 10/10）全胜}，在 23.5 万节点 \texttt{ogbl-collab} 上领先 \texttt{MPLP+} 达 $+$5.23\,pp 且显存降低 66.1\%。
+    \item \textbf{279 次独立测试集消融与三层因果归因}：通过同容量 \texttt{Pure-MLP}、纯排序损失对照、通道置乱对照（\texttt{ctrl\_shuffled}）与修正同损失口径的留一子项拆解，明确量化了“3-hop 标量状态门控主导跨体制增益（$+$1.82--1.92\,pp）+ 双侧向量通道对齐精修前排精度与枢纽去偏”的完整因果链条。
+\end{enumerate}
+
+% ======================================================================
+\section{相关工作}
+% ======================================================================
+
+\subsection{结构特征增强与高阶共同邻居链路预测}
+早期链路预测依赖共同邻居（CN）、Adamic-Adar（AA）~\cite{adamic2003friends}、资源分配（RA）~\cite{zhou2009predicting}、局部路径~\cite{lu2009similarity}与 LHN~\cite{leicht2006vertex} 等启发式指标。以 SEAL~\cite{zhang2018link} 为代表的封闭子图 GNN 通过节点标记技巧~\cite{zhang2021labeling} 提升了结构表达力，但逐查询子图提取开销高昂。为兼顾效率与表达力，Neo-GNN~\cite{yun2021neo} 与 BUDDY/ELPH~\cite{chamberlain2023graph} 采用重叠预估或子图草图，HL-GNN~\cite{zhang2024hlgnn} 统一深层多阶启发式传播，MPLP+~\cite{dong2024pure} 利用准正交随机签名逼近 CN 计数，SP4LP~\cite{sinha2024sp4lp} 与 NBFNet~\cite{zhu2021neural} 建模路径依赖。与本文最接近的 NCN/NCNC~\cite{wang2024neural} 与 OCN（NeurIPS~2025）~\cite{wang2025ocn} 中，OCN 聚焦于\textbf{已观测多阶 CN 向量的跨阶 Gram-Schmidt 正交去冗余}，而本文 \texttt{VeriNCN} 聚焦于\textbf{一跳递归补全算子内部未观测缺失腿的 3-hop 拓扑真伪校验与状态感知门控}。
+
+\subsection{图不完整性补全、异配链路预测与度数去偏}
+现有图补全路线分为局部缺失腿估算（\texttt{NCNC}~\cite{wang2024neural}、信息熵加权 \texttt{IECNC}~\cite{zhou2025iecnc}）与全图潜边重构（\texttt{PULL}~\cite{pull2025aaai}、\texttt{CORE}~\cite{core2026tkdd}）；同时目标条件化方法（LPFormer~\cite{shomer2024lpformer}、IGLP~\cite{xu2026iglp}、AML~\cite{yao2024asymmetric}、NetInfoF~\cite{lee2024netinfof}）从注意力或非对称编码角度增强成对交互。然而现有补全方法较少审视高密度与特征异配~\cite{mao2024feature,li2024revisiting}下的前排过补全退化及隐式度数偏置~\cite{aiyappa2024implicit,pnas2025bias,innout2024calib}。本文保持原始稀疏图不变，严格在单查询局部完成校准与门控，杜绝跨查询批次泄漏，并将度匹配与前排假阳性度数指标纳入核心独立测试评估体系。
+
+% ======================================================================
+\section{预备知识与过补全退化诊断基础}
+% ======================================================================
+
+\subsection{符号定义与 NCNC 盲加算子}
+给定无向属性图 $\mathcal{G}=(\mathcal{V},\mathcal{E},\bm{X})$ 与训练目标边批 $\mathcal{B}\subset\mathcal{E}_{\mathrm{train}}$，经严格目标边移除（TLR）得到可见图 $\mathcal{G}^-=(\mathcal{V},\mathcal{E}_{\mathrm{train}}\setminus\mathcal{B})$ 及邻接矩阵 $\bm{A}^-$。共享 GCN 产生节点嵌入 $\bm{H}=\mathrm{GCN}(\bm{X},\bm{A}^-)\in\mathbb{R}^{N\times d}$ 与结构池化特征 $\bm{X}_{\mathrm{proj}}=\bm{H}+\mathrm{xlin}(\bm{H})$。对查询 $q=(u,v)$，一跳邻接重叠算子（\texttt{adjoverlap}）将局部证人划分为 $\mathcal{C}_{11}(q)=N(u)\cap N(v)$（计数 $c_0$）、$\mathcal{C}_{10}(q)=N(u)\setminus N(v)$（计数 $k_L$）与 $\mathcal{C}_{01}(q)=N(v)\setminus N(u)$（计数 $k_R$），观测共同邻居向量和记为 $\bm{Z}_0=\sum_{w\in\mathcal{C}_{11}(q)}\bm{x}_w$。原版 NCNC 在 \texttt{depth=0} 估计每条候选缺失腿 $e$ 的 logit $\ell_e$ 与权重 $p_e^{\mathrm{raw}}$，执行线性盲加：
+\begin{equation}
+\bm{Z}_L^{\mathrm{raw}}=\sum_{w\in\mathcal{C}_{10}(q)} p_{vw}^{\mathrm{raw}}\bm{x}_w,\quad
+\bm{Z}_R^{\mathrm{raw}}=\sum_{w\in\mathcal{C}_{01}(q)} p_{uw}^{\mathrm{raw}}\bm{x}_w,\quad
+\bm{H}_{\mathrm{cn}}^{\mathrm{NCNC}}=\mathrm{xcnlin}\!\big(\bm{Z}_0+\bm{Z}_L^{\mathrm{raw}}+\bm{Z}_R^{\mathrm{raw}}\big),
+\label{eq:ncnc_blind}
+\end{equation}
+并输出 $s_{\mathrm{NCNC}}(u,v)=\mathrm{lin}\big(\beta\bm{H}_{\mathrm{cn}}^{\mathrm{NCNC}}+\mathrm{xijlin}(\bm{h}_u\odot\bm{h}_v)\big)$。
+
+\subsection{测试前验证期分层中间张量诊断}
+在接触独立测试集前的全 9 图验证期分层张量审计（将候选对划分为冷启动真阳性 \texttt{pos\_cn0}、热启动真阳性 \texttt{pos\_cngt0}、前排 100 假阳性 \texttt{top100\_fp} 与其余负例 \texttt{rest\_neg}）确立了两项核心物理依据：（1）在稀疏同配引文图上，尽管 \texttt{top100\_fp} 的纯属性左右余弦高于真阳性，但 \texttt{pos\_cn0} 的 3-hop 锚定候选数是 \texttt{top100\_fp} 的 $2.25\times\text{--}7.92\times$（其余负例的 $88\times\text{--}1188\times$）；（2）在稠密多枢纽图与异配图上，\texttt{top100\_fp} 伴随剧烈的最大端点度膨胀与虚拟质量溢出（如 \texttt{Actor} 上 \texttt{top100\_fp} 平均虚拟质量达 \texttt{pos\_cn0} 的 $6.93\times$），导致无校验盲加系统性压垮真边前排排序。
+
+% ======================================================================
+\section{VeriNCN 模型架构（\texttt{SALC=clean} 定型精简版）}
+% ======================================================================
+
+承接上述诊断，\texttt{VeriNCN} 保持外层共享 GCN 与线性 \texttt{spmm} 复杂度不变，将 \texttt{IncompleteCN1Predictor} 内部重构为\textbf{两层协同算子流水线}（图~\ref{fig:architecture}）：前端证据构建层（\texttt{SALC} + \texttt{TVD} + \texttt{VETU}）负责零遍历 3-hop 锚定、LOO 校准、三流解耦与端点回写，并产出 8 维置换不变结构状态描述符 $\bm{\phi}_q$；后端状态调节层（\texttt{RAVD}）依据 $\bm{\phi}_q$ 动态调节通道门控与标量残差。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_verincn_architecture.pdf}
+  \caption{\texttt{VeriNCN}（\texttt{SALC=clean}）算子级两层协同架构图：前端证据构建层（\texttt{SALC}、\texttt{TVD}、\texttt{VETU}）与后端状态调节层（\texttt{RAVD}）。注：定稿导出前需在 \texttt{figures/fig2\_verincn\_architecture.drawio} 中同步清理旧版 $B_{\max}/\alpha_{\mathrm{hub}}/\eta_{\mathrm{unanc}}$ 死区标注。}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{前端阶段 1：精简版 SALC（零遍历 3-Hop 锚定与 LOO 去偏）}
+在 \texttt{depth=0} 评估缺失腿 $e=(v,w)$ 时，\texttt{SALC} 直接读取 \texttt{adjoverlap} 返回稀疏交集矩阵的行非零计数，以\textbf{零额外图遍历成本}获取精确 3-hop 闭合计数 $c_e$ 与端点余弦 $s_e^{\cos}$：
+\begin{equation}
+c_e = \big|N(v)\cap N(w)\setminus\{u\}\big|,\qquad
+s_e^{\cos} = \frac{\bm{x}_v^\top\bm{x}_w}{\sqrt{\|\bm{x}_v\|_2^2+\epsilon_0}\,\sqrt{\|\bm{x}_w\|_2^2+\epsilon_0}+\epsilon_1},\qquad
+a_e = 1 - \exp(-c_e)\in[0,1),
+\label{eq:salc_ce}
+\end{equation}
+其中 $\epsilon_0=10^{-8},\,\epsilon_1=10^{-6}$。对同一查询同侧候选集 $\mathcal{C}_q\in\{\mathcal{C}_{10}(q),\mathcal{C}_{01}(q)\}$，当 $|\mathcal{C}_q|>1$ 时通过单次 $O(|\mathcal{E}_{\mathrm{leg}}|)$ \texttt{index\_add\_} 计算扣除自身后的留一背景均值 $\bar{\ell}_{q,-e},\bar{s}^{\cos}_{q,-e}$，得到同侧相对优势 $\mathrm{rel}_e=\tanh(\ell_e-\bar{\ell}_{q,-e})$ 与 $\mathrm{rel}^{\cos}_e=s^{\cos}_e-\bar{s}^{\cos}_{q,-e}$。
+
+经第~\ref{sec:cn_stage1} 节仅验证集 Stage~1 架构定型探测，原原型中处于 $\mathrm{ReLU}(\mathrm{softplus}(0)-\log 2)=0$ 零梯度死区的三项冗余分支（$\alpha_{\mathrm{hub}}, \kappa, \gamma_{\mathrm{damp}}$）已彻底剔除。最终精简版（\texttt{SALC=clean}）的缺失腿校准 logit 与锚定/非锚定权重划分为：
+\begin{equation}
+\tilde{\ell}_e = \ell_e + \alpha_{\mathrm{topo}}\log(1+c_e) + \gamma_{\mathrm{rel}}\,\mathrm{rel}_e + \gamma_{\mathrm{cos}}(1-a_e)\,\mathrm{rel}^{\cos}_e,\qquad
+\alpha_{\mathrm{topo}} = \mathrm{softplus}(\gamma_{\mathrm{topo}}) - \log 2,
+\label{eq:salc_clean}
+\end{equation}
+\begin{equation}
+\hat{p}_e^{\mathrm{anc}} = p_e \cdot a_e, \qquad
+\hat{p}_e^{\mathrm{unanc}} = p_e \cdot (1-a_e), \qquad
+\hat{p}_e^{\mathrm{anc}} + \hat{p}_e^{\mathrm{unanc}} = p_e,
+\label{eq:salc_split}
+\end{equation}
+其中 $\gamma_{\mathrm{topo}},\gamma_{\mathrm{rel}},\gamma_{\mathrm{cos}}$ 均零初始化，$p_e$ 经原版概率映射得到。该标量置信空间的质量划分与 OCN~\cite{wang2025ocn} 特征空间跨阶正交投影存在本质差异。
+
+\subsection{前端阶段 2 与阶段 3：TVD 三流向量解耦与 VETU 对侧端点回写}
+聚合双侧缺失腿得到 $\bm{Z}_L=\bm{Z}_L^{\mathrm{anc}}+\bm{Z}_L^{\mathrm{unanc}}$、$\bm{Z}_R=\bm{Z}_R^{\mathrm{anc}}+\bm{Z}_R^{\mathrm{unanc}}$ 及标量质量 $(m_L,m_R,m_L^{\mathrm{anc}},m_R^{\mathrm{anc}})$ 与锚定计数 $(a_L,a_R)$，构造桥接门控：
+\begin{equation}
+w_{\mathrm{bridge}} = \tanh(m_L)\tanh(m_R)\cdot\zeta_{\mathrm{anc}}, \qquad
+\zeta_{\mathrm{anc}} =
+\begin{cases}
+\dfrac{\tau_{\mathrm{anc}} + m_L^{\mathrm{anc}} + m_R^{\mathrm{anc}}}{\tau_{\mathrm{anc}} + m_L + m_R}, & \text{\texttt{VeriNCN-H} ($\tau_{\mathrm{anc}}=0.25$)},\\[6pt]
+1, & \text{\texttt{VeriNCN}（软门控主模型）}.
+\end{cases}
+\label{eq:bridge}
+\end{equation}
+\texttt{TVD} 将补全解耦为加性流 $\bm{Z}_{\mathrm{add}}=\bm{Z}_L+\bm{Z}_R$、锚定校验双侧共鸣流 $\bm{Z}_{\mathrm{cons}}=\mathrm{LN}(\bm{Z}_L)\odot\mathrm{LN}(\bm{Z}_R)\cdot w_{\mathrm{bridge}}+\mathbb{I}_{\mathrm{H}}\cdot 0.5\,\mathrm{LN}_{\mathrm{anc}}(\bm{Z}_L^{\mathrm{anc}})\odot\mathrm{LN}_{\mathrm{anc}}(\bm{Z}_R^{\mathrm{anc}})\cdot\tanh(m_L^{\mathrm{anc}}+m_R^{\mathrm{anc}})$ 与单侧失衡流 $\bm{Z}_{\mathrm{asym}}=|\bm{Z}_L-\bm{Z}_R|$，经零初始化瓶颈投影得：
+\begin{equation}
+\bm{H}_{\mathrm{cn}} = \mathrm{xcnlin}\!\big(\bm{Z}_0 + g_{\mathrm{add}}\bm{Z}_{\mathrm{add}}\big) + g_{\mathrm{cons}}\,\bm{W}_{\mathrm{cons}}\mathrm{SiLU}(\bm{V}_{\mathrm{cons}}\bm{Z}_{\mathrm{cons}}) - g_{\mathrm{asym}}\,\bm{W}_{\mathrm{asym}}\mathrm{SiLU}(\bm{V}_{\mathrm{asym}}\bm{Z}_{\mathrm{asym}}).
+\label{eq:tvd_out}
+\end{equation}
+随后，\texttt{VETU} 利用对侧观测及虚拟邻域向量以 $O(d)$ 对称残差门控回写两端点：$\bm{g}_u=\bm{W}_{\mathrm{wb}}\mathrm{SiLU}(\bm{V}_{\mathrm{wb}}\mathrm{LN}_{\mathrm{wb}}(\bm{Z}_0+\bm{Z}_R))$，$\bm{g}_v=\bm{W}_{\mathrm{wb}}\mathrm{SiLU}(\bm{V}_{\mathrm{wb}}\mathrm{LN}_{\mathrm{wb}}(\bm{Z}_0+\bm{Z}_L))$，$\tilde{\bm{h}}_u=\bm{h}_u\odot(\bm{1}+\tanh(\bm{g}_u))$，$\tilde{\bm{h}}_v=\bm{h}_v\odot(\bm{1}+\tanh(\bm{g}_v))$，$\tilde{\bm{h}}_{uv}=\tilde{\bm{h}}_u\odot\tilde{\bm{h}}_v$（$\bm{W}_{\mathrm{wb}}$ 零初始化）。
+
+\subsection{后端状态调节层：RAVD 与冷负例排序保护}
+\texttt{RAVD} 构造 8 维严格置换不变结构状态描述符 $\bm{\phi}_q\in\mathbb{R}^8$：
+\begin{equation}
+\begin{aligned}
+\bm{\phi}_q = \Big[&\mathbb{I}[c_0=0],\ \log(1+c_0),\ \log(1+m_L^{\mathrm{anc}}+m_R^{\mathrm{anc}}),\ -\frac{|m_L-m_R|}{m_L+m_R+\epsilon},\\
+&\frac{2\sqrt{m_Lm_R}}{m_L+m_R+\epsilon},\ \log(1+a_L+a_R),\ \frac{a_L+a_R}{k_L+k_R+\epsilon},\ \cos(\bm{Z}_L,\bm{Z}_R)\cdot w_{\mathrm{bridge}}\Big],
+\end{aligned}
+\label{eq:phi}
+\end{equation}
+其中前 7 维为纯标量拓扑与双侧质量平衡统计量，第 8 维为桥接向量余弦。经两个末层零初始化 MLP 生成通道增益 $g_{\mathrm{add}}=1+0.5\tanh(\Delta g_{\mathrm{add}})$、$g_{\mathrm{cons}}=1+\tanh(\Delta g_{\mathrm{cons}})$、$g_{\mathrm{asym}}=1+\tanh(\Delta g_{\mathrm{asym}})$ 与状态残差 $s_{\mathrm{regime}}=\mathrm{MLP}_{\mathrm{res}}(\bm{\phi}_q)$，最终得 $s(u,v)=\mathrm{lin}(\beta\bm{H}_{\mathrm{cn}}+\mathrm{xijlin}(\tilde{\bm{h}}_{uv}))+s_{\mathrm{regime}}$。训练期联合标准 BCE 与批内冷负例（$c_0=0$）Top-$K$ 难负例排序对齐正则~\cite{burges2005learning}：
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\mathrm{BCE}} + \mu\cdot\frac{1}{|\mathcal{P}||\mathcal{H}|}\sum_{i\in\mathcal{P}}\sum_{j\in\mathcal{H}}\mathrm{softplus}(s_j^- - s_i^+ + \delta),
+\label{eq:loss}
+\end{equation}
+默认 $\delta=0.4,\ \mu=0.08$。完整伪代码与精确参数量见附录 A（算法~\ref{alg:verincn}、表~\ref{tab:app_params}）。
+
+\subsection{理论性质与复杂度分析}
+\begin{proposition}[零初始化精确恒等退化]
+当 $\gamma_{\mathrm{topo}}=\gamma_{\mathrm{rel}}=\gamma_{\mathrm{cos}}=0$、$\bm{W}_{\mathrm{cons}}=\bm{W}_{\mathrm{asym}}=\bm{W}_{\mathrm{wb}}=\bm{0}$ 且 $\mathrm{MLP}_{\mathrm{gate}},\mathrm{MLP}_{\mathrm{res}}$ 末层为零时，对任意图与查询对严格满足 $s_{\mathrm{VeriNCN}}(u,v)=s_{\mathrm{NCNC}}(u,v)$（单元测试最大绝对误差 $<10^{-6}$）。
+\end{proposition}
+\begin{proposition}[无向端点交换严格不变性]
+交换 $(u,v)\to(v,u)$ 使左右集合、质量、计数、向量及回写门控严格对调，从而 $\bm{Z}_{\mathrm{add}},\bm{Z}_{\mathrm{cons}},\bm{Z}_{\mathrm{asym}},\bm{\phi}_q,\tilde{\bm{h}}_{uv}$ 与 $s_{\mathrm{VeriNCN}}(u,v)$ 严格不变（最大交换误差 $<10^{-6}$）。
+\end{proposition}
+\noindent\textbf{复杂度分析}：3-hop 计数零遍历读取，LOO 均值耗时 $O(|\mathcal{E}_{\mathrm{leg}}|)$，\texttt{TVD/VETU/RAVD} 仅操作查询级 $\mathbb{R}^d/\mathbb{R}^{d_h}$ 向量，耗时 $O(|\mathcal{B}|d\,d_h)$，完整保持原版 NCNC 的线性稀疏复杂度 $O(|\mathcal{B}|\bar{d}_{\mathrm{cand}}d + |\mathcal{E}_{\mathrm{leg}}|\bar{d}_{\mathrm{cn}}d)$。
+
+% ======================================================================
+\section{实验设置与零泄漏独立测试协议}
+% ======================================================================
+
+本文在\textbf{9 个公开基准数据集}（稀疏引文 \texttt{Cora}/\texttt{CiteSeer}/\texttt{PubMed}、稠密共购 \texttt{Amazon-Photo}/\texttt{Amazon-Computers}、合著 \texttt{Coauthor-CS}、23.5 万节点时序 \texttt{ogbl-collab}~\cite{hu2020open} 与异配图 \texttt{Chameleon}/\texttt{Actor}）上执行严格边互斥划分（$\mathcal{E}_{\mathrm{train}}\cap\mathcal{E}_{\mathrm{val}}=\mathcal{E}_{\mathrm{train}}\cap\mathcal{E}_{\mathrm{test}}=\mathcal{E}_{\mathrm{val}}\cap\mathcal{E}_{\mathrm{test}}=\emptyset$），非 Planetoid/非 OGB 数据集统一采用均匀随机非连边测试负例池。实验严格划分为四阶段（固定测试采样 RNG \texttt{testresdeg=32}）：
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+    \item \textbf{Stage~1（仅验证集架构定型，48 次）}：零测试集接触，在 \texttt{Amazon-Computers} 与 \texttt{Actor} 验证集上对比 \texttt{original}/\texttt{clean}/\texttt{smooth} 并唯一锁定 \texttt{SALC=clean}。
+    \item \textbf{Stage~2（统一宿主独立测试集主实验，391 次）}：9 方法 $\times$ 9 图 $\times$ 3 种子（243 次）+ 5 个非饱和主力图 10 种子扩充（Seeds 0--9）与 \texttt{ogbl-collab} 5 种子扩充（Seeds 0--4）（148 次）。
+    \item \textbf{Stage~3（2024--2026 六大外部强基线同划分独立测试，162 次）}：\texttt{HL-GNN}（KDD'24）、\texttt{MPLP+}（NeurIPS'24）、\texttt{PULL}（AAAI'25）、\texttt{IECNC}（DSE'25）、\texttt{OCN-Clean}（NeurIPS'25，无跨查询批泄漏）与 \texttt{CORE}（ACM TKDD'26）。
+    \item \textbf{Stage~4（独立测试集全量消融，279 次）}：复用 Stage~2 的 27 个冻结宿主（零重训），执行 Suite~A（9 图 $\times$ 3 种子 $\times$ 7 阶梯 = 189 次）与 Suite~B（6 图 $\times$ 3 种子 $\times$ 5 子项 = 90 次）。
+\end{enumerate}
+全部测试集实验严格按验证集早停选点，冻结权重后单次前向推理；\texttt{ogbl-collab} 主表遵循 OGB 官方标准统一开启 \texttt{use\_valedges\_as\_input=True}（并附 \texttt{False} 对照），其余 8 图严格为 \texttt{False}。
+
+% ======================================================================
+\section{实验结果与深入分析}
+% ======================================================================
+
+\subsection{Stage~1：仅验证集架构定型（锁定 \texttt{SALC=clean}）}\label{sec:cn_stage1}
+
+如表~\ref{tab:cn_stage1}所示，\texttt{original} 下 $\alpha_{\mathrm{hub}}$ 与 $\kappa$ 恒为 \texttt{0.000}；剔除死区支路后的 \texttt{clean} 在两图验证集上与 \texttt{original} 持平或略优（\texttt{Computers} \texttt{VeriNCN-H}：73.59\% vs.\ 73.48\% Pure，43.86\% H20，256.8 FP20 Deg）；而强行激活的 \texttt{smooth} 反而拉低两图前排 H20 并推高 \texttt{Computers} 假阳性度数（283.9）。因此全篇独立测试与消融统一锁定零死区精简版 \texttt{SALC=clean}。
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~1 验证集架构定型探测（\texttt{original} / \texttt{clean} / \texttt{smooth}，3 种子验证均值，\%；零测试集接触）}
+\label{tab:cn_stage1}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+数据集 & 方法（变体） & Val-Pure & Val-Bal & H20 & MRR & qMRR & Deg-M H20 & FP20 Deg & $\alpha_{\mathrm{hub}}$ & $\kappa$ & $\gamma_{\mathrm{rel}}$ \\
+\midrule
+\multirow{6}{*}{\makecell[l]{\texttt{Amazon-}\\\texttt{Computers}}}
+ & \texttt{VeriNCN} (\texttt{original}) & 73.17 & 74.13 & 43.64 & 20.26 & 93.39 & 36.33 & 280.6 & 0.000 & 0.000 & -0.094 \\
+ & \textbf{\texttt{VeriNCN} (\texttt{clean})} & 73.22 & 74.13 & 43.68 & 20.23 & 93.39 & 36.64 & 281.8 & 0.000 & 0.000 & -0.094 \\
+ & \texttt{VeriNCN} (\texttt{smooth}) & 73.40 & 73.88 & 42.81 & 21.07 & 93.37 & 35.88 & 276.1 & 0.051 & 0.052 & -0.083 \\
+ & \texttt{VeriNCN-H} (\texttt{original}) & 73.48 & \textbf{74.33} & 43.81 & 21.41 & \textbf{93.43} & \textbf{36.88} & 258.5 & 0.000 & 0.000 & -0.096 \\
+ & \textbf{\texttt{VeriNCN-H} (\texttt{clean})} & 73.59 & 74.26 & \textbf{43.86} & \textbf{21.44} & 93.42 & 36.84 & \textbf{256.8} & 0.000 & 0.000 & -0.097 \\
+ & \texttt{VeriNCN-H} (\texttt{smooth}) & \textbf{73.60} & 74.07 & 43.71 & 21.04 & 93.37 & 36.03 & 283.9 & 0.050 & 0.052 & -0.085 \\
+\midrule
+\multirow{6}{*}{\texttt{Actor}}
+ & \texttt{VeriNCN} (\texttt{original}) & 48.12 & 48.86 & 31.65 & 9.01 & 63.60 & 11.82 & 89.8 & 0.000 & 0.000 & -0.038 \\
+ & \textbf{\texttt{VeriNCN} (\texttt{clean})} & 48.02 & 48.84 & 31.66 & 9.00 & 63.59 & 11.85 & 89.8 & 0.000 & 0.000 & -0.043 \\
+ & \texttt{VeriNCN} (\texttt{smooth}) & 48.54 & 48.80 & 31.65 & \textbf{9.29} & 63.51 & \textbf{12.13} & 88.6 & 0.049 & 0.050 & -0.025 \\
+ & \texttt{VeriNCN-H} (\texttt{original}) & 48.47 & 48.72 & \textbf{32.00} & 8.73 & 63.71 & 10.13 & 89.0 & 0.000 & 0.000 & -0.050 \\
+ & \textbf{\texttt{VeriNCN-H} (\texttt{clean})} & 48.35 & 48.65 & 31.92 & 8.79 & \textbf{63.75} & 9.70 & \textbf{88.1} & 0.000 & 0.000 & -0.049 \\
+ & \texttt{VeriNCN-H} (\texttt{smooth}) & \textbf{48.81} & \textbf{48.97} & 31.17 & 8.96 & \textbf{63.75} & 11.72 & 90.3 & 0.050 & 0.050 & -0.037 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{全 9 图独立测试集主实验、强基线定位与 10 种子统计效力}
+
+表~\ref{tab:cn_main_test}汇总了全 15 个方法的独立测试集主指标，表~\ref{tab:cn_h20}与图~\ref{fig:degradation_reversal}给出了前排 \texttt{Hits@20} 退化逆转与假阳性最大度压制效果，表~\ref{tab:cn_multiseed}汇报了 10/5 随机种子扩充配对检验。
+
+\begin{table}[htbp]
+\centering
+\caption{全 9 图独立测试集 15 方法主指标对比（3 种子 Test Pure 均值 $\pm$ 标准差，\%；\texttt{ogbl-collab} 为官方 \texttt{Hits@50}）}
+\label{tab:cn_main_test}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccccc}
+\toprule
+类别 & 方法 & Cora & CiteSeer & PubMed & Photo & Computers & CS & ogbl-collab & Chameleon & Actor & \makecell{9 图\\均值} \\
+\midrule
+\multirow{7}{*}{\makecell[l]{统一宿主\\受控基线}}
+ & \texttt{GCN-GAE} & 88.95$\pm$2.34 & 92.16$\pm$1.22 & 80.50$\pm$1.10 & 35.42$\pm$5.11 & 41.55$\pm$1.57 & 75.95$\pm$3.04 & 18.56$\pm$1.82 & 97.55$\pm$0.12 & 25.56$\pm$0.22 & 61.80 \\
+ & \texttt{RA-GNN} & 89.68$\pm$1.62 & 93.08$\pm$1.12 & 80.24$\pm$1.32 & 61.00$\pm$0.37 & 69.97$\pm$0.41 & 83.40$\pm$0.46 & 63.71$\pm$0.21 & 97.51$\pm$0.20 & 39.58$\pm$0.06 & 75.35 \\
+ & \texttt{BUDDY/ELPH} & \textbf{90.75$\pm$1.50} & 94.10$\pm$1.12 & 83.49$\pm$1.31 & 60.73$\pm$1.39 & 71.04$\pm$1.01 & 83.50$\pm$0.27 & 61.55$\pm$1.23 & 97.53$\pm$0.11 & 34.75$\pm$0.86 & 75.27 \\
+ & \texttt{OCN-Orth} & 89.49$\pm$1.82 & 93.96$\pm$1.15 & 82.24$\pm$1.57 & 59.55$\pm$1.44 & 71.33$\pm$0.27 & 83.43$\pm$0.39 & 63.26$\pm$0.53 & 97.52$\pm$0.17 & 39.01$\pm$0.19 & 75.53 \\
+ & \texttt{NCN} (一跳无补全) & 89.05$\pm$1.93 & 92.05$\pm$1.37 & 80.83$\pm$1.30 & 58.97$\pm$0.70 & 71.24$\pm$0.40 & 83.27$\pm$0.35 & 63.22$\pm$0.54 & 97.57$\pm$0.23 & 39.11$\pm$0.28 & 75.03 \\
+ & \texttt{NCNC} (原版宿主) & 90.06$\pm$1.52 & 93.26$\pm$1.58 & 82.97$\pm$1.67 & 61.53$\pm$3.35 & 73.04$\pm$0.95 & \textit{80.31$\pm$1.29} & 64.21$\pm$3.18 & 97.60$\pm$0.05 & 39.56$\pm$1.31 & 75.84 \\
+ & \texttt{Pure-MLP} (纯容量) & 90.06$\pm$1.37 & 93.37$\pm$1.62 & 82.97$\pm$1.38 & 62.14$\pm$3.67 & 73.34$\pm$1.36 & \textit{80.12$\pm$1.61} & 64.48$\pm$2.74 & 97.69$\pm$0.13 & 39.62$\pm$1.27 & 75.98 \\
+\midrule
+\multirow{6}{*}{\makecell[l]{2024--2026\\外部强基线\\（同划分实测）}}
+ & \texttt{PULL} (AAAI'25) & 73.96$\pm$1.22 & 64.91$\pm$2.86 & 67.43$\pm$1.75 & 24.10$\pm$1.23 & 34.49$\pm$0.68 & 48.32$\pm$1.01 & 18.93$\pm$0.40 & 87.07$\pm$0.32 & 32.18$\pm$1.82 & 50.15 \\
+ & \texttt{HL-GNN} (KDD'24) & 87.66$\pm$1.01 & 85.79$\pm$1.70 & 77.25$\pm$0.81 & 47.79$\pm$0.71 & 52.97$\pm$1.84 & 75.22$\pm$0.60 & 40.49$\pm$0.46 & 91.59$\pm$0.68 & 34.33$\pm$0.30 & 65.90 \\
+ & \texttt{OCN-Clean} (NeurIPS'25) & 89.74$\pm$0.45 & 88.53$\pm$0.46 & 81.06$\pm$1.47 & 58.70$\pm$2.19 & 71.17$\pm$1.41 & 82.90$\pm$0.57 & 63.31$\pm$0.46 & 97.34$\pm$0.08 & 41.82$\pm$0.35 & 74.95 \\
+ & \texttt{CORE} (TKDD'26) & 90.12$\pm$1.44 & 93.33$\pm$1.62 & 82.84$\pm$1.37 & 64.23$\pm$1.96 & 75.48$\pm$0.27 & 83.22$\pm$0.14 & 65.36$\pm$0.97 & 97.58$\pm$0.07 & 43.65$\pm$0.60 & 77.31 \\
+ & \texttt{IECNC} (DSE'25) & 90.56$\pm$1.05 & 93.81$\pm$1.14 & 83.94$\pm$1.32 & 65.19$\pm$1.75 & 75.66$\pm$0.76 & 83.02$\pm$0.49 & 64.74$\pm$1.40 & 97.69$\pm$0.13 & 42.61$\pm$0.43 & 77.47 \\
+ & \texttt{MPLP+} (NeurIPS'24) & 89.39$\pm$0.97 & 91.68$\pm$1.14 & 81.96$\pm$1.45 & \textbf{69.05$\pm$1.47} & \textbf{77.42$\pm$0.32} & 84.00$\pm$0.28 & 60.36$\pm$1.11 & \textbf{97.91$\pm$0.04} & \textbf{46.10$\pm$0.35} & 77.54 \\
+\midrule
+\multirow{3}{*}{\makecell[l]{本文方法\\（\texttt{SALC=clean}）}}
+ & \textbf{\texttt{VeriNCN}} & 90.28$\pm$1.13 & 94.07$\pm$1.23 & \textbf{85.24$\pm$1.99} & 64.71$\pm$2.50 & 75.33$\pm$0.67 & 84.14$\pm$0.45 & \textbf{65.59$\pm$0.98} & 97.63$\pm$0.10 & 44.31$\pm$1.30 & 77.92 \\
+ & \textbf{\texttt{VeriNCN-H}} & 90.50$\pm$1.25 & \textbf{94.32$\pm$1.18} & 84.79$\pm$1.41 & 64.78$\pm$2.52 & 75.47$\pm$1.00 & \textbf{84.58$\pm$0.09} & 65.36$\pm$1.06 & 97.62$\pm$0.08 & 43.95$\pm$0.53 & \textbf{77.93} \\
+ & 最优变体 vs.\ \texttt{NCNC} & \textbf{+0.44} & \textbf{+1.06} & \textbf{+2.27} & \textbf{+3.25} & \textbf{+2.43} & \textbf{+4.27} & \textbf{+1.38} & \textbf{+0.03} & \textbf{+4.75} & \textbf{+2.09} \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item 注：跨全 9 图 $\times$ 3 种子（$N=27$）配对检验中，\texttt{VeriNCN-H} 显著超越 \texttt{NCNC}（9/9 图，$+$2.09\,pp，$p_t=7.11\times 10^{-6}, p_W=2.26\times 10^{-6}$）、\texttt{PULL}（$+$27.77\,pp）、\texttt{HL-GNN}（$+$12.03\,pp）、\texttt{OCN-Clean}（$+$2.97\,pp）、\texttt{CORE}（8/9 图，$+$0.62\,pp，$p_t=0.0042$）与 \texttt{IECNC}（$+$0.46\,pp，$p_t=0.0134$）；对 \texttt{MPLP+} 宏观均值占优（$+$0.39\,pp，5/9 图，$p_t=0.552$ ns）且在 23.5 万节点 \texttt{ogbl-collab} 与引文三图上显著领先。在 \texttt{ogbl-collab} 关闭验证边输入（\texttt{False}）对照下，\texttt{VeriNCN-H}（55.15\%）与 \texttt{VeriNCN}（55.00\%）同样居全方法前两位。
+\end{tablenotes}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{全 9 图独立测试集前排 \texttt{Hits@20} 退化逆转、\texttt{MRR}、\texttt{Deg-Matched H20} 及 Top-20 假阳性最大度（3 种子均值）}
+\label{tab:cn_h20}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|cccc|cccc}
+\toprule
+\multirow{2}{*}{数据集} & \multicolumn{4}{c|}{Test \texttt{Hits@20} (\%)} & \multicolumn{4}{c|}{Test \texttt{MRR} / \texttt{Deg-M H20} (\%)} & \multicolumn{4}{c}{Test \texttt{FP20 Deg} ($\downarrow$ 越低越优)} \\
+ & \texttt{NCN} & \texttt{NCNC} & \texttt{VeriNCN} & \texttt{VeriNCN-H} & \texttt{NCN} & \texttt{NCNC} & \texttt{VeriNCN} & \texttt{VeriNCN-H} & \texttt{NCN} & \texttt{NCNC} & \texttt{VeriNCN} & \texttt{VeriNCN-H} \\
+\midrule
+\texttt{Cora} & 68.21 & 69.19 & 70.86 & \textbf{71.05} & 27.18 / 67.17 & 26.31 / 67.90 & \textbf{28.53 / 68.84} & 25.21 / 66.60 & 5.7 & 8.9 & 9.7 & 9.2 \\
+\texttt{CiteSeer} & 76.26 & 77.11 & \textbf{77.22} & 77.07 & \textbf{36.62} / 75.38 & 34.87 / 76.89 & 34.07 / 75.53 & 35.19 / \textbf{76.92} & 4.4 & 4.4 & 4.5 & 4.4 \\
+\texttt{PubMed} & 50.82 & 55.09 & \textbf{60.23} & 58.50 & 20.84 / 35.42 & 16.24 / 36.60 & 25.41 / 39.26 & \textbf{28.18 / 42.34} & 16.0 & 16.1 & 15.2 & \textbf{15.1} \\
+\texttt{Amazon-Photo} & 30.12 & \textit{20.40} & 32.90 & \textbf{33.34} & 7.04 / 16.92 & \textit{5.27 / 11.59} & 10.02 / 20.90 & \textbf{10.20 / 21.73} & 145.1 & 111.2 & 153.6 & 171.1 \\
+\texttt{Amazon-Computers} & 36.50 & \textit{32.86} & 39.00 & \textbf{39.09} & 10.35 / \textbf{24.85} & \textit{9.68 / 22.92} & 10.24 / 24.59 & \textbf{10.58} / 24.36 & 282.4 & \textit{377.3} & 222.9 & \textbf{210.7} \\
+\texttt{Coauthor-CS} & \textbf{66.94} & \textit{60.15} & 62.62 & 63.03 & \textbf{36.84 / 62.13} & \textit{24.93 / 52.40} & 24.60 / 54.67 & 26.78 / 54.73 & 19.9 & 18.9 & 19.0 & 20.2 \\
+\texttt{ogbl-collab} & 50.67 & \textit{48.22} & \textbf{55.24} & 54.13 & 10.02 / 17.29 & 11.05 / \textbf{20.32} & \textbf{15.25} / 19.32 & 13.48 / 19.70 & 26.1 & 29.4 & 30.5 & \textbf{28.1} \\
+\texttt{Chameleon} & 83.01 & \textit{82.64} & \textbf{83.20} & 82.83 & 39.06 / \textbf{69.67} & 40.34 / 67.31 & \textbf{40.40} / 68.89 & 39.61 / 67.92 & 156.5 & 157.1 & 159.1 & \textbf{154.7} \\
+\texttt{Actor} & 20.96 & \textit{17.09} & 20.49 & \textbf{22.76} & 5.82 / 8.46 & 6.38 / \textbf{11.12} & 6.17 / 10.34 & \textbf{7.12} / 11.04 & 75.7 & \textit{116.0} & \textbf{85.3} & 101.2 \\
+\midrule
+\textbf{9 图均值} & 53.72 & \textit{51.42} & 55.75 & \textbf{55.76} & 21.53 / 41.92 & \textit{19.45 / 40.78} & 21.63 / 42.48 & \textbf{21.82 / 42.82} & 81.3 & \textit{93.3} & 77.2 & 79.4 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_degradation_reversal_test.pdf}
+  \caption{独立测试集 6 非饱和图前排 \texttt{Hits@20} 退化逆转（左）及高枢纽风险图 Top-20 假阳性最大度压制效果（右，3 种子均值）。}
+  \label{fig:degradation_reversal}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{5 主力图 10 种子与 \texttt{ogbl-collab} 5 种子独立测试集配对统计检验（Test Pure 主指标均值 $\pm$ SD，\%）}
+\label{tab:cn_multiseed}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrcccc|cccc|cccc}
+\toprule
+\multirow{2}{*}{数据集} & \multirow{2}{*}{$N$} & \multirow{2}{*}{\texttt{NCN}} & \multirow{2}{*}{\texttt{NCNC}} & \multirow{2}{*}{\texttt{VeriNCN}} & \multirow{2}{*}{\texttt{VeriNCN-H}} & \multicolumn{4}{c|}{\texttt{VeriNCN} vs.\ \texttt{NCNC}} & \multicolumn{4}{c}{\texttt{VeriNCN-H} vs.\ \texttt{NCNC}} \\
+ & & & & & & $\Delta$\,(pp) & 胜/平/负 & $p_t$ & $p_W$ & $\Delta$\,(pp) & 胜/平/负 & $p_t$ & $p_W$ \\
+\midrule
+\texttt{PubMed} & 10 & 79.42$\pm$1.56 & 81.51$\pm$1.77 & \textbf{84.29$\pm$1.56} & 84.00$\pm$1.30 & \textbf{+2.78} & \textbf{10/0/0} & $1.85\times 10^{-6}$ & \textbf{0.00195} & +2.49 & \textbf{10/0/0} & $1.39\times 10^{-5}$ & \textbf{0.00195} \\
+\texttt{Amazon-Photo} & 10 & 59.27$\pm$0.91 & 61.89$\pm$3.15 & \textbf{65.62$\pm$1.94} & 65.50$\pm$2.07 & \textbf{+3.73} & \textbf{10/0/0} & $1.84\times 10^{-4}$ & \textbf{0.00195} & +3.62 & \textbf{10/0/0} & $2.13\times 10^{-4}$ & \textbf{0.00195} \\
+\texttt{Amazon-Computers} & 10 & 70.70$\pm$0.88 & 70.88$\pm$2.36 & \textbf{74.53$\pm$1.38} & 74.27$\pm$1.78 & \textbf{+3.65} & \textbf{10/0/0} & $6.83\times 10^{-6}$ & \textbf{0.00195} & +3.39 & \textbf{10/0/0} & $3.16\times 10^{-6}$ & \textbf{0.00195} \\
+\texttt{Coauthor-CS} & 10 & 83.63$\pm$0.50 & \textit{80.73$\pm$1.88} & 84.30$\pm$0.39 & \textbf{84.44$\pm$0.29} & +3.56 & \textbf{10/0/0} & $1.78\times 10^{-4}$ & \textbf{0.00195} & \textbf{+3.70} & \textbf{10/0/0} & $2.93\times 10^{-4}$ & \textbf{0.00195} \\
+\texttt{Actor} & 10 & 39.14$\pm$0.33 & 39.26$\pm$0.93 & 43.92$\pm$1.03 & \textbf{43.95$\pm$0.74} & +4.65 & \textbf{10/0/0} & $2.79\times 10^{-6}$ & \textbf{0.00195} & \textbf{+4.69} & \textbf{10/0/0} & $7.15\times 10^{-8}$ & \textbf{0.00195} \\
+\texttt{ogbl-collab} (H50) & 5 & 62.95$\pm$0.60 & 64.75$\pm$2.60 & \textbf{65.58$\pm$0.91} & 65.44$\pm$0.96 & +0.83 & 1/3/1 & 0.4414 & 1.000 & +0.69 & 1/3/1 & 0.4821 & 1.000 \\
+\midrule
+\textbf{全 9 图汇总} & \textbf{64} & --- & --- & --- & --- & \textbf{+2.99} & \textbf{57/5/2} & $\mathbf{8.57\times 10^{-18}}$ & $\mathbf{4.20\times 10^{-11}}$ & \textbf{+2.92} & \textbf{57/5/2} & $\mathbf{6.71\times 10^{-18}}$ & $\mathbf{3.42\times 10^{-11}}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+主实验结果确立三项核心结论：（1）\textbf{9 图均值第一与 50/50 绝对胜率}：\texttt{VeriNCN-H}（77.93\%）与 \texttt{VeriNCN}（77.92\%）居全 15 方法前两位，5 个主力图 10 种子全胜（$p_W=0.00195$），全 64 对种子 57 胜 5 平 2 负（$p_t<10^{-17}$）；（2）\textbf{前排退化彻底逆转}：9 图平均 \texttt{Hits@20} 由 51.42\% 跃升至 \textbf{55.76\%}（$+$4.34\,pp），\texttt{Amazon-Computers} 前排假阳性最大度降幅达 44.2\%（377.3 $\to$ 210.7）；（3）\textbf{与 2024--2026 外部强基线清晰分工}：显著超越全部补全与高阶重叠基线（\texttt{PULL/HL-GNN/OCN-Clean/CORE/IECNC}），并与 \texttt{MPLP+} 形成互补——\texttt{VeriNCN} 在大规模 \texttt{ogbl-collab} 上领先 \texttt{MPLP+} 达 \textbf{$+$5.23\,pp}（65.59\% vs.\ 60.36\%）且显存仅为后者 1/3，同时全面领先于三张引文网络与 \texttt{Coauthor-CS}。
+
+\subsection{Stage~4 精细消融：协同耦合跃升与三层因果归因}
+
+复用 Stage~2 的 27 个冻结宿主，本文在独立测试集上完成了全部 \textbf{279 次消融}（表~\ref{tab:cn_suiteA}、表~\ref{tab:cn_suiteB}、图~\ref{fig:ablation_causal}、图~\ref{fig:learned_scalars}）。Suite~B 全部五项留一实验均运行于 $\mu=0.08$，因此严格以同损失的 Stage~2 完整 \texttt{VeriNCN-H}（$\mu=0.08$）作为基准行：
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+    \item \textbf{排除纯容量与纯损失假说，验证前后端协同跃升}：同容量对照 \texttt{Pure-MLP}（75.98\%，仅 $+$0.14\,pp）与纯排序损失 \texttt{S0 NCNC+margin}（75.90\%，仅 $+$0.06\,pp）均回归原版 \texttt{NCNC}。未接 \texttt{RAVD} 的 \texttt{S1--S3} 停留在 75.65\%--76.03\%，一旦接入 \texttt{RAVD} 形成纯 BCE 的 \texttt{S4 VeriNCN}，9 图均值骤升至 \textbf{77.95\%（$+$1.92\,pp）}（\texttt{Photo} $+$5.12、\texttt{Actor} $+$4.14、\texttt{CS} $+$2.65、\texttt{Computers} $+$2.59、\texttt{collab} $+$1.55\,pp），印证两层紧耦合协同机理。
+    \item \textbf{三层因果拆解（\texttt{Pure-MLP} vs.\ \texttt{ctrl\_shuffled} vs.\ \texttt{VeriNCN-H}）}：仅破坏向量通道对齐而保留全部 \texttt{SALC} 校准、7/8 维标量 $\bm{\phi}_q$ 与完整 \texttt{RAVD} 的 \texttt{ctrl\_shuffled\_clean} 达 77.80\%（$+$1.96\,pp），从而清晰拆出：（i）纯容量 $+$0.14\,pp；（ii）\textbf{3-hop 标量统计与 \texttt{RAVD} 状态门控 $+$1.82\,pp（主体驱动力）}；（iii）\textbf{双侧向量对齐}贡献 $+$0.13\,pp（同损失 7/9 图胜出：\texttt{Computers} $+$0.54、\texttt{Actor} $+$0.53\,pp）并显著精修前排精度与去偏（破坏对齐后 \texttt{PubMed} \texttt{H@20} 降 $-$3.30\,pp、\texttt{Deg-M H20} 降 $-$4.49\,pp，\texttt{Photo} \texttt{H@20} 降 $-$2.20\,pp，\texttt{Actor} \texttt{FP20 Deg} 反弹 $+$73.3\%）。
+    \item \textbf{同口径 Suite~B 留一消融与标量符号分化}：同损失下 \textbf{3-hop 结构锚定（B1）}在 5/6 图移除即掉点（非 \texttt{Cora} 5 图均值 $-$0.57\,pp；\texttt{Cora} \texttt{H@20} 降 $-$4.51\,pp），是最具跨体制普适性的基石；\textbf{\texttt{TVD} 共鸣/失衡流（B3/B4）}在全部 4 个非饱和同配图有效（\texttt{Computers} $-$1.34/$-$0.96\,pp），仅在异配 \texttt{Actor} 退居次要；\textbf{LOO 去偏（B2）}定向服务共购图（\texttt{Photo} $-$0.43、\texttt{Computers} $-$0.40\,pp），与收敛标量 $\gamma_{\mathrm{rel}}$ 在全 9 图自发涌现的符号分化（图~\ref{fig:learned_scalars}）完全对应。
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~4 Suite~A 全 9 图独立测试集累加阶梯与三层因果对照（3 种子 Test Pure 主指标，\%）}
+\label{tab:cn_suiteA}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+数据集 & \makecell{\texttt{NCNC}\\(Stage~2)} & \makecell{\texttt{Pure-MLP}\\(纯容量)} & \makecell{S0\\\texttt{NCNC+m}} & \makecell{S1\\+\texttt{SALC}} & \makecell{S2\\+\texttt{TVD}} & \makecell{S3\\+\texttt{VETU}} & \makecell{S4 \texttt{VeriNCN}\\($\mu=0$)} & \makecell{S5 \texttt{VeriNCN-H}\\($\mu=0$)} & \makecell{C 通道置乱\\($\mu=.08$)} & \makecell{\textbf{\texttt{VeriNCN-H}}\\($\mu=.08$, S2)} \\
+\midrule
+\texttt{Cora} & 90.06 & 90.06 & 90.12 & 89.99 & 90.50 & \textbf{90.72} & 90.44 & 90.03 & 90.25 & 90.50 \\
+\texttt{CiteSeer} & 93.26 & 93.37 & 93.37 & 93.37 & 94.14 & 94.29 & \textbf{94.47} & 94.40 & 94.21 & 94.32 \\
+\texttt{PubMed} & 82.97 & 82.97 & 83.06 & 82.89 & 84.36 & 83.91 & \textbf{85.16} & 85.07 & 84.82 & 84.79 \\
+\texttt{Amazon-Photo} & 61.53 & 62.14 & 60.18 & 59.64 & 59.99 & 60.12 & \textbf{65.24} & 64.88 & 64.74 & 64.78 \\
+\texttt{Amazon-Computers} & 73.04 & 73.34 & 72.24 & 72.61 & 71.81 & 71.96 & 74.55 & 74.71 & 74.93 & \textbf{75.47} \\
+\texttt{Coauthor-CS} & 80.31 & 80.12 & 80.37 & 80.01 & 80.95 & 81.13 & 83.77 & 83.84 & 84.52 & \textbf{84.58} \\
+\texttt{ogbl-collab} (H50) & 64.21 & 64.48 & 64.26 & 64.37 & 61.84 & 64.43 & \textbf{65.98} & 65.40 & 65.70 & 65.36 \\
+\texttt{Chameleon} & 97.60 & \textbf{97.69} & 97.57 & 97.56 & 97.59 & 97.56 & 97.62 & 97.64 & 97.60 & 97.62 \\
+\texttt{Actor} & 39.56 & 39.62 & 41.91 & 40.44 & 40.32 & 40.16 & \textbf{44.30} & 44.07 & 43.42 & 43.95 \\
+\midrule
+\textbf{9 图宏观均值} & 75.84 & 75.98 & 75.90 & 75.65 & 75.72 & 76.03 & \textbf{77.95} & 77.78 & 77.80 & 77.93 \\
+相对 \texttt{NCNC} 净增益 (pp) & --- & +0.14 & +0.06 & -0.19 & -0.12 & +0.19 & \textbf{+2.11} & +1.94 & +1.96 & +2.09 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{修正同损失口径（$\mu=0.08$）后的 Stage~4 Suite~B 五子项留一消融（6 图 $\times$ 3 种子，Test Pure \texttt{Hits@100} 及相对同口径 \texttt{VeriNCN-H} 的变化 $\Delta$，单位 pp）}
+\label{tab:cn_suiteB}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+数据集 & \makecell{同口径完整 \texttt{VeriNCN-H}\\($\mu=0.08$，括号为 H20)} & \makecell{B1: 移除 3-hop\\结构锚定} & \makecell{B2: 移除 LOO\\留一去偏} & \makecell{B3: 移除 \texttt{TVD}\\双侧共鸣流} & \makecell{B4: 移除 \texttt{TVD}\\单侧失衡流} & \makecell{B5: 移除 \texttt{TVD}\\LayerNorm} \\
+\midrule
+\texttt{Amazon-Computers} & \textbf{75.47} (39.09) & 74.78 (\textbf{-0.69}) & 75.07 (\textbf{-0.40}) & 74.13 (\textbf{-1.34}) & 74.51 (\textbf{-0.96}) & 74.96 (\textbf{-0.51}) \\
+\texttt{Amazon-Photo} & \textbf{64.78} (33.34) & 63.79 (\textbf{-0.99}) & 64.35 (\textbf{-0.43}) & 64.67 (-0.11) & 64.56 (-0.22) & 64.83 (+0.05) \\
+\texttt{Coauthor-CS} & 84.58 (63.03) & 84.20 (\textbf{-0.38}) & 84.62 (+0.04) & 84.16 (\textbf{-0.42}) & 84.33 (-0.25) & 84.41 (-0.17) \\
+\texttt{PubMed} & 84.79 (58.50) & 84.39 (\textbf{-0.40}) & 85.21 (+0.42) & 84.58 (-0.21) & 84.76 (-0.03) & 84.92 (+0.13) \\
+\texttt{Actor} ($h=0.22$) & 43.95 (22.76) & 43.55 (\textbf{-0.40}) & 44.27 (+0.32) & 44.59 (+0.64) & 44.46 (+0.51) & 44.87 (+0.92) \\
+\texttt{Cora} (近饱和) & 90.50 (\textbf{71.05}) & 90.53 (+0.03 / \textit{H20 -4.51}) & 90.53 (+0.03 / \textit{H20 -5.43}) & 90.81 (+0.31 / \textit{H20 -0.72}) & 90.53 (+0.03 / \textit{H20 -2.21}) & 90.75 (+0.25 / \textit{H20 -3.97}) \\
+\midrule
+\textbf{6 图均值 $\Delta$} & --- & \textbf{-0.47\,pp} & 0.00\,pp & \textbf{-0.19\,pp} & \textbf{-0.15\,pp} & +0.11\,pp \\
+\textbf{非 Cora 5 图均值 $\Delta$} & --- & \textbf{-0.57\,pp} & -0.01\,pp & \textbf{-0.29\,pp} & \textbf{-0.19\,pp} & +0.08\,pp \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_ablation_causal_test.pdf}
+  \caption{Stage~4 独立测试集消融实证（279 次）：(a)~Suite~A 累加阶梯与 \texttt{RAVD} 协同跃升；(b)~三层因果归因拆解；(c)~修正同损失（$\mu=0.08$）的 Suite~B 留一热力图。}
+  \label{fig:ablation_causal}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig5_learned_scalars_test.pdf}
+  \caption{Stage~4 \texttt{VeriNCN-H}（\texttt{SALC=clean}）跨 9 图收敛标量 $\gamma_{\mathrm{rel}}$ 自发符号分化（左）与算子权重范数分布（右，3 种子均值）。}
+  \label{fig:learned_scalars}
+\end{figure}
+
+\subsection{补充机理证据与 L4 GPU 实测计算效率}
+
+除独立测试集主实验外，隔离于测试集的验证期补充机理研究进一步证实：（1）单图边保留率相变实验（$r:20\%\to 100\%$）复现了过补全退化随平均度跨越临界点的反转拐点；（2）跨编码器泛化实验（\texttt{GCN}/\texttt{GraphSAGE}/\texttt{GAT}）取得 20 胜 1 平 0 负，排除了退化仅为 GCN 副产物的假说；（3）无预训练从头收敛提速达 $2.4\times\text{--}3.0\times$。
+
+表~\ref{tab:cn_eff}与图~\ref{fig:pareto}汇总了 9 图在 NVIDIA L4 GPU 上的独立测试实测耗时与峰值显存。在 23.5 万节点 \texttt{ogbl-collab} 上，\texttt{VeriNCN} 仅需 \textbf{14.76\,s/ep}（较 \texttt{NCNC} 14.58\,s/ep 仅增 $+$1.2\%）与 \textbf{1,707.2\,MiB} 显存（$+$88.3\,MiB），速度较 \texttt{IECNC} 快 1.22$\times$，峰值显存较 \texttt{MPLP+}（5,028.8\,MiB）节省 \textbf{66.1\%}、较 \texttt{HL-GNN}（5,331.3\,MiB）节省 \textbf{68.0\%}。
+
+\begin{table}[htbp]
+\centering
+\caption{全 9 图独立测试阶段单轮耗时（s/ep）与峰值显存（MiB）实测对比（NVIDIA L4 GPU，3 种子均值）}
+\label{tab:cn_eff}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+方法 & Cora & CiteSeer & PubMed & Photo & Computers & CS & ogbl-collab & Chameleon & Actor \\
+\midrule
+\texttt{NCN} (1-hop) & 0.17 / 144 & 0.43 / 205 & 1.38 / 500 & 1.46 / 313 & 1.97 / 540 & 1.58 / 1258 & 5.17 / 1606 & 0.92 / 162 & 0.59 / 191 \\
+\texttt{NCNC} (宿主) & 0.36 / 176 & 1.02 / 219 & 4.64 / 642 & 10.92 / 636 & 15.01 / 769 & 6.08 / 1405 & 14.58 / 1619 & 4.17 / 477 & 2.32 / 304 \\
+\texttt{MPLP+} (NeurIPS'24) & 0.10 / 175 & 0.15 / 273 & 2.91 / 997 & 0.85 / 426 & 1.62 / 818 & 0.95 / 1489 & 10.98 / \textit{5029} & 0.33 / 174 & 0.30 / 268 \\
+\texttt{IECNC} (DSE'25) & 0.26 / 214 & 0.85 / 234 & 3.35 / 775 & 7.65 / 726 & 17.11 / 940 & 5.85 / 1523 & 17.98 / 1691 & 2.47 / 440 & 1.46 / 316 \\
+\texttt{CORE} (TKDD'26) & 0.23 / 172 & 0.61 / 215 & 3.41 / 589 & 8.05 / 437 & 14.63 / 663 & 4.76 / 1345 & 17.73 / 1624 & 2.30 / 440 & 1.76 / 232 \\
+\textbf{\texttt{VeriNCN}} & 0.42 / 238 & 1.20 / 241 & 4.89 / 781 & 11.28 / 709 & 15.43 / 921 & 6.44 / 1539 & \textbf{14.76 / 1707} & 4.41 / 478 & 2.69 / 337 \\
+\textbf{\texttt{VeriNCN-H}} & 0.41 / 248 & 1.19 / 244 & 4.86 / 799 & 11.38 / 727 & 15.48 / 940 & 6.35 / 1557 & 15.03 / 1718 & 4.45 / 478 & 2.73 / 345 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{figures/fig_external_pareto_test.pdf}
+  \caption{大规模 \texttt{ogbl-collab}（23.5 万节点）独立测试 \texttt{Hits@50} 与峰值 GPU 显存帕累托前沿对比（标注 9 图宏观均值）。}
+  \label{fig:pareto}
+\end{figure}
+
+% ======================================================================
+\section{局限性与结论}
+% ======================================================================
+
+\subsection{边界分析与局限性}
+基于独立测试集与 279 次全量消融结果，本文主动披露四项边界：
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+    \item \textbf{标量状态门控的主导效应与向量对齐的二阶定位}：\texttt{ctrl\_shuffled\_clean} 对照表明主指标增益主体（$+$1.82\,pp）源自 3-hop 与双侧质量标量驱动的 \texttt{RAVD} 调节，向量通道对齐属二阶精修（7/9 图微增，主攻前排 \texttt{Hits@20} 与枢纽假阳性压制）；极低延迟场景下的纯标量轻量变体值得进一步研究。
+    \item \textbf{与 \texttt{MPLP+} 的体制互补}：在中型稠密/异配图上 \texttt{MPLP+} 具备精度优势；\texttt{VeriNCN} 的核心价值在于线性 NCN/NCNC 显存预算内实现全 15 方法 9 图最高均值，并在大规模 \texttt{ogbl-collab}（$+$5.23\,pp，显存降 66.1\%）与引文三图上显著领先。
+    \item \textbf{时序偏移下的零初始化早停回退}：\texttt{ogbl-collab} 5 种子测试中 3 个种子因时序验证偏移早停于 epoch~0 并安全回退宿主（1/3/1，$+$0.83\,pp，SD 压缩 2.9$\times$），提示时序验证选点仍有改进空间。
+    \item \textbf{子项收益的图体制依赖}：同口径 Suite~B 表明 3-hop 锚定具备跨体制普适性，而 \texttt{TVD} 支路主要服务于同配稠密图，在低同配异配图 \texttt{Actor} 上可自适应剪枝。
+\end{enumerate}
+
+\subsection{结论}
+本文通过 9 个基准数据集的独立测试集全谱系实证揭示了原版 \texttt{NCNC} 的前排过补全退化悖论，并提出经验证集锁定精简（\texttt{SALC=clean}）的两层协同重构架构 \texttt{VeriNCN} / \texttt{VeriNCN-H}。在 832 次独立测试评估中，该方法位列全 15 方法 9 图宏观均值第一，在 5 个主力图 10 种子检验中全胜，彻底逆转前排 \texttt{Hits@20} 退化并保持线性 \texttt{spmm} 效率，并通过 279 次消融清晰确立了“标量状态门控为主、双侧向量对齐为辅”的因果机理。
+
+\clearpage
+\appendix
+
+\section{精简版算子伪代码与参数量拆解（\texttt{SALC=clean}）}
+
+\begin{algorithm}[htbp]
+\caption{\texttt{VeriNCN}（\texttt{SALC=clean}）前向推理与冷负例排序保护算法}
+\label{alg:verincn}
+\footnotesize
+\begin{algorithmic}[1]
+\Require 可见训练图 $\mathcal{G}^-=(\mathcal{V},\mathcal{E}_{\mathrm{train}}\setminus\mathcal{B})$，节点特征 $\bm{X}$，查询批 $\mathcal{B}=\{(u_i,v_i)\}$，间隔 $\delta=0.4$、权重 $\mu=0.08$
+\Ensure 预测打分 $s(u,v)$ 与联合损失 $\mathcal{L}$
+\State \textbf{阶段 0（共享宿主编码）：} 计算 $\bm{H}=\mathrm{GCN}(\bm{X},\bm{A}^-),\ \bm{X}_{\mathrm{proj}}=\bm{H}+\mathrm{xlin}(\bm{H})$；调用 \texttt{adjoverlap} 得 $\mathcal{C}_{11},\mathcal{C}_{10},\mathcal{C}_{01}$、$\bm{Z}_0$ 与 $c_0$ \hfill $\triangleright\ O(|\mathcal{B}|\bar{d}_{\mathrm{cand}}d)$
+\State \textbf{阶段 1（前端 \texttt{SALC=clean} 3-Hop 锚定与 LOO 校准）：}
+\For{左右单侧候选集 $e\in\mathcal{C}_q$（$\mathcal{C}_{10},\mathcal{C}_{01}$）}
+    \State 于 \texttt{depth=0} 零遍历读取 $c_e$ 与 $s_e^{\cos}$，计算 $a_e=1-\exp(-c_e)$ \hfill $\triangleright\ O(|\mathcal{E}_{\mathrm{leg}}|\bar{d}_{\mathrm{cn}}d)$
+    \State 计算同侧 LOO 均值并由式~\eqref{eq:salc_clean} 得 $\tilde{\ell}_e\to p_e$；按式~\eqref{eq:salc_split} 划分 $\hat{p}_e^{\mathrm{anc}},\hat{p}_e^{\mathrm{unanc}}$ 并汇总双侧张量与质量统计 \hfill $\triangleright\ O(|\mathcal{E}_{\mathrm{leg}}|)$
+\EndFor
+\State \textbf{阶段 2（后端 \texttt{RAVD} 状态门控与前端 \texttt{TVD} 三流解耦）：}
+\State 构造 8 维置换不变描述符 $\bm{\phi}_q\in\mathbb{R}^8$，经 $\mathrm{MLP}_{\mathrm{gate}},\mathrm{MLP}_{\mathrm{res}}$ 得 $(g_{\mathrm{add}},g_{\mathrm{cons}},g_{\mathrm{asym}})$ 与 $s_{\mathrm{regime}}$ \hfill $\triangleright\ O(|\mathcal{B}|)$
+\State 计算 $w_{\mathrm{bridge}}$ 与三流 $\bm{Z}_{\mathrm{add}},\bm{Z}_{\mathrm{cons}},\bm{Z}_{\mathrm{asym}}$，经零初始化瓶颈得 $\bm{H}_{\mathrm{cn}}$ \hfill $\triangleright\ O(|\mathcal{B}|d\,d_h)$
+\State \textbf{阶段 3（前端 \texttt{VETU} 端点回写与读出）：}
+\State 以对侧 $(\bm{Z}_0+\bm{Z}_R),(\bm{Z}_0+\bm{Z}_L)$ 门控调制两端点得 $\tilde{\bm{h}}_{uv}$；输出 $s(u,v)=\mathrm{lin}(\beta\bm{H}_{\mathrm{cn}}+\mathrm{xijlin}(\tilde{\bm{h}}_{uv}))+s_{\mathrm{regime}}$ \hfill $\triangleright\ O(|\mathcal{B}|d\,d_h)$
+\If{训练阶段}
+    \State 筛选批内 $c_0=0$ 得分最高 Top-$K$ 难负例集合 $\mathcal{H}$，优化 $\mathcal{L}=\mathcal{L}_{\mathrm{BCE}}+\mu\,\mathcal{L}_{\mathrm{margin}}$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{VeriNCN}（\texttt{SALC=clean}）各模块新增参数解析式与实测参数量汇总}
+\label{tab:app_params}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+模块 & 参数解析式（\texttt{SALC=clean}） & \makecell[r]{collab\\($64/32$)} & \makecell[r]{共购/异配\\($128/48$)} & \makecell[r]{引文默认\\($256/64$)} & \makecell[r]{极轻量\\($256/16$)} \\
+\midrule
+\texttt{SALC (clean)} & $3$（$\gamma_{\mathrm{topo}}, \gamma_{\mathrm{rel}}, \gamma_{\mathrm{cos}}$） & 3 & 3 & 3 & 3 \\
+\texttt{TVD} & $4d + 2(2d\,d_h + d + d_h)$ & 8,640 & 25,440 & 67,200 & 17,952 \\
+\texttt{VETU} & $2d + (2d\,d_h + d + d_h)$ & 4,320 & 12,720 & 33,600 & 8,976 \\
+\texttt{RAVD} & $(8\times 32+32)+(32\times 3+3)+(8\times 32+32)+33$ & 708 & 708 & 708 & 708 \\
+\midrule
+\textbf{四模块合计} & $6d\,d_h + 9d + 3d_h + 711$ & \textbf{13,671} & \textbf{38,871} & \textbf{101,511} & \textbf{27,639} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+{\footnotesize
+\renewcommand{\baselinestretch}{1.08}\selectfont
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

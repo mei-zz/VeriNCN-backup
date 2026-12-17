@@ -1,0 +1,1880 @@
+{
+  "utc": "2026-10-21T01:46:09.032195+00:00",
+  "completed100": 51,
+  "total100": 216,
+  "failure": "CUDA_OOM_CONTROLLER_STOP",
+  "all20_complete": true,
+  "old20_leads": [
+    {
+      "dataset": "cora",
+      "candidate": "SIGNED_COORD",
+      "performance_lead_metrics": [
+        "mrr",
+        "auc",
+        "ap"
+      ],
+      "matched_control_lead_metrics": [
+        "mrr",
+        "auc",
+        "ap"
+      ],
+      "mechanism_status": "EXPLORATORY_CONTROL_LEAD",
+      "diagnostics": {
+        "std": [
+          0.028415780206807,
+          0.09404760088366444
+        ],
+        "nonzero_fraction": 0.9961977186311787,
+        "shuffle_change": 0.995473474560927
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "cora",
+      "candidate": "DIRECTION_ENERGY_RANK",
+      "performance_lead_metrics": [
+        "auc"
+      ],
+      "matched_control_lead_metrics": [
+        "auc"
+      ],
+      "mechanism_status": "EXPLORATORY_CONTROL_LEAD",
+      "diagnostics": {
+        "std": [
+          0.4080757028873899,
+          0.21298892561408417
+        ],
+        "nonzero_fraction": 0.9299293862031505,
+        "shuffle_change": 0.9290240811153359
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "pubmed",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "performance_lead_metrics": [
+        "auc"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.3957519887342089,
+          0.607393907887494
+        ],
+        "nonzero_fraction": 0.9888253749946276,
+        "shuffle_change": 0.5765246916233292
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "pubmed",
+      "candidate": "SEMANTIC_P3",
+      "performance_lead_metrics": [
+        "mrr",
+        "auc",
+        "ap"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.03362437535471175,
+          0.1343687959348302
+        ],
+        "nonzero_fraction": 0.04188335410667469,
+        "shuffle_change": 0.06360940387673529
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "pubmed",
+      "candidate": "ENDPOINT_COV_EXCESS",
+      "performance_lead_metrics": [
+        "auc"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.002740324311820431,
+          0.02187527163219326
+        ],
+        "nonzero_fraction": 0.2491081789659174,
+        "shuffle_change": 0.34370567756908926
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "pubmed",
+      "candidate": "CROSS_BRANCH_EXCESS",
+      "performance_lead_metrics": [
+        "mrr",
+        "hits10",
+        "auc",
+        "ap"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.0009479847046284754,
+          0.06232934454637315
+        ],
+        "nonzero_fraction": 0.02166158077964499,
+        "shuffle_change": 0.031009584389908453
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "pubmed",
+      "candidate": "LOCAL_SPAN_RIDGE16",
+      "performance_lead_metrics": [
+        "auc",
+        "ap"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.11959811332615318,
+          0.4939410934547805
+        ],
+        "nonzero_fraction": 1.0,
+        "shuffle_change": 0.9993553100958439
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "pubmed",
+      "candidate": "LOO_INFLUENCE",
+      "performance_lead_metrics": [
+        "auc"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.02321960966665216,
+          0.07614632416884834
+        ],
+        "nonzero_fraction": 0.9946275841320324,
+        "shuffle_change": 0.9940258735548201
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "pubmed",
+      "candidate": "EGO_SUPPORT_ORGANIZATION",
+      "performance_lead_metrics": [
+        "auc"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.18684432799440226,
+          0.32643094420113467
+        ],
+        "nonzero_fraction": 0.3662483345510809,
+        "shuffle_change": 0.4930373490351141
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "citeseer",
+      "candidate": "SIGNED_COORD",
+      "performance_lead_metrics": [
+        "auc"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.02677215213532318,
+          0.10599144072465821
+        ],
+        "nonzero_fraction": 0.9886697440201426,
+        "shuffle_change": 0.9880402853545951
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "citeseer",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "performance_lead_metrics": [
+        "auc",
+        "ap"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.38206493509524453,
+          0.5947044110729011
+        ],
+        "nonzero_fraction": 0.9767100293747377,
+        "shuffle_change": 0.543642467477969
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "citeseer",
+      "candidate": "SEMANTIC_P3",
+      "performance_lead_metrics": [
+        "auc",
+        "ap"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.02129061326263463,
+          0.05739251387399446
+        ],
+        "nonzero_fraction": 0.028955098615190935,
+        "shuffle_change": 0.04825849769198489
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "citeseer",
+      "candidate": "ENDPOINT_COV_EXCESS",
+      "performance_lead_metrics": [
+        "auc"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.0038329635192288426,
+          0.01921564237081145
+        ],
+        "nonzero_fraction": 0.273185060847671,
+        "shuffle_change": 0.39571968107427613
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "citeseer",
+      "candidate": "LOCAL_SPAN_RIDGE16",
+      "performance_lead_metrics": [
+        "ap"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.09229660163177345,
+          0.5426476348329331
+        ],
+        "nonzero_fraction": 1.0,
+        "shuffle_change": 0.9968527066722619
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    },
+    {
+      "dataset": "citeseer",
+      "candidate": "EGO_SUPPORT_ORGANIZATION",
+      "performance_lead_metrics": [
+        "auc",
+        "ap"
+      ],
+      "matched_control_lead_metrics": [],
+      "mechanism_status": "UNRESOLVED",
+      "diagnostics": {
+        "std": [
+          0.2340393193367037,
+          0.3850147597559652
+        ],
+        "nonzero_fraction": 0.4208980276961813,
+        "shuffle_change": 0.5562316407889215
+      },
+      "selection_bias": "ten-candidate screen on reused validation, not independent proof or novelty guarantee"
+    }
+  ],
+  "summary": [
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "SIGNED_COORD",
+      "mrr": 0.8506281246607795,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.017230564795427283,
+          "wins": 3,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.004364973127554239,
+          "wins": 3,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.018212697716723698,
+          "wins": 3,
+          "n": 3
+        },
+        "SIGNED_COORD__SHUFFLE": {
+          "delta": 0.0224995278171302,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "mrr": 0.8424106264354531,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.009013066570100814,
+          "wins": 3,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.0038525250977722303,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.00999519949139723,
+          "wins": 3,
+          "n": 3
+        },
+        "NEIGHBOR_DOMINANCE__SHUFFLE": {
+          "delta": 0.00827422823620542,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "DIRECTION_ENERGY_RANK",
+      "mrr": 0.8452932539266692,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.011895694061316964,
+          "wins": 3,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.0009698976065560805,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.01287782698261338,
+          "wins": 3,
+          "n": 3
+        },
+        "DIRECTION_ENERGY_RANK__SHUFFLE": {
+          "delta": 0.00967086636120403,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "IDENTITY_RESIDUAL_METRIC",
+      "mrr": 0.8389914560717042,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.005593896206351904,
+          "wins": 3,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.00727169546152114,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.00657602912764832,
+          "wins": 2,
+          "n": 3
+        },
+        "IDENTITY_RESIDUAL_METRIC__SHUFFLE": {
+          "delta": 0.0069803120470284625,
+          "wins": 2,
+          "n": 3
+        },
+        "METRIC_GENERIC": {
+          "delta": 0.007279785492889768,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "SEMANTIC_P3",
+      "mrr": 0.8350176035061967,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0016200436408443746,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.01124554802702867,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.00260217656214079,
+          "wins": 2,
+          "n": 3
+        },
+        "SEMANTIC_P3__SHUFFLE": {
+          "delta": -0.00016197591684060283,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "ENDPOINT_COV_EXCESS",
+      "mrr": 0.8313555065344375,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0020420533309148206,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.014907644998787864,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0010599204096184052,
+          "wins": 1,
+          "n": 3
+        },
+        "ENDPOINT_COV_EXCESS__SHUFFLE": {
+          "delta": -0.0024253905963813973,
+          "wins": 1,
+          "n": 3
+        },
+        "COV_GENERIC": {
+          "delta": -0.0009291083966771844,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "CROSS_BRANCH_EXCESS",
+      "mrr": 0.8349361072213902,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.001538547356037941,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.011327044311835103,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.0025206802773343564,
+          "wins": 2,
+          "n": 3
+        },
+        "CROSS_BRANCH_EXCESS__SHUFFLE": {
+          "delta": 0.0031246473317598777,
+          "wins": 2,
+          "n": 3
+        },
+        "BRIDGE_GENERIC": {
+          "delta": 0.002971321032157581,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "LOCAL_SPAN_RIDGE16",
+      "mrr": 0.8404047079315475,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.00700714806619529,
+          "wins": 3,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.005858443601677754,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.007989280987491706,
+          "wins": 3,
+          "n": 3
+        },
+        "LOCAL_SPAN_RIDGE16__SHUFFLE": {
+          "delta": 0.005238265652602399,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "LOO_INFLUENCE",
+      "mrr": 0.8423748157001344,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.00897725583478215,
+          "wins": 3,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.0038883358330908946,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.009959388756078566,
+          "wins": 3,
+          "n": 3
+        },
+        "LOO_INFLUENCE__SHUFFLE": {
+          "delta": 0.012644203940893753,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "cora",
+      "candidate": "EGO_SUPPORT_ORGANIZATION",
+      "mrr": 0.8382717308992192,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.004874171033866929,
+          "wins": 3,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.007991420634006116,
+          "wins": 0,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": 0.0058563039551633445,
+          "wins": 2,
+          "n": 3
+        },
+        "EGO_SUPPORT_ORGANIZATION__SHUFFLE": {
+          "delta": 0.006011861863461032,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "SIGNED_COORD",
+      "mrr": 0.9470850067865092,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.00020683079121704603,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -7.832966860891559e-05,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0011938523996552302,
+          "wins": 1,
+          "n": 3
+        },
+        "SIGNED_COORD__SHUFFLE": {
+          "delta": -0.0006417269666500655,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "mrr": 0.9474395135383404,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.00014767596061415755,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.000276177083222288,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0008393456478240265,
+          "wins": 1,
+          "n": 3
+        },
+        "NEIGHBOR_DOMINANCE__SHUFFLE": {
+          "delta": 0.0002601511696463943,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "DIRECTION_ENERGY_RANK",
+      "mrr": 0.9471689339236854,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.00012290365404081052,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 5.597468567319908e-06,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0011099252624789946,
+          "wins": 1,
+          "n": 3
+        },
+        "DIRECTION_ENERGY_RANK__SHUFFLE": {
+          "delta": 0.002567393374226068,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "IDENTITY_RESIDUAL_METRIC",
+      "mrr": 0.9466999861517009,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0005918514260253213,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.0004633503034171908,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0015788730344635054,
+          "wins": 0,
+          "n": 3
+        },
+        "IDENTITY_RESIDUAL_METRIC__SHUFFLE": {
+          "delta": -0.0007561545066191074,
+          "wins": 0,
+          "n": 3
+        },
+        "METRIC_GENERIC": {
+          "delta": -0.0005011680736566326,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "SEMANTIC_P3",
+      "mrr": 0.947865203177504,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0005733655997777939,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.0007018667223859243,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0004136560086603902,
+          "wins": 1,
+          "n": 3
+        },
+        "SEMANTIC_P3__SHUFFLE": {
+          "delta": -0.00019772696462287223,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "ENDPOINT_COV_EXCESS",
+      "mrr": 0.9481351251482251,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0008432875704988222,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.0009717886931069527,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.00014373403793936182,
+          "wins": 1,
+          "n": 3
+        },
+        "ENDPOINT_COV_EXCESS__SHUFFLE": {
+          "delta": 0.0012812276526042998,
+          "wins": 2,
+          "n": 3
+        },
+        "COV_GENERIC": {
+          "delta": -0.00016289602188945818,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "CROSS_BRANCH_EXCESS",
+      "mrr": 0.9480364852982447,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0007446477205184469,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.0008731488431265774,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.00024237388791973716,
+          "wins": 1,
+          "n": 3
+        },
+        "CROSS_BRANCH_EXCESS__SHUFFLE": {
+          "delta": 0.0008046881918722937,
+          "wins": 2,
+          "n": 3
+        },
+        "BRIDGE_GENERIC": {
+          "delta": 1.1023353293504456e-05,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "LOCAL_SPAN_RIDGE16",
+      "mrr": 0.9480415047640043,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0007496671862780765,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.0008781683088862069,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0002373544221601076,
+          "wins": 1,
+          "n": 3
+        },
+        "LOCAL_SPAN_RIDGE16__SHUFFLE": {
+          "delta": -6.733194976441907e-05,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "LOO_INFLUENCE",
+      "mrr": 0.9466392468592378,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0006525907184884439,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.0005240895958803135,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0016396123269266278,
+          "wins": 1,
+          "n": 3
+        },
+        "LOO_INFLUENCE__SHUFFLE": {
+          "delta": 0.00011176929179686675,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "pubmed",
+      "candidate": "EGO_SUPPORT_ORGANIZATION",
+      "mrr": 0.9473399820809701,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 4.814450324386321e-05,
+          "wins": 2,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.00017664562585199364,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0009388771051943209,
+          "wins": 1,
+          "n": 3
+        },
+        "EGO_SUPPORT_ORGANIZATION__SHUFFLE": {
+          "delta": -0.0007371527502526195,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "SIGNED_COORD",
+      "mrr": 0.9053020767778478,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.007267960461793048,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.002480013052700366,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0077552851781926835,
+          "wins": 1,
+          "n": 3
+        },
+        "SIGNED_COORD__SHUFFLE": {
+          "delta": 0.00014329915858812825,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "mrr": 0.9116033996475821,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0009666375920587278,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.008781335922434685,
+          "wins": 3,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0014539623084583637,
+          "wins": 1,
+          "n": 3
+        },
+        "NEIGHBOR_DOMINANCE__SHUFFLE": {
+          "delta": -0.00431614336447191,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "DIRECTION_ENERGY_RANK",
+      "mrr": 0.9026234126454391,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.009946624594201703,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": -0.00019865107970828966,
+          "wins": 1,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.01043394931060134,
+          "wins": 0,
+          "n": 3
+        },
+        "DIRECTION_ENERGY_RANK__SHUFFLE": {
+          "delta": 0.006209594370387335,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "IDENTITY_RESIDUAL_METRIC",
+      "mrr": 0.9121463718032232,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0004236654364176233,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.00932430807807579,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0009109901528172593,
+          "wins": 1,
+          "n": 3
+        },
+        "IDENTITY_RESIDUAL_METRIC__SHUFFLE": {
+          "delta": 0.0009481455719573262,
+          "wins": 2,
+          "n": 3
+        },
+        "METRIC_GENERIC": {
+          "delta": -0.000337020966513224,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "SEMANTIC_P3",
+      "mrr": 0.9078272498426684,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.004742787396972463,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.0050051861175209504,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0052301121133720985,
+          "wins": 0,
+          "n": 3
+        },
+        "SEMANTIC_P3__SHUFFLE": {
+          "delta": 0.0033191152133883093,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "ENDPOINT_COV_EXCESS",
+      "mrr": 0.9081171479849894,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.004452889254651408,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.005295084259842005,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.004940213971051044,
+          "wins": 0,
+          "n": 3
+        },
+        "ENDPOINT_COV_EXCESS__SHUFFLE": {
+          "delta": 0.001772817997023927,
+          "wins": 2,
+          "n": 3
+        },
+        "COV_GENERIC": {
+          "delta": -0.002601762733921283,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "CROSS_BRANCH_EXCESS",
+      "mrr": 0.9119910029601659,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0005790342794748845,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.009168939235018528,
+          "wins": 3,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0010663589958745205,
+          "wins": 2,
+          "n": 3
+        },
+        "CROSS_BRANCH_EXCESS__SHUFFLE": {
+          "delta": 0.004076590536813455,
+          "wins": 3,
+          "n": 3
+        },
+        "BRIDGE_GENERIC": {
+          "delta": -0.0007391674241895204,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "LOCAL_SPAN_RIDGE16",
+      "mrr": 0.9096667635149107,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0029032737247300564,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.006844699789763357,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.003390598441129692,
+          "wins": 0,
+          "n": 3
+        },
+        "LOCAL_SPAN_RIDGE16__SHUFFLE": {
+          "delta": 0.0023670203185622483,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "LOO_INFLUENCE",
+      "mrr": 0.9128708948092208,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.000300857569579982,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.010048831084073395,
+          "wins": 3,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.000186467146819654,
+          "wins": 2,
+          "n": 3
+        },
+        "LOO_INFLUENCE__SHUFFLE": {
+          "delta": 0.00451929576378914,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dataset": "citeseer",
+      "candidate": "EGO_SUPPORT_ORGANIZATION",
+      "mrr": 0.9108652075612428,
+      "n": 3,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0017048296783980232,
+          "wins": 1,
+          "n": 3
+        },
+        "CAPACITY": {
+          "delta": 0.00804314383609539,
+          "wins": 2,
+          "n": 3
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0021921543947976594,
+          "wins": 2,
+          "n": 3
+        },
+        "EGO_SUPPORT_ORGANIZATION__SHUFFLE": {
+          "delta": 0.006288895881406835,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "SIGNED_COORD",
+      "mrr": 0.873948337256322,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.002214624759916628,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.008167483625993954,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.0013363559326431407,
+          "wins": 1,
+          "n": 1
+        },
+        "SIGNED_COORD__SHUFFLE": {
+          "delta": -0.003325087956602135,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "mrr": 0.8813380272030462,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.009604314706640804,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0007777936792697782,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.008726045879367317,
+          "wins": 1,
+          "n": 1
+        },
+        "NEIGHBOR_DOMINANCE__SHUFFLE": {
+          "delta": 0.004342693142737941,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "DIRECTION_ENERGY_RANK",
+      "mrr": 0.8746866530919316,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.002952940595526199,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.007429167790384383,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.0020746717682527116,
+          "wins": 1,
+          "n": 1
+        },
+        "DIRECTION_ENERGY_RANK__SHUFFLE": {
+          "delta": 0.0014209438639096739,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "IDENTITY_RESIDUAL_METRIC",
+      "mrr": 0.8722420829499783,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0005083704535728817,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0098737379323377,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.00036989837370060563,
+          "wins": 0,
+          "n": 1
+        },
+        "IDENTITY_RESIDUAL_METRIC__SHUFFLE": {
+          "delta": -0.009247923601535701,
+          "wins": 0,
+          "n": 1
+        },
+        "METRIC_GENERIC": {
+          "delta": -0.0035992192528759848,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "SEMANTIC_P3",
+      "mrr": 0.8747006320675522,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.002966919571146809,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0074151888147637735,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.0020886507438733215,
+          "wins": 1,
+          "n": 1
+        },
+        "SEMANTIC_P3__SHUFFLE": {
+          "delta": 0.003299021259797641,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "ENDPOINT_COV_EXCESS",
+      "mrr": 0.8763607130834821,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.004627000587076657,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.005755107798833925,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.00374873175980317,
+          "wins": 1,
+          "n": 1
+        },
+        "ENDPOINT_COV_EXCESS__SHUFFLE": {
+          "delta": -0.0018493478737271474,
+          "wins": 0,
+          "n": 1
+        },
+        "COV_GENERIC": {
+          "delta": 0.004681318892345576,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "CROSS_BRANCH_EXCESS",
+      "mrr": 0.8749615245337679,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.003227812037362443,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.007154296348548139,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.0023495432100889557,
+          "wins": 1,
+          "n": 1
+        },
+        "CROSS_BRANCH_EXCESS__SHUFFLE": {
+          "delta": 0.002976053308752946,
+          "wins": 1,
+          "n": 1
+        },
+        "BRIDGE_GENERIC": {
+          "delta": -0.00044359949302907875,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "LOCAL_SPAN_RIDGE16",
+      "mrr": 0.8729750393248492,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0012413268284438006,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.009140781557466782,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.0003630580011703133,
+          "wins": 1,
+          "n": 1
+        },
+        "LOCAL_SPAN_RIDGE16__SHUFFLE": {
+          "delta": -0.002176599277359692,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "LOO_INFLUENCE",
+      "mrr": 0.8782472876411592,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.006513575144753814,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0038685332411567686,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.005635306317480326,
+          "wins": 1,
+          "n": 1
+        },
+        "LOO_INFLUENCE__SHUFFLE": {
+          "delta": 0.006331100247449983,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "cora",
+      "candidate": "EGO_SUPPORT_ORGANIZATION",
+      "mrr": 0.8800011489790064,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.008267436482600976,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.002114671903309606,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": 0.007389167655327489,
+          "wins": 1,
+          "n": 1
+        },
+        "EGO_SUPPORT_ORGANIZATION__SHUFFLE": {
+          "delta": 0.004623465659057802,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "SIGNED_COORD",
+      "mrr": 0.9519430917558174,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.00028801110141352115,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.001709697868317095,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0009679583441263295,
+          "wins": 0,
+          "n": 1
+        },
+        "SIGNED_COORD__SHUFFLE": {
+          "delta": 0.0036966389058826765,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "mrr": 0.9511192197882578,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0005358608661460984,
+          "wins": 0,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0025335698358767145,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.001791830311685949,
+          "wins": 0,
+          "n": 1
+        },
+        "NEIGHBOR_DOMINANCE__SHUFFLE": {
+          "delta": 0.003838947103838808,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "DIRECTION_ENERGY_RANK",
+      "mrr": 0.9523803419053869,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0007252612509830447,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0012724477187475713,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.000530708194556806,
+          "wins": 0,
+          "n": 1
+        },
+        "DIRECTION_ENERGY_RANK__SHUFFLE": {
+          "delta": 0.010730932204842003,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "IDENTITY_RESIDUAL_METRIC",
+      "mrr": 0.9499590818577733,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.0016959987966305157,
+          "wins": 0,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0036937077663611317,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0029519682421703664,
+          "wins": 0,
+          "n": 1
+        },
+        "IDENTITY_RESIDUAL_METRIC__SHUFFLE": {
+          "delta": 5.6407942238489994e-05,
+          "wins": 1,
+          "n": 1
+        },
+        "METRIC_GENERIC": {
+          "delta": 0.000329166988423224,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "SEMANTIC_P3",
+      "mrr": 0.9519634292290375,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0003083485746336878,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0016893603950969283,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0009476208709061629,
+          "wins": 0,
+          "n": 1
+        },
+        "SEMANTIC_P3__SHUFFLE": {
+          "delta": -0.0001820148275076816,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "ENDPOINT_COV_EXCESS",
+      "mrr": 0.9525772781921249,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0009221975377210478,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0010755114320095682,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.00033377190781880284,
+          "wins": 0,
+          "n": 1
+        },
+        "ENDPOINT_COV_EXCESS__SHUFFLE": {
+          "delta": -0.0005418011340844187,
+          "wins": 0,
+          "n": 1
+        },
+        "COV_GENERIC": {
+          "delta": 0.001826383670658016,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "CROSS_BRANCH_EXCESS",
+      "mrr": 0.9521717057761732,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0005166251217693096,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0014810838479613064,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.000739344323770541,
+          "wins": 0,
+          "n": 1
+        },
+        "CROSS_BRANCH_EXCESS__SHUFFLE": {
+          "delta": 0.00040721162111034825,
+          "wins": 1,
+          "n": 1
+        },
+        "BRIDGE_GENERIC": {
+          "delta": 0.001080598728387172,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "LOCAL_SPAN_RIDGE16",
+      "mrr": 0.9516669889977653,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 1.1908343361399787e-05,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0019858006263692163,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.001244061102178451,
+          "wins": 0,
+          "n": 1
+        },
+        "LOCAL_SPAN_RIDGE16__SHUFFLE": {
+          "delta": -0.001586406223139214,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "LOO_INFLUENCE",
+      "mrr": 0.951551128875136,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": -0.00010395177926780796,
+          "wins": 0,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.002101660748998424,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0013599212248076586,
+          "wins": 0,
+          "n": 1
+        },
+        "LOO_INFLUENCE__SHUFFLE": {
+          "delta": 0.003524299857783575,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "pubmed",
+      "candidate": "EGO_SUPPORT_ORGANIZATION",
+      "mrr": 0.9523925351373457,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0007374544829418239,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.0012602544867887921,
+          "wins": 0,
+          "n": 1
+        },
+        "COMMON_FOUR": {
+          "delta": -0.0005185149625980268,
+          "wins": 0,
+          "n": 1
+        },
+        "EGO_SUPPORT_ORGANIZATION__SHUFFLE": {
+          "delta": -0.0007251391558701359,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "citeseer",
+      "candidate": "SIGNED_COORD",
+      "mrr": 0.911015122909396,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0014954536923004191,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": -0.004121286395805224,
+          "wins": 0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "citeseer",
+      "candidate": "NEIGHBOR_DOMINANCE",
+      "mrr": 0.9212677435144396,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.011748074297344036,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": 0.006131334209238393,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    },
+    {
+      "epoch": 100,
+      "dataset": "citeseer",
+      "candidate": "DIRECTION_ENERGY_RANK",
+      "mrr": 0.9167820432137612,
+      "n": 1,
+      "contrasts": {
+        "NO_SOC": {
+          "delta": 0.0072623739966656276,
+          "wins": 1,
+          "n": 1
+        },
+        "CAPACITY": {
+          "delta": 0.0016456339085599847,
+          "wins": 1,
+          "n": 1
+        }
+      }
+    }
+  ]
+}

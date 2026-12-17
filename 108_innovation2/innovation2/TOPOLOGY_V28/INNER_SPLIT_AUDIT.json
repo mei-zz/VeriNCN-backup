@@ -1,0 +1,49 @@
+{
+  "state": "PASS",
+  "datasets": {
+    "cora": {
+      "split_seed": 280016,
+      "original_train_pairs": 4488,
+      "inner_train_pairs": 4039,
+      "inner_valid_pairs": 449,
+      "hashes": {
+        "train": "04320aa3c2793504b0ac0d34bf7b59dfaa3d9f445e50a901a598020ad1d8e8a7",
+        "valid_pos": "a8fc66332f8ff2b2e06db4d02f87147157ae29cc31763f32f30552c67206bb68",
+        "valid_neg": "b66add375123f2a11ca7042dde3dec5b7db4a2f2044b0b5721143ff3c6a3b813"
+      },
+      "disjoint_undirected_positive_sets": true,
+      "negative_filter": "original training pool only; per query unique uniform endpoint corruption;20",
+      "backbone": "fresh inner-train C0 final10, no full-training checkpoint",
+      "hypergraph": "rebuilt from inner-train; per-candidate training target removed",
+      "original_validation_used": false,
+      "test_opened": false
+    },
+    "pubmed": {
+      "split_seed": 280016,
+      "original_train_pairs": 37676,
+      "inner_train_pairs": 33908,
+      "inner_valid_pairs": 3768,
+      "hashes": {
+        "train": "b707f8fa0e01f2a8c093731f24578311d0095d8e4a60a0a86576908f9e31dcfb",
+        "valid_pos": "50bda03fc659cabb7d63fc8db2cd1bf16339d6bb1000bec56ee4fb198dec9c65",
+        "valid_neg": "677feb504e06da4e342b459c7a87efc07ea1ddaf99eb4b92cf9d9759a49ee966"
+      },
+      "disjoint_undirected_positive_sets": true,
+      "negative_filter": "original training pool only; per query unique uniform endpoint corruption;20",
+      "backbone": "fresh inner-train C0 final10, no full-training checkpoint",
+      "hypergraph": "rebuilt from inner-train; per-candidate training target removed",
+      "original_validation_used": false,
+      "test_opened": false
+    }
+  },
+  "protocol": "V28_INNER_TRAIN_VALIDATION_V1",
+  "budgets": [
+    5,
+    10
+  ],
+  "seeds": [
+    3,
+    4,
+    5
+  ]
+}

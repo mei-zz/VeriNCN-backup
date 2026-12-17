@@ -1,0 +1,1087 @@
+{
+  "state": "COMPLETE",
+  "dataset": "pubmed",
+  "seed": 9,
+  "arm": "BUDDY_OFFICIAL_TARGET_MASKED",
+  "epochs": 100,
+  "validation": {
+    "mrr": 0.9078703466931392,
+    "hits10": 0.9891696750902527,
+    "hits20": 0.9977436823104693,
+    "ce": 0.12809252390110054,
+    "auc": 0.9778526534947674,
+    "ap": 0.8238749761622781
+  },
+  "curve": {
+    "5": {
+      "validation": {
+        "mrr": 0.8824172180106296,
+        "hits10": 0.996841155234657,
+        "hits20": 1.0,
+        "ce": 0.15541544984939284,
+        "auc": 0.9824680450025414,
+        "ap": 0.7802487255070635
+      },
+      "seconds": 0.4947815490886569
+    },
+    "20": {
+      "validation": {
+        "mrr": 0.9183437457298016,
+        "hits10": 0.9972924187725631,
+        "hits20": 1.0,
+        "ce": 0.1065740209527311,
+        "auc": 0.986923625886236,
+        "ap": 0.8456358530913421
+      },
+      "seconds": 0.39796088822185993
+    },
+    "100": {
+      "validation": {
+        "mrr": 0.9078703466931392,
+        "hits10": 0.9891696750902527,
+        "hits20": 0.9977436823104693,
+        "ce": 0.12809252390110054,
+        "auc": 0.9778526534947674,
+        "ap": 0.8238749761622781
+      },
+      "seconds": 0.09911658428609371
+    }
+  },
+  "config": {
+    "hidden_channels": 1024,
+    "batch_size": 1024,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "use_feature": true,
+    "label_dropout": 0.5,
+    "sign_dropout": 0.5,
+    "sign_k": 0,
+    "propagate_embeddings": false,
+    "add_normed_features": false,
+    "use_RA": false,
+    "minhash_num_perm": 128,
+    "hll_p": 8,
+    "floor_sf": false,
+    "use_zero_one": false,
+    "max_hash_hops": 3,
+    "feature_dropout": 0.2
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.3952561099384282,
+      "seconds": 2.185715395025909
+    },
+    {
+      "epoch": 2,
+      "loss": 0.22239030696250298,
+      "seconds": 1.8086425978690386
+    },
+    {
+      "epoch": 3,
+      "loss": 0.18362440390361323,
+      "seconds": 1.808752260170877
+    },
+    {
+      "epoch": 4,
+      "loss": 0.1679107973704467,
+      "seconds": 1.8216951629146934
+    },
+    {
+      "epoch": 5,
+      "loss": 0.15456928091274724,
+      "seconds": 1.6817934401333332
+    },
+    {
+      "epoch": 6,
+      "loss": 0.1465018896033635,
+      "seconds": 1.349228366278112
+    },
+    {
+      "epoch": 7,
+      "loss": 0.14128447560643828,
+      "seconds": 1.3494290933012962
+    },
+    {
+      "epoch": 8,
+      "loss": 0.13143077462508873,
+      "seconds": 1.3523386931046844
+    },
+    {
+      "epoch": 9,
+      "loss": 0.12742357454388528,
+      "seconds": 1.3449949016794562
+    },
+    {
+      "epoch": 10,
+      "loss": 0.11973785125725978,
+      "seconds": 1.3518420159816742
+    },
+    {
+      "epoch": 11,
+      "loss": 0.11751567657936264,
+      "seconds": 1.4457106869667768
+    },
+    {
+      "epoch": 12,
+      "loss": 0.11061892859839104,
+      "seconds": 1.798516033217311
+    },
+    {
+      "epoch": 13,
+      "loss": 0.10961323176082727,
+      "seconds": 2.004592340439558
+    },
+    {
+      "epoch": 14,
+      "loss": 0.10327716030784555,
+      "seconds": 1.9500802578404546
+    },
+    {
+      "epoch": 15,
+      "loss": 0.1012010551687028,
+      "seconds": 2.002376740798354
+    },
+    {
+      "epoch": 16,
+      "loss": 0.09737723406303574,
+      "seconds": 2.010825287550688
+    },
+    {
+      "epoch": 17,
+      "loss": 0.09417402109987028,
+      "seconds": 2.022705231793225
+    },
+    {
+      "epoch": 18,
+      "loss": 0.0915609012685112,
+      "seconds": 2.000625398941338
+    },
+    {
+      "epoch": 19,
+      "loss": 0.08880923341053563,
+      "seconds": 2.0113680362701416
+    },
+    {
+      "epoch": 20,
+      "loss": 0.08741842738881304,
+      "seconds": 2.002309165894985
+    },
+    {
+      "epoch": 21,
+      "loss": 0.08468392712844384,
+      "seconds": 2.0085637364536524
+    },
+    {
+      "epoch": 22,
+      "loss": 0.07957126263126328,
+      "seconds": 2.0096220104023814
+    },
+    {
+      "epoch": 23,
+      "loss": 0.08135748186425583,
+      "seconds": 2.0112869618460536
+    },
+    {
+      "epoch": 24,
+      "loss": 0.0783293007596119,
+      "seconds": 2.0179980024695396
+    },
+    {
+      "epoch": 25,
+      "loss": 0.07525951765175606,
+      "seconds": 1.4546304140239954
+    },
+    {
+      "epoch": 26,
+      "loss": 0.07307482155895717,
+      "seconds": 1.3504308527335525
+    },
+    {
+      "epoch": 27,
+      "loss": 0.07088690097569614,
+      "seconds": 1.348267967812717
+    },
+    {
+      "epoch": 28,
+      "loss": 0.069338600956709,
+      "seconds": 1.1859684931114316
+    },
+    {
+      "epoch": 29,
+      "loss": 0.06753606381951957,
+      "seconds": 1.0067191952839494
+    },
+    {
+      "epoch": 30,
+      "loss": 0.06586121896130813,
+      "seconds": 0.974765757098794
+    },
+    {
+      "epoch": 31,
+      "loss": 0.06425069214625133,
+      "seconds": 0.9745519496500492
+    },
+    {
+      "epoch": 32,
+      "loss": 0.0625707164306093,
+      "seconds": 0.9795803017914295
+    },
+    {
+      "epoch": 33,
+      "loss": 0.06076141265598503,
+      "seconds": 0.9739117408171296
+    },
+    {
+      "epoch": 34,
+      "loss": 0.0609758528251503,
+      "seconds": 0.9756465638056397
+    },
+    {
+      "epoch": 35,
+      "loss": 0.0579061781534472,
+      "seconds": 0.9762872140854597
+    },
+    {
+      "epoch": 36,
+      "loss": 0.058154840047496395,
+      "seconds": 0.9730035327374935
+    },
+    {
+      "epoch": 37,
+      "loss": 0.055085502539736195,
+      "seconds": 0.9729166077449918
+    },
+    {
+      "epoch": 38,
+      "loss": 0.055394939474157384,
+      "seconds": 0.9742172574624419
+    },
+    {
+      "epoch": 39,
+      "loss": 0.05269990514057714,
+      "seconds": 0.9750563837587833
+    },
+    {
+      "epoch": 40,
+      "loss": 0.05287345080963663,
+      "seconds": 0.9747552843764424
+    },
+    {
+      "epoch": 41,
+      "loss": 0.05021503837024038,
+      "seconds": 0.9798329994082451
+    },
+    {
+      "epoch": 42,
+      "loss": 0.049308338844393555,
+      "seconds": 0.9753517974168062
+    },
+    {
+      "epoch": 43,
+      "loss": 0.04963780165574438,
+      "seconds": 0.9758152524009347
+    },
+    {
+      "epoch": 44,
+      "loss": 0.04845702950213406,
+      "seconds": 0.9748593363910913
+    },
+    {
+      "epoch": 45,
+      "loss": 0.04678212618455291,
+      "seconds": 0.9743025479838252
+    },
+    {
+      "epoch": 46,
+      "loss": 0.04416210331475815,
+      "seconds": 0.9762800568714738
+    },
+    {
+      "epoch": 47,
+      "loss": 0.04422289661660388,
+      "seconds": 0.975341853685677
+    },
+    {
+      "epoch": 48,
+      "loss": 0.044593637116958164,
+      "seconds": 0.9724705060943961
+    },
+    {
+      "epoch": 49,
+      "loss": 0.04146237555589225,
+      "seconds": 0.9754041070118546
+    },
+    {
+      "epoch": 50,
+      "loss": 0.04203657239574839,
+      "seconds": 0.9764284249395132
+    },
+    {
+      "epoch": 51,
+      "loss": 0.04163548725380285,
+      "seconds": 0.9757098816335201
+    },
+    {
+      "epoch": 52,
+      "loss": 0.040591852575842594,
+      "seconds": 0.9731374019756913
+    },
+    {
+      "epoch": 53,
+      "loss": 0.03820435593307421,
+      "seconds": 0.9772869423031807
+    },
+    {
+      "epoch": 54,
+      "loss": 0.03878086611527849,
+      "seconds": 0.9740595389157534
+    },
+    {
+      "epoch": 55,
+      "loss": 0.0364987289759557,
+      "seconds": 0.9761943211778998
+    },
+    {
+      "epoch": 56,
+      "loss": 0.03714445021909636,
+      "seconds": 0.9759453199803829
+    },
+    {
+      "epoch": 57,
+      "loss": 0.03488621087367269,
+      "seconds": 0.9754123846068978
+    },
+    {
+      "epoch": 58,
+      "loss": 0.03315497279746105,
+      "seconds": 0.9727230928838253
+    },
+    {
+      "epoch": 59,
+      "loss": 0.03394169612737322,
+      "seconds": 0.9743260843679309
+    },
+    {
+      "epoch": 60,
+      "loss": 0.03396855450763896,
+      "seconds": 0.9738293495029211
+    },
+    {
+      "epoch": 61,
+      "loss": 0.03310394398490521,
+      "seconds": 0.9727763496339321
+    },
+    {
+      "epoch": 62,
+      "loss": 0.03312851064460906,
+      "seconds": 0.9776849886402488
+    },
+    {
+      "epoch": 63,
+      "loss": 0.0320543636492378,
+      "seconds": 0.9761232426390052
+    },
+    {
+      "epoch": 64,
+      "loss": 0.032531261978973006,
+      "seconds": 0.9728404572233558
+    },
+    {
+      "epoch": 65,
+      "loss": 0.03015468585481112,
+      "seconds": 0.9755889689549804
+    },
+    {
+      "epoch": 66,
+      "loss": 0.030420523476661056,
+      "seconds": 0.9729199670255184
+    },
+    {
+      "epoch": 67,
+      "loss": 0.030588552311717254,
+      "seconds": 0.9775784341618419
+    },
+    {
+      "epoch": 68,
+      "loss": 0.029281386230896052,
+      "seconds": 0.9737069252878428
+    },
+    {
+      "epoch": 69,
+      "loss": 0.02850988137258871,
+      "seconds": 0.976116294041276
+    },
+    {
+      "epoch": 70,
+      "loss": 0.02839877492924397,
+      "seconds": 0.9732664963230491
+    },
+    {
+      "epoch": 71,
+      "loss": 0.027242407794236333,
+      "seconds": 0.9741739435121417
+    },
+    {
+      "epoch": 72,
+      "loss": 0.02626641481057615,
+      "seconds": 0.9752058638259768
+    },
+    {
+      "epoch": 73,
+      "loss": 0.026043541477741423,
+      "seconds": 0.973566897213459
+    },
+    {
+      "epoch": 74,
+      "loss": 0.026394943870301987,
+      "seconds": 0.9753076378256083
+    },
+    {
+      "epoch": 75,
+      "loss": 0.024897961952799075,
+      "seconds": 0.9756540302187204
+    },
+    {
+      "epoch": 76,
+      "loss": 0.024848276138859423,
+      "seconds": 0.97343416698277
+    },
+    {
+      "epoch": 77,
+      "loss": 0.023249135786868835,
+      "seconds": 0.9761735228821635
+    },
+    {
+      "epoch": 78,
+      "loss": 0.023625301508660858,
+      "seconds": 0.9748674305155873
+    },
+    {
+      "epoch": 79,
+      "loss": 0.0230321741562236,
+      "seconds": 0.9729932937771082
+    },
+    {
+      "epoch": 80,
+      "loss": 0.023755774946530927,
+      "seconds": 0.9727601557970047
+    },
+    {
+      "epoch": 81,
+      "loss": 0.022940105746021948,
+      "seconds": 0.9742217035964131
+    },
+    {
+      "epoch": 82,
+      "loss": 0.02219087690605807,
+      "seconds": 0.8402905305847526
+    },
+    {
+      "epoch": 83,
+      "loss": 0.02126784871860936,
+      "seconds": 0.7157079055905342
+    },
+    {
+      "epoch": 84,
+      "loss": 0.02154981146717595,
+      "seconds": 0.6948723951354623
+    },
+    {
+      "epoch": 85,
+      "loss": 0.021460442646482104,
+      "seconds": 0.6948162158951163
+    },
+    {
+      "epoch": 86,
+      "loss": 0.02094440081005765,
+      "seconds": 0.6939135752618313
+    },
+    {
+      "epoch": 87,
+      "loss": 0.02033497013680234,
+      "seconds": 0.6927957898005843
+    },
+    {
+      "epoch": 88,
+      "loss": 0.02045489989560903,
+      "seconds": 0.6914823744446039
+    },
+    {
+      "epoch": 89,
+      "loss": 0.018932060801071692,
+      "seconds": 0.6933913202956319
+    },
+    {
+      "epoch": 90,
+      "loss": 0.020855770169480425,
+      "seconds": 0.6934994636103511
+    },
+    {
+      "epoch": 91,
+      "loss": 0.018147632108397177,
+      "seconds": 0.692704732529819
+    },
+    {
+      "epoch": 92,
+      "loss": 0.01920482558764618,
+      "seconds": 0.6912314100190997
+    },
+    {
+      "epoch": 93,
+      "loss": 0.01776634626140868,
+      "seconds": 0.6909780716523528
+    },
+    {
+      "epoch": 94,
+      "loss": 0.01779217819205007,
+      "seconds": 0.6930691981688142
+    },
+    {
+      "epoch": 95,
+      "loss": 0.018487991183064878,
+      "seconds": 0.6931643113493919
+    },
+    {
+      "epoch": 96,
+      "loss": 0.016909123703560514,
+      "seconds": 0.6926010502502322
+    },
+    {
+      "epoch": 97,
+      "loss": 0.016487567303261744,
+      "seconds": 0.6907975375652313
+    },
+    {
+      "epoch": 98,
+      "loss": 0.017463777475436596,
+      "seconds": 0.692746096290648
+    },
+    {
+      "epoch": 99,
+      "loss": 0.016793169480798818,
+      "seconds": 0.6954207420349121
+    },
+    {
+      "epoch": 100,
+      "loss": 0.015510423731914646,
+      "seconds": 0.6923193773254752
+    }
+  ],
+  "trace": [
+    {
+      "epoch": 1,
+      "negative_hash": "20a379ce1d4671e535251f150533669338887ffce78eed094dda09de7dbeec27",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 2,
+      "negative_hash": "b171e360966b20f7c9b333a4b4f16f3ba2d253ade0256a6d53a38cffd25dbc81",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 3,
+      "negative_hash": "d14070364ee0ef3ab98e3cc04eab86c7605512af79d2a23a51178d6e37864103",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 4,
+      "negative_hash": "7553e4c306e6ba2251f05d213612cd0fccdacc2f63781bf760cf58b4cf852856",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 5,
+      "negative_hash": "9c31012f988b6f16c7f63912abf4c7127557730857ece185a9071c12f4f9f145",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 6,
+      "negative_hash": "2cae704737a208f3d1f55d5e0b23a5edc1b3333e8cb936c9555d85b66308d8ef",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 7,
+      "negative_hash": "147e8cba5a382a9c508e3be1db014cd941b8b4c8c9f731bdb595cdc72a279901",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 8,
+      "negative_hash": "ebc6a248da543294a17fc4c2ef50047eb739787d5052b154da5c2d93798de762",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 9,
+      "negative_hash": "7bf323a8fe5399f24ea7924db43f94dc55151ddd4de7e35e6c70c247694774b5",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 10,
+      "negative_hash": "38465f00d6f2b5c05a56e61f17a158a33c3b5079850f1778c6bcba2d230a7f3b",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 11,
+      "negative_hash": "d015610fa9bf2329520af14b4a0f19ff10484aaba2edfe87100c05f31e42ba1a",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 12,
+      "negative_hash": "391bedb364614365be9999a22aae12d304f69ea064371c1f73140240d27aa56b",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 13,
+      "negative_hash": "d09cef965ea001c2e16413ea941977929e0ff5aae421f7b243779d69a72b5e72",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 14,
+      "negative_hash": "ca5d7be36a814c3339b20d2e0dac5d58d0197294e4444ddd75d0d653589baf83",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 15,
+      "negative_hash": "cd6beb78c3bcc18012f54c01f5e55898646dfa3619507021d60319f5a3da8851",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 16,
+      "negative_hash": "aabd9f53634c0f69d76196b193ca2bd8fa2e89bbe50428c82080c52b570259be",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 17,
+      "negative_hash": "cc900f288444b96bb0633d1383021d4f8f723d93c62faca3ce4a88225d394896",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 18,
+      "negative_hash": "a66efae9405153efe07320989a6ce3289310c7b6012a3ab193f208730638a2ff",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 19,
+      "negative_hash": "500b793c8eeee00601fec63a4ce448e884b79be75febf29e83d3f5359648280c",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 20,
+      "negative_hash": "dd205a352971c2a74e8d24011e783973f1b05a147936f08dece3a667fe8ccbb5",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 21,
+      "negative_hash": "192f474c88d3e860303b642ad4b54c6c092e074591076534ce0aeaf84c67eab8",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 22,
+      "negative_hash": "c4d752ce48f7f5f5b25a0fdd076b07a7004b25a9c9b803885854aaf0843055c4",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 23,
+      "negative_hash": "86bf6ed67838855855ea67bf62bc4a86c0fa78c3c5c6fdc8132048bf504617bd",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 24,
+      "negative_hash": "2d61f2e99fb9b00f04a1a03d33d7cb9cf14ab06c76ebb8cbade6f4519096559c",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 25,
+      "negative_hash": "7a89507c77b44258d95cad768d037bb021e171b44d0f6f50a6ef71444fdbd8e6",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 26,
+      "negative_hash": "023b8c7aa12250120b8a95187d4e7c9792fd00759d236c4910e2c12e79cf8640",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 27,
+      "negative_hash": "ae6cd805d6761c8d509f8d9fa7543b849227a95ac8a45c3b2f84e84962d54c14",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 28,
+      "negative_hash": "d5faeface5dd5816837a9702ea8e72c28a9d8cced5e0536e4883956cfcb9bea6",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 29,
+      "negative_hash": "64b7b1074c718381a4591d37fa7a3b401584efd52ee6efed472720d131e56d05",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 30,
+      "negative_hash": "12f31cfe312e73c87ff13a99da2128265b3a7bdc32e96caa03d5a75ad587ae0e",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 31,
+      "negative_hash": "d4d65aec8e35e238c67dce51945bf8604f82c107c1804cc249c0b441b5599b8a",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 32,
+      "negative_hash": "acf18b4f4f77ccfb5120d39a46fd7231088b3523ec710958b962efb0d2ab21e9",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 33,
+      "negative_hash": "7c832ef566ffadeccd3685c47bc37f14a01abd76faf7e73732791d587c4eefd0",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 34,
+      "negative_hash": "00e8c3db62f278bbfb7bf2e8fd82ff07f8daf91090a67e697f1b1e58055c57ca",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 35,
+      "negative_hash": "e09c60a582c03a72a694ef246fdb9d80a818e250b27b9a99432a57a55e2e0724",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 36,
+      "negative_hash": "a81c0ad57f1488836c8666a1a20e0ff23976b97c10c397aa9e95f66fa76b00ef",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 37,
+      "negative_hash": "f919e894ca5ec9ff6a3a98ba2c7855af96ad48ea280beda145fd9fe8fa3e3e90",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 38,
+      "negative_hash": "b8a0573243b799176b46bca4b8d878e29ae9cb5b54b924fd1eda8d1a7c0316c4",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 39,
+      "negative_hash": "1f5b67f4bd1e1041f69f253dd9d0d3db3cffbb9d4dbf5593fd7bc2890335a924",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 40,
+      "negative_hash": "2e45d2fc946ec307610d5fb978223ada6d3750cb76709e6e11a45f16411bd153",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 41,
+      "negative_hash": "31f2e4a18883846891ae5128810882f94470a1ee99fc7fe738b3130b34c11551",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 42,
+      "negative_hash": "77abf3b880bb30cacf71211ff0b7483b2c147b8742169c39929f172ac3ec46f9",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 43,
+      "negative_hash": "77c48e2e9bb11c3371de0a14524b74f993c1d665d17104240da626f7fce25650",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 44,
+      "negative_hash": "6acd1805b2325e1b1348908f51776b567e1391542fc64b59ca18d159515bc9b8",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 45,
+      "negative_hash": "7ec388f7554e40304968f097480597c146f400fa98829cc4c7bc2f1c32271104",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 46,
+      "negative_hash": "6be413f7c3e9063336a4113d7effbb086f9d7a676e45b52e225080271b9b9c8e",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 47,
+      "negative_hash": "f3dc7eba6a9286b4bbb8043aa4836e09026895add2e1a0803c7ff156509251ca",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 48,
+      "negative_hash": "945d91d8c7716b2849485d438b04e0c9b67410b543dc99887cac8cad74dfd10d",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 49,
+      "negative_hash": "fc7d97eeffd9754af454a4198533c33b50939fd8dcbafc5a9fc63cf2051ecb49",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 50,
+      "negative_hash": "1682e016e41013735cef89012799895460bc1e9e01167ade75fd5f3bb8049b70",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 51,
+      "negative_hash": "d73a7cdeba412eac88ec1ea99f61f8b4b1410479b30aca656b816902b1ca56ef",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 52,
+      "negative_hash": "729401e2276207f839cede8f79768abaa0a490f0f36061055c3d5e97c60d2426",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 53,
+      "negative_hash": "b323bc07f40912a8d0260dff2bb1e327fa342224344fe50ca83ec1f0b8edd72d",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 54,
+      "negative_hash": "d0ec2aab20ecb54538f9eea7b7f0fedbef3047f13de0c60575b53a5da1d4d151",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 55,
+      "negative_hash": "8948eea39a62e9c410fc6a63c7845aaf63900387cabc379778c707125c374420",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 56,
+      "negative_hash": "2774c209da74180a10b9da254f00834cc8bb5ed04c315ebd7c1e128e2eac33b8",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 57,
+      "negative_hash": "d0dc13509f5235dd4fbfa4e5a81b1d2f4f27c1a5e3f521321c59fe8c9eda2952",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 58,
+      "negative_hash": "384c111dcc73f0a654cec61edb33d6ccaff91b28899725410a5a5ae75a143ee1",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 59,
+      "negative_hash": "89a3d27e7db266508701e06bf1f4ec0fed0669b67c6ad17f42390a6b030d8442",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 60,
+      "negative_hash": "7c90b50514a82ddae7f77be6080b0bbee44b36d7b2eca0df354896a6156e73a0",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 61,
+      "negative_hash": "913b3719b386bcdb8e220014a81d91019e693aa9e2279a18df4a427f1123a703",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 62,
+      "negative_hash": "f267fc471df4661d4d9a5d1faa8f5e9665027ecc9dcce716883ac13c3afa3efc",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 63,
+      "negative_hash": "b756c43af35209234c18554fdc7d572be37ef10e7abbfd12c4fbf3cd15fa67ca",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 64,
+      "negative_hash": "0ceb2fef03e07aca4778b3a8b6f3e0f720df1dde34f920e4a5959ea3ef00acf4",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 65,
+      "negative_hash": "4e25e68fb3a5c8e39580fccba7faf6598edadee60b8c796bfe0e46f3cb5ef243",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 66,
+      "negative_hash": "249cbcb497cb5f742ad12388a679ad2bb895fc6b28c89a909ed0041dcd43c62a",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 67,
+      "negative_hash": "05fab8de00fe9b8474d687ce3c6cfcaabe4b8b9f48a33447d4fb7db892c54e14",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 68,
+      "negative_hash": "b4e7c7d4ed828b82aa8fdd432528b3785b2bf25f47fc1d8120020873200cfa32",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 69,
+      "negative_hash": "3164ea7bb29a520ae502f088466e14698c2c8101ea1ac803d28d078faf398a14",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 70,
+      "negative_hash": "f299eae7ae91abb0569190b3d7c04ddc1d82bfdf7cc33dd3a10c5cc694fdb874",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 71,
+      "negative_hash": "049dabeee7c35f646bf28cc4cc5f8ddfa7bba6da949c637ef4c79bf5f637eb1c",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 72,
+      "negative_hash": "b756eddcc3d3d3dd83c95278d37349dca6868dd1eb10c302467ded1bcde5a4a2",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 73,
+      "negative_hash": "a112e74230298c017f6e240a5e5bebfbd5adfc6d0d6938b4b9d7b1a8e092f8f4",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 74,
+      "negative_hash": "8ad7784cc683a8636f6c6abb5e28b78a3496cefecbc3f8d6f8b9399c87b07ee1",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 75,
+      "negative_hash": "955c40fb7c48eea914deade513286782bfc4d3c7b1113c42f5bcd33e4d3d2e4b",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 76,
+      "negative_hash": "464bf5e74eccbd74228373526b27a9e455bc53b7aa68b87ef1e94648d0d77bbc",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 77,
+      "negative_hash": "817767f6bc35a6fcba2fc50fa0ffe742e0ea104048641556b84b092a82e59cfe",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 78,
+      "negative_hash": "f51ad2f0b7f9aae6d568abae22c659b99d4f97afe6246c2bf5dd8b45211800a8",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 79,
+      "negative_hash": "aeb2ea767b4a8bff1500c0b284e22a576c51bdf4c2dd7fc03f8372932479bfc7",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 80,
+      "negative_hash": "1346fc266297d18ed45fc29d4a8090a25e3d9cf363fd7dfb8ee9a08c9c39ac7f",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 81,
+      "negative_hash": "4950752ce88933466bef21f069145a16175b6371406b754ea3f308df790532a1",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 82,
+      "negative_hash": "c6d938d68d221926f621853e31e8363e2c06a20d41f038b3525b437ad5044b8d",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 83,
+      "negative_hash": "b6386b4dda58232b0bfe8257bdf9b10b21bb45e6f98aec74e1469f98746d3a44",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 84,
+      "negative_hash": "6661303e8400da4ca2e169fd3eb34af877ef855915e82b5baccef23230e5eb8e",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 85,
+      "negative_hash": "ba879bd5d5ac5b3e59f56fb8efd7440f3257f274dbd9f76ae6f0692fcc9be8b8",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 86,
+      "negative_hash": "02839af1fa8b79396837124f3acf081c605b9c7cd6757a5098f8a71c9c06e801",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 87,
+      "negative_hash": "d5931080f5601423da68bcbdd2d07404b7923d4e7afa86fb3dbebe58f0d84510",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 88,
+      "negative_hash": "a35b1f6064f0bc895b1ac989b442bd7886e1e3b66e1514b52b95e22e5d425f96",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 89,
+      "negative_hash": "e12ae2ab5fb5cee917007cb4e3d612ed0de42a69b61c8a91ac868ab3fc457127",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 90,
+      "negative_hash": "6876ffbd05de67f7887e42e4ef3d0d6043e253dcaf523698babfe6b3cf03f281",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 91,
+      "negative_hash": "0ea6ad490214df108392ce7b1e9c20f9a78d39f906f1443b097fd52147011274",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 92,
+      "negative_hash": "957e6f1473743659cca17c2cfacae4c038c20577b0d4fbc089404f613962a533",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 93,
+      "negative_hash": "e65ed844d20db0409fee1aef7a32dfdd65be4b1ce9034744c145f6434f10c78e",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 94,
+      "negative_hash": "1a4df6ee2c8c1ea9bd305fcffde9e3a9ce5ccc4885ce46824f3b442b701ab319",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 95,
+      "negative_hash": "93d1c673a49072fa2c2097b2f856272185311736e39ad2882863f8c9aa66b8ab",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 96,
+      "negative_hash": "2868accedd31823bf7c1e74d58a1a87a90f1fdbe87c6ee9b9337862ba0cb8c53",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 97,
+      "negative_hash": "09aa17a74f8d0b9481fa9991babf1950c2bb64c653a4b522fdf782df123338e9",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 98,
+      "negative_hash": "e0381b836ee4180dbd056f8fc26a012aae746a4018b78769c279b00267742b47",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 99,
+      "negative_hash": "f0004a05e9a16c82c9f1bb74255ecdc4f38f9e69a9647e89cc6e07bc1588d6be",
+      "negative_count": 75352
+    },
+    {
+      "epoch": 100,
+      "negative_hash": "fcb5fe0f9a6f6fe7615df3c3f16219af7622e67871d94193a7088aa448a91c22",
+      "negative_count": 75352
+    }
+  ],
+  "checkpoint_hashes": {
+    "5": "242ba5750c01e67431a714d1824dd42b1c0eeb73fa2001756054186fdbbd91f9",
+    "20": "ca550c0af9acc32aec3f22f7a34d29f5819781e63f81352a323e26c3806420d6",
+    "100": "cc15be5739897dc8500b760e4675b78c82f636de0f3b2152c4a877aafc6ee615"
+  },
+  "parameters": 1565984,
+  "seconds": 115.1982855675742,
+  "peak_gpu_mib": 489.712890625,
+  "peak_cpu_rss_mib": 1551.56640625,
+  "schedule_source": "BUDGET20 first20 exact;21-100 fixed first5 unique pool",
+  "test_accessed": false,
+  "new_split": false,
+  "official_source_commit": "3562d94a07d1166faa0949030824bf75ad9bb2c4",
+  "target_masking": "candidate-local, not host minibatch deletion"
+}

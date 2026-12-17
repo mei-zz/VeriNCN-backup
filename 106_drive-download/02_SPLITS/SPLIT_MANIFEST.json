@@ -1,0 +1,958 @@
+{
+  "task": "DSR_ROUTING_FRESH_SPLIT_CONFIRMATION",
+  "split_seeds": [
+    91001,
+    91002,
+    91003,
+    91004,
+    91005,
+    91006,
+    91007,
+    91008,
+    91009,
+    91010,
+    91011,
+    91012
+  ],
+  "optimizer_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "partition": "80% inner-train, 10% discovery, remaining confirmation; floor for first two counts",
+  "evaluation_negatives_per_positive": 20,
+  "source_fields_decompressed": [
+    "x",
+    "train"
+  ],
+  "historical_valid_fields_decompressed": false,
+  "historical_test_fields_decompressed": false,
+  "test_opened": false,
+  "datasets": {
+    "cora": {
+      "source_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/PBD_V30B/sealed_inputs/cora.npz",
+      "source_fields_read": [
+        "x",
+        "train"
+      ],
+      "x_shape": [
+        2708,
+        1433
+      ],
+      "x_dtype": "float32",
+      "x_array_sha256": "b546ba4bd53a367d47bd24fd417d151d2ab58b9627089907d6faf94626c09f7e",
+      "source_train_unique_undirected_count": 4488,
+      "source_train_array_sha256_after_canonicalization": "292590a27b8529cc8251eb16df5c58cd72f7399c600f2fc3c9c6e1feeec8eca3",
+      "base_feature_file_sha256": "661aad5fb47f2eeb3656963355d56796912c34558f29eb58f2bde960f1fc8e86",
+      "splits": {
+        "S91001": {
+          "split_seed": 91001,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "55ca620d8591eebf4f042ae68601f75e6e9c7f7d74223f073cc8cb50d6ced42d",
+          "discovery_positive_sha256": "9cfd448694b40207f8ecf5feb56b26b29d61540e9c5454c3af041ccaa05b9a3c",
+          "confirmation_positive_sha256": "dd3f75bf0dee38dbd2c7ae4f9667d39e85cff36a65ff25c5467c055938699baf",
+          "discovery_negative_sha256": "2e933a354aaae8a3fae3b635a1a7c599518dfb3aa5ec17810d4a47189caf2dd9",
+          "confirmation_negative_sha256": "338507ab8dd7765633aab261c197114ef6a236044c31c620ead96001d97b11de",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91001/cora.npz",
+          "training_input_file_sha256": "c260d990034ac84c4fb9c1f823de8a53df568e5ab52ac4ba0f554dee3fc9ebd5",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91001/cora.npz",
+          "sealed_confirmation_file_sha256": "e487fd42ce2fc40450a4fc4d4aa90b0d15aec20ae35cbeb8a9562843b24833b1",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91002": {
+          "split_seed": 91002,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "7c9a9af985b129cf55e7761ec50fb08fb86838542e1b62e731a5332233b0ce25",
+          "discovery_positive_sha256": "2b5a2a3c62aa6887201c16465e3ae7c681d824fab2de7f41762b97012c0aed5a",
+          "confirmation_positive_sha256": "1cd5f74d3d58cc634c4d15799aa380587f75e78e969025dddd30d96ddd8f977b",
+          "discovery_negative_sha256": "0220b8495c9ae10459b4c50385013099055864c9737025d6c9ac4f7a99d47089",
+          "confirmation_negative_sha256": "8414c46e66c35873d77e4c3f2eef8202cb511d20a17ef9871daa272a9c79c3ac",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91002/cora.npz",
+          "training_input_file_sha256": "00096bd54c67904ea6e31115fcfa7ef365f7fae0a5a48ebd6eef15fdbbc3bf11",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91002/cora.npz",
+          "sealed_confirmation_file_sha256": "e9e72bfb629924e7446d901ad7512db0c3cfbe4ddfc2d9f31ad5b5742fed4249",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91003": {
+          "split_seed": 91003,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "10b71072c8205a3404945fc5a18a0524bb488a322bcca08d09d111c0b1afb495",
+          "discovery_positive_sha256": "c270546d34f4cd9c2eb2dddc268beaaada9ed3f3e2ddc9d87b202da9c9aa6328",
+          "confirmation_positive_sha256": "d5b6e9537b733f9efe6e88619639ef8a0aec643ff13434278b1224253b5dea99",
+          "discovery_negative_sha256": "c4bb50073185effdd3251a2fcbc84d2d225187df718ee3a2033e08d661390a5b",
+          "confirmation_negative_sha256": "e01dab1d3ab92cea6494a8d5556e223babfb341016dcc34a64210ac9ae9d3ad2",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91003/cora.npz",
+          "training_input_file_sha256": "45df36031fe998caf30a93f4cc252014d9925dbe1f7cb3d98fddc24baf48f452",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91003/cora.npz",
+          "sealed_confirmation_file_sha256": "f76c928969959854afecb8cd205320167f1232e2a6cf28a55ae3da22d227f302",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91004": {
+          "split_seed": 91004,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "a7c590a6d03ecd4bc842ec8f9fa881dc7fc09c2a1d0d1d42544c963b6b79f261",
+          "discovery_positive_sha256": "f40cb1bb35bfc06b97f0afc0cedc3add95873b1a10967b79bc33875e182c6ae0",
+          "confirmation_positive_sha256": "b1d4a1e4ecd915e61551807c70e4c4b1017fbed6a6a5b4d4a66b1e691f2c30a6",
+          "discovery_negative_sha256": "41902685d72d803edd814741169c5770e9da4e1024e699fd96a1dff7d6fc9f6d",
+          "confirmation_negative_sha256": "4b95d5e076e52ed4fcfda10ba8fa214dfd1c205186e82b8ce9cc5acf6afbffd7",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91004/cora.npz",
+          "training_input_file_sha256": "254b6eaab26f4ee434a61909662b03603918ffea74249344f8c4b28efc0815ec",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91004/cora.npz",
+          "sealed_confirmation_file_sha256": "967b49de6c7228e3765403e60514b3e712a68d5ec3bdfde5539527e2a16f6fa4",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91005": {
+          "split_seed": 91005,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "42adbe9e0dfd4dda3c8be1a09b3f06fe4612a5c02874181d956cb8c644aab5f6",
+          "discovery_positive_sha256": "f8875b5d6b9d732d4b0d4877e620a2034aef105a9403d29e82d56fba970cf916",
+          "confirmation_positive_sha256": "7aad92d28dd0e7be7534fac2a36a35236ca604b5075b7833125b94d35c2da263",
+          "discovery_negative_sha256": "1749213ed5bb92fa3fc8bdd2f8f2bf207ee402c721c37216e6dc944a5befc136",
+          "confirmation_negative_sha256": "23e218885a06fd6471ade0291f547e4c9d1c3bf3858fba8eb818e67ec2b53520",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91005/cora.npz",
+          "training_input_file_sha256": "03c9a2c0934b4c81c94711ae145b22f213c4cf087ad8993306f32b5a69c5da39",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91005/cora.npz",
+          "sealed_confirmation_file_sha256": "a57b2391e2816e836c3199b711ad6e6e3ecf24a92f5d45325ebb4e0735fa94e7",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91006": {
+          "split_seed": 91006,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "108044d2fd834553d491cf3219c642e8b5127667eb118e35a9d4d998e73caa4f",
+          "discovery_positive_sha256": "e4c62d65769870360c597e57cd23acfd7d47d0cb714de6fc3edbe0d75fe0f72a",
+          "confirmation_positive_sha256": "40c4def5e60a15319e60bb899c3d70e26c338c99022546ab69ed782278edbcc8",
+          "discovery_negative_sha256": "f5b96f9db4435e8585c376425231dbb8e17080b54cf4eea61b7e1e31f6021df7",
+          "confirmation_negative_sha256": "7231b16f184d490ae0c56d7c9a6c234961b1e45bbc2db9094640b4316c88c7da",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91006/cora.npz",
+          "training_input_file_sha256": "1fe3f5c125e08842c080f1151517cfadd485d81ddc431a381b3a79b34aa95af0",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91006/cora.npz",
+          "sealed_confirmation_file_sha256": "2ea59f573b1111e56a44ecf09d71ddae3c0c05cecd623f0c605eb5830a5f97fb",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91007": {
+          "split_seed": 91007,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "bbf78f9de60a7a3082a2758d743497b9fcebb53003401ced48d3726252749a30",
+          "discovery_positive_sha256": "c82b7eabc0969d26414fdf515f6989fb57c67e9ef17bbcc416ea8b50cdc196c7",
+          "confirmation_positive_sha256": "2bd564f3e6fbc3093e48e9a36b57ca985c6a6539f9a69ab4bee1a8b5c68100cb",
+          "discovery_negative_sha256": "b655aaf6d7cc084a96536b4356812f4a145b2f9832980872f1ac062349cc80e3",
+          "confirmation_negative_sha256": "1babf44aebd6edc89519d2bcac26a3a722be9642e3524cf8bb2d49cad56d95bd",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91007/cora.npz",
+          "training_input_file_sha256": "a795bc723470ffb204335188be5b59615b6c5642eebbe22aca80f008beac741b",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91007/cora.npz",
+          "sealed_confirmation_file_sha256": "fbb0b252a26dad642847dfbed9c5ea1e976b4cba2a94d4e65edc1e300f39a41d",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91008": {
+          "split_seed": 91008,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "e29cfeb638506936ecfbb9dd1a5b3f0e7ccb30cdb8be0eafe1ed2df24b17a763",
+          "discovery_positive_sha256": "cf2347c004cdceb490cf56bd6c9fef513943542087b60a9c9d857b6c0ac4efcf",
+          "confirmation_positive_sha256": "9ab2bd9c68e0451f6672192ea8134607332b70cfb4d59d3001b6dd82eaa8464c",
+          "discovery_negative_sha256": "d8d0b481d1ad3b40d73d8ef1968761997a07494136397b2a2f3fa843764289a1",
+          "confirmation_negative_sha256": "64335046ea5d204633016bf23bdd589fbc63c2cfcb3a2de8c667eac9c73bef34",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91008/cora.npz",
+          "training_input_file_sha256": "36ecf92c0b73db594af76f29de95bd9a9e2a1c4756667ca968097f12405dfbdf",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91008/cora.npz",
+          "sealed_confirmation_file_sha256": "53230f9756bef36c6872c7a35fe7a5c0a8a5b923cd344343e3bd50db7dc91fc2",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91009": {
+          "split_seed": 91009,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "8670fa5785d560d6dc62a19ed3609c3068d7d5c4507cd6c45b958a8196bb0532",
+          "discovery_positive_sha256": "5b5a5cec8b73879445c6d7a85e908cfeb2043037af8e75275596297eb9c97e9c",
+          "confirmation_positive_sha256": "e0a814868f04951c43edd7d1cb9da1309649fed6640d3c29103b0399ef32f4c7",
+          "discovery_negative_sha256": "329bb01d057a4bf1022eb108e16e10ed6bccadc17c2895569ae1f1b3c3504b7d",
+          "confirmation_negative_sha256": "c229c3ee757c718343814425f3987825ec0003b89ee03d88c092efeb3dbb1394",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91009/cora.npz",
+          "training_input_file_sha256": "2b46059b2ea67f864d7b1f54c39c673a44e5d6ebdaa546c604da7dbba2dddcbb",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91009/cora.npz",
+          "sealed_confirmation_file_sha256": "bbacda46d1f04266bd54c65b3893b8693818227537237e89ed4f74d70356b7ad",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91010": {
+          "split_seed": 91010,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "5224f147cb26468bcb7d2a36c1958f2a7bf093322efad5e72ac3b59a816ee3f8",
+          "discovery_positive_sha256": "6c340a2979e0c5bf2bd8faa8cd92c911886475c88cba5c5a791998fcb08beeab",
+          "confirmation_positive_sha256": "0268c091842fc64d000d7c104330e8d15b5cdd3cf96d83dd1007866240716368",
+          "discovery_negative_sha256": "865f330889abad78486e361d7e7e24796dcd27ec376b788d656a1304dd1febb4",
+          "confirmation_negative_sha256": "68528b4b64fa1b2548740bb525ba3c0eca0083b5cf9c4b39beb3bfca088106c5",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91010/cora.npz",
+          "training_input_file_sha256": "e0aed90d733fadef0224ac7819772ca02cbd00867c1b4d47773cdad201b7e7e2",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91010/cora.npz",
+          "sealed_confirmation_file_sha256": "370b6985cd6ce34f1a917f53858b8a8fdab57b50ba34f246fe842d7f21b5c51c",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91011": {
+          "split_seed": 91011,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "c55e967ca93643543e08e20e9fcf48cd16a5e46e21d57b6bf041f67b4286d5df",
+          "discovery_positive_sha256": "9aba2a9f9a2e888b92a1c9ad2b716dac50e541db6db68358f0e22339f6d22c18",
+          "confirmation_positive_sha256": "ef509c60e9f0fd6beaa74ed2b56fe144e422f119050bc4d1931e01e62bbc9eee",
+          "discovery_negative_sha256": "f2eeacd96d6e2681576009f19f2e086ab3432050d7b5fbfaa7f4c0e6f9380d0d",
+          "confirmation_negative_sha256": "9ac3c4034923933daa1f4e75be43fdba218ddeeac8f556fb0a0617b06bb61ff7",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91011/cora.npz",
+          "training_input_file_sha256": "f09bfc1b6bc4af0f91ca6862267e632e5bdebfb21633b413eca317c0fda83e10",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91011/cora.npz",
+          "sealed_confirmation_file_sha256": "50ba5b7ca3036beea90024d281dac437d965b9e7d08685500e8d0f27f1e17070",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91012": {
+          "split_seed": 91012,
+          "positive_counts": {
+            "inner_train": 3590,
+            "discovery": 448,
+            "confirmation": 450
+          },
+          "negative_counts": {
+            "discovery": 8960,
+            "confirmation": 9000
+          },
+          "train_positive_sha256": "2fef8bcf2f92d0fec5412219638dc69a50f48fe193d8817c31095ed95c10ced6",
+          "discovery_positive_sha256": "7e584f85c6a5093638d3ea060e01a7e1a83e6ac7b292bac92ec7b0899b492190",
+          "confirmation_positive_sha256": "187da0b59b0d2e4e9dfd66faa75aff37f8ab78db0b96c91446ce5fb563307b3c",
+          "discovery_negative_sha256": "62457cf39a9204506398be42dd7864e2ad8bc8ba48f4bfd88a3a9919d9cc8a75",
+          "confirmation_negative_sha256": "cc0a3679214a4adab201dc84618a6972dccdce584cc12ceb27616460bd1d313c",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91012/cora.npz",
+          "training_input_file_sha256": "87b4ad88c30a69e0f7465349093d8da357a56431be5ad77440b1a6e9c47dfb47",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91012/cora.npz",
+          "sealed_confirmation_file_sha256": "6f8ea92dd4930a2d97f2c793796ee7903aee6e19d8b88179838f7791be008c45",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        }
+      }
+    },
+    "pubmed": {
+      "source_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/PBD_V30B/sealed_inputs/pubmed.npz",
+      "source_fields_read": [
+        "x",
+        "train"
+      ],
+      "x_shape": [
+        19717,
+        500
+      ],
+      "x_dtype": "float32",
+      "x_array_sha256": "8c38bee498caa12a3ad411c9485b36423ceb5b37388c7533514c270268ed20de",
+      "source_train_unique_undirected_count": 37676,
+      "source_train_array_sha256_after_canonicalization": "252fd18f31eb26a0d0f0de5a268a3d14fa5d53ca07119bf948144fe5ae8f9cae",
+      "base_feature_file_sha256": "34d16496a5d9bb9db3ba2ba8ba3de214b5272ae23962b3ed9ea77ce6b2e120a8",
+      "splits": {
+        "S91001": {
+          "split_seed": 91001,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "bb1ca6aac151c217d28523a39743259a0253dbe367de08fd7a4f4ca6de024f61",
+          "discovery_positive_sha256": "7fee3d2f6861333c6c789cbd5db63e4153712cb019a494c4fcc6f4cfb5c6ed15",
+          "confirmation_positive_sha256": "8e0bf31959078980e8a426993f44841304a8bbf754d926892ca3763f594e0c74",
+          "discovery_negative_sha256": "733157fa0af0c602bb42e6c6565a8aad30c08a98d1a1f267f03866e497097a55",
+          "confirmation_negative_sha256": "a3a69fcca12662ce7ba30ebbc463d1e242b490eba3a258ff02105a6b33813837",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91001/pubmed.npz",
+          "training_input_file_sha256": "cd29ff697abbbcf8cf4a07a647f57b9baa1f01f69ba05e0c21fc4bd5d7fb7dee",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91001/pubmed.npz",
+          "sealed_confirmation_file_sha256": "ee5b649e8db732ae366f54bef242d50d57c26ce46378bb567578194188c097ef",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91002": {
+          "split_seed": 91002,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "a1af1d529297fb0d9355e1a9a43486113ea98c801e4cf650d5b538c549cdcec5",
+          "discovery_positive_sha256": "ae066b7b3bee0df42799716f4bbe8140f5f167049ce0f575e982cab8955f7823",
+          "confirmation_positive_sha256": "dfd05b3ac3ba8768ff977afc3346d23d186df4050ec25d0cf7ded8f73aa38339",
+          "discovery_negative_sha256": "85aeba3da00effe076e35b4c54ae62083f2cd473945051e08439c5fd836063d4",
+          "confirmation_negative_sha256": "761c234f403f43e3f922092c2b2036caffd7b3bb9d682fecb012b4ce888cf537",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91002/pubmed.npz",
+          "training_input_file_sha256": "c51043fff91b7a9aff90bb09e5dc9ef4df0951dc8f463993375aab95bf38be33",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91002/pubmed.npz",
+          "sealed_confirmation_file_sha256": "f76a982682e0ea45dac7e393fdb31c29af2a22efe0319601821dba1b7b4798ba",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91003": {
+          "split_seed": 91003,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "41bba6d81ec99c348349b2d136be6f6022401820cdcb37afc5b86438d0fb2c7e",
+          "discovery_positive_sha256": "9366b03c19fe9ebbe62839a7405fcf5019df128a528429f8a4eb1cddfa7ae074",
+          "confirmation_positive_sha256": "618eba1416692447fae8e0d22feb84c8ac8f8cff25486da1c8eb6b8f2aa3742b",
+          "discovery_negative_sha256": "c398799b102c2832b7a03e8b069c9897781517fd551dce4bec6f95cc139db4d2",
+          "confirmation_negative_sha256": "2a1390698e2d47c4cc5ff26b653e8046b39222b55f6a4f936a5ea4f517a1eb12",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91003/pubmed.npz",
+          "training_input_file_sha256": "2231a88d2a752453985fec643dee61cbf3f114f09f3c3e69416f2639c723bd79",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91003/pubmed.npz",
+          "sealed_confirmation_file_sha256": "ce4422f87cee3edacc36761570d41fe9d4c036c2221f9cb912afc8fece9d7aac",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91004": {
+          "split_seed": 91004,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "42bb5e7d1296c34556bd25c351e4f87d1f6688884a11ee89f4b6e3bca7a16e38",
+          "discovery_positive_sha256": "fac8d463cfdeab271a5b5912683265daadfe1ac9d8b36c2e043b5f38d29fc692",
+          "confirmation_positive_sha256": "c8ced919f6cbd37b5b3c72d58146ff284ecc81fb07991b022252ec85d687c4b8",
+          "discovery_negative_sha256": "48146b9b06e98da9a1b06e7fef618a8f07bbef4c9e57ab75186a38c234c1391d",
+          "confirmation_negative_sha256": "1e858bf2a60ff1ef987d351fed12c3524c516abe6d83c25de057e246c2946bb2",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91004/pubmed.npz",
+          "training_input_file_sha256": "25d8161d0ce347d6ef7500449f8669ce69a1e1d0c5ea23309bf8340be9640b06",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91004/pubmed.npz",
+          "sealed_confirmation_file_sha256": "c21480e77027a4da219e6a903185ca12b8bcdab382e95c8788ece628dfc75d1e",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91005": {
+          "split_seed": 91005,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "e11d0bb898a840aca07fff2f5b76b635bb3dd98f094f12162a26be0a890f7009",
+          "discovery_positive_sha256": "7319b12ed15d407d6f4fc5aec908d6af65052bee3d9167b7fcb24dec8bcd0011",
+          "confirmation_positive_sha256": "89966005b6546680180993232da5a69688b863e8f38a545cd8aa1e71516120a0",
+          "discovery_negative_sha256": "66da6a385502a9d18933d2fd8876279d89bb15fdbc34d1aaa1698472e47be20f",
+          "confirmation_negative_sha256": "a87f8897a8fc41ec349d683eae30574b9fe8743d36fcb57a15ad9217e6bf6470",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91005/pubmed.npz",
+          "training_input_file_sha256": "b4ce6313968e55a06c7c367a8bbeeeaa5c0522e772567858040de489bac16208",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91005/pubmed.npz",
+          "sealed_confirmation_file_sha256": "8f202b3a9c30c559a5e07da1d2619fd969a395c36f8831c7600f8454d53e4b18",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91006": {
+          "split_seed": 91006,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "3d7a396744a5a6ea58deb206661e51bbb3075a4dcd0289583d96c15e0b605e07",
+          "discovery_positive_sha256": "ecf3f1251ad7755c9a5a3b1ed5fe7dc05a9f7a64dbd7f66ffe8219c2a80a52d0",
+          "confirmation_positive_sha256": "89b5886b9a12b444f54d1e5471c2c72cc2d28f35bfa9c35d0996d27c1a441ee5",
+          "discovery_negative_sha256": "9b4fd5cb4159d537c4b36b93b951ed2323ce2569e70c745baf7798ea3143e14f",
+          "confirmation_negative_sha256": "9a4e57e20a5787538696ef329e3d81d3e21dc85d714cd96e5024ed33a3b59b84",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91006/pubmed.npz",
+          "training_input_file_sha256": "efb651d45b92ca61445de70e0976cffe35c2760bcf86ac2e1c777a1e71b86103",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91006/pubmed.npz",
+          "sealed_confirmation_file_sha256": "bae33ba159337d047c8c915f074e4ea7d05472b7ccef6d2117d95d6531974203",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91007": {
+          "split_seed": 91007,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "708238014fc52e516c337e519f08adea71da2970000f77eb78f0bf565620c0e1",
+          "discovery_positive_sha256": "5e7442e76f15fd596a8ae429a071095c3f07c3b64819124706f8ba6c6527c75a",
+          "confirmation_positive_sha256": "22d7614fba902168a868793468fce1e33dbff03ed37edaf894f53bd5ba11c0d4",
+          "discovery_negative_sha256": "58dcbe35e3591735e4298e7fe9dcff9280e268e5a289f116bf9025669284c8a7",
+          "confirmation_negative_sha256": "c9743ede73e7cfa90b820570defaf5a2274ee93063defe6ce2f75570f0f18958",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91007/pubmed.npz",
+          "training_input_file_sha256": "6afb4d7c3593e89271f0c43a1fb2dc79c9ab89aabb19e964f099e76720682f4d",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91007/pubmed.npz",
+          "sealed_confirmation_file_sha256": "087da9eae58f3d6908b28f23af2b0f97fae9b5820819b7054ff73ed2be246c6e",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91008": {
+          "split_seed": 91008,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "719a1afba53466bcbceabbf2e6008008fc0c71484b758a38d68efbe0a821cb3b",
+          "discovery_positive_sha256": "150c89efd48d7969381c452eb128c61266080414cc1e9623efb6fdfec701bdec",
+          "confirmation_positive_sha256": "3807c5afbd16c557d731268e81b9813f0399552e3a05aa70e9a877483864d6fc",
+          "discovery_negative_sha256": "4aa80e1fdc32003c487cf4e43ae8ac28091816277a6024b11b8cb8785afa4e5c",
+          "confirmation_negative_sha256": "1c41469956565127841d5cfca7cb4ca7fdd9348aa1e0e0ca5d96f3c840e2e582",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91008/pubmed.npz",
+          "training_input_file_sha256": "d32815ab86d54f0eaa076d08b5594e73052eedaa054c6f14656c164f7eb45b1f",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91008/pubmed.npz",
+          "sealed_confirmation_file_sha256": "06487e2287117789b242fe812a2fe973e612146c4fb8ca32517fc9855d37bd73",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91009": {
+          "split_seed": 91009,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "d633808b8b4b90ba31d866dfbf3401c4408e0a34de2dac835610249ca129bf7a",
+          "discovery_positive_sha256": "738b974cacceec8ccd23caf232b723b149eae94d1222e03cbf80d25f0a654597",
+          "confirmation_positive_sha256": "d534f69f452a70b628d46f7a278583c98997e43ee1b3761d62a8f086c7c32521",
+          "discovery_negative_sha256": "92a9afd2b2a1a515007005fad72e0c7df262f34c475f70845f92072d0b5dbf8e",
+          "confirmation_negative_sha256": "58814a4ce7222d37f4de175e5b404765ee146832857a28a4860c9015a8e40626",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91009/pubmed.npz",
+          "training_input_file_sha256": "14a34fc7f9909a52c3e31c94c843407181783fdf9a51bdb8eb6d881bb0d4d606",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91009/pubmed.npz",
+          "sealed_confirmation_file_sha256": "d4803dc718129532cf264a7bc1feea45b33830413be195f127408ab7166c6ead",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91010": {
+          "split_seed": 91010,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "b4e3d9ff1880bf2b75446ab861a885a0b58408c1211d96ab836b31f5c2f97140",
+          "discovery_positive_sha256": "4cd602277c813666779cdaae34cb6f769f998e624b49e7b3f13c490935e273bc",
+          "confirmation_positive_sha256": "a7e2f282c32402e4d16a19357ef3f7219900facd057627dc9c8f03aa7540904f",
+          "discovery_negative_sha256": "7aac4fbaa4c6a968f48178af6abfaf73a44f6981bac750368db09fc3b8606799",
+          "confirmation_negative_sha256": "25d92ade4ecd174a1868ef6a0c0503a48a1054125df7f33a162c1b539cd3146b",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91010/pubmed.npz",
+          "training_input_file_sha256": "c7e569cdc43247e9babc9ab6713a247ef57e7ce5fab350bc3fea339c9e975aef",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91010/pubmed.npz",
+          "sealed_confirmation_file_sha256": "61c2e92fee16e7975fb29404521f33a859915b6b88c4331ae42693f45dc2b80f",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91011": {
+          "split_seed": 91011,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "9f7767ad166807c27bc0f90e7e564ee15aad04f11a26d8455a37aec359bb0ad6",
+          "discovery_positive_sha256": "2da18f8fde264b66e3a1b4fbaabfee356d82521a66a70e2106d8db01bdc67951",
+          "confirmation_positive_sha256": "53f12c1d9a116635cc9143793fe1f3feb5baa77087e90137bc4144ca2211dc39",
+          "discovery_negative_sha256": "c87a13b06b5985059165cb0ba166755b61144d64b64511e2b862563706e5647b",
+          "confirmation_negative_sha256": "db8f3c2a62e5d436c2dcf2baf3624d4e63866b95bd8c9e044027c47708991e94",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91011/pubmed.npz",
+          "training_input_file_sha256": "4afb0e58f7441d6e2bdc72837c515df7bfcd19f6c4ce20ae9d919aa7b4268bf6",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91011/pubmed.npz",
+          "sealed_confirmation_file_sha256": "5774d51d9df9d2ab18c9d5a40b7921f232999e1d7a85559c2fd961c57d572359",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91012": {
+          "split_seed": 91012,
+          "positive_counts": {
+            "inner_train": 30140,
+            "discovery": 3767,
+            "confirmation": 3769
+          },
+          "negative_counts": {
+            "discovery": 75340,
+            "confirmation": 75380
+          },
+          "train_positive_sha256": "7668e2a30039e93aebae2741be89b0331ba4094a15a4f2c53d1e65ea405e32ab",
+          "discovery_positive_sha256": "d22e10862101ebb1632df517284d78994ba8313193b3d9a062cdcf2ccf355722",
+          "confirmation_positive_sha256": "150b8829a515d810facce213f1e0f77177bd55c8b90c595c2d1485779c96ab44",
+          "discovery_negative_sha256": "faa89eef39337c6ec713079d9ab0a0bad86ff1fb69cd4ebe89a464f4dbdbb45a",
+          "confirmation_negative_sha256": "8706d5343f78bc1c64bbcfdce42eda41f17ba33eafa3666e25a06215b97b2369",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91012/pubmed.npz",
+          "training_input_file_sha256": "70a687c00bf6f6f8090178b191ef2a528db0b811899e0ed8a7a7866d7c82f91b",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91012/pubmed.npz",
+          "sealed_confirmation_file_sha256": "e9f654397e30a53b41afd52d2d90526129d0636daac2e19a19c99e33d1815972",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        }
+      }
+    },
+    "citeseer": {
+      "source_path": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/PAPER_SPRINT_01/sealed_inputs/citeseer.npz",
+      "source_fields_read": [
+        "x",
+        "train"
+      ],
+      "x_shape": [
+        3327,
+        3703
+      ],
+      "x_dtype": "float32",
+      "x_array_sha256": "8eca675b731b66ad984ee78f319a34a7a7ab8b089d59696a08ccd569ff347817",
+      "source_train_unique_undirected_count": 3870,
+      "source_train_array_sha256_after_canonicalization": "8786b26bd26b0fc5a7540edcd63b40d78fb67b295e5b694d6ad9fd72a2551d8a",
+      "base_feature_file_sha256": "b5c934f62e6c942c8f62ad2d78dbfb8edb2a8c77e6f8007726b26f332ee4dbac",
+      "splits": {
+        "S91001": {
+          "split_seed": 91001,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "c96f09c5f05f327f6fae085bd4eae1a10700111b874d6ef6c79e2db7bcb5e0d4",
+          "discovery_positive_sha256": "9a248d25f2b516864b4abb4aad551ed7b44cd19795bdebeca01760d7e702701e",
+          "confirmation_positive_sha256": "94628d8b90f7cf990d8995ab8fc2c1084a95024d73030e11e31826e6198473fe",
+          "discovery_negative_sha256": "6aa3eb26a93fd32035b9ab1d8c29bb8ed8d9dc560a77c09f03fb3be2fb66cd5e",
+          "confirmation_negative_sha256": "15570f936ed4275a6367f873a50a2e9832b5386f4897e29feb986c810607092f",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91001/citeseer.npz",
+          "training_input_file_sha256": "41dcbe61a41c9e309dad592e13de5ec323e74f84f7a9474dee294af246c971d1",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91001/citeseer.npz",
+          "sealed_confirmation_file_sha256": "585e2d47ae41d9e70a6b07c0614738278caec2e3ae7e6b134e2c5e904c43a1cb",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91002": {
+          "split_seed": 91002,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "dce04c03ad3e15c185d536876811e335472f26812c8ca35901fae7015781c01e",
+          "discovery_positive_sha256": "352ec9130c2dcadb3106f12b44be3aaf29223c6855c3b424ef787870008ebfba",
+          "confirmation_positive_sha256": "3e08780c4a6ed1d496167153d0b469f06bf05c5ba43c847aba0a31fd9ed6a496",
+          "discovery_negative_sha256": "8deb9bc5d8806065334234500081f34b69526ec94d7aeaf7fc658756414534e8",
+          "confirmation_negative_sha256": "101f80da692958210024322637909a25c54fc32cdc9b873c572416803e7995fd",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91002/citeseer.npz",
+          "training_input_file_sha256": "029d891559542fa8648c96d864034fc1b8c133a828a42774607a75e1401e1a9e",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91002/citeseer.npz",
+          "sealed_confirmation_file_sha256": "044829bc558f238811ac039d4193f464b39ba478bea395fbef9cd200c4ae559e",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91003": {
+          "split_seed": 91003,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "815de35754906693b97a6eeb3c8159fcc3ca5ddc4c415f23b768c40426ef85c4",
+          "discovery_positive_sha256": "7b97bacfcf0240ddfdcbd179d5ca5ead7893e62430bb27856750afb0ca614ec7",
+          "confirmation_positive_sha256": "edb71f081c590e19b93d59f62ff6e6936e0980c46aaec8d3b07e411b3de8a3b0",
+          "discovery_negative_sha256": "08e1c79207ec531a8d1f6daeed5ef69fc58800e187853e924ab38854024adef6",
+          "confirmation_negative_sha256": "cd8260c31a0e8d1f0c25d3bdf6f190d981a860f65d4a686d74bcb25f67fd5ee2",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91003/citeseer.npz",
+          "training_input_file_sha256": "2d1ad6a5854532c1c069dbbe2a2892fa3f8a936a0836cd1a417bc91c096c3e85",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91003/citeseer.npz",
+          "sealed_confirmation_file_sha256": "a2ac472abe96e2fddad62400b81cea9a974bae083695b25ff7e9211203cec82c",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91004": {
+          "split_seed": 91004,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "6810401fc281699b531d56cf9d6fc3a5561d6b5811adfc6cd970b0957ceaec8b",
+          "discovery_positive_sha256": "e3660e906dff34d22362a1c3c2651ec50bd5e355e74662f2ebac3504a5c8ae72",
+          "confirmation_positive_sha256": "133107b37286a84d0951d697d47f107a36ee2cfba28940142ff556dd87d25506",
+          "discovery_negative_sha256": "7c6046a2e5a362e1c6b3843176b394171e36aead946d5d9a161bd15c2ee14579",
+          "confirmation_negative_sha256": "cd29be09ec3a5ba9698fcf320d12a59ed7f106903310e00399f1290d4a99ea7c",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91004/citeseer.npz",
+          "training_input_file_sha256": "6d8820e9204856088cff9738d9ee0d6c2f5d59edcb8cd7769011c2c60a8cead5",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91004/citeseer.npz",
+          "sealed_confirmation_file_sha256": "4e7f109d95753d5f6b877f4aa6977ccbcf23915bb78f75a600d89a176e3e01bc",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91005": {
+          "split_seed": 91005,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "97ceb12999dba561e31ed39e49e4db58b33296ce2d73ee5ce212d632dc4f39c8",
+          "discovery_positive_sha256": "e8d6298216a63f59de534ace5425c01f221244b2462e6b6c8b8b075d4aed8076",
+          "confirmation_positive_sha256": "9cddbbb950186246ffa98099d5f21ea7238ea04fe1daccbba59b9ed8b2eb83bb",
+          "discovery_negative_sha256": "e78fb589e80d1130bc2468752611ff873131c729a24a95b20659475bf64f9bd5",
+          "confirmation_negative_sha256": "676142e6ae3f2ea34e1f6cba535460e0a82861e9528c451348017883074eb902",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91005/citeseer.npz",
+          "training_input_file_sha256": "5141744ffd90cf919ed271e6724751c9ebc487bd15bc8ba00ca97c4a2e56e5cd",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91005/citeseer.npz",
+          "sealed_confirmation_file_sha256": "37fb84916f1315b337827341ec7e2ef2e12fcdd078d456103772181403e7fe74",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91006": {
+          "split_seed": 91006,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "db178fab4c2af0b32625ee54d75018fc5e16fb2ef01d037271054c16755d98d5",
+          "discovery_positive_sha256": "3c323367e4bee4354f96d6fd64d3a7c161ad118f09862795e190a9bae81874f8",
+          "confirmation_positive_sha256": "adf834e3023c603e1315869f36abb2d534681d2ce55391160638c273f320a3c3",
+          "discovery_negative_sha256": "74ad8b199482d79a8436e7b626e092e5b7a1e63b2c555b3b9e5e2f40b2cf97a9",
+          "confirmation_negative_sha256": "5d9bee9ae06cb7426ee2e0895e9e888cf3ac172f885a263bf3940753a3a5a65b",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91006/citeseer.npz",
+          "training_input_file_sha256": "b6fc109cc28b643fe1bfe41d8682d7c63e6b186fdce53d617d4b08f77f8daae0",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91006/citeseer.npz",
+          "sealed_confirmation_file_sha256": "1a6fef86531a4ceb1cc7e2846115fea5d4bacc383f48ccd97fdb075dfdc4e4c2",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91007": {
+          "split_seed": 91007,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "85cb2a9fb00b94417b9eb4b27776f6cf259e43009f30246f7ef8ced27f1d7a38",
+          "discovery_positive_sha256": "153945ae38fe2b94991178e200b5ef50b0539357f86256785571d211d2443ef0",
+          "confirmation_positive_sha256": "2a52db364ceed500c452d21f86a1174175ac84bad9a703087c5b634665543bda",
+          "discovery_negative_sha256": "4681f39dbeb9cb13b1ade9336f4f3dd1f617bfd629da1bd2456fe4a7cd8d62b1",
+          "confirmation_negative_sha256": "876dcaad4c3b383e2d18e9729335ed05ecaa929901d3ba0c2b59d8da870ae749",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91007/citeseer.npz",
+          "training_input_file_sha256": "951e2b3715ced5c0c4bed5447d49cc646fca8a065de28421752afec643a23fd9",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91007/citeseer.npz",
+          "sealed_confirmation_file_sha256": "17574c2a2c9ebd5ca72f5d2d18ec29aa5a41c6815cb43b2c4a23364a1f2403b9",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91008": {
+          "split_seed": 91008,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "212173f1c81ebd78039aa63007fbdd5ff76a89cc4cf3c9a628607a74f5eb67f0",
+          "discovery_positive_sha256": "57f475003fd18002eed2130253e152ee96f42142c3304e8c12373064fd57e6c0",
+          "confirmation_positive_sha256": "c3b4cf58440115626b286e0ab624b1b19b6afc33d19df1e79ba808f57703460a",
+          "discovery_negative_sha256": "b8f400295aef570976beca094723756a3fe809914ae5f0d33ac13459f3b43850",
+          "confirmation_negative_sha256": "863e5e2f9924664419138ba7992e1323be070ea7014101a5e296b1ee64a0f0e2",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91008/citeseer.npz",
+          "training_input_file_sha256": "60f70aa6c156bd427bb6dbb0a52f2418588e304f81e6c6575f421d90952969ff",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91008/citeseer.npz",
+          "sealed_confirmation_file_sha256": "3d8f03d1b40cf04e31515b75b725844cee6441b5f6eba4e1eaa938e4b8445a02",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91009": {
+          "split_seed": 91009,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "0db807a2c21498a1b1d93d6e9c2886a565434a8fbe1ba6647a239b28c48849e8",
+          "discovery_positive_sha256": "48ce0cb75947f765e08fec8690a656a629d92a6da2d0d39e449d69a5854f0cf7",
+          "confirmation_positive_sha256": "7704e9943a084daa1498b80385367abab296b3f97675aba669f0df46bad60fae",
+          "discovery_negative_sha256": "597a4a6b6d799dc6f54084d2f2d572cc261c7ee5c85d1c0c4b17ba4acfeed599",
+          "confirmation_negative_sha256": "1e71e2194ebace685555f848064e5251212fd2d1544dc2cc9710de451ca680ec",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91009/citeseer.npz",
+          "training_input_file_sha256": "2d43d7ff8fd6fb7df70a67da0d892d52a7ab8e5949887049b433216f96e04b40",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91009/citeseer.npz",
+          "sealed_confirmation_file_sha256": "43487acea97c810ffe2446748127ee3c81e826d5466ff00362977f0f7d287b95",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91010": {
+          "split_seed": 91010,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "65878930fef6f0164e2d5c9b2d8ef7bf7d746b0229dee5ef788a72de0a6d38b8",
+          "discovery_positive_sha256": "09c8536b9f3f4a60c1c7294efd591fcd81a18b5009d9fb07ab4205433f3b18f5",
+          "confirmation_positive_sha256": "f71abd25996b88d07f86925235a3373ca83271d21697126ce6a1abffa6e686e2",
+          "discovery_negative_sha256": "dbba1c486e39a54255e5ecacfb65c581675cc040be04d46badf0060b1a1c1c3e",
+          "confirmation_negative_sha256": "ec5e3ab4954ea0869fdd00cee918ffa3564950c773bd3fd9121918ad2f9035ec",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91010/citeseer.npz",
+          "training_input_file_sha256": "d7362c4d849db9e6f35b6031617910888b50015feeac957d32c97dc6ef1803ff",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91010/citeseer.npz",
+          "sealed_confirmation_file_sha256": "55a898f98d5559027e970638efb7c476e3ba5059233c5819cc11a086443f58e0",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91011": {
+          "split_seed": 91011,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "ccdd4424d3651f25b407293c79f2a4aa7c62307be70a8d02e97a880b6c845b48",
+          "discovery_positive_sha256": "5422458ea87a1050c693d5df6cff1fa362f0e95bb86e0e5577beca7f012a9eba",
+          "confirmation_positive_sha256": "9645a3f6768fc245e7cdd9ca5bd0cc4489d9f68da67f08c54042882e08274973",
+          "discovery_negative_sha256": "ce18a6a7591532816cdd665e68a87e23e6253d5d8944ed471ff4a1a6a16ebb2b",
+          "confirmation_negative_sha256": "e35328d11a6fc8d77632b90b5f45cc15c9fd1bdf06ac73945cda7def53671927",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91011/citeseer.npz",
+          "training_input_file_sha256": "c8a4bc71ae91bb1630212ef915393b393786e4f43be8f225fc84ad9951d0bb0d",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91011/citeseer.npz",
+          "sealed_confirmation_file_sha256": "b5f4ade3efbf05353deb4bbf116ac7c152810a844cbfe5c253131f8aee1e10d9",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        },
+        "S91012": {
+          "split_seed": 91012,
+          "positive_counts": {
+            "inner_train": 3096,
+            "discovery": 387,
+            "confirmation": 387
+          },
+          "negative_counts": {
+            "discovery": 7740,
+            "confirmation": 7740
+          },
+          "train_positive_sha256": "9a78c2aacfa31fb2691a671a156f246d34e117ca37fb42725f9931c3b16c87a1",
+          "discovery_positive_sha256": "ec31672a70a2daa4789eca4b1046b30b4385b530c0a1d2af2e86f2451489d1c0",
+          "confirmation_positive_sha256": "fc5c5eeb082a5ba8b6b52f660de2863acc8176999e9efbe27760f28930bce010",
+          "discovery_negative_sha256": "66f07438f0129504d6c9fb0a87e30d7c3294037b3e4c95fbb383b34c6e27d620",
+          "confirmation_negative_sha256": "9be8366ca305ffc947d036a3123dd6e4b86a95d48cc748bba92af7c34d8a044d",
+          "training_input_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/inputs/S91012/citeseer.npz",
+          "training_input_file_sha256": "89c849ffd65f6a785b5746b3c702ed7d70a73782a90f240365e3dc89c7627dce",
+          "sealed_confirmation_path": "/home/ubuntu/lchr_v2/result/innovation_strengthening/DSR_ROUTING_FRESH_SPLIT_CONFIRMATION/remote_run/sealed_confirmation/S91012/citeseer.npz",
+          "sealed_confirmation_file_sha256": "8742d22a1d91ced41d96ca8262890e3ecfeec8ae414759846562fe9a819eb54a",
+          "training_file_contains_confirmation_fields": false,
+          "heldout_label_used_for_training_negative_selection": false,
+          "test_opened": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "state": "USER_STOPPED",
+  "completed": 51,
+  "total": 60,
+  "reused_SOC": 12,
+  "reason": "User requested stop remaining attribution training and diagnose before next bounded improvement",
+  "targets": [
+    {
+      "pid": 2403998,
+      "args": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/SOC_ATTRIBUTION100_20261020/controller.py",
+        ""
+      ]
+    },
+    {
+      "pid": 2533519,
+      "args": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/SOC_ATTRIBUTION100_20261020/runner.py",
+        "train",
+        "--dataset",
+        "collab",
+        "--arm",
+        "CAPACITY",
+        "--seed",
+        "1",
+        ""
+      ]
+    },
+    {
+      "pid": 2533646,
+      "args": [
+        "/home/ubuntu/anaconda3/envs/mei_env/bin/python",
+        "-u",
+        "/home/ubuntu/DCDLP-main/SOC_ATTRIBUTION100_20261020/runner.py",
+        "train",
+        "--dataset",
+        "collab",
+        "--arm",
+        "SHUFFLED_AXES",
+        "--seed",
+        "1",
+        ""
+      ]
+    }
+  ],
+  "force_stopped": [],
+  "progress": {
+    "results/collab/CAPACITY/seed1/progress.json": {
+      "state": "TRAINING",
+      "dataset": "collab",
+      "arm": "CAPACITY",
+      "seed": 1,
+      "epoch": 36,
+      "epochs": 100,
+      "loss": 0.010472632609177511,
+      "seconds": 1791.315438941121,
+      "test_opened": false
+    },
+    "results/collab/CAPACITY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/collab/SHUFFLED_AXES/seed1/progress.json": {
+      "state": "TRAINING",
+      "dataset": "collab",
+      "arm": "SHUFFLED_AXES",
+      "seed": 1,
+      "epoch": 36,
+      "epochs": 100,
+      "loss": 0.010382399653325547,
+      "seconds": 1802.868384608999,
+      "test_opened": false
+    },
+    "results/collab/SHUFFLED_AXES/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/collab/NO_SOC/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/collab/NO_SOC/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/collab/VARIANCE_MAG/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/collab/FOUR_MOMENT_MLP/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/CAPACITY/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/CAPACITY/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/CAPACITY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/SHUFFLED_AXES/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/SHUFFLED_AXES/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/SHUFFLED_AXES/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/NO_SOC/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/NO_SOC/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/NO_SOC/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/VARIANCE_MAG/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/VARIANCE_MAG/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/VARIANCE_MAG/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/FOUR_MOMENT_MLP/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/FOUR_MOMENT_MLP/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/citeseer/FOUR_MOMENT_MLP/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/CAPACITY/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/CAPACITY/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/CAPACITY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/SHUFFLED_AXES/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/SHUFFLED_AXES/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/SHUFFLED_AXES/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/NO_SOC/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/NO_SOC/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/NO_SOC/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/VARIANCE_MAG/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/VARIANCE_MAG/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/VARIANCE_MAG/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/FOUR_MOMENT_MLP/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/FOUR_MOMENT_MLP/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/cora/FOUR_MOMENT_MLP/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/CAPACITY/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/CAPACITY/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/CAPACITY/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/SHUFFLED_AXES/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/SHUFFLED_AXES/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/SHUFFLED_AXES/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/NO_SOC/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/NO_SOC/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/NO_SOC/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/VARIANCE_MAG/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/VARIANCE_MAG/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/VARIANCE_MAG/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/FOUR_MOMENT_MLP/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/FOUR_MOMENT_MLP/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/pubmed/FOUR_MOMENT_MLP/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    }
+  },
+  "utc": "2026-10-20T07:16:45.949947+00:00",
+  "test_opened": false,
+  "files_deleted": false
+}

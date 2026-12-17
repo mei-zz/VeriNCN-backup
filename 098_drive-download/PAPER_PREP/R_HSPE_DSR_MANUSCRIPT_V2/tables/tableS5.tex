@@ -1,0 +1,31 @@
+\textbf{Table S5. Dataset-specific frozen strong-host settings}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Setting & Cora & PubMed & Citeseer \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+xdp & 0.7 & 0.3 & 0.4 \\
+taildrop & 0.3 & 0.0 & 0.0 \\
+pt & 0.75 & 0.5 & 0.75 \\
+pre\_edp & 0.4 & 0.0 & 0.0 \\
+predictor\_dropout & 0.05 & 0.05 & 0.55 \\
+gnn\_dropout & 0.05 & 0.1 & 0.75 \\
+probscale & 4.3 & 5.3 & 6.5 \\
+proboffset & 2.8 & 0.5 & 4.4 \\
+alpha & 1.0 & 0.3 & 0.4 \\
+gnn\_lr & 0.0043 & 0.0097 & 0.0085 \\
+predictor\_lr & 0.0024 & 0.002 & 0.0078 \\
+batch & 1152 & 2048 & 384 \\
+twolayerlin & False & False & True \\
+\end{longtable}
+}
+
+V17.4 official host settings; the five-epoch factorial retains these
+configurations and changes only its predeclared capacity/feature
+interfaces, budget, and deterministic numerical backend. Hidden width
+256, one pure-GCN layer, three predictor layers, two Adam parameter
+groups, weight decay zero.

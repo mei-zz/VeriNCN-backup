@@ -1,0 +1,52 @@
+\textbf{Table 3. Frozen strong-backbone plug-in results on the
+historical test split}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MRR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hits@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hits@20
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cora & NCNC & 0.679237 ± 0.052239 & 0.897533 ± 0.048933 & 0.987097 ±
+0.009620 \\
+Cora & NCNC + R-HSPE & 0.705090 ± 0.040646 & 0.909677 ± 0.041802 &
+0.989374 ± 0.006920 \\
+Cora & NCNC + NULL75 & 0.677102 ± 0.053210 & 0.898672 ± 0.050251 &
+0.987476 ± 0.009159 \\
+Cora & NCN & 0.714230 ± 0.045021 & 0.938899 ± 0.035838 & 0.999241 ±
+0.001697 \\
+Cora & NCN + R-HSPE & 0.731171 ± 0.040107 & 0.949526 ± 0.026855 &
+0.999241 ± 0.001697 \\
+Pubmed & NCNC & 0.898667 ± 0.015801 & 0.998917 ± 0.000294 & 1.000000 ±
+0.000000 \\
+Pubmed & NCNC + R-HSPE & 0.905804 ± 0.013693 & 0.998962 ± 0.000342 &
+1.000000 ± 0.000000 \\
+Pubmed & NCNC + NULL75 & 0.898600 ± 0.017778 & 0.998782 ± 0.000303 &
+1.000000 ± 0.000000 \\
+Pubmed & NCN & 0.900870 ± 0.015410 & 0.999458 ± 0.000202 & 1.000000 ±
+0.000000 \\
+Pubmed & NCN + R-HSPE & 0.907232 ± 0.012258 & 0.999413 ± 0.000202 &
+1.000000 ± 0.000000 \\
+\end{longtable}
+}
+
+V17.4 Phase B; final epoch 10; seeds 0--4; mean ± sample SD; 20
+negatives per query. Stored historical metrics only; no test data were
+accessed during writing.

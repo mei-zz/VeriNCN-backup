@@ -1,0 +1,41 @@
+{
+  "state": "REGISTERED",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "datasets": [
+    "cora",
+    "pubmed"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 5,
+  "arms": [
+    "Z",
+    "RAW",
+    "SHARED",
+    "U",
+    "V",
+    "ONE",
+    "BI",
+    "SHUFFLE"
+  ],
+  "precheck": {
+    "dataset": "pubmed",
+    "seed": 0,
+    "arms": [
+      "SHARED",
+      "ONE",
+      "BI",
+      "SHUFFLE"
+    ],
+    "independent_replicates": 2
+  },
+  "test_opened": false,
+  "workers": 6,
+  "threads_per_worker": 2,
+  "optional_random": "NOT_RUN: primary matched shuffle sufficient; no delay",
+  "target_masking": "exact canonical training-visible candidate graph target removal before replacement",
+  "virtual_cache": "fixed descriptors only, no learned encoder state cached"
+}

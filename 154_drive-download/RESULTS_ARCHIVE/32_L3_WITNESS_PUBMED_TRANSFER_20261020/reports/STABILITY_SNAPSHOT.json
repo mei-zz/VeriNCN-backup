@@ -1,0 +1,158 @@
+{
+  "status": {
+    "state": "RUNNING",
+    "completed": 0,
+    "total": 6,
+    "pending": 2,
+    "active": [
+      {
+        "pid": 2602077,
+        "arm": "WITNESS",
+        "seed": 0
+      },
+      {
+        "pid": 2602181,
+        "arm": "FOUR_LME",
+        "seed": 0
+      },
+      {
+        "pid": 2602287,
+        "arm": "WITNESS",
+        "seed": 1
+      },
+      {
+        "pid": 2602398,
+        "arm": "FOUR_LME",
+        "seed": 1
+      }
+    ],
+    "epochs": 100,
+    "test_opened": false
+  },
+  "gpu": "88, 5152, 10993",
+  "disk_free": 3673800704,
+  "progress": {
+    "confirm/pubmed/FOUR_LME/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "pubmed",
+      "arm": "FOUR_LME",
+      "seed": 0,
+      "epoch": 3,
+      "epochs": 100,
+      "phase": "confirm",
+      "loss": 0.47653382188744015,
+      "seconds": 6.905363829806447,
+      "test_opened": false
+    },
+    "confirm/pubmed/WITNESS/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "pubmed",
+      "arm": "WITNESS",
+      "seed": 0,
+      "epoch": 10,
+      "epochs": 100,
+      "phase": "confirm",
+      "loss": 0.23882845789194107,
+      "seconds": 16.557798128575087,
+      "test_opened": false
+    }
+  },
+  "preparation": {
+    "cache/pubmed/progress.json": {
+      "state": "EXACT_WITNESS_CACHE",
+      "split": "valid",
+      "done": 33280,
+      "total": 46534,
+      "seconds": 76.46260298229754,
+      "test_opened": false
+    }
+  },
+  "ready": {
+    "cache/pubmed/READY.json": {
+      "state": "COMPLETE",
+      "tau": 0.1672787552346759,
+      "tau_rule": "clip(std(unit-attribute cosine on unique training-visible edges),.02,.2); no sweep",
+      "training_edge_cosine_std": 0.1672787552346759,
+      "coordinate_permutation_seed": 20261023,
+      "diagnostics": {
+        "train": {
+          "candidates": 3769133,
+          "nonempty_both": 0.8598672426788866,
+          "degree_ge2_both": 0.23762600046217525,
+          "new_std": [
+            0.12287825345993042,
+            0.1406976878643036
+          ],
+          "nonlinear_minus_linear_std": [
+            0.02511017955839634,
+            0.04537515714764595
+          ],
+          "shuffle_change_rate": 0.9948160492081335,
+          "corr_linear_mean": 0.9800062536011882,
+          "corr_soc_mean": 0.45042512782406535,
+          "corr_cosine": 0.3023991569285385,
+          "descriptive_feature_regression_residual_fraction": [
+            0.052495455685752125,
+            0.27758960403936767
+          ]
+        },
+        "valid": {
+          "candidates": 46534,
+          "nonempty_both": 0.8549017922379335,
+          "degree_ge2_both": 0.2491081789659174,
+          "new_std": [
+            0.12468898296356201,
+            0.14102868735790253
+          ],
+          "nonlinear_minus_linear_std": [
+            0.025482406839728355,
+            0.046795524656772614
+          ],
+          "shuffle_change_rate": 0.9946275841320324,
+          "corr_linear_mean": 0.9803448417118044,
+          "corr_soc_mean": 0.45567894150523913,
+          "corr_cosine": 0.3529814344292356,
+          "descriptive_feature_regression_residual_fraction": [
+            0.05448330148411779,
+            0.28742768084892323
+          ]
+        }
+      },
+      "seconds": 79.52465213555843,
+      "test_opened": false
+    }
+  },
+  "preflight": {
+    "state": "PASS",
+    "actual_gradient_smokes": 2,
+    "formula_unchanged": true,
+    "test_opened": false
+  },
+  "smoke": {
+    "smoke/pubmed/FOUR_LME/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.3870707750320435,
+      "parameters": 593178,
+      "peak_gpu_mib": 1410.2958984375,
+      "actual_gradient": true,
+      "test_opened": false
+    },
+    "smoke/pubmed/WITNESS/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.3870707750320435,
+      "parameters": 593178,
+      "peak_gpu_mib": 1380.6171875,
+      "actual_gradient": true,
+      "test_opened": false
+    }
+  },
+  "controller_tail": "",
+  "log_tails": {
+    "FOUR_LME_seed1.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "FOUR_LME_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 1 1.0644405219289992\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 2 0.659479535288281\nWITNESS_EPOCH confirm pubmed FOUR_LME 0 3 0.47653382188744015\n",
+    "WITNESS_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH confirm pubmed WITNESS 0 1 1.0492897629737854\nWITNESS_EPOCH confirm pubmed WITNESS 0 2 0.6424145996570587\nWITNESS_EPOCH confirm pubmed WITNESS 0 3 0.46265362865395016\nWITNESS_EPOCH confirm pubmed WITNESS 0 4 0.37239884667926365\nWITNESS_EPOCH confirm pubmed WITNESS 0 5 0.3169737143648995\nWITNESS_EPOCH confirm pubmed WITNESS 0 6 0.28671040965451133\nWITNESS_EPOCH confirm pubmed WITNESS 0 7 0.268290455142657\nWITNESS_EPOCH confirm pubmed WITNESS 0 8 0.25530927379926044\nWITNESS_EPOCH confirm pubmed WITNESS 0 9 0.2495784064133962\nWITNESS_EPOCH confirm pubmed WITNESS 0 10 0.23882845789194107\n",
+    "WITNESS_seed1.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "SMOKE_FOUR_LME.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH smoke pubmed FOUR_LME 0 1 1.3870707750320435\n",
+    "SMOKE_WITNESS.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH smoke pubmed WITNESS 0 1 1.3870707750320435\n"
+  }
+}

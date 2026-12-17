@@ -1,0 +1,486 @@
+\clearpage
+\appendix
+
+\section{Algorithm Pseudocode and Exact Operator Parameter Breakdown}
+
+\subsection{Forward Inference and In-Batch Cold-Negative Ranking Protection Algorithm}
+
+Algorithm~\ref{alg:verincn} presents the complete operator-level computation flow and time-complexity annotations of \texttt{VeriNCN} within a single query batch $\mathcal{B}$, corresponding strictly to Eqs.~(3)--(19) in Section~4.
+
+\begin{algorithm}[htbp]
+\caption{Operator-Level Forward Inference and In-Batch Cold-Negative Ranking Protection Algorithm for \texttt{VeriNCN}}
+\label{alg:verincn}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Visible training graph $\mathcal{G}^-=(\mathcal{V},\mathcal{E}_{\mathrm{train}}\setminus\mathcal{B})$, node features $\bm{X}$, query pairs $\mathcal{B}=\{(u_i,v_i)\}$, margin $\delta=0.4$, weight $\mu=0.08$
+\Ensure Predicted scores $s(u,v)$ and joint loss $\mathcal{L}$
+\State \textbf{Stage 0 (Shared Host Encoding and Adjacency Partitioning):} Compute $\bm{H}=\mathrm{GCN}(\bm{X},\bm{A}^-)$ and $\bm{X}_{\mathrm{proj}}=\bm{H}+\mathrm{xlin}(\bm{H})$; invoke \texttt{adjoverlap} to partition $\mathcal{C}_{11}, \mathcal{C}_{10}, \mathcal{C}_{01}$, obtaining $\bm{Z}_0=\mathrm{spmm}(\mathcal{C}_{11},\bm{X}_{\mathrm{proj}})$ and $c_0=|\mathcal{C}_{11}|$ \hfill $\triangleright\ O(|\mathcal{B}|\bar{d}_{\mathrm{cand}}d)$
+\State \textbf{Stage 1 (SALC 3-Hop Structural Anchoring and Leave-One-Out Debiasing):}
+\For{candidate missing-leg sets on both sides $e\in\mathcal{C}_q$ ($\mathcal{C}_{10},\mathcal{C}_{01}$)}
+  \State Reuse \texttt{adjoverlap} at \texttt{depth=0} to read $c_e$ and endpoint cosine $s_e^{\cos}$; compute $a_e=1-\exp(-c_e)$ \hfill $\triangleright\ O(|\mathcal{E}_{\mathrm{leg}}|\bar{d}_{\mathrm{cn}}d)$
+  \State Compute same-side LOO means $\bar{\ell}_{q,-e},\bar{s}^{\cos}_{q,-e}$ and non-negative penalty $\alpha_{\mathrm{hub}}\ge 0$ to obtain $\tilde{\ell}_e\to p_e^{\mathrm{raw}}$ \hfill $\triangleright\ O(|\mathcal{E}_{\mathrm{leg}}|)$
+  \State Aggregate unilateral total mass $m_q^{\mathrm{raw}}$, rescale via soft cap $B_{\max}$ to obtain $p_e$, and partition $\hat{p}_e^{\mathrm{anc}}=p_e a_e,\ \hat{p}_e^{\mathrm{unanc}}=p_e(1-a_e)$
+  \State Gather bilateral tensors $\bm{Z}_L^{\mathrm{anc}},\bm{Z}_L^{\mathrm{unanc}},\bm{Z}_R^{\mathrm{anc}},\bm{Z}_R^{\mathrm{unanc}}$ and anchoring statistics $(m_L^{\mathrm{anc}},m_R^{\mathrm{anc}},a_L,a_R)$ via \texttt{index\_add\_}
+\EndFor
+\State Apply damping $\eta_{\mathrm{unanc}}\in(0.5,1]$ to synthesize $\bm{Z}_L=\bm{Z}_L^{\mathrm{anc}}+\eta_{\mathrm{unanc}}\bm{Z}_L^{\mathrm{unanc}}$ (and analogously for $\bm{Z}_R$)
+\State \textbf{Stage 2 (RAVD Regime Modulation and TVD Tri-Stream Vector Decoupling):}
+\State Construct 8-D permutation-invariant descriptor $\bm{\phi}_q\in\mathbb{R}^8$; compute gates $(g_{\mathrm{add}},g_{\mathrm{cons}},g_{\mathrm{asym}})=\mathrm{MLP}_{\mathrm{gate}}(\bm{\phi}_q)$ and $s_{\mathrm{regime}}=\mathrm{MLP}_{\mathrm{res}}(\bm{\phi}_q)$ \hfill $\triangleright\ O(|\mathcal{B}|)$
+\State Compute anchoring bridge factor $\zeta_{\mathrm{anc}}(\tau_{\mathrm{anc}})$ ($1$ for \texttt{VeriNCN}; $\frac{\tau_{\mathrm{anc}}+m_L^{\mathrm{anc}}+m_R^{\mathrm{anc}}}{\tau_{\mathrm{anc}}+m_L+m_R}$ with default $\tau_{\mathrm{anc}}=0.25$ for \texttt{VeriNCN-H}) and $w_{\mathrm{bridge}}$
+\State Decouple $\bm{Z}_{\mathrm{add}}=\bm{Z}_L+\bm{Z}_R$, $\bm{Z}_{\mathrm{cons}}$ (with $\mathrm{LN}$ and pure anchored term), and $\bm{Z}_{\mathrm{asym}}=|\bm{Z}_L-\bm{Z}_R|$; pass them through zero-initialized bottlenecks to obtain $\bm{H}_{\mathrm{cn}}$ \hfill $\triangleright\ O(|\mathcal{B}|d\,d_h)$
+\State \textbf{Stage 3 (VETU Cross-Side Writeback and Two-Stage Exact Readout):}
+\State Modulate endpoints conditionally using cross-side $(\bm{Z}_0+\bm{Z}_R)$ and $(\bm{Z}_0+\bm{Z}_L)$ to form $\tilde{\bm{h}}_{uv}=\tilde{\bm{h}}_u\odot\tilde{\bm{h}}_v$ \hfill $\triangleright\ O(|\mathcal{B}|d\,d_h)$
+\State $s(u,v) = \mathrm{lin}(\beta\bm{H}_{\mathrm{cn}} + \mathrm{xijlin}(\tilde{\bm{h}}_{uv})) + s_{\mathrm{regime}}$
+\If{training}
+  \State Select top-$K$ hardest in-batch negatives $\mathcal{H}$ with $c_0=0$ and highest scores, and optimize $\mathcal{L}=\mathcal{L}_{\mathrm{BCE}}+\mu\,\mathcal{L}_{\mathrm{margin}}$ via backpropagation
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Exact Analytical Expressions and Measured Parameter Counts per Module}
+
+Table~\ref{tab:app_params} reports the exact analytical parameter-count formulas for the four core submodules of \texttt{VeriNCN} directly from the implementation, together with the measured incremental parameter counts across different host hidden dimensions $d$ and bottleneck subspace dimensions $d_h$. Across all configurations, the active parameters of the four core modules account for only a lightweight fraction of the outer GCN and host encoder of the same width (adding only \textbf{13,675} parameters on \texttt{ogbl-collab} with $d=64,d_h=32$, and only \textbf{38,875} parameters on e-commerce/heterophilic graphs with $d=128,d_h=48$).
+
+\begin{table}[htbp]
+\centering
+\caption{Analytical Parameter-Count Expressions and Measured Parameter Breakdown of the Four \texttt{VeriNCN} Modules Across Typical Configurations}
+\label{tab:app_params}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Module & Exact Parameter Formula & \makecell[r]{collab\\($64/32$)} & \makecell[r]{E-comm./Hetero.\\($128/48$)} & \makecell[r]{Citation Default\\($256/64$)} & \makecell[r]{Lightest\\($256/16$)} & \makecell[r]{Max Sweep\\($256/128$)} \\
+\midrule
+\texttt{SALC} & $7$ (7 scalar gating/threshold parameters) & 7 & 7 & 7 & 7 & 7 \\
+\texttt{TVD}  & $4d + 2(2d\,d_h + d + d_h)$ & 8,640 & 25,440 & 67,200 & 17,952 & 132,864 \\
+\texttt{VETU} & $2d + (2d\,d_h + d + d_h)$ & 4,320 & 12,720 & 33,600 & 8,976 & 66,432 \\
+\texttt{RAVD} & $(8\times 32+32)+(32\times 3+3)+(8\times 32+32)+33$ & 708 & 708 & 708 & 708 & 708 \\
+\midrule
+\textbf{Four-Module Total} & $6d\,d_h + 9d + 3d_h + 715$ & \textbf{13,675} & \textbf{38,875} & \textbf{101,515} & \textbf{27,643} & \textbf{200,011} \\
+Total incl.\ Control Heads & Four modules $+$ paired control heads (\texttt{ctrl\_mlp}, inactive during target forward) & 31,533 & 89,949 & 235,341 & 62,973 & 465,165 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Extended Multi-Metric Matrix Across Nine Datasets and 13 Methods (351 Formal Runs)}
+
+To facilitate comprehensive reproducibility and cross-method inspection in future work, Tables~\ref{tab:app_b1}--\ref{tab:app_b3} report the remaining 11 fine-grained ranking, low-false-positive, cold-start, and structural deconfounding metrics omitted from the main tables due to space constraints, covering all 9 datasets $\times$ 13 methods for a total of 351 formal validation runs (3-seed averages, strictly maintaining \texttt{test=False}).
+
+\begin{table}[htbp]
+\centering
+\caption{Extended Appendix Metrics Matrix (I): Three Citation Graphs $\times$ 13 Methods (117 Formal Runs, \%)}
+\label{tab:app_b1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+Dataset & Method & H50 & H10 & \makecell[r]{1:20\\H@1} & \makecell[r]{1:20\\H@3} & \makecell[r]{1:20\\H@10} & AUC & pAUC@5\% & \makecell[r]{CN=0\\MRR} & \makecell[r]{CN-M\\AUC} & \makecell[r]{Deg-M\\H50} & \makecell[r]{Deg-M\\MRR} \\
+\midrule
+\multirow{13}{*}{\texttt{Cora}} & \texttt{GCN-GAE} & 80.33 & 57.05 & 57.05 & 69.01 & 88.74 & 95.74 & 83.26 & 16.64 & 83.29 & 80.27 & 39.21 \\
+ & \texttt{RA-GNN} & 81.66 & 61.29 & 61.29 & 70.27 & 89.44 & 96.15 & 84.00 & 10.99 & 80.08 & 80.33 & 35.30 \\
+ & \texttt{BUDDY/ELPH} & 82.99 & 60.66 & 60.66 & 71.03 & 89.94 & 96.62 & 84.68 & 18.47 & 84.44 & 81.47 & 41.95 \\
+ & \texttt{OCN-Orth} & 81.28 & 59.84 & 59.84 & 69.83 & 89.50 & 96.34 & 84.04 & 13.21 & 80.47 & 80.65 & 35.02 \\
+ & \texttt{NCN} & 81.02 & 59.39 & 59.39 & 70.34 & 89.31 & 96.04 & 83.64 & 8.27 & 77.45 & 80.39 & 33.82 \\
+ & \texttt{NCNC} & 81.66 & 62.49 & 62.49 & 69.32 & 90.26 & 96.38 & 84.06 & 18.45 & 84.84 & 80.65 & 41.14 \\
+ & \texttt{+SALC} & 81.78 & 62.24 & 62.24 & 69.58 & 90.26 & 96.37 & 83.99 & 18.62 & 84.80 & 80.77 & 40.93 \\
+ & \texttt{+TVD} & 81.78 & 62.11 & 62.11 & 68.94 & 90.26 & 96.37 & 83.99 & 19.05 & 84.85 & 80.71 & 40.55 \\
+ & \texttt{+VETU} & 81.91 & 60.40 & 60.40 & 70.52 & 90.01 & 96.39 & 83.97 & 18.99 & 84.51 & 80.96 & 41.20 \\
+ & \texttt{ctrl\_mlp} & 81.66 & 59.33 & 59.33 & 71.41 & 90.07 & 96.52 & 84.42 & 19.07 & 84.31 & 82.04 & 41.85 \\
+ & \texttt{ctrl\_shuffled} & 81.85 & 61.86 & 61.86 & 69.39 & 90.51 & 96.38 & 83.90 & 17.18 & 84.46 & 81.09 & 39.43 \\
+ & \textbf{\texttt{VeriNCN}} & 82.99 & 61.92 & 61.92 & 72.23 & 90.39 & 96.65 & 84.76 & 18.27 & 84.63 & 84.00 & 41.54 \\
+ & \textbf{\texttt{VeriNCN-H}} & 81.72 & 60.85 & 60.85 & 71.35 & 89.69 & 96.44 & 84.06 & 19.56 & 84.86 & 81.85 & 37.29 \\
+\midrule
+\multirow{13}{*}{\texttt{CiteSeer}} & \texttt{GCN-GAE} & 88.28 & 71.21 & 71.21 & 78.97 & 92.60 & 97.20 & 88.02 & 38.36 & 90.71 & 87.18 & 54.98 \\
+ & \texttt{RA-GNN} & 89.74 & 73.70 & 73.70 & 80.37 & 94.43 & 97.60 & 88.85 & 34.19 & 87.25 & 88.64 & 49.89 \\
+ & \texttt{BUDDY/ELPH} & 90.40 & 73.48 & 73.48 & 83.15 & 95.97 & 97.97 & 89.72 & 39.51 & 91.48 & 90.26 & 51.64 \\
+ & \texttt{OCN-Orth} & 90.55 & 71.43 & 71.43 & 81.54 & 95.31 & 97.84 & 88.96 & 36.05 & 89.27 & 89.96 & 55.50 \\
+ & \texttt{NCN} & 88.35 & 71.43 & 71.43 & 79.19 & 92.67 & 97.20 & 88.07 & 36.43 & 90.38 & 87.03 & 55.13 \\
+ & \texttt{NCNC} & 89.08 & 71.28 & 71.28 & 79.19 & 95.31 & 97.68 & 88.46 & 36.83 & 90.92 & 88.72 & 54.96 \\
+ & \texttt{+SALC} & 89.08 & 71.28 & 71.28 & 79.27 & 95.31 & 97.68 & 88.47 & 36.99 & 90.95 & 88.64 & 55.09 \\
+ & \texttt{+TVD} & 89.16 & 71.14 & 71.14 & 79.05 & 95.31 & 97.69 & 88.52 & 37.10 & 90.96 & 88.72 & 54.73 \\
+ & \texttt{+VETU} & 89.67 & 71.50 & 71.50 & 80.44 & 95.24 & 97.73 & 88.75 & 38.78 & 90.96 & 88.79 & 56.17 \\
+ & \texttt{ctrl\_mlp} & 89.45 & 72.01 & 72.01 & 80.15 & 95.46 & 97.77 & 88.87 & 38.21 & 90.70 & 89.52 & 57.00 \\
+ & \texttt{ctrl\_shuffled} & 89.74 & 71.58 & 71.58 & 80.51 & 95.53 & 97.81 & 88.73 & 34.02 & 90.05 & 89.23 & 55.75 \\
+ & \textbf{\texttt{VeriNCN}} & 89.89 & 72.75 & 72.75 & 82.49 & 95.53 & 97.89 & 89.24 & 37.00 & 90.29 & 89.38 & 55.25 \\
+ & \textbf{\texttt{VeriNCN-H}} & 89.74 & 71.94 & 71.94 & 81.25 & 95.53 & 97.82 & 88.80 & 33.34 & 90.31 & 89.16 & 53.86 \\
+\midrule
+\multirow{13}{*}{\texttt{PubMed}} & \texttt{GCN-GAE} & 68.61 & 39.76 & 39.76 & 52.93 & 81.36 & 98.69 & 91.90 & 13.10 & 93.68 & 51.68 & 19.53 \\
+ & \texttt{RA-GNN} & 69.44 & 40.13 & 40.13 & 54.57 & 81.71 & 98.73 & 92.14 & 8.84 & 90.72 & 47.44 & 18.79 \\
+ & \texttt{BUDDY/ELPH} & 72.97 & 42.71 & 42.71 & 58.80 & 84.29 & 98.97 & 93.15 & 13.42 & 92.16 & 53.21 & 22.14 \\
+ & \texttt{OCN-Orth} & 72.91 & 43.56 & 43.56 & 57.01 & 82.80 & 98.92 & 92.78 & 10.30 & 91.36 & 49.01 & 22.79 \\
+ & \texttt{NCN} & 69.27 & 38.71 & 38.71 & 53.53 & 81.42 & 98.70 & 92.00 & 7.85 & 90.32 & 49.68 & 22.98 \\
+ & \texttt{NCNC} & 72.87 & 43.07 & 43.07 & 58.14 & 83.42 & 98.92 & 92.95 & 16.95 & 94.03 & 52.42 & 21.20 \\
+ & \texttt{+SALC} & 72.79 & 42.38 & 42.38 & 56.97 & 83.60 & 98.92 & 92.95 & 17.27 & 94.11 & 48.59 & 22.53 \\
+ & \texttt{+TVD} & 74.41 & 43.56 & 43.56 & 60.30 & 85.11 & 98.97 & 93.37 & 18.84 & 93.88 & 57.59 & 25.12 \\
+ & \texttt{+VETU} & 73.26 & 43.77 & 43.77 & 58.02 & 83.94 & 98.93 & 93.05 & 18.02 & 94.07 & 55.48 & 22.63 \\
+ & \texttt{ctrl\_mlp} & 75.18 & 43.36 & 43.36 & 61.39 & 85.12 & 98.97 & 93.43 & 13.80 & 92.35 & 58.72 & 23.56 \\
+ & \texttt{ctrl\_shuffled} & 74.68 & 43.04 & 43.04 & 60.52 & 85.46 & 98.97 & 93.37 & 10.71 & 91.06 & 52.34 & 23.85 \\
+ & \textbf{\texttt{VeriNCN}} & 75.55 & 48.32 & 48.32 & 62.06 & 85.80 & 99.00 & 93.60 & 11.63 & 91.73 & 57.21 & 24.35 \\
+ & \textbf{\texttt{VeriNCN-H}} & 74.83 & 45.77 & 45.77 & 60.00 & 85.85 & 98.99 & 93.51 & 10.58 & 90.54 & 55.44 & 23.89 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item Note: Among the metric abbreviations, \texttt{1:20 H@k} denotes the per-query ranking hit rate against a 1:20 negative pool; \texttt{CN-M AUC} and \texttt{Deg-M H50/MRR} denote CN-stratified matched AUC and degree-quartile matched Hits@50 / MRR, respectively (3-seed \texttt{Bal-Best} means, \%).
+\end{tablenotes}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Extended Appendix Metrics Matrix (II): E-Commerce Co-Purchase and Coauthor Networks $\times$ 13 Methods (117 Formal Runs, \%)}
+\label{tab:app_b2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+Dataset & Method & H50 & H10 & \makecell[r]{1:20\\H@1} & \makecell[r]{1:20\\H@3} & \makecell[r]{1:20\\H@10} & AUC & pAUC@5\% & \makecell[r]{CN=0\\MRR} & \makecell[r]{CN-M\\AUC} & \makecell[r]{Deg-M\\H50} & \makecell[r]{Deg-M\\MRR} \\
+\midrule
+\multirow{13}{*}{\texttt{Photo}} & \texttt{GCN-GAE} & 33.45 & 15.45 & 71.95 & 95.12 & 99.79 & 97.44 & 82.32 & 0.34 & 86.98 & 19.26 & 9.42 \\
+ & \texttt{RA-GNN} & 67.62 & 36.73 & 87.20 & 97.86 & 99.79 & 98.81 & 92.72 & 0.08 & 91.32 & 51.11 & 21.58 \\
+ & \texttt{BUDDY/ELPH} & 66.90 & 34.99 & 87.39 & 98.19 & 99.87 & 98.93 & 92.79 & 0.11 & 91.80 & 50.33 & 24.47 \\
+ & \texttt{OCN-Orth} & 66.43 & 32.10 & 86.84 & 98.20 & 99.84 & 98.89 & 92.67 & 0.10 & 91.34 & 44.16 & 20.45 \\
+ & \texttt{NCN} & 66.73 & 31.98 & 86.87 & 98.20 & 99.82 & 98.88 & 92.59 & 0.09 & 91.22 & 44.83 & 18.29 \\
+ & \texttt{NCNC} & 64.62 & 34.82 & 87.97 & 98.85 & 99.89 & 99.08 & 93.03 & 0.83 & 92.82 & 51.55 & 16.49 \\
+ & \texttt{+SALC} & 65.24 & 35.23 & 88.03 & 98.83 & 99.90 & 99.10 & 93.11 & 0.80 & 92.92 & 50.88 & 18.59 \\
+ & \texttt{+TVD} & 64.76 & 30.22 & 88.23 & 98.81 & 99.90 & 99.09 & 92.99 & 0.75 & 92.75 & 46.62 & 14.64 \\
+ & \texttt{+VETU} & 66.64 & 33.87 & 88.22 & 98.85 & 99.90 & 99.13 & 93.35 & 0.96 & 93.10 & 53.85 & 22.08 \\
+ & \texttt{ctrl\_mlp} & 67.88 & 39.37 & 89.32 & 99.03 & 99.92 & 99.20 & 93.86 & 0.26 & 93.25 & 57.26 & 29.14 \\
+ & \texttt{ctrl\_shuffled} & 67.50 & 38.78 & 89.26 & 99.05 & 99.92 & 99.19 & 93.82 & 0.19 & 93.05 & 55.72 & 29.94 \\
+ & \textbf{\texttt{VeriNCN}} & 68.37 & 37.22 & 89.32 & 99.02 & 99.92 & 99.19 & 93.81 & 0.19 & 93.03 & 52.72 & 26.36 \\
+ & \textbf{\texttt{VeriNCN-H}} & 68.92 & 38.32 & 89.28 & 98.99 & 99.92 & 99.20 & 93.84 & 0.18 & 93.06 & 52.69 & 28.24 \\
+\midrule
+\multirow{13}{*}{\texttt{Computers}} & \texttt{GCN-GAE} & 28.53 & 8.57 & 70.35 & 93.38 & 99.56 & 96.97 & 81.24 & 0.25 & 88.01 & 11.73 & 3.03 \\
+ & \texttt{RA-GNN} & 61.52 & 29.42 & 87.46 & 97.39 & 99.60 & 98.65 & 92.64 & 0.06 & 93.00 & 38.50 & 15.74 \\
+ & \texttt{BUDDY/ELPH} & 60.58 & 24.31 & 87.45 & 97.64 & 99.71 & 98.77 & 92.65 & 0.07 & 93.01 & 37.48 & 15.95 \\
+ & \texttt{OCN-Orth} & 59.98 & 27.07 & 87.38 & 97.64 & 99.72 & 98.76 & 92.64 & 0.07 & 92.97 & 36.40 & 12.65 \\
+ & \texttt{NCN} & 59.86 & 27.19 & 87.23 & 97.64 & 99.71 & 98.75 & 92.66 & 0.06 & 92.91 & 37.59 & 14.53 \\
+ & \texttt{NCNC} & 53.97 & 21.07 & 87.41 & 98.23 & 99.80 & 98.90 & 92.32 & 0.46 & 93.58 & 35.30 & 12.65 \\
+ & \texttt{+SALC} & 54.77 & 20.45 & 87.39 & 98.23 & 99.80 & 98.90 & 92.30 & 0.44 & 93.57 & 37.23 & 12.38 \\
+ & \texttt{+TVD} & 53.53 & 19.59 & 87.42 & 98.29 & 99.83 & 98.91 & 92.27 & 0.34 & 93.44 & 34.17 & 9.78 \\
+ & \texttt{+VETU} & 55.22 & 22.44 & 87.68 & 98.30 & 99.82 & 98.94 & 92.53 & 0.51 & 93.72 & 33.05 & 12.76 \\
+ & \texttt{ctrl\_mlp} & 62.31 & 30.84 & 89.08 & 98.41 & 99.83 & 99.04 & 93.43 & 0.15 & 94.07 & 36.05 & 15.37 \\
+ & \texttt{ctrl\_shuffled} & 65.73 & 33.93 & 89.35 & 98.39 & 99.82 & 99.07 & 93.65 & 0.11 & 94.17 & 39.43 & 15.54 \\
+ & \textbf{\texttt{VeriNCN}} & 63.34 & 33.24 & 89.30 & 98.38 & 99.82 & 99.06 & 93.58 & 0.11 & 94.12 & 39.27 & 15.04 \\
+ & \textbf{\texttt{VeriNCN-H}} & 63.54 & 33.16 & 89.25 & 98.39 & 99.84 & 99.06 & 93.56 & 0.11 & 94.09 & 39.83 & 15.37 \\
+\midrule
+\multirow{13}{*}{\texttt{Coauthor-CS}} & \texttt{GCN-GAE} & 78.38 & 45.07 & 88.34 & 97.15 & 99.45 & 98.55 & 93.19 & 4.26 & 72.06 & 66.81 & 23.72 \\
+ & \texttt{RA-GNN} & 85.62 & 72.57 & 91.73 & 97.25 & 99.46 & 98.75 & 95.09 & 1.70 & 79.69 & 82.32 & 54.22 \\
+ & \texttt{BUDDY/ELPH} & 85.36 & 66.53 & 91.08 & 97.29 & 99.49 & 98.75 & 94.88 & 1.88 & 76.17 & 80.80 & 46.88 \\
+ & \texttt{OCN-Orth} & 85.76 & 70.05 & 91.55 & 97.18 & 99.41 & 98.72 & 95.03 & 1.50 & 77.35 & 81.26 & 49.77 \\
+ & \texttt{NCN} & 85.76 & 68.86 & 91.50 & 97.23 & 99.44 & 98.73 & 95.01 & 1.50 & 76.81 & 81.31 & 44.66 \\
+ & \texttt{NCNC} & 81.35 & 51.17 & 89.45 & 97.25 & 99.44 & 98.62 & 93.91 & 4.21 & 73.86 & 72.98 & 31.19 \\
+ & \texttt{+SALC} & 81.57 & 51.65 & 89.42 & 97.24 & 99.44 & 98.62 & 93.91 & 4.30 & 73.91 & 73.33 & 32.20 \\
+ & \texttt{+TVD} & 82.23 & 51.16 & 89.80 & 97.27 & 99.41 & 98.65 & 94.13 & 3.77 & 73.43 & 76.27 & 31.10 \\
+ & \texttt{+VETU} & 81.37 & 51.30 & 89.32 & 97.17 & 99.41 & 98.62 & 93.88 & 4.10 & 74.12 & 73.38 & 31.26 \\
+ & \texttt{ctrl\_mlp} & 85.61 & 62.69 & 91.30 & 97.38 & 99.44 & 98.75 & 94.90 & 1.51 & 74.13 & 81.05 & 44.13 \\
+ & \texttt{ctrl\_shuffled} & 87.25 & 64.52 & 91.60 & 97.43 & 99.42 & 98.77 & 95.09 & 1.29 & 72.76 & 80.10 & 45.46 \\
+ & \textbf{\texttt{VeriNCN}} & 85.91 & 62.30 & 91.30 & 97.30 & 99.44 & 98.73 & 94.92 & 1.41 & 72.06 & 80.04 & 41.17 \\
+ & \textbf{\texttt{VeriNCN-H}} & 87.05 & 66.27 & 91.61 & 97.46 & 99.42 & 98.77 & 95.08 & 1.38 & 73.22 & 80.74 & 42.92 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item Note: Among the metric abbreviations, \texttt{1:20 H@k} denotes the per-query ranking hit rate against a 1:20 negative pool; \texttt{CN-M AUC} and \texttt{Deg-M H50/MRR} denote CN-stratified matched AUC and degree-quartile matched Hits@50 / MRR, respectively (3-seed \texttt{Bal-Best} means, \%).
+\end{tablenotes}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Extended Appendix Metrics Matrix (III): \texttt{ogbl-collab} and Two Heterophilic Graphs $\times$ 13 Methods (117 Formal Runs, \%)}
+\label{tab:app_b3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+Dataset & Method & H50 & H10 & \makecell[r]{1:20\\H@1} & \makecell[r]{1:20\\H@3} & \makecell[r]{1:20\\H@10} & AUC & pAUC@5\% & \makecell[r]{CN=0\\MRR} & \makecell[r]{CN-M\\AUC} & \makecell[r]{Deg-M\\H50} & \makecell[r]{Deg-M\\MRR} \\
+\midrule
+\multirow{13}{*}{\texttt{ogbl-collab}} & \texttt{GCN-GAE} & 18.35 & 7.55 & 7.55 & 12.30 & 25.31 & 96.46 & 84.38 & 0.79 & 80.42 & 6.60 & 2.49 \\
+ & \texttt{RA-GNN} & 63.63 & 40.11 & 40.11 & 52.85 & 66.06 & 97.02 & 89.95 & 0.19 & 69.12 & 31.07 & 10.95 \\
+ & \texttt{BUDDY/ELPH} & 62.42 & 41.98 & 41.98 & 54.04 & 65.00 & 97.11 & 89.79 & 0.19 & 69.93 & 31.90 & 9.90 \\
+ & \texttt{OCN-Orth} & 63.03 & 32.98 & 32.98 & 52.06 & 66.84 & 97.20 & 90.27 & 0.20 & 66.74 & 30.22 & 10.20 \\
+ & \texttt{NCN} & 63.52 & 28.67 & 28.67 & 53.03 & 66.57 & 97.11 & 90.08 & 0.19 & 66.80 & 28.58 & 9.18 \\
+ & \texttt{NCNC} & 64.76 & 26.80 & 26.80 & 47.46 & 69.84 & 97.46 & 91.59 & 0.66 & 69.16 & 31.94 & 9.14 \\
+ & \texttt{+SALC} & 64.56 & 30.01 & 30.01 & 46.37 & 69.50 & 97.44 & 91.57 & 0.65 & 68.98 & 31.61 & 8.42 \\
+ & \texttt{+TVD} & 64.24 & 33.84 & 33.84 & 51.15 & 69.49 & 97.43 & 91.51 & 0.73 & 69.94 & 32.56 & 9.48 \\
+ & \texttt{+VETU} & 64.81 & 27.68 & 27.68 & 51.02 & 69.95 & 97.43 & 91.68 & 0.66 & 69.18 & 33.36 & 8.29 \\
+ & \texttt{ctrl\_mlp} & 64.61 & 46.32 & 46.32 & 54.79 & 71.12 & 97.64 & 92.37 & 0.54 & 70.40 & 47.47 & 14.13 \\
+ & \texttt{ctrl\_shuffled} & 64.91 & 41.21 & 41.21 & 53.69 & 69.89 & 97.50 & 91.79 & 0.61 & 70.57 & 39.48 & 16.53 \\
+ & \textbf{\texttt{VeriNCN}} & 64.77 & 36.90 & 36.90 & 52.49 & 70.64 & 97.43 & 91.65 & 0.47 & 68.78 & 38.10 & 10.81 \\
+ & \textbf{\texttt{VeriNCN-H}} & 64.16 & 40.31 & 40.31 & 53.79 & 70.55 & 97.70 & 92.43 & 0.48 & 69.60 & 43.42 & 13.33 \\
+\midrule
+\multirow{13}{*}{\texttt{Chameleon}} & \texttt{GCN-GAE} & 97.98 & 87.76 & 96.92 & 99.53 & 99.81 & 99.65 & 98.23 & 40.99 & 99.05 & 94.11 & 72.85 \\
+ & \texttt{RA-GNN} & 97.79 & 88.24 & 96.75 & 99.53 & 99.83 & 99.64 & 98.17 & 27.33 & 99.01 & 93.60 & 71.21 \\
+ & \texttt{BUDDY/ELPH} & 97.92 & 89.84 & 97.07 & 99.53 & 99.79 & 99.63 & 98.36 & 34.23 & 99.11 & 94.01 & 77.08 \\
+ & \texttt{OCN-Orth} & 97.85 & 88.33 & 96.94 & 99.57 & 99.83 & 99.67 & 98.31 & 36.56 & 99.12 & 93.41 & 75.42 \\
+ & \texttt{NCN} & 97.83 & 88.63 & 96.85 & 99.57 & 99.87 & 99.66 & 98.25 & 27.93 & 99.06 & 93.35 & 75.93 \\
+ & \texttt{NCNC} & 98.00 & 87.82 & 97.17 & 99.55 & 99.83 & 99.68 & 98.34 & 40.87 & 99.15 & 94.45 & 75.80 \\
+ & \texttt{+SALC} & 97.96 & 88.10 & 97.11 & 99.55 & 99.83 & 99.68 & 98.33 & 41.15 & 99.15 & 94.43 & 75.55 \\
+ & \texttt{+TVD} & 97.94 & 88.01 & 97.15 & 99.57 & 99.85 & 99.68 & 98.28 & 43.00 & 99.13 & 94.35 & 76.82 \\
+ & \texttt{+VETU} & 98.02 & 88.44 & 97.15 & 99.53 & 99.85 & 99.69 & 98.39 & 42.12 & 99.18 & 94.60 & 78.38 \\
+ & \texttt{ctrl\_mlp} & 98.11 & 89.31 & 97.15 & 99.57 & 99.83 & 99.69 & 98.40 & 46.84 & 99.14 & 94.28 & 76.70 \\
+ & \texttt{ctrl\_shuffled} & 98.09 & 88.10 & 96.98 & 99.62 & 99.85 & 99.69 & 98.32 & 28.70 & 99.11 & 93.66 & 70.26 \\
+ & \textbf{\texttt{VeriNCN}} & 98.04 & 88.18 & 97.17 & 99.60 & 99.85 & 99.69 & 98.37 & 35.88 & 99.11 & 94.20 & 73.29 \\
+ & \textbf{\texttt{VeriNCN-H}} & 98.09 & 87.50 & 96.88 & 99.57 & 99.83 & 99.68 & 98.28 & 35.17 & 99.09 & 92.94 & 70.00 \\
+\midrule
+\multirow{13}{*}{\texttt{Actor}} & \texttt{GCN-GAE} & 2.74 & 0.55 & 28.42 & 49.77 & 79.17 & 71.16 & 53.95 & 0.28 & 64.59 & 3.33 & 0.63 \\
+ & \texttt{RA-GNN} & 8.28 & 0.56 & 36.01 & 54.70 & 80.15 & 73.37 & 58.33 & 0.16 & 64.48 & 7.78 & 1.95 \\
+ & \texttt{BUDDY/ELPH} & 4.85 & 0.80 & 34.90 & 54.82 & 79.90 & 73.10 & 56.56 & 0.17 & 63.72 & 6.89 & 1.71 \\
+ & \texttt{OCN-Orth} & 8.29 & 0.78 & 35.33 & 54.57 & 79.95 & 73.58 & 58.65 & 0.14 & 63.69 & 7.40 & 2.18 \\
+ & \texttt{NCN} & 8.22 & 0.71 & 35.37 & 54.53 & 80.03 & 73.61 & 58.72 & 0.14 & 63.58 & 7.49 & 2.12 \\
+ & \texttt{NCNC} & 7.62 & 0.49 & 36.25 & 56.62 & 80.58 & 73.89 & 57.94 & 0.24 & 65.21 & 6.69 & 1.80 \\
+ & \texttt{+SALC} & 7.75 & 0.50 & 36.46 & 56.71 & 80.66 & 73.90 & 57.93 & 0.24 & 65.25 & 6.59 & 1.80 \\
+ & \texttt{+TVD} & 8.44 & 0.85 & 36.50 & 57.34 & 80.91 & 74.52 & 58.59 & 0.31 & 66.01 & 7.27 & 1.77 \\
+ & \texttt{+VETU} & 8.07 & 0.56 & 36.45 & 56.94 & 80.75 & 74.03 & 58.06 & 0.24 & 65.31 & 6.93 & 1.95 \\
+ & \texttt{ctrl\_mlp} & 11.43 & 1.55 & 37.56 & 58.11 & 81.36 & 74.89 & 59.78 & 0.20 & 65.67 & 9.63 & 2.26 \\
+ & \texttt{ctrl\_shuffled} & 11.81 & 1.71 & 37.51 & 58.02 & 81.28 & 75.31 & 60.63 & 0.15 & 64.75 & 10.26 & 2.63 \\
+ & \textbf{\texttt{VeriNCN}} & 12.10 & 1.69 & 37.79 & 58.35 & 81.08 & 75.35 & 60.91 & 0.16 & 65.04 & 10.22 & 2.68 \\
+ & \textbf{\texttt{VeriNCN-H}} & 12.06 & 1.58 & 37.47 & 58.49 & 81.26 & 75.39 & 60.78 & 0.16 & 64.99 & 10.18 & 2.49 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item Note: Among the metric abbreviations, \texttt{1:20 H@k} denotes the per-query ranking hit rate against a 1:20 negative pool; \texttt{CN-M AUC} and \texttt{Deg-M H50/MRR} denote CN-stratified matched AUC and degree-quartile matched Hits@50 / MRR, respectively (3-seed \texttt{Bal-Best} means, \%).
+\end{tablenotes}
+\end{table}
+
+\section{Complete Comparison Across Three Training Regimes (198 Pre-Diagnostic and Convergence Runs)}
+
+Table~\ref{tab:app_v1_regimes} compiles the 3-seed mean results across all three citation datasets under three training regimes---``100-epoch strong-convergence warm-start,'' ``40-epoch weak-checkpoint fine-tuning,'' and ``60-epoch training from scratch''---totaling 198 training/evaluation runs in the pre-diagnostic and convergence verification stages.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Pre-Diagnostic and Scratch-Convergence Summary Across Three Training Regimes (Three Citation Graphs, 198 Independent Training Runs, 3-Seed Means, \%)}
+\label{tab:app_v1_regimes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Training Regime & Method & \makecell{Cora\\H100$\pm$SD / H20} & \makecell{Cora Front\\fH20 / fDeg20} & \makecell{CiteSeer\\H100$\pm$SD / H20} & \makecell{CiteSeer Front\\fH20 / fDeg20} & \makecell{PubMed\\H100$\pm$SD / H20} & \makecell{PubMed Front\\fH20 / fDeg20} & \makecell{Cora/Cite/Pub\\CN=0 H100} \\
+\midrule
+\multirow{8}{*}{\makecell[l]{100-ep Warm\\(100+25 ep)}} & \texttt{NCNC} (Host) & 90.39$\pm$2.23 / 69.51 & 70.34 / 63.57 & 95.31$\pm$0.75 / 79.27 & 79.71 / 81.68 & 83.67$\pm$0.64 / 56.75 & 57.45 / 35.45 & 85.2 / 93.7 / 79.1 \\
+ & \texttt{+SALC} & 90.45$\pm$2.26 / 69.32 & 70.02 / 63.69 & 95.38$\pm$0.82 / 79.19 & 79.63 / 81.76 & 83.79$\pm$0.68 / 55.92 & 58.00 / 35.17 & 85.3 / 93.8 / 79.3 \\
+ & \texttt{+TVD} & 90.45$\pm$2.26 / 69.77 & 71.28 / 63.44 & 95.68$\pm$0.73 / 80.15 & 80.59 / 81.54 & 84.86$\pm$0.66 / 57.56 & 60.49 / 40.39 & 85.3 / 94.2 / 80.6 \\
+ & \texttt{+VETU} & 90.51$\pm$2.29 / 69.07 & 71.09 / 64.83 & 95.53$\pm$0.89 / 79.34 & 80.22 / 82.20 & 83.94$\pm$0.62 / 55.47 & 59.13 / 35.73 & 85.4 / 94.0 / 79.4 \\
+ & \texttt{ctrl\_mlp} & 90.39$\pm$2.23 / 69.77 & 71.73 / 64.33 & 95.75$\pm$0.63 / 82.20 & 82.42 / 82.42 & 85.45$\pm$0.74 / 58.69 & 61.73 / 40.42 & 85.2 / 94.3 / 81.2 \\
+ & \texttt{ctrl\_shuffled} & 90.51$\pm$2.31 / 70.52 & 72.74 / 62.43 & 95.90$\pm$0.73 / 79.71 & 82.93 / 82.12 & 85.82$\pm$0.90 / 60.42 & 62.90 / 41.85 & 85.4 / 94.5 / 81.6 \\
+ & \texttt{VeriNCN-Base} & 90.64$\pm$2.26 / 63.95 & 71.60 / 64.58 & 96.19$\pm$0.58 / 81.61 & 82.27 / 81.83 & 86.09$\pm$0.89 / 60.85 & 62.33 / 41.29 & 85.6 / 94.9 / 82.0 \\
+ & \texttt{VeriNCN-Base (+Margin)} & 90.83$\pm$1.97 / 70.34 & 72.17 / 63.19 & 96.19$\pm$0.58 / 81.98 & 82.56 / 83.08 & 86.14$\pm$0.70 / 58.80 & 61.36 / 37.21 & 85.8 / 94.9 / 81.9 \\
+\midrule
+\multirow{8}{*}{\makecell[l]{40-ep Weak\\(40+25 ep)}} & \texttt{NCNC} (Host) & 88.99$\pm$2.01 / 65.91 & 66.92 / 60.22 & 93.63$\pm$1.47 / 78.17 & 78.61 / 76.85 & 80.58$\pm$1.68 / 48.59 & 50.36 / 29.93 & 83.2 / 91.5 / 75.6 \\
+ & \texttt{+SALC} & 88.99$\pm$2.01 / 65.97 & 67.17 / 60.53 & 93.63$\pm$1.47 / 78.61 & 78.61 / 76.70 & 80.84$\pm$1.57 / 52.26 & 52.76 / 31.27 & 83.2 / 91.5 / 75.8 \\
+ & \texttt{+TVD} & 89.75$\pm$2.01 / 60.40 & 66.03 / 58.89 & 94.07$\pm$1.56 / 77.73 & 79.63 / 76.70 & 82.69$\pm$1.25 / 51.44 & 53.03 / 27.80 & 84.2 / 92.0 / 78.2 \\
+ & \texttt{+VETU} & 89.25$\pm$1.66 / 66.35 & 68.06 / 60.34 & 93.85$\pm$1.59 / 78.68 & 78.97 / 76.70 & 81.39$\pm$1.22 / 50.35 & 52.23 / 27.14 & 83.7 / 91.7 / 76.6 \\
+ & \texttt{ctrl\_mlp} & 89.56$\pm$1.62 / 66.67 & 68.31 / 61.35 & 94.58$\pm$1.39 / 79.85 & 80.00 / 78.24 & 83.69$\pm$0.91 / 52.76 & 54.67 / 36.94 & 84.0 / 92.7 / 78.8 \\
+ & \texttt{ctrl\_shuffled} & 89.50$\pm$1.30 / 66.79 & 68.75 / 62.81 & 94.43$\pm$1.61 / 79.49 & 79.63 / 78.10 & 84.07$\pm$0.78 / 56.69 & 58.85 / 40.02 & 83.9 / 92.5 / 79.4 \\
+ & \texttt{VeriNCN-Base} & 90.13$\pm$1.61 / 62.56 & 66.48 / 62.56 & 94.51$\pm$1.71 / 80.00 & 80.22 / 78.32 & 84.51$\pm$0.57 / 56.44 & 57.97 / 37.82 & 84.7 / 92.6 / 80.0 \\
+ & \texttt{VeriNCN-Base (+Margin)} & 90.26$\pm$1.97 / 67.11 & 68.94 / 61.67 & 94.43$\pm$1.61 / 80.07 & 80.22 / 78.53 & 84.62$\pm$0.79 / 54.77 & 57.92 / 36.98 & 84.9 / 92.5 / 80.0 \\
+\midrule
+\multirow{4}{*}{\makecell[l]{60-ep Scratch\\(60 ep)}} & \texttt{NCNC} (Host) & 88.87$\pm$2.64 / 64.52 & 67.36 / 61.42 & 95.02$\pm$0.10 / 77.80 & 80.00 / 78.75 & 81.46$\pm$1.66 / 51.58 & 53.52 / 28.67 & 83.1 / 93.3 / 76.5 \\
+ & \texttt{ctrl\_mlp} & 89.50$\pm$1.99 / 65.59 & 67.87 / 63.63 & 95.53$\pm$0.37 / 80.51 & 83.08 / 77.95 & 84.06$\pm$1.57 / 54.78 & 57.42 / 36.42 & 83.6 / 94.0 / 79.3 \\
+ & \texttt{VeriNCN-Base} & 90.45$\pm$2.84 / 68.12 & 69.51 / 66.48 & 95.60$\pm$0.36 / 81.83 & 82.71 / 81.68 & 84.27$\pm$1.54 / 55.05 & 59.82 / 35.64 & 85.1 / 94.1 / 79.6 \\
+ & \texttt{VeriNCN-Base (+Margin)} & 89.18$\pm$2.08 / 65.40 & 68.06 / 62.18 & 95.02$\pm$0.37 / 80.81 & 82.64 / 80.66 & 84.50$\pm$1.75 / 58.43 & 60.49 / 34.45 & 83.1 / 93.3 / 79.8 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item Note: This table consolidates 18 shared host pretraining checkpoints and 180 module-trained models (198 runs in total); \texttt{fH20 / fDeg20} denote validation Hits@20 and Degree-Matched H20 selected under the front-ranking composite criterion (\texttt{best\_front}). The 60-epoch scratch-training comparison evaluates only the four core arms (\texttt{NCNC, ctrl\_mlp, VeriNCN-Base, VeriNCN-Base (+Margin)}).
+\end{tablenotes}
+\end{table}
+
+\section{Complete Hyperparameter Sensitivity Grid (432 Runs) and Per-Graph Statistical Tests}
+
+Table~\ref{tab:app_sens_detail} reports the exact 3-seed mean \texttt{Pure H100 / Bal H20} values across three continuous sensitivity dimensions (18 sweep values $\times$ 6 graphs $\times$ 3 seeds) on six representative datasets, complemented visually by Fig.~\ref{fig:app_sens_diag}; Table~\ref{tab:app_paired_stats} summarizes the per-seed paired differences, win/tie/loss counts, and full overall $N=27$ two-sided paired $t$-test and Wilcoxon signed-rank test statistics across all nine benchmark datasets.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-Value Breakdown Across Three Continuous Dimensions of the Hyperparameter Sensitivity Grid (6 Graphs $\times$ 3-Seed Means, Pure H100 / Bal H20, \%)}
+\label{tab:app_sens_detail}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Sweep Dimension & Value & \texttt{Cora} & \texttt{CiteSeer} & \texttt{PubMed} & \texttt{Chameleon} & \texttt{Actor} & \texttt{Amazon-Photo} \\
+\midrule
+\multirow{6}{*}{\texttt{sub\_hidden} ($d_h$)} & 16 & 90.39 / 70.90 & 95.53 / 79.63 & 85.82 / 61.28 & 99.04 / 93.66 & 20.78 / 6.09 & 82.17 / 49.58 \\
+ & 32 & 90.39 / 70.08 & 95.68 / 79.56 & 85.69 / 61.09 & 99.04 / 93.81 & 20.64 / 5.55 & 82.04 / 51.41 \\
+ & 48 & 90.58 / 69.83 & 95.46 / 79.93 & 85.86 / 61.90 & 99.09 / 93.88 & 20.84 / 5.82 & 82.17 / 50.72 \\
+ & 64 & 90.64 / 69.51 & 95.53 / 79.12 & 85.72 / 61.73 & 99.06 / 94.15 & 20.63 / 5.53 & 82.23 / 50.85 \\
+ & 96 & 90.58 / 70.84 & 95.60 / 80.95 & 85.66 / 61.06 & 99.06 / 93.77 & 21.04 / 5.48 & 81.97 / 50.20 \\
+ & 128 & 90.77 / 70.46 & 95.53 / 79.56 & 85.81 / 61.29 & 99.11 / 93.98 & 20.58 / 5.89 & 81.83 / 49.47 \\
+\midrule
+\multirow{6}{*}{\texttt{init\_bmax} ($B_{\max}$)} & 0.5 & 90.64 / 69.51 & 95.53 / 79.12 & 85.61 / 61.82 & 99.09 / 93.86 & 20.83 / 5.97 & 82.19 / 50.66 \\
+ & 1.0 & 90.64 / 69.51 & 95.53 / 79.12 & 85.67 / 61.85 & 99.09 / 93.86 & 20.84 / 5.97 & 82.26 / 50.01 \\
+ & 1.5 & 90.64 / 69.51 & 95.53 / 79.12 & 85.73 / 61.85 & 99.09 / 93.88 & 20.79 / 5.82 & 82.11 / 51.11 \\
+ & 2.5 & 90.64 / 69.51 & 95.53 / 79.12 & 85.72 / 62.12 & 99.09 / 93.86 & 20.79 / 5.82 & 82.15 / 51.41 \\
+ & 4.0 & 90.64 / 69.51 & 95.53 / 79.12 & 85.75 / 61.83 & 99.09 / 93.86 & 20.84 / 5.97 & 82.24 / 50.91 \\
+ & 8.0 & 90.64 / 69.51 & 95.53 / 79.12 & 85.76 / 61.39 & 99.09 / 93.86 & 20.80 / 5.84 & 82.24 / 50.20 \\
+\midrule
+\multirow{6}{*}{\texttt{margin\_weight} ($\mu$)} & 0.00 & 90.45 / 69.70 & 95.60 / 79.63 & 85.54 / 61.96 & 99.09 / 93.96 & 19.20 / 5.05 & 82.19 / 52.70 \\
+ & 0.02 & 90.32 / 70.78 & 95.60 / 79.71 & 85.60 / 61.64 & 99.09 / 93.88 & 20.28 / 5.52 & 82.15 / 51.76 \\
+ & 0.05 & 90.39 / 68.94 & 95.53 / 79.27 & 85.81 / 61.24 & 99.06 / 94.13 & 20.76 / 5.77 & 82.15 / 50.26 \\
+ & 0.08 & 90.64 / 69.51 & 95.53 / 79.12 & 85.67 / 61.88 & 99.09 / 93.88 & 20.80 / 5.82 & 82.11 / 51.00 \\
+ & 0.12 & 90.64 / 70.71 & 95.53 / 79.34 & 85.67 / 62.30 & 99.02 / 93.73 & 20.83 / 5.55 & 82.13 / 50.82 \\
+ & 0.20 & 90.45 / 69.77 & 95.53 / 79.71 & 85.60 / 61.88 & 99.04 / 94.07 & 20.65 / 6.03 & 82.00 / 50.15 \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item Note: The full sensitivity grid executes $6\text{ graphs}\times 3\text{ seeds}\times 4\text{ dimensions}\times 6\text{ values}=432$ independent runs (zero failures) under a fixed 20-epoch uniform fine-tuning schedule. A detailed three-metric breakdown under \texttt{margin\_weight} is given in Table~\ref{tab:sensitivity}(b) of the main text, the 7-graph true continuous $\tau_{\mathrm{anc}}$ sensitivity sweep is reported in Table~\ref{tab:sensitivity}(c), while Fig.~\ref{fig:sensitivity} and Fig.~\ref{fig:app_sens_diag} visualize the stability bands, pure-BCE gain decomposition, initial $B_{\max}$ sweep heatmap, margin-weight curves, and per-seed paired gains.
+\end{tablenotes}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/figS1_sensitivity_and_seed_diagnostics_revised.pdf}
+  \caption{Supplementary sensitivity and seed-level diagnostic breakdown (3-seed mean). (a)~Logged incremental parameter counts across subspace width $d_h\in\{16,\dots,128\}$ (including paired control heads per Table~\ref{tab:app_params}: 32.4K--233.9K for $d=128$ and 63.0K--465.2K for $d=256$, compared with 27,643--200,011 active four-module parameters at $d=256$); (b)~Pure Hits@100 sweep across initial virtual mass cap $B_{\max}\in\{0.5,\dots,8.0\}$ on the unified 6-graph grid (max span $\le 0.15$\,pp); (c)~Pure Hits@100 deltas relative to $\mu=0$ across $\mu\in[0.00,0.20]$ on both the 6-dataset grid and the dense-graph supplement; (d)~per-seed paired \texttt{Hits@20} and \texttt{Deg-H20} gains over host \texttt{NCNC} (the wide \texttt{ogbl-collab} H20 whisker reflects one low-scoring \texttt{NCNC} seed, sample SD $=10.1$\,pp).}
+  \label{fig:app_sens_diag}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-Seed Paired Differences, Win/Tie/Loss Counts, and Two-Sided Paired Statistical Tests Across All 9 Datasets (\texttt{VeriNCN} and \texttt{VeriNCN-H} vs.\ Host \texttt{NCNC})}
+\label{tab:app_paired_stats}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|ccc|ccc|ccc}
+\toprule
+\multirow{2}{*}{Dataset} & \multicolumn{3}{c|}{\texttt{VeriNCN} Pure Primary vs.\ NCNC} & \multicolumn{3}{c|}{\texttt{VeriNCN-H} Pure Primary vs.\ NCNC} & \multicolumn{3}{c}{Front-Ranking \& Debiasing Metrics (\texttt{VeriNCN / VeriNCN-H})} \\
+ & Mean Diff.\ (pp) & W/T/L & Paired $t$ ($p$) & Mean Diff.\ (pp) & W/T/L & Paired $t$ ($p$) & Bal H20 Diff.\ ($p$) & Deg-H20 Diff.\ ($p$) & Deg-H20 Win Rate \\
+\midrule
+\texttt{Cora} & +0.51 & 3/0/0 & 0.0942$^{\dagger}$ & +0.06 & 1/2/0 & 0.4226 & +2.91 / +2.02 & +2.02 / +0.19 & 1/3 \,/\, 2/3 \\
+\texttt{CiteSeer} & +0.51 & 3/0/0 & 0.0728$^{\dagger}$ & +0.37 & 3/0/0 & 0.1296 & +3.30 / +2.05 & +1.03 / -0.73 & 3/3 \,/\, 1/3 \\
+\texttt{PubMed} & +2.56 & 3/0/0 & 0.0026$^{**}$ & +2.26 & 3/0/0 & 0.0199$^{*}$ & +3.92 / +1.86 & +0.84 / -0.22 & 2/3 \,/\, 2/3 \\
+\texttt{Amazon-Photo} & +2.85 & 3/0/0 & 0.0249$^{*}$ & +2.79 & 3/0/0 & 0.0211$^{*}$ & +3.68 / +3.22 & +4.95 / +4.55 & 2/3 \,/\, 1/3 \\
+\texttt{Amazon-Computers} & +3.49 & 3/0/0 & 0.0405$^{*}$ & +3.55 & 3/0/0 & 0.0528$^{\dagger}$ & +12.49$^{**}$ / +12.17$^{**}$ & +4.06 / +5.55 & 3/3 \,/\, 3/3 \\
+\texttt{Coauthor-CS} & +2.12 & 3/0/0 & 0.0610$^{\dagger}$ & +2.23 & 3/0/0 & 0.0689$^{\dagger}$ & +9.61$^{\dagger}$ / +9.34$^{\dagger}$ & +6.89 / +7.24 & 3/3 \,/\, 3/3 \\
+\texttt{ogbl-collab} & +0.11 & 2/0/1 & 0.7510 & +0.01 & 2/0/1 & 0.9597 & +5.03 / +6.33 & +2.53 / +8.33$^{*}$ & 1/3 \,/\, 3/3 \\
+\texttt{Chameleon} & +0.04 & 1/2/0 & 0.4226 & -0.00 & 1/1/1 & 1.0000 & -0.15 / -0.28 & +0.60 / -0.06 & 2/3 \,/\, 1/3 \\
+\texttt{Actor} & +5.83 & 3/0/0 & 0.0022$^{**}$ & +5.80 & 3/0/0 & 0.0029$^{**}$ & +4.39$^{*}$ / +4.18$^{*}$ & +1.84$^{*}$ / +2.06$^{*}$ & 3/3 \,/\, 3/3 \\
+\midrule
+\textbf{All 27 Cases} & \textbf{+2.00$\pm$1.93} & \textbf{24/2/1} & \textbf{$<0.0001$}$^{**}$ & \textbf{+1.90$\pm$2.01} & \textbf{22/3/2} & \textbf{$<0.0001$}$^{**}$ & \textbf{+5.02$^{**}$ / +4.54$^{**}$} & \textbf{+2.75$^{*}$ / +2.99$^{*}$} & \textbf{20/27 \,/\, 19/27} \\
+\bottomrule
+\end{tabular}%
+}
+\begin{tablenotes}\footnotesize
+\item Note: Per-dataset paired $t$-tests have $df=2$ degrees of freedom; significance markers $^{\dagger}\ p<0.10,\ ^{*}\ p<0.05,\ ^{**}\ p<0.01$ are all two-sided. Exact two-sided tests across all $N=27$ dataset--seed pairs establish that on the Pure primary metric, \texttt{VeriNCN} achieves paired $t$-test $p=1.21\times 10^{-5}$ and Wilcoxon signed-rank $p=2.25\times 10^{-5}$ (non-inferior on 26/27 pairs, 96.3\%); \texttt{VeriNCN-H} achieves $p=4.30\times 10^{-5}$ and $p=5.95\times 10^{-5}$, respectively; overall Wilcoxon $p$-values for Bal H20 are $1.21\times 10^{-4}$ / $2.20\times 10^{-4}$; and overall Wilcoxon $p$-values for Deg-Match H20 are $0.0211$ / $0.0163$.
+\end{tablenotes}
+\end{table}
+
+\section{Extended Metrics and Overall Paired Tests for Five 2024--2025 Strong External Baselines Across All 9 Graphs (135 Leak-Free Runs)}
+
+To provide fully transparent and auditable external comparison evidence, Table~\ref{tab:app_p1_external} summarizes the remaining 11 fine-grained ranking, low-false-positive, and deconfounding metrics---as well as false-positive degrees and computational overhead---for five 2024--2025 strong external baselines (\texttt{PULL}, \texttt{HL-GNN}, \texttt{MPLP+}, \texttt{OCN-Clean}, and \texttt{IECNC}) across all 9 datasets $\times$ 3 random seeds (135 leak-free validation runs in total, strictly maintaining \texttt{test=False}). Table~\ref{tab:app_p1_paired} further reports the overall win/tie/loss counts, mean differences, paired $t$-test results, and Wilcoxon signed-rank test statistics of \texttt{VeriNCN} and \texttt{VeriNCN-H} against host \texttt{NCNC} and these five strong external baselines across all $N=27$ paired cases.
+
+\begin{table}[htbp]
+\centering
+\caption{Extended Appendix Matrix (IV): Extended Metrics and Computational Overhead of Five 2024--2025 Strong External Baselines Across All 9 Graphs (135 Leak-Free Runs, \%)}
+\label{tab:app_p1_external}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrrrrr}
+\toprule
+Dataset & Method & H50 & H10 & \makecell[r]{1:20\\H@1} & \makecell[r]{1:20\\H@3} & \makecell[r]{1:20\\H@10} & AUC & pAUC@5\% & \makecell[r]{CN=0\\MRR} & \makecell[r]{CN-M\\AUC} & \makecell[r]{Deg-M\\H50} & \makecell[r]{Deg-M\\MRR} & \makecell[r]{FP20\\Deg} & \makecell[r]{Time\\(s/ep)} & \makecell[r]{VRAM\\(MiB)} \\
+\midrule
+\multirow{5}{*}{\texttt{Cora}}
+ & \texttt{PULL} & 67.62 & 44.97 & 44.97 & 58.19 & 75.27 & 90.80 & 77.08 & 10.16 & 73.35 & 66.60 & 20.44 & 7.2 & 3.75 & 76 \\
+ & \texttt{HL-GNN} & 79.89 & 57.81 & 57.81 & 69.20 & 87.54 & 94.67 & 83.40 & 21.84 & 80.90 & 78.94 & 40.30 & 8.2 & 0.05 & 394 \\
+ & \texttt{MPLP+} & 81.59 & 61.42 & 61.42 & 72.74 & 89.12 & 95.49 & 84.46 & 18.74 & 80.23 & 80.46 & 38.42 & 7.3 & 0.13 & 219 \\
+ & \texttt{OCN-Clean} & 82.16 & 56.17 & 56.17 & 70.21 & 89.50 & 96.23 & 83.76 & 19.85 & 82.65 & 80.14 & 36.78 & 8.2 & 0.29 & 134 \\
+ & \texttt{IECNC} & 82.16 & 61.73 & 61.73 & 70.78 & 90.20 & 96.45 & 84.17 & 19.70 & 85.03 & 81.02 & 42.41 & 8.3 & 0.42 & 222 \\
+\midrule
+\multirow{5}{*}{\texttt{CiteSeer}}
+ & \texttt{PULL} & 60.00 & 44.32 & 44.32 & 52.45 & 67.69 & 87.99 & 74.29 & 15.23 & 74.81 & 58.24 & 30.63 & 5.0 & 3.24 & 139 \\
+ & \texttt{HL-GNN} & 77.14 & 59.34 & 59.34 & 68.13 & 85.93 & 94.21 & 82.25 & 24.79 & 84.29 & 78.39 & 40.96 & 4.8 & 0.05 & 399 \\
+ & \texttt{MPLP+} & 86.81 & 74.51 & 74.51 & 80.29 & 92.09 & 96.62 & 89.18 & 44.89 & 90.27 & 87.62 & 61.41 & 5.1 & 0.12 & 298 \\
+ & \texttt{OCN-Clean} & 85.49 & 53.04 & 53.04 & 72.67 & 93.55 & 96.76 & 83.30 & 16.42 & 83.14 & 85.64 & 29.24 & 3.9 & 1.13 & 130 \\
+ & \texttt{IECNC} & 90.92 & 73.55 & 73.55 & 82.12 & 95.46 & 97.85 & 89.31 & 39.60 & 91.32 & 89.67 & 57.25 & 5.1 & 0.80 & 238 \\
+\midrule
+\multirow{5}{*}{\texttt{PubMed}}
+ & \texttt{PULL} & 51.43 & 23.16 & 23.16 & 34.60 & 65.84 & 96.66 & 86.37 & 7.25 & 88.18 & 29.63 & 9.90 & 21.4 & 14.00 & 336 \\
+ & \texttt{HL-GNN} & 61.74 & 34.97 & 34.97 & 45.52 & 74.59 & 98.28 & 90.02 & 11.77 & 90.68 & 40.64 & 17.99 & 21.5 & 0.34 & 1480 \\
+ & \texttt{MPLP+} & 72.28 & 44.73 & 44.73 & 58.91 & 81.74 & 98.84 & 92.52 & 18.47 & 92.28 & 57.61 & 27.60 & 16.0 & 1.42 & 662 \\
+ & \texttt{OCN-Clean} & 71.82 & 40.12 & 40.12 & 57.32 & 82.66 & 98.77 & 92.38 & 11.55 & 92.49 & 50.47 & 16.35 & 16.3 & 1.96 & 314 \\
+ & \texttt{IECNC} & 73.92 & 44.58 & 44.58 & 59.05 & 83.83 & 98.98 & 93.18 & 17.15 & 93.58 & 55.26 & 27.17 & 14.2 & 4.21 & 776 \\
+\midrule
+\multirow{5}{*}{\texttt{Photo}}
+ & \texttt{PULL} & 27.07 & 13.05 & 61.43 & 87.95 & 99.26 & 95.24 & 76.09 & 0.12 & 79.70 & 15.36 & 5.88 & 340.2 & 23.25 & 481 \\
+ & \texttt{HL-GNN} & 53.16 & 33.18 & 84.68 & 98.36 & 99.89 & 98.77 & 90.27 & 0.58 & 91.85 & 45.05 & 21.96 & 79.7 & 0.37 & 2464 \\
+ & \texttt{MPLP+} & 72.19 & 44.35 & 90.11 & 99.11 & 99.93 & 99.28 & 94.42 & 2.13 & 94.35 & 60.20 & 27.41 & 127.0 & 1.17 & 671 \\
+ & \texttt{OCN-Clean} & 57.69 & 28.31 & 78.44 & 98.01 & 99.90 & 98.93 & 91.63 & 0.28 & 91.05 & 40.40 & 19.29 & 98.8 & 10.44 & 281 \\
+ & \texttt{IECNC} & 69.76 & 37.52 & 89.90 & 99.05 & 99.92 & 99.24 & 94.05 & 0.26 & 93.55 & 52.04 & 21.24 & 98.5 & 22.74 & 643 \\
+\midrule
+\multirow{5}{*}{\texttt{Computers}}
+ & \texttt{PULL} & 26.89 & 8.94 & 59.94 & 84.92 & 98.05 & 94.01 & 76.05 & 0.11 & 81.04 & 7.47 & 4.17 & 582.1 & 29.70 & 568 \\
+ & \texttt{HL-GNN} & 51.92 & 24.22 & 86.29 & 98.23 & 99.82 & 98.85 & 91.54 & 0.35 & 93.48 & 32.53 & 14.61 & 256.9 & 1.18 & 2779 \\
+ & \texttt{MPLP+} & 61.38 & 27.39 & 88.46 & 98.19 & 99.85 & 98.97 & 92.90 & 0.34 & 94.01 & 42.82 & 14.93 & 186.9 & 2.52 & 844 \\
+ & \texttt{OCN-Clean} & 55.19 & 21.75 & 75.98 & 96.49 & 99.81 & 98.72 & 91.13 & 0.16 & 92.17 & 30.76 & 10.08 & 347.7 & 18.18 & 611 \\
+ & \texttt{IECNC} & 63.74 & 34.52 & 89.39 & 98.51 & 99.85 & 99.10 & 93.77 & 0.16 & 94.49 & 38.97 & 16.01 & 250.1 & 34.80 & 773 \\
+\midrule
+\multirow{5}{*}{\texttt{Coauthor-CS}}
+ & \texttt{PULL} & 46.82 & 19.81 & 74.76 & 94.37 & 98.88 & 96.94 & 84.59 & 1.66 & 69.51 & 36.03 & 7.55 & 32.9 & 26.43 & 1402 \\
+ & \texttt{HL-GNN} & 82.36 & 59.27 & 90.09 & 96.44 & 98.86 & 98.12 & 94.15 & 4.21 & 76.06 & 76.35 & 41.46 & 21.0 & 0.50 & 3868 \\
+ & \texttt{MPLP+} & 84.90 & 69.79 & 91.30 & 96.97 & 99.32 & 98.60 & 95.02 & 2.78 & 79.53 & 82.04 & 51.81 & 19.8 & 1.72 & 1762 \\
+ & \texttt{OCN-Clean} & 78.64 & 44.76 & 87.83 & 97.07 & 99.50 & 98.56 & 93.33 & 1.95 & 65.07 & 68.49 & 25.41 & 21.2 & 7.40 & 1124 \\
+ & \texttt{IECNC} & 85.84 & 67.28 & 91.39 & 97.37 & 99.45 & 98.74 & 94.95 & 1.59 & 76.33 & 80.95 & 47.08 & 20.4 & 12.23 & 1502 \\
+\midrule
+\multirow{5}{*}{\texttt{ogbl-collab}}
+ & \texttt{PULL} & 18.50 & 7.38 & 7.38 & 11.46 & 23.29 & 95.11 & 81.56 & 1.18 & 78.24 & 6.34 & 2.07 & 94.0 & 30.11 & 2175 \\
+ & \texttt{HL-GNN} & 43.41 & 22.63 & 22.63 & 30.92 & 53.66 & 96.38 & 91.30 & 2.00 & 78.15 & 26.47 & 7.13 & 72.2 & 7.88 & 5153 \\
+ & \texttt{MPLP+} & 52.74 & 35.48 & 35.48 & 45.17 & 57.02 & 95.19 & 88.93 & 0.98 & 77.49 & 35.67 & 14.27 & 71.1 & 3.43 & 2198 \\
+ & \texttt{OCN-Clean} & 63.14 & 24.38 & 24.38 & 42.48 & 68.95 & 96.29 & 90.97 & 0.48 & 65.48 & 33.27 & 7.45 & 37.1 & 13.64 & 855 \\
+ & \texttt{IECNC} & 64.46 & 36.44 & 36.44 & 54.03 & 69.89 & 97.26 & 91.34 & 0.56 & 69.39 & 31.85 & 11.27 & 26.0 & 14.09 & 1794 \\
+\midrule
+\multirow{5}{*}{\texttt{Chameleon}}
+ & \texttt{PULL} & 90.18 & 55.59 & 90.20 & 98.38 & 99.49 & 98.75 & 93.44 & 4.69 & 96.37 & 58.55 & 27.96 & 115.0 & 10.80 & 241 \\
+ & \texttt{HL-GNN} & 93.11 & 70.56 & 92.98 & 99.13 & 99.74 & 99.26 & 95.51 & 11.06 & 97.44 & 76.91 & 24.65 & 109.0 & 0.13 & 344 \\
+ & \texttt{MPLP+} & 98.13 & 88.69 & 97.19 & 99.55 & 99.81 & 99.60 & 98.20 & 29.80 & 98.97 & 93.01 & 43.15 & 176.6 & 0.55 & 333 \\
+ & \texttt{OCN-Clean} & 97.36 & 84.10 & 95.24 & 99.57 & 99.89 & 99.66 & 97.99 & 39.46 & 98.94 & 91.62 & 71.75 & 160.8 & 3.92 & 174 \\
+ & \texttt{IECNC} & 98.00 & 87.90 & 97.22 & 99.57 & 99.89 & 99.71 & 98.37 & 42.85 & 99.19 & 94.39 & 75.41 & 184.0 & 7.84 & 325 \\
+\midrule
+\multirow{5}{*}{\texttt{Actor}}
+ & \texttt{PULL} & 7.29 & 0.56 & 30.61 & 52.73 & 78.56 & 74.23 & 57.71 & 0.30 & 67.11 & 3.41 & 0.88 & 981.2 & 9.39 & 231 \\
+ & \texttt{HL-GNN} & 5.32 & 0.53 & 30.68 & 51.72 & 78.55 & 71.15 & 56.94 & 0.24 & 63.64 & 4.33 & 1.35 & 1013.0 & 0.15 & 469 \\
+ & \texttt{MPLP+} & 7.64 & 1.39 & 37.46 & 59.01 & 82.51 & 75.37 & 57.80 & 0.32 & 67.10 & 8.59 & 3.42 & 933.4 & 0.47 & 427 \\
+ & \texttt{OCN-Clean} & 6.43 & 0.48 & 33.80 & 55.07 & 80.34 & 73.51 & 57.35 & 0.22 & 65.13 & 5.32 & 1.78 & 886.9 & 4.31 & 154 \\
+ & \texttt{IECNC} & 8.32 & 1.18 & 36.84 & 57.26 & 80.76 & 74.16 & 58.38 & 0.19 & 64.94 & 7.74 & 2.07 & 789.4 & 5.66 & 312 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Overall Two-Sided Paired Statistical Tests Across All 9 Graphs $\times$ 3 Seeds ($N=27$) Against Five 2024--2025 Strong External Baselines and Host \texttt{NCNC}}
+\label{tab:app_p1_paired}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll|ccccc|ccccc}
+\toprule
+\multirow{2}{*}{Baseline} & \multirow{2}{*}{Metric} & \multicolumn{5}{c|}{\texttt{VeriNCN} vs.\ Baseline ($N=27$)} & \multicolumn{5}{c}{\texttt{VeriNCN-H} vs.\ Baseline ($N=27$)} \\
+ & & Graph Wins & Seed W/T/L & Mean Diff.$\pm$SD (pp) & Paired $t$ ($p$) & Wilcoxon ($p$) & Graph Wins & Seed W/T/L & Mean Diff.$\pm$SD (pp) & Paired $t$ ($p$) & Wilcoxon ($p$) \\
+\midrule
+\multirow{3}{*}{\texttt{NCNC} (Host)}
+ & \texttt{Pure Primary} & \textbf{9/9} & \textbf{24/2/1} & +2.00$\pm$1.93 & $1.21\times 10^{-5}$ & $2.25\times 10^{-5}$ & 8/9 & 22/3/2 & +1.90$\pm$2.01 & $4.30\times 10^{-5}$ & $5.95\times 10^{-5}$ \\
+ & \texttt{Bal H20} & 8/9 & 22/0/5 & +5.02$\pm$5.63 & $8.88\times 10^{-5}$ & $1.21\times 10^{-4}$ & 8/9 & 20/1/6 & +4.54$\pm$5.42 & $1.82\times 10^{-4}$ & $2.20\times 10^{-4}$ \\
+ & \texttt{Deg-Match H20} & \textbf{9/9} & 20/0/7 & +2.75$\pm$5.95 & 0.0237 & 0.0211 & 6/9 & 19/0/8 & +2.99$\pm$6.15 & 0.0180 & 0.0163 \\
+\midrule
+\multirow{3}{*}{\texttt{PULL} (AAAI'25)}
+ & \texttt{Pure Primary} & \textbf{9/9} & \textbf{27/0/0} & +26.18$\pm$15.15 & $1.89\times 10^{-9}$ & $5.61\times 10^{-6}$ & \textbf{9/9} & \textbf{27/0/0} & +26.08$\pm$15.19 & $2.15\times 10^{-9}$ & $5.61\times 10^{-6}$ \\
+ & \texttt{Bal H20} & \textbf{9/9} & \textbf{27/0/0} & +27.03$\pm$13.02 & $4.27\times 10^{-11}$ & $5.61\times 10^{-6}$ & \textbf{9/9} & \textbf{27/0/0} & +26.55$\pm$13.19 & $8.22\times 10^{-11}$ & $5.61\times 10^{-6}$ \\
+ & \texttt{Deg-Match H20} & \textbf{9/9} & \textbf{27/0/0} & +25.74$\pm$14.05 & $5.88\times 10^{-10}$ & $5.61\times 10^{-6}$ & \textbf{9/9} & \textbf{27/0/0} & +25.98$\pm$13.67 & $2.78\times 10^{-10}$ & $5.61\times 10^{-6}$ \\
+\midrule
+\multirow{3}{*}{\texttt{HL-GNN} (KDD'24)}
+ & \texttt{Pure Primary} & \textbf{9/9} & \textbf{27/0/0} & +8.57$\pm$6.21 & $1.29\times 10^{-7}$ & $5.61\times 10^{-6}$ & \textbf{9/9} & \textbf{27/0/0} & +8.46$\pm$6.20 & $1.59\times 10^{-7}$ & $5.60\times 10^{-6}$ \\
+ & \texttt{Bal H20} & \textbf{9/9} & \textbf{26/0/1} & +10.88$\pm$6.43 & $2.86\times 10^{-9}$ & $6.28\times 10^{-6}$ & \textbf{9/9} & \textbf{26/0/1} & +10.41$\pm$6.56 & $1.01\times 10^{-8}$ & $6.28\times 10^{-6}$ \\
+ & \texttt{Deg-Match H20} & \textbf{9/9} & 23/0/4 & +8.37$\pm$10.11 & $2.12\times 10^{-4}$ & $3.77\times 10^{-4}$ & \textbf{9/9} & 23/0/4 & +8.61$\pm$9.59 & $8.19\times 10^{-5}$ & $1.47\times 10^{-4}$ \\
+\midrule
+\multirow{3}{*}{\texttt{OCN-Clean} (NeurIPS'25)}
+ & \texttt{Pure Primary} & \textbf{9/9} & \textbf{26/0/1} & +3.83$\pm$3.01 & $5.13\times 10^{-7}$ & $7.87\times 10^{-6}$ & \textbf{9/9} & 25/0/2 & +3.73$\pm$3.10 & $1.31\times 10^{-6}$ & $1.16\times 10^{-5}$ \\
+ & \texttt{Bal H20} & \textbf{9/9} & \textbf{26/0/1} & +6.67$\pm$4.43 & $2.69\times 10^{-8}$ & $6.28\times 10^{-6}$ & \textbf{9/9} & 24/0/3 & +6.20$\pm$4.57 & $1.77\times 10^{-7}$ & $1.37\times 10^{-5}$ \\
+ & \texttt{Deg-Match H20} & 8/9 & 23/0/4 & +7.39$\pm$8.02 & $5.89\times 10^{-5}$ & $2.86\times 10^{-4}$ & 8/9 & \textbf{25/0/2} & +7.62$\pm$7.49 & $1.57\times 10^{-5}$ & $9.00\times 10^{-5}$ \\
+\midrule
+\multirow{3}{*}{\texttt{MPLP+} (NeurIPS'24)}
+ & \texttt{Pure Primary} & 7/9 & 21/0/6 & +3.19$\pm$4.53 & $1.14\times 10^{-3}$ & $5.41\times 10^{-4}$ & 7/9 & 20/0/7 & +3.08$\pm$4.53 & $1.56\times 10^{-3}$ & $7.05\times 10^{-4}$ \\
+ & \texttt{Bal H20} & 5/9 & 15/0/12 & +0.80$\pm$5.24 & 0.4348 & 0.4561 & 5/9 & 14/0/13 & +0.33$\pm$5.30 & 0.7529 & 0.7916 \\
+ & \texttt{Deg-Match H20} & 4/9 & 14/0/13 & -0.91$\pm$6.78 & 0.4910 & 0.3248 & 4/9 & 13/0/14 & -0.67$\pm$5.84 & 0.5540 & 0.3016 \\
+\midrule
+\multirow{3}{*}{\texttt{IECNC} (DSE'25)}
+ & \texttt{Pure Primary} & 7/9 & 18/2/7 & +0.85$\pm$1.69 & 0.0140 & 0.0074 & 4/9 & 14/5/8 & +0.75$\pm$1.70 & 0.0306 & 0.0335 \\
+ & \texttt{Bal H20} & 4/9 & 15/0/12 & +0.38$\pm$2.19 & 0.3701 & 0.3132 & 3/9 & 13/0/14 & -0.09$\pm$2.00 & 0.8161 & 0.8481 \\
+ & \texttt{Deg-Match H20} & 6/9 & 14/0/13 & -0.11$\pm$4.41 & 0.8980 & 0.7916 & 4/9 & 13/0/14 & +0.13$\pm$4.55 & 0.8850 & 0.9904 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

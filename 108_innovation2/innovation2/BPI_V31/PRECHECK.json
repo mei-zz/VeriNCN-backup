@@ -1,0 +1,393 @@
+{
+  "state": "COMPLETE",
+  "protocol": {
+    "task": "BPI_V31",
+    "workspace": "DCDLP-main",
+    "stage": "STRUCTURAL_PRECHECK",
+    "populations": "V30B original sealed SCREEN train-scheduled candidate union (seeds0-2) and canonical validation scoring candidates; no link labels used by motifs or controls",
+    "validation_gate_denominator": "All validation scoring occurrences, positive and negative candidates pooled before analysis; also report unique-candidate rate",
+    "gate": "At least one dataset validation occurrence fraction (C4>0 OR final rewired C4!=C4) >=0.05; otherwise STOP without training",
+    "feature": [
+      "log1p(C4)",
+      "log1p(C4)/(1+log1p(P3))"
+    ],
+    "C4": "All binary K2,2 patterns with four distinct underlying graph vertices; cross edges correspond exactly to target-masked simple three-hop paths",
+    "rewiring": "Canonical endpoint orientation; fixed key-seeded binary double-edge swaps, min(2000,max(32,10*P3)) attempted when P3>=4, no self-labelled cross edge or duplicate edge; final realization, not maximizing C4 change; no mixing claim",
+    "preserves": [
+      "P3",
+      "every labeled left/right branch degree including isolated vertices",
+      "PBD",
+      "BCR"
+    ],
+    "model": "Verified V30B R/GRAPH/X three75parameter slots,225 added; identical paired initialization3100100+100*seed+slot; settings unchanged",
+    "layout": {
+      "A1": [
+        "R",
+        "G",
+        "G"
+      ],
+      "A2": [
+        "R",
+        "G",
+        "PATH"
+      ],
+      "A3": [
+        "R",
+        "G",
+        "PBD"
+      ],
+      "A4": [
+        "R",
+        "G",
+        "BPI"
+      ],
+      "A5": [
+        "R",
+        "G",
+        "BPI_REWIRED"
+      ]
+    },
+    "phase_A": {
+      "datasets": [
+        "cora",
+        "pubmed"
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "epochs": 5,
+      "checkpoint": "final"
+    },
+    "phase_B_gate": "A4-A1 or A4-A3 meanMRR>0 and>=2/3 wins; if triggered both datasets all5arms seeds3-7 on same original protocol",
+    "replication_gate": "Same nominated contrast meanMRR>0 and>=3/5 wins on new seeds; then one new10% originalTRAIN-derived split seed310031/310032, both controls and BPI, seeds0-2 for qualifying datasets",
+    "mechanism_reporting": "Requires original, independent-seed and new-inner comparisons favorable to A4 over A1/A2/A3/A5; report actual rewiring change coverage, weak controls yield unresolved mechanism",
+    "test_opened": false,
+    "innovation1_modified": false,
+    "no_tuning": true
+  },
+  "datasets": {
+    "cora": {
+      "dataset": "cora",
+      "gate_pass": false,
+      "gate_value": 0.001810610175629187,
+      "gate_threshold": 0.05,
+      "populations": {
+        "train": {
+          "unique": {
+            "fraction_nonzero": 0.001550285559675025,
+            "mean": 0.003970778579733673,
+            "variance": 0.02394784508282272,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              15.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              15
+            ],
+            "candidates": 136749,
+            "occurrences": 136749,
+            "max": 15
+          },
+          "occurrence_weighted": {
+            "fraction_nonzero": 0.0214572192513369,
+            "mean": 0.05632055852644088,
+            "variance": 0.34815746586966534,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              15.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              15
+            ],
+            "candidates": 136749,
+            "occurrences": 134640,
+            "max": 15
+          },
+          "C4_changed_unique_fraction": 0.0005557627478080279,
+          "C4_changed_occurrence_fraction": 0.007709447415329768,
+          "nonzero_or_changed_unique_fraction": 0.0016599755756897673,
+          "nonzero_or_changed_occurrence_fraction": 0.023024361259655377,
+          "distinguishable_same_exact_degree_sequence_unique_fraction": 0.00010237734828042619,
+          "distinguishable_same_exact_degree_sequence_occurrence_fraction": 0.0009284016636957813,
+          "degree_signatures_with_distinct_C4": 5,
+          "P3_ge4_unique_fraction": 0.00886295329399118,
+          "P3_ge4_occurrence_fraction": 0.09888591800356507,
+          "accepted_swap_total": 14057,
+          "attempted_swap_total": 87490,
+          "candidate_with_accepted_swap_fraction": 0.0043876006405896935,
+          "preservation": {
+            "P3": "EXACT",
+            "labeled_branch_degrees": "EXACT",
+            "PBD": "EXACT consequence of degrees",
+            "BCR": "EXACT consequence of degrees",
+            "binary_and_no_underlying_self_cross_edge": "PASS"
+          },
+          "real_DFS_bruteforce_and_reversed_checks": 48,
+          "seconds": 7.734773635864258,
+          "working_array_bytes_excluding_shared_path_mmap": 9845936,
+          "shared_path_mmap_bytes": 265088,
+          "process_peak_RSS_MiB": 842.875,
+          "labels_used": false
+        },
+        "valid": {
+          "unique": {
+            "fraction_nonzero": 0.0016295491580662683,
+            "mean": 0.0021727322107550242,
+            "variance": 0.004340743656250405,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            "candidates": 5523,
+            "occurrences": 5523,
+            "max": 4
+          },
+          "occurrence_weighted": {
+            "fraction_nonzero": 0.0016295491580662683,
+            "mean": 0.0021727322107550242,
+            "variance": 0.004340743656250405,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            "candidates": 5523,
+            "occurrences": 5523,
+            "max": 4
+          },
+          "C4_changed_unique_fraction": 0.0001810610175629187,
+          "C4_changed_occurrence_fraction": 0.0001810610175629187,
+          "nonzero_or_changed_unique_fraction": 0.001810610175629187,
+          "nonzero_or_changed_occurrence_fraction": 0.001810610175629187,
+          "distinguishable_same_exact_degree_sequence_unique_fraction": 0.0,
+          "distinguishable_same_exact_degree_sequence_occurrence_fraction": 0.0,
+          "degree_signatures_with_distinct_C4": 0,
+          "P3_ge4_unique_fraction": 0.012131088176715554,
+          "P3_ge4_occurrence_fraction": 0.012131088176715554,
+          "accepted_swap_total": 605,
+          "attempted_swap_total": 4360,
+          "candidate_with_accepted_swap_fraction": 0.005431830526887561,
+          "preservation": {
+            "P3": "EXACT",
+            "labeled_branch_degrees": "EXACT",
+            "PBD": "EXACT consequence of degrees",
+            "BCR": "EXACT consequence of degrees",
+            "binary_and_no_underlying_self_cross_edge": "PASS"
+          },
+          "real_DFS_bruteforce_and_reversed_checks": 48,
+          "seconds": 0.04165959358215332,
+          "working_array_bytes_excluding_shared_path_mmap": 397664,
+          "shared_path_mmap_bytes": 12272,
+          "process_peak_RSS_MiB": 843.1015625,
+          "labels_used": false
+        }
+      },
+      "seconds": 7.790217876434326,
+      "test_opened": false
+    },
+    "pubmed": {
+      "dataset": "pubmed",
+      "gate_pass": false,
+      "gate_value": 0.011432009626955475,
+      "gate_threshold": 0.05,
+      "populations": {
+        "train": {
+          "unique": {
+            "fraction_nonzero": 0.0071088338421701515,
+            "mean": 0.4903335313733099,
+            "variance": 417.65217898229304,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2557.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2557
+            ],
+            "candidates": 1164748,
+            "occurrences": 1164748,
+            "max": 2557
+          },
+          "occurrence_weighted": {
+            "fraction_nonzero": 0.1040034327777188,
+            "mean": 7.537816293307853,
+            "variance": 6399.129997539025,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2557.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              1,
+              8,
+              156,
+              2557
+            ],
+            "candidates": 1164748,
+            "occurrences": 1130280,
+            "max": 2557
+          },
+          "C4_changed_unique_fraction": 0.005440661842733363,
+          "C4_changed_occurrence_fraction": 0.0806145379905864,
+          "nonzero_or_changed_unique_fraction": 0.007502051946000336,
+          "nonzero_or_changed_occurrence_fraction": 0.10956665604982836,
+          "distinguishable_same_exact_degree_sequence_unique_fraction": 1.631254142526967e-05,
+          "distinguishable_same_exact_degree_sequence_occurrence_fraction": 0.00022737728704391833,
+          "degree_signatures_with_distinct_C4": 8,
+          "P3_ge4_unique_fraction": 0.014099187120304134,
+          "P3_ge4_occurrence_fraction": 0.19252663056941643,
+          "accepted_swap_total": 1066417,
+          "attempted_swap_total": 3472150,
+          "candidate_with_accepted_swap_fraction": 0.011607661056297156,
+          "preservation": {
+            "P3": "EXACT",
+            "labeled_branch_degrees": "EXACT",
+            "PBD": "EXACT consequence of degrees",
+            "BCR": "EXACT consequence of degrees",
+            "binary_and_no_underlying_self_cross_edge": "PASS"
+          },
+          "real_DFS_bruteforce_and_reversed_checks": 48,
+          "seconds": 2.857335090637207,
+          "working_array_bytes_excluding_shared_path_mmap": 83861864,
+          "shared_path_mmap_bytes": 6069488,
+          "process_peak_RSS_MiB": 1029.71484375,
+          "labels_used": false
+        },
+        "valid": {
+          "unique": {
+            "fraction_nonzero": 0.010873769716766235,
+            "mean": 0.6549619632956548,
+            "variance": 502.1873913543322,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              2335.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              2335
+            ],
+            "candidates": 46534,
+            "occurrences": 46534,
+            "max": 2335
+          },
+          "occurrence_weighted": {
+            "fraction_nonzero": 0.010873302389547876,
+            "mean": 0.6549338146811071,
+            "variance": 502.16582704134976,
+            "quantiles_unique_0_50_90_95_99_100": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              2335.0
+            ],
+            "quantiles_occurrence_weighted_0_50_90_95_99_100": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              2335
+            ],
+            "candidates": 46534,
+            "occurrences": 46536,
+            "max": 2335
+          },
+          "C4_changed_unique_fraction": 0.008445437744444922,
+          "C4_changed_occurrence_fraction": 0.008445074780814852,
+          "nonzero_or_changed_unique_fraction": 0.011432500967034857,
+          "nonzero_or_changed_occurrence_fraction": 0.011432009626955475,
+          "distinguishable_same_exact_degree_sequence_unique_fraction": 0.0,
+          "distinguishable_same_exact_degree_sequence_occurrence_fraction": 0.0,
+          "degree_signatures_with_distinct_C4": 0,
+          "P3_ge4_unique_fraction": 0.02127476683715133,
+          "P3_ge4_occurrence_fraction": 0.021273852501289325,
+          "accepted_swap_total": 66805,
+          "attempted_swap_total": 209850,
+          "candidate_with_accepted_swap_fraction": 0.016998323806249195,
+          "preservation": {
+            "P3": "EXACT",
+            "labeled_branch_degrees": "EXACT",
+            "PBD": "EXACT consequence of degrees",
+            "BCR": "EXACT consequence of degrees",
+            "binary_and_no_underlying_self_cross_edge": "PASS"
+          },
+          "real_DFS_bruteforce_and_reversed_checks": 48,
+          "seconds": 0.3814694881439209,
+          "working_array_bytes_excluding_shared_path_mmap": 3350456,
+          "shared_path_mmap_bytes": 359056,
+          "process_peak_RSS_MiB": 1029.71484375,
+          "labels_used": false
+        }
+      },
+      "seconds": 3.4028491973876953,
+      "test_opened": false
+    }
+  },
+  "gate_pass": false
+}

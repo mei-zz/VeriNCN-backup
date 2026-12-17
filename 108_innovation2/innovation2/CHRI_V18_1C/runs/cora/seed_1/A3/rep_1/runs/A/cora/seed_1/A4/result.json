@@ -1,0 +1,185 @@
+{
+  "state": "COMPLETE",
+  "phase": "A",
+  "dataset": "cora",
+  "seed": 1,
+  "arm": "A4",
+  "epochs": 5,
+  "validation": {
+    "ce": 0.2673443867362904,
+    "balanced_ce": 0.32276541122100166,
+    "auc": 0.9439430958955601,
+    "mrr": 0.7663806461810264,
+    "hits10": 0.9695817490494296,
+    "hits20": 1.0,
+    "mean_positive_rank": 2.1634980988593155,
+    "queries": 263,
+    "negatives_per_query": 20
+  },
+  "A0_frozen_NCNC": {
+    "ce": 0.3681181305400022,
+    "balanced_ce": 0.3311185101232907,
+    "auc": 0.9405477887492952,
+    "mrr": 0.7548883817469969,
+    "hits10": 0.9695817490494296,
+    "hits20": 1.0,
+    "mean_positive_rank": 2.2623574144486693,
+    "queries": 263,
+    "negatives_per_query": 20
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.6188341677188872,
+      "nuisance_loss": 0.0,
+      "null_loss": 0.0,
+      "validation": {
+        "ce": 0.35896315873534623,
+        "balanced_ce": 0.32894463277212,
+        "auc": 0.9404921279764057,
+        "mrr": 0.7548883817469969,
+        "hits10": 0.9695817490494296,
+        "hits20": 1.0,
+        "mean_positive_rank": 2.2623574144486693,
+        "queries": 263,
+        "negatives_per_query": 20
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5796579564059222,
+      "nuisance_loss": 0.0,
+      "null_loss": 0.0,
+      "validation": {
+        "ce": 0.3276841168448325,
+        "balanced_ce": 0.32160471753736297,
+        "auc": 0.9406648932325175,
+        "mrr": 0.756488497709701,
+        "hits10": 0.9695817490494296,
+        "hits20": 1.0,
+        "mean_positive_rank": 2.2699619771863118,
+        "queries": 263,
+        "negatives_per_query": 20
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5500312844912211,
+      "nuisance_loss": 0.0,
+      "null_loss": 0.0,
+      "validation": {
+        "ce": 0.27864318700796786,
+        "balanced_ce": 0.3222016871735901,
+        "auc": 0.9415851031531466,
+        "mrr": 0.7581768916984751,
+        "hits10": 0.9695817490494296,
+        "hits20": 1.0,
+        "mean_positive_rank": 2.2547528517110265,
+        "queries": 263,
+        "negatives_per_query": 20
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 0.551645815372467,
+      "nuisance_loss": 0.0,
+      "null_loss": 0.0,
+      "validation": {
+        "ce": 0.25583819464659,
+        "balanced_ce": 0.3340374386537942,
+        "auc": 0.9431855310905175,
+        "mrr": 0.7608034302733476,
+        "hits10": 0.9695817490494296,
+        "hits20": 1.0,
+        "mean_positive_rank": 2.2015209125475286,
+        "queries": 263,
+        "negatives_per_query": 20
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 0.5253535078631506,
+      "nuisance_loss": 0.0,
+      "null_loss": 0.0,
+      "validation": {
+        "ce": 0.2673443867362904,
+        "balanced_ce": 0.32276541122100166,
+        "auc": 0.9439430958955601,
+        "mrr": 0.7663806461810264,
+        "hits10": 0.9695817490494296,
+        "hits20": 1.0,
+        "mean_positive_rank": 2.1634980988593155,
+        "queries": 263,
+        "negatives_per_query": 20
+      }
+    }
+  ],
+  "checkpoint": "/home/ubuntu/lchr_v2/HYPERGRAPH_RESEARCH/CHRI_V18_1C/runs/cora/seed_1/A3/rep_1/runs/A/cora/seed_1/A4/final.pt",
+  "checkpoint_sha256": "3f987bf91064cb639474fbfdd3f8a409af16757b7f4caceffe0be430ec6ea234",
+  "initialization": {
+    "encoder": "ea8a4c3922d2f76b665f7ba7df59b6f5aa2c2e3bbfb52dc40a13db2e8f543df5",
+    "relation": "d02940f97e308ce520fe4fbbf5864c75cd5379f34fdcf3fcafbbb33d7bc98859",
+    "decoder": "a3911f9fa1c54bd80e9e0611761627bf19fde821dadb0ae9f4bf09ae80830de5"
+  },
+  "training_trace": [
+    {
+      "epoch": 1,
+      "official_negative_hash": "fd2dfca4ecadbda559654d2fc82c221e6917481c5075627ab65bdfc0193ee5fd",
+      "permutation_hash": "dcf42368184771d3ff29ccdfc12ab112445d75b8bd075e1ac7db66346863f32d",
+      "retained_train_pairs": 3456,
+      "official_floor_batch_tail": 1032,
+      "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+    },
+    {
+      "epoch": 2,
+      "official_negative_hash": "cc2b6012de72c1674ced4180dba938cbe7d45595cef9420ae2a74ee096853526",
+      "permutation_hash": "7f52c729daec0f7a70798423d056dd4a890c92ea115ca44e88aabdd9dca68c06",
+      "retained_train_pairs": 3456,
+      "official_floor_batch_tail": 1032,
+      "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+    },
+    {
+      "epoch": 3,
+      "official_negative_hash": "a1ca9ec6d793ec74e90f884d39a8455d357b9a7d4583950db80e2049e748810d",
+      "permutation_hash": "b3e4aa3ee5d9c7b632606133ad0c98836f7c2a2c428a99339749d94939072744",
+      "retained_train_pairs": 3456,
+      "official_floor_batch_tail": 1032,
+      "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+    },
+    {
+      "epoch": 4,
+      "official_negative_hash": "edfda1fd9778b8506d4d89fa1c4aff4f3b2d0dba792c1189494107eac3cba232",
+      "permutation_hash": "ced89535c051d2a66e84903f9edc0c2117c2a31d22c60dd9a3d8c1996f754eab",
+      "retained_train_pairs": 3456,
+      "official_floor_batch_tail": 1032,
+      "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+    },
+    {
+      "epoch": 5,
+      "official_negative_hash": "817d97cadec2cda5aef33c9b287ea06ec5454aca7b665d71f578cc6b49c39969",
+      "permutation_hash": "d6db9c4d41fc6f8e398b7e4718320fb1ec43fb3c97f96906d39bd9f92f1810c1",
+      "retained_train_pairs": 3456,
+      "official_floor_batch_tail": 1032,
+      "mask": "all positives in this minibatch removed from NCNC message graph; own target removed from raw-star views"
+    }
+  ],
+  "trainable_parameters": 28481,
+  "encoder_trainable": true,
+  "relation_parameters": 2096,
+  "downstream_decoder_capacity_matched": true,
+  "frozen_NCNC_parameters": 830212,
+  "frozen_I1_parameters": 0,
+  "peak_gpu_mb": 73.1533203125,
+  "wall_seconds": 3.2432017028331757,
+  "checkpoint_selection": "fixed final epoch; no best-validation selection",
+  "test_accessed": false,
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "canonical_arm": "A3",
+  "implementation_arm": "A4",
+  "deterministic_aggregation_sha256": "831570b9a4b9ebbb1d52096d832d99033d17c2853dfe812d4738d9e7a5e6adc1",
+  "strict_deterministic_algorithms": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "torch_version": "2.8.0+cu128",
+  "torch_cuda_version": "12.8",
+  "score_vector_sha256": "ebf2abe643b468a2a260566d0e3788bd77f4b39c3baee46874945f2893844eb2"
+}

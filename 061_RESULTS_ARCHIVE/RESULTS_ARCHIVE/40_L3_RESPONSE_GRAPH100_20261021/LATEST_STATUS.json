@@ -1,0 +1,390 @@
+{
+  "status": {
+    "state": "COMPLETE",
+    "completed": 12,
+    "total": 12,
+    "epochs": 100,
+    "test_opened": false,
+    "next_step": "RESEARCH_REVIEW_NO_AUTO_COLLAB"
+  },
+  "progress": {
+    "results/RESP_SET/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RESP_SET/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RESP_SET/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RAW_G/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RAW_G/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RAW_G/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/M0/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/M0/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/M0/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RG/seed1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RG/seed2/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RG/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    }
+  },
+  "preparation": {
+    "stage": "BUILD_EVENTS",
+    "split": "valid",
+    "candidates": 4766
+  },
+  "cache_ready": {
+    "state": "COMPLETE",
+    "seconds": 8.776426940225065,
+    "splits": {
+      "train": {
+        "candidates": 377857,
+        "events": 1778594,
+        "directed_ego_edges": 1027320,
+        "identity_events": 6846,
+        "keys_hash": "31222022d6387c4c656c78842c173ff268d0a4c31db19ed60a398a3d0b5a4738",
+        "values_hash": "dc38bd9b00b3813f291918dbafc08f4600ddd3c5a7d206f897da606b5515e238",
+        "event_quantiles": [
+          0.0,
+          4.0,
+          19.0,
+          121.0
+        ],
+        "legacy_loo_error": 2.9802322387695312e-08
+      },
+      "valid": {
+        "candidates": 4766,
+        "events": 23448,
+        "directed_ego_edges": 14674,
+        "identity_events": 282,
+        "keys_hash": "1c95a793294ba3f6030ab2c6a119318ac444e9a50d045c26b81185b6651812ce",
+        "values_hash": "570eebfc2033540246ad10ef49d643588e0c3817be9aae9cb3d5c8a09c2cac54",
+        "event_quantiles": [
+          0.0,
+          4.0,
+          23.0,
+          98.0
+        ],
+        "legacy_loo_error": 2.60770320892334e-08
+      }
+    },
+    "normalization": "training event occurrences only,weighted by frozen training candidate frequency",
+    "test_opened": false
+  },
+  "preflight": {
+    "state": "PASS",
+    "all_dense_feature_checks": true,
+    "all_real_gradient_and_validation_smokes": true,
+    "profile": {
+      "M0": {
+        "state": "PASS",
+        "parameters": 1479384,
+        "new_parameters": 0,
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.586647629737854,
+            "seconds": 0.13589538540691137,
+            "head_gradient": 0.0,
+            "input_gradient": 0.0
+          },
+          {
+            "epoch": 2,
+            "loss": 4.00637149810791,
+            "seconds": 0.0372103052213788,
+            "head_gradient": 0.0,
+            "input_gradient": 0.0
+          }
+        ],
+        "validation": {
+          "mrr": 0.6350110810079646,
+          "hits10": 0.8458149779735683,
+          "hits20": 0.9823788546255506,
+          "ce": 0.21437419757898443,
+          "auc": 0.8209789633022181,
+          "ap": 0.5126688612517184
+        },
+        "peak_gpu_mib": 315.6142578125,
+        "seconds": 0.3711489662528038,
+        "test_opened": false
+      },
+      "RG": {
+        "state": "PASS",
+        "parameters": 1480553,
+        "new_parameters": 1169,
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.586647629737854,
+            "seconds": 0.2127116061747074,
+            "head_gradient": 0.3510456085205078,
+            "input_gradient": 0.0
+          },
+          {
+            "epoch": 2,
+            "loss": 4.014948844909668,
+            "seconds": 0.06018103752285242,
+            "head_gradient": 1.0092779397964478,
+            "input_gradient": 0.002859497908502817
+          }
+        ],
+        "validation": {
+          "mrr": 0.6369806875869258,
+          "hits10": 0.8458149779735683,
+          "hits20": 0.9823788546255506,
+          "ce": 0.21410035506555314,
+          "auc": 0.8158216732325487,
+          "ap": 0.5148511203239915
+        },
+        "peak_gpu_mib": 402.33251953125,
+        "seconds": 0.5309456307440996,
+        "test_opened": false
+      },
+      "RAW_G": {
+        "state": "PASS",
+        "parameters": 1480553,
+        "new_parameters": 1169,
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.586647629737854,
+            "seconds": 0.22693918738514185,
+            "head_gradient": 0.350119948387146,
+            "input_gradient": 0.0
+          },
+          {
+            "epoch": 2,
+            "loss": 4.015077590942383,
+            "seconds": 0.07121996209025383,
+            "head_gradient": 1.00175142288208,
+            "input_gradient": 0.002399638993665576
+          }
+        ],
+        "validation": {
+          "mrr": 0.6366047949707474,
+          "hits10": 0.8502202643171806,
+          "hits20": 0.9823788546255506,
+          "ce": 0.21410192765875075,
+          "auc": 0.8171422888082438,
+          "ap": 0.5143758147623517
+        },
+        "peak_gpu_mib": 402.33251953125,
+        "seconds": 0.6283745961263776,
+        "test_opened": false
+      },
+      "RESP_SET": {
+        "state": "PASS",
+        "parameters": 1480553,
+        "new_parameters": 1169,
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.586647629737854,
+            "seconds": 0.22121764160692692,
+            "head_gradient": 0.35090357065200806,
+            "input_gradient": 0.0
+          },
+          {
+            "epoch": 2,
+            "loss": 4.015356540679932,
+            "seconds": 0.06421798840165138,
+            "head_gradient": 1.024658441543579,
+            "input_gradient": 0.003836315590888262
+          }
+        ],
+        "validation": {
+          "mrr": 0.6437352813789987,
+          "hits10": 0.8590308370044053,
+          "hits20": 0.9911894273127754,
+          "ce": 0.21406324604884316,
+          "auc": 0.8257980942770091,
+          "ap": 0.5143357860204302
+        },
+        "peak_gpu_mib": 402.29345703125,
+        "seconds": 0.5569496424868703,
+        "test_opened": false
+      }
+    },
+    "admitted_workers": 6,
+    "admission_policy": "workers=min(6,floor(12000/(peakMiB+512)));free4000MiB;7secstagger",
+    "test_opened": false
+  },
+  "smokes": {
+    "smoke/RESP_SET/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 1480553,
+      "new_parameters": 1169,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.22121764160692692,
+          "head_gradient": 0.35090357065200806,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.015356540679932,
+          "seconds": 0.06421798840165138,
+          "head_gradient": 1.024658441543579,
+          "input_gradient": 0.003836315590888262
+        }
+      ],
+      "validation": {
+        "mrr": 0.6437352813789987,
+        "hits10": 0.8590308370044053,
+        "hits20": 0.9911894273127754,
+        "ce": 0.21406324604884316,
+        "auc": 0.8257980942770091,
+        "ap": 0.5143357860204302
+      },
+      "peak_gpu_mib": 402.29345703125,
+      "seconds": 0.5569496424868703,
+      "test_opened": false
+    },
+    "smoke/RAW_G/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 1480553,
+      "new_parameters": 1169,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.22693918738514185,
+          "head_gradient": 0.350119948387146,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.015077590942383,
+          "seconds": 0.07121996209025383,
+          "head_gradient": 1.00175142288208,
+          "input_gradient": 0.002399638993665576
+        }
+      ],
+      "validation": {
+        "mrr": 0.6366047949707474,
+        "hits10": 0.8502202643171806,
+        "hits20": 0.9823788546255506,
+        "ce": 0.21410192765875075,
+        "auc": 0.8171422888082438,
+        "ap": 0.5143758147623517
+      },
+      "peak_gpu_mib": 402.33251953125,
+      "seconds": 0.6283745961263776,
+      "test_opened": false
+    },
+    "smoke/M0/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 1479384,
+      "new_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.13589538540691137,
+          "head_gradient": 0.0,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.00637149810791,
+          "seconds": 0.0372103052213788,
+          "head_gradient": 0.0,
+          "input_gradient": 0.0
+        }
+      ],
+      "validation": {
+        "mrr": 0.6350110810079646,
+        "hits10": 0.8458149779735683,
+        "hits20": 0.9823788546255506,
+        "ce": 0.21437419757898443,
+        "auc": 0.8209789633022181,
+        "ap": 0.5126688612517184
+      },
+      "peak_gpu_mib": 315.6142578125,
+      "seconds": 0.3711489662528038,
+      "test_opened": false
+    },
+    "smoke/RG/seed0/SMOKE.json": {
+      "state": "PASS",
+      "parameters": 1480553,
+      "new_parameters": 1169,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.586647629737854,
+          "seconds": 0.2127116061747074,
+          "head_gradient": 0.3510456085205078,
+          "input_gradient": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 4.014948844909668,
+          "seconds": 0.06018103752285242,
+          "head_gradient": 1.0092779397964478,
+          "input_gradient": 0.002859497908502817
+        }
+      ],
+      "validation": {
+        "mrr": 0.6369806875869258,
+        "hits10": 0.8458149779735683,
+        "hits20": 0.9823788546255506,
+        "ce": 0.21410035506555314,
+        "auc": 0.8158216732325487,
+        "ap": 0.5148511203239915
+      },
+      "peak_gpu_mib": 402.33251953125,
+      "seconds": 0.5309456307440996,
+      "test_opened": false
+    }
+  },
+  "log_tails": {
+    "RESP_SET_seed2.log": "81645193696022\nRESPONSE_GRAPH100 RESP_SET 2 51 0.1789864644408226\nRESPONSE_GRAPH100 RESP_SET 2 52 0.1695691466331482\nRESPONSE_GRAPH100 RESP_SET 2 53 0.1785459667444229\nRESPONSE_GRAPH100 RESP_SET 2 54 0.17207777202129365\nRESPONSE_GRAPH100 RESP_SET 2 55 0.17591796964406967\nRESPONSE_GRAPH100 RESP_SET 2 56 0.16271622031927108\nRESPONSE_GRAPH100 RESP_SET 2 57 0.1605236880481243\nRESPONSE_GRAPH100 RESP_SET 2 58 0.15552430599927902\nRESPONSE_GRAPH100 RESP_SET 2 59 0.15317268669605255\nRESPONSE_GRAPH100 RESP_SET 2 60 0.16294022500514985\nRESPONSE_GRAPH100 RESP_SET 2 61 0.15777360200881957\nRESPONSE_GRAPH100 RESP_SET 2 62 0.14998768642544746\nRESPONSE_GRAPH100 RESP_SET 2 63 0.1635088823735714\nRESPONSE_GRAPH100 RESP_SET 2 64 0.16040289402008057\nRESPONSE_GRAPH100 RESP_SET 2 65 0.1599039278924465\nRESPONSE_GRAPH100 RESP_SET 2 66 0.16667892783880234\nRESPONSE_GRAPH100 RESP_SET 2 67 0.14963811337947847\nRESPONSE_GRAPH100 RESP_SET 2 68 0.14532187432050706\nRESPONSE_GRAPH100 RESP_SET 2 69 0.14921824336051942\nRESPONSE_GRAPH100 RESP_SET 2 70 0.14783626198768615\nRESPONSE_GRAPH100 RESP_SET 2 71 0.15820080488920213\nRESPONSE_GRAPH100 RESP_SET 2 72 0.1436898648738861\nRESPONSE_GRAPH100 RESP_SET 2 73 0.14658324271440507\nRESPONSE_GRAPH100 RESP_SET 2 74 0.14455936551094056\nRESPONSE_GRAPH100 RESP_SET 2 75 0.14250517934560775\nRESPONSE_GRAPH100 RESP_SET 2 76 0.13864636197686195\nRESPONSE_GRAPH100 RESP_SET 2 77 0.1491464003920555\nRESPONSE_GRAPH100 RESP_SET 2 78 0.1503404676914215\nRESPONSE_GRAPH100 RESP_SET 2 79 0.1292610988020897\nRESPONSE_GRAPH100 RESP_SET 2 80 0.14756212309002875\nRESPONSE_GRAPH100 RESP_SET 2 81 0.13761578351259232\nRESPONSE_GRAPH100 RESP_SET 2 82 0.1411851964890957\nRESPONSE_GRAPH100 RESP_SET 2 83 0.14679940938949584\nRESPONSE_GRAPH100 RESP_SET 2 84 0.13467638492584227\nRESPONSE_GRAPH100 RESP_SET 2 85 0.1357385464012623\nRESPONSE_GRAPH100 RESP_SET 2 86 0.1491658143699169\nRESPONSE_GRAPH100 RESP_SET 2 87 0.1438369981944561\nRESPONSE_GRAPH100 RESP_SET 2 88 0.12942125499248505\nRESPONSE_GRAPH100 RESP_SET 2 89 0.13896049112081527\nRESPONSE_GRAPH100 RESP_SET 2 90 0.13282445073127747\nRESPONSE_GRAPH100 RESP_SET 2 91 0.12838177531957626\nRESPONSE_GRAPH100 RESP_SET 2 92 0.13908877298235894\nRESPONSE_GRAPH100 RESP_SET 2 93 0.11980935633182525\nRESPONSE_GRAPH100 RESP_SET 2 94 0.11664977222681046\nRESPONSE_GRAPH100 RESP_SET 2 95 0.13705846592783927\nRESPONSE_GRAPH100 RESP_SET 2 96 0.12671923637390137\nRESPONSE_GRAPH100 RESP_SET 2 97 0.1360524572432041\nRESPONSE_GRAPH100 RESP_SET 2 98 0.1496725469827652\nRESPONSE_GRAPH100 RESP_SET 2 99 0.12666881158947946\nRESPONSE_GRAPH100 RESP_SET 2 100 0.12385465800762177\n",
+    "RAW_G_seed2.log": "64847913384437\nRESPONSE_GRAPH100 RAW_G 2 48 0.1707107052206993\nRESPONSE_GRAPH100 RAW_G 2 49 0.17679321765899658\nRESPONSE_GRAPH100 RAW_G 2 50 0.18081468790769578\nRESPONSE_GRAPH100 RAW_G 2 51 0.1770006775856018\nRESPONSE_GRAPH100 RAW_G 2 52 0.15827000886201859\nRESPONSE_GRAPH100 RAW_G 2 53 0.17345385178923606\nRESPONSE_GRAPH100 RAW_G 2 54 0.17654879838228227\nRESPONSE_GRAPH100 RAW_G 2 55 0.17288053035736084\nRESPONSE_GRAPH100 RAW_G 2 56 0.15940749049186706\nRESPONSE_GRAPH100 RAW_G 2 57 0.16915143430233\nRESPONSE_GRAPH100 RAW_G 2 58 0.15959628224372863\nRESPONSE_GRAPH100 RAW_G 2 59 0.15090013891458512\nRESPONSE_GRAPH100 RAW_G 2 60 0.15780614763498307\nRESPONSE_GRAPH100 RAW_G 2 61 0.15802995562553407\nRESPONSE_GRAPH100 RAW_G 2 62 0.1387023888528347\nRESPONSE_GRAPH100 RAW_G 2 63 0.16182508766651155\nRESPONSE_GRAPH100 RAW_G 2 64 0.14723653346300125\nRESPONSE_GRAPH100 RAW_G 2 65 0.1512724816799164\nRESPONSE_GRAPH100 RAW_G 2 66 0.17267829328775405\nRESPONSE_GRAPH100 RAW_G 2 67 0.14830747321248056\nRESPONSE_GRAPH100 RAW_G 2 68 0.1557332418859005\nRESPONSE_GRAPH100 RAW_G 2 69 0.15490962266921998\nRESPONSE_GRAPH100 RAW_G 2 70 0.13194893747568132\nRESPONSE_GRAPH100 RAW_G 2 71 0.1571899652481079\nRESPONSE_GRAPH100 RAW_G 2 72 0.13650992885231972\nRESPONSE_GRAPH100 RAW_G 2 73 0.14015566259622575\nRESPONSE_GRAPH100 RAW_G 2 74 0.13966197296977043\nRESPONSE_GRAPH100 RAW_G 2 75 0.14532724171876907\nRESPONSE_GRAPH100 RAW_G 2 76 0.1294997401535511\nRESPONSE_GRAPH100 RAW_G 2 77 0.13920991867780685\nRESPONSE_GRAPH100 RAW_G 2 78 0.13219650387763976\nRESPONSE_GRAPH100 RAW_G 2 79 0.1286547414958477\nRESPONSE_GRAPH100 RAW_G 2 80 0.15020645782351494\nRESPONSE_GRAPH100 RAW_G 2 81 0.12025583311915397\nRESPONSE_GRAPH100 RAW_G 2 82 0.15613483935594558\nRESPONSE_GRAPH100 RAW_G 2 83 0.14911332577466965\nRESPONSE_GRAPH100 RAW_G 2 84 0.12253656759858131\nRESPONSE_GRAPH100 RAW_G 2 85 0.13217398822307586\nRESPONSE_GRAPH100 RAW_G 2 86 0.14823935329914092\nRESPONSE_GRAPH100 RAW_G 2 87 0.14425135105848313\nRESPONSE_GRAPH100 RAW_G 2 88 0.11862924620509148\nRESPONSE_GRAPH100 RAW_G 2 89 0.1218563437461853\nRESPONSE_GRAPH100 RAW_G 2 90 0.1261907547712326\nRESPONSE_GRAPH100 RAW_G 2 91 0.12158245667815208\nRESPONSE_GRAPH100 RAW_G 2 92 0.13592778742313386\nRESPONSE_GRAPH100 RAW_G 2 93 0.12211313024163246\nRESPONSE_GRAPH100 RAW_G 2 94 0.13138154074549674\nRESPONSE_GRAPH100 RAW_G 2 95 0.11905076578259469\nRESPONSE_GRAPH100 RAW_G 2 96 0.11724675819277763\nRESPONSE_GRAPH100 RAW_G 2 97 0.13415385112166406\nRESPONSE_GRAPH100 RAW_G 2 98 0.13406063616275787\nRESPONSE_GRAPH100 RAW_G 2 99 0.10862290747463703\nRESPONSE_GRAPH100 RAW_G 2 100 0.11462320983409882\n",
+    "RG_seed2.log": "SE_GRAPH100 RG 2 44 0.18214820697903633\nRESPONSE_GRAPH100 RG 2 45 0.19206541627645493\nRESPONSE_GRAPH100 RG 2 46 0.18611309826374053\nRESPONSE_GRAPH100 RG 2 47 0.17092131078243256\nRESPONSE_GRAPH100 RG 2 48 0.17619267106056213\nRESPONSE_GRAPH100 RG 2 49 0.18115629404783248\nRESPONSE_GRAPH100 RG 2 50 0.17844100445508956\nRESPONSE_GRAPH100 RG 2 51 0.1820002682507038\nRESPONSE_GRAPH100 RG 2 52 0.15968259125947953\nRESPONSE_GRAPH100 RG 2 53 0.1767738789319992\nRESPONSE_GRAPH100 RG 2 54 0.1660477563738823\nRESPONSE_GRAPH100 RG 2 55 0.18394509926438332\nRESPONSE_GRAPH100 RG 2 56 0.16434037312865257\nRESPONSE_GRAPH100 RG 2 57 0.16466414034366608\nRESPONSE_GRAPH100 RG 2 58 0.16201199293136598\nRESPONSE_GRAPH100 RG 2 59 0.16725508123636246\nRESPONSE_GRAPH100 RG 2 60 0.1645118147134781\nRESPONSE_GRAPH100 RG 2 61 0.16481261998414992\nRESPONSE_GRAPH100 RG 2 62 0.15281812399625777\nRESPONSE_GRAPH100 RG 2 63 0.1620743177831173\nRESPONSE_GRAPH100 RG 2 64 0.1683192580938339\nRESPONSE_GRAPH100 RG 2 65 0.1630382090806961\nRESPONSE_GRAPH100 RG 2 66 0.16843397691845893\nRESPONSE_GRAPH100 RG 2 67 0.15518990755081177\nRESPONSE_GRAPH100 RG 2 68 0.15230097025632858\nRESPONSE_GRAPH100 RG 2 69 0.1443388618528843\nRESPONSE_GRAPH100 RG 2 70 0.12842656001448632\nRESPONSE_GRAPH100 RG 2 71 0.15877969563007355\nRESPONSE_GRAPH100 RG 2 72 0.1501775898039341\nRESPONSE_GRAPH100 RG 2 73 0.13797896802425386\nRESPONSE_GRAPH100 RG 2 74 0.14648496732115746\nRESPONSE_GRAPH100 RG 2 75 0.14739958420395852\nRESPONSE_GRAPH100 RG 2 76 0.14834692254662513\nRESPONSE_GRAPH100 RG 2 77 0.15622812658548355\nRESPONSE_GRAPH100 RG 2 78 0.1409698024392128\nRESPONSE_GRAPH100 RG 2 79 0.1388997294008732\nRESPONSE_GRAPH100 RG 2 80 0.14750671088695527\nRESPONSE_GRAPH100 RG 2 81 0.1442418985068798\nRESPONSE_GRAPH100 RG 2 82 0.13976145386695862\nRESPONSE_GRAPH100 RG 2 83 0.1428403489291668\nRESPONSE_GRAPH100 RG 2 84 0.12891689464449882\nRESPONSE_GRAPH100 RG 2 85 0.14016736224293708\nRESPONSE_GRAPH100 RG 2 86 0.1541639283299446\nRESPONSE_GRAPH100 RG 2 87 0.1419788233935833\nRESPONSE_GRAPH100 RG 2 88 0.13156179636716842\nRESPONSE_GRAPH100 RG 2 89 0.12859928607940674\nRESPONSE_GRAPH100 RG 2 90 0.14071504324674605\nRESPONSE_GRAPH100 RG 2 91 0.11518464609980583\nRESPONSE_GRAPH100 RG 2 92 0.13948369547724723\nRESPONSE_GRAPH100 RG 2 93 0.11660988107323647\nRESPONSE_GRAPH100 RG 2 94 0.12295005321502686\nRESPONSE_GRAPH100 RG 2 95 0.12501496598124504\nRESPONSE_GRAPH100 RG 2 96 0.13037936463952066\nRESPONSE_GRAPH100 RG 2 97 0.13437969833612443\nRESPONSE_GRAPH100 RG 2 98 0.1403358742594719\nRESPONSE_GRAPH100 RG 2 99 0.1290932696312666\nRESPONSE_GRAPH100 RG 2 100 0.11804820448160172\n"
+  },
+  "gpu": "0, 14, 16131",
+  "disk_free": 3070963712
+}

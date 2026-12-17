@@ -1,0 +1,84 @@
+{
+  "state": "REGISTERED",
+  "created_at": 1791211711.8508449,
+  "workspace": "DCDLP-main",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "amendment_approved_before_training": true,
+  "historical_V22_modified": false,
+  "precheck": {
+    "dataset": "pubmed",
+    "seed": 0,
+    "variants": [
+      "SHARED",
+      "INDEP",
+      "GSIR",
+      "COORDSWAP"
+    ],
+    "replicates": 2,
+    "epochs": 5
+  },
+  "phase_A": {
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "variants": [
+      "Z",
+      "RAW",
+      "SHARED",
+      "INDEP",
+      "WIDE",
+      "EVEN",
+      "GSIR",
+      "COORDSWAP"
+    ],
+    "epochs": 5
+  },
+  "trainable_parameters": {
+    "Z": 26385,
+    "RAW": 28481,
+    "SHARED": 30529,
+    "INDEP": 32625,
+    "WIDE": 32555,
+    "EVEN": 32651,
+    "GSIR": 32654,
+    "COORDSWAP": 32654
+  },
+  "architecture": {
+    "INDEP": [
+      48,
+      32,
+      16
+    ],
+    "WIDE": [
+      48,
+      36,
+      14
+    ],
+    "EVEN": [
+      64,
+      26,
+      16
+    ],
+    "GSIR": [
+      64,
+      29,
+      8
+    ]
+  },
+  "initialization_extra_encoder": 23002,
+  "initialization_decoder": 21002,
+  "shared_dup": "exact V22 MERIPredictor DUP, historical full FF shared relation + same decoder",
+  "coord_mask": "SHA256(dataset,seed,sorted candidate id) RNG rows indexed by relation token; firstfalse,lasttrue, fixed across epochs",
+  "allowed_parameter_error": "0.5%; GSIR0.0889%, EVEN0.0797%, WIDE0.2146% vsINDEP",
+  "test_opened": false,
+  "citeseer_run": false,
+  "phase_B_run": false,
+  "workers": 6,
+  "threads_per_worker": 2
+}

@@ -1,0 +1,375 @@
+[
+  {
+    "server": "66",
+    "snapshot": {
+      "gpu": "519 MiB, 0 %",
+      "status": {
+        "state": "RUNNING",
+        "pid": 499526,
+        "pending": [
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 0
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 1
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 1
+          },
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "pid": 499563
+          }
+        ],
+        "done": [
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "exit": 0
+          },
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "exit": 0
+          }
+        ],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792913152.122197
+      },
+      "errors": [],
+      "progress": [
+        {
+          "path": "results/cora/COS_CONTEXT/seed0/progress.json",
+          "progress": {
+            "state": "TRAINING",
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "epoch": 20,
+            "epochs": 20,
+            "loss": 0.5919695893923441,
+            "elapsed_seconds": 10.970571517944336,
+            "test_opened": false
+          }
+        },
+        {
+          "path": "results/cora/COS_CONTEXT/seed1/progress.json",
+          "progress": {
+            "state": "TRAINING",
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "epoch": 20,
+            "epochs": 20,
+            "loss": 0.5631345709164938,
+            "elapsed_seconds": 10.585856437683105,
+            "test_opened": false
+          }
+        }
+      ],
+      "smokes": [
+        {
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 273.9453125,
+          "seconds": 5.542086362838745
+        }
+      ],
+      "logs": {
+        "cora_COS_CONTEXT_smoke.log": "9752162996673, 4.025802139037433], \"std\": [2.1732514321982084, 0.11419728889283712, 7.955785931627331, 0.7687578611350944, 0.001516574583095415, 0.021711758024602148, 0.4328968611646075, 1e-06, 2.1732514321982084, 0.0707598868518583, 0.11348272308423292, 0.38712223074514684, 0.25971006346787306, 0.1286120836296512, 0.792319451709034, 0.7968603760264725, 0.7788725139576905, 1.0255815928111587, 0.6927949157387437, 1.0367091538655346, 1.5702326367761619, 1.1612075101409933, 1.2673231111911685], \"fit\": \"frozen original5epoch training occurrence frequency; no validation labels\", \"shuffled_scaling\": \"use unshuffled-r training statistics\"}, \"cos_control\": {\"router_context\": \"endpoint cosine replacing r\", \"head\": \"[cos,cos] replacing [cos,r]\", \"head_cos_mean\": 0.11246891952818674, \"head_cos_std\": 0.11419729135797065, \"gate_norm\": {\"mean\": [2.0408199643493763, 0.11246891696953984, 32.35151515151515, 5.635647840489784, 0.001424159036338719, 0.030796598462776385, 0.7502005347593583, 0.0, 2.0408199643493763, 0.059602290748638466, 0.11246891696953984, 0.19782563447686652, 0.12485735482152771, 0.05378739592535612, 1.456843577043789, 1.4009163019438267, 2.1171832054933124, 1.3479402408720975, 0.3879617010181813, 0.6397626195494717, 1.1345232238983087, 0.8129752162996673, 4.025802139037433], \"std\": [2.1732514321982084, 0.11419728889283712, 7.955785931627331, 0.7687578611350944, 0.001516574583095415, 0.021711758024602148, 0.4328968611646075, 1e-06, 2.1732514321982084, 0.0707598868518583, 0.11419728889283712, 0.38712223074514684, 0.25971006346787306, 0.1286120836296512, 0.792319451709034, 0.7968603760264725, 0.7788725139576905, 1.0255815928111587, 0.6927949157387437, 1.0367091538655346, 1.5702326367761619, 1.1612075101409933, 1.2673231111911685], \"fit\": \"frozen original5epoch training occurrence frequency; no validation labels\", \"shuffled_scaling\": \"use unshuffled-r training statistics\"}}}, \"seconds\": 5.542086362838745, \"training_batch\": 1152, \"smoke_uses_full_graph_and_full_declared_batch\": true, \"peak_gpu_mib\": 273.9453125, \"torch_version\": \"2.8.0+cu128\", \"gpu\": \"Tesla V100-PCIE-16GB\", \"input_hashes\": {\"x\": \"f0faab5177bcc12f5688f042c8e0ed24ffb9baa8efc3ae7cde440d42524c9075\", \"train\": \"c1eb024bb65b4ca8aaafc9bba8cb0cdef541f001e98e97cb8c0a461eb7fe4da8\", \"valid_pos\": \"a5e15513a852300d0d7306e6c380600bcba5df74ed2189d8fc69eb666662e3ea\", \"valid_neg\": \"fdccfdf180daeee9a985a4423c501dc327a1e4e58b079b8d529baf4c01b92c2c\"}, \"test_opened\": false, \"original_architecture_modified\": false}\n"
+      }
+    }
+  },
+  {
+    "server": "78",
+    "snapshot": {
+      "gpu": "699 MiB, 0 %",
+      "status": {
+        "state": "RUNNING",
+        "pid": 981309,
+        "pending": [
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 1
+          },
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "pid": 981319
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "pid": 981321
+          }
+        ],
+        "done": [],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792913158.0070426
+      },
+      "errors": [],
+      "progress": [],
+      "smokes": [
+        {
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 1392.91796875,
+          "seconds": 21.931312322616577
+        }
+      ],
+      "logs": {
+        "pubmed_COS_CONTEXT_smoke.log": "916233145], \"std\": [0.036669111237959434, 0.16228894819161438, 0.4779355331167035, 0.11770112971925048, 7.333822243902305e-05, 0.0011211130615999014, 0.02384752163007464, 1e-06, 6.912611679374071, 0.06902271049711924, 0.15038299027818977, 0.39739498736107587, 0.21480225866757777, 0.07347680247008238, 1.0925439335647216, 1.096146468130955, 0.9839221623940465, 1.1373160468215786, 1.1451385762412802, 1.8415576202613777, 2.1117595625555112, 1.5580558360497843, 1.1597150938600644], \"fit\": \"frozen original5epoch training occurrence frequency; no validation labels\", \"shuffled_scaling\": \"use unshuffled-r training statistics\"}, \"cos_control\": {\"router_context\": \"endpoint cosine replacing r\", \"head\": \"[cos,cos] replacing [cos,r]\", \"head_cos_mean\": 0.17189427059163484, \"head_cos_std\": 0.1622889589228338, \"gate_norm\": {\"mean\": [0.027850647571581708, 0.17189425761939892, 3.375565240920944, 0.5115223929834177, 5.570129513519126e-05, 0.0006786029453754905, 0.013006843981939633, 0.0, 11.901725236224653, 0.13157725970265546, 0.17189425761939892, 0.1489111357021767, 0.07465197157887171, 0.01981437516818016, 1.6388891727058152, 1.6258212086415642, 2.4328861530368298, 1.8101955372315326, 0.6380418159704399, 1.079762160662241, 1.3796520135061974, 1.0249847766930718, 4.175230916233145], \"std\": [0.036669111237959434, 0.16228894819161438, 0.4779355331167035, 0.11770112971925048, 7.333822243902305e-05, 0.0011211130615999014, 0.02384752163007464, 1e-06, 6.912611679374071, 0.06902271049711924, 0.16228894819161438, 0.39739498736107587, 0.21480225866757777, 0.07347680247008238, 1.0925439335647216, 1.096146468130955, 0.9839221623940465, 1.1373160468215786, 1.1451385762412802, 1.8415576202613777, 2.1117595625555112, 1.5580558360497843, 1.1597150938600644], \"fit\": \"frozen original5epoch training occurrence frequency; no validation labels\", \"shuffled_scaling\": \"use unshuffled-r training statistics\"}}}, \"seconds\": 21.931312322616577, \"training_batch\": 2048, \"smoke_uses_full_graph_and_full_declared_batch\": true, \"peak_gpu_mib\": 1392.91796875, \"torch_version\": \"2.6.0+cu124\", \"gpu\": \"Tesla P100-PCIE-12GB\", \"input_hashes\": {\"x\": \"4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681\", \"train\": \"ddc4018b501bdbadb891d8759d854e45b91926570bc7c95ebd4d42406191f1c8\", \"valid_pos\": \"749f12b35b6512237bd319685040f98df63fcba9c67d447bb520e184d6540098\", \"valid_neg\": \"2f75dfa7ecec8a8994c772f8e4df4f372f94e62b27e224b24c23fba362f1dacd\"}, \"test_opened\": false, \"original_architecture_modified\": false}\n"
+      }
+    }
+  },
+  {
+    "server": "250",
+    "snapshot": {
+      "gpu": "4739 MiB, 100 %",
+      "status": {
+        "state": "RUNNING",
+        "pid": 318574,
+        "pending": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 0,
+            "pid": 318626
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 1,
+            "pid": 318628
+          }
+        ],
+        "done": [],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": 318575,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792913178.9820347
+      },
+      "errors": [],
+      "progress": [],
+      "smokes": [
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "seed": 0,
+          "state": "PASS",
+          "peak_gpu_mib": 994.4833984375,
+          "seconds": 4.288985013961792
+        }
+      ],
+      "logs": {
+        "hgb_pubmed_NCNC_smoke.log": "EPOCH64 hgb_pubmed NCNC 0 1 1.4568657875061035\n{\"state\": \"PASS\", \"dataset\": \"hgb_pubmed\", \"arm\": \"NCNC\", \"seed\": 0, \"epochs\": 1, \"validation\": {\"auc\": 0.721923828125, \"ap\": 0.7489067797803379, \"mrr\": 0.85, \"query_groups\": 40, \"hits1\": 0.7, \"hits3\": 1.0, \"hits10\": 1.0}, \"history\": [{\"epoch\": 1, \"loss\": 1.4568657875061035, \"seconds\": 1.6625699996948242}], \"trace\": [{\"epoch\": 1, \"negative_hash\": \"ec0260051c95aae2d87536e603ace922cf2c9ef44a5655e5face5f365db10438\"}], \"parameters\": 42755, \"parameter_audit\": {\"initial_backbone_sha256\": \"e64559313121f2517dde6486000ef5fc9e8125e22f3e666a37b851d35c86e91e\", \"added_parameters\": 0}, \"seconds\": 4.288985013961792, \"training_batch\": 2048, \"smoke_uses_full_graph_and_full_declared_batch\": true, \"peak_gpu_mib\": 994.4833984375, \"torch_version\": \"2.5.1+cu124\", \"gpu\": \"Tesla P100-PCIE-16GB\", \"input_hashes\": {\"x\": \"dc9fad52fdf927326385f40285159c637b42839ca85b1d9de3590e79b7b29d73\", \"train\": \"3671419c18da7729837a163fa14a6f4e47abd49530747ec2f9255517c4a51f74\", \"valid_pos\": \"f9dd1c91350886b07bc0d69fe6026e15fa4a21d30e27f57d90ec4e9a531c4ca6\", \"valid_neg\": \"7749dacc80bc029573abc8ee942dd8536bcb3e3a9ffc06d2a034957461462ca3\", \"visible\": \"3d4d8e4346224ebdcbb132c509ce344e7f6861e40f9e610c08e4f2d075e41dfc\", \"query_heads\": \"23bcfc2a56bd20fa5279426ce100a29327dc8167af8a1897758f1a46f45b8d2b\", \"negative_heads\": \"23bcfc2a56bd20fa5279426ce100a29327dc8167af8a1897758f1a46f45b8d2b\"}, \"test_opened\": false, \"original_architecture_modified\": false}\n",
+        "hgb_exact_cache.log": "2\nCACHE64 1472 108017 280060\nCACHE64 1536 108017 284387\nCACHE64 1600 108017 286094\nCACHE64 1664 108017 291330\nCACHE64 1728 108017 323043\nCACHE64 1792 108017 325256\nCACHE64 1856 108017 354795\nCACHE64 1920 108017 372728\nCACHE64 1984 108017 396601\nCACHE64 2048 108017 442426\nCACHE64 2112 108017 530663\nCACHE64 2176 108017 599385\nCACHE64 2240 108017 604956\nCACHE64 2304 108017 610885\nCACHE64 2368 108017 619242\nCACHE64 2432 108017 625295\nCACHE64 2496 108017 627843\nCACHE64 2560 108017 634845\nCACHE64 2624 108017 650888\nCACHE64 2688 108017 675781\nCACHE64 2752 108017 685188\nCACHE64 2816 108017 689257\nCACHE64 2880 108017 692983\nCACHE64 2944 108017 699239\nCACHE64 3008 108017 704494\nCACHE64 3072 108017 710802\nCACHE64 3136 108017 720924\nCACHE64 3200 108017 727045\nCACHE64 3264 108017 736314\nCACHE64 3328 108017 750827\nCACHE64 3392 108017 758690\nCACHE64 3456 108017 764313\nCACHE64 3520 108017 769705\nCACHE64 3584 108017 776318\nCACHE64 3648 108017 781672\nCACHE64 3712 108017 798952\nCACHE64 3776 108017 808042\nCACHE64 3840 108017 813500\nCACHE64 3904 108017 823561\nCACHE64 3968 108017 868494\nCACHE64 4032 108017 889735\nCACHE64 4096 108017 898047\nCACHE64 4160 108017 913387\nCACHE64 4224 108017 918120\nCACHE64 4288 108017 931141\nCACHE64 4352 108017 970382\nCACHE64 4416 108017 979538\nCACHE64 4480 108017 983265\nCACHE64 4544 108017 987940\nCACHE64 4608 108017 995968\nCACHE64 4672 108017 1000930\nCACHE64 4736 108017 1004086\nCACHE64 4800 108017 1005049\nCACHE64 4864 108017 1009044\nCACHE64 4928 108017 1019453\nCACHE64 4992 108017 1049462\nCACHE64 5056 108017 1052544\nCACHE64 5120 108017 1056810\nCACHE64 5184 108017 1118975\nCACHE64 5248 108017 1125013\nCACHE64 5312 108017 1142046\nCACHE64 5376 108017 1164367\nCACHE64 5440 108017 1169325\nCACHE64 5504 108017 1174932\nCACHE64 5568 108017 1178546\nCACHE64 5632 108017 1186637\nCACHE64 5696 108017 1219903\nCACHE64 5760 108017 1228878\nCACHE64 5824 108017 1241615\nCACHE64 5888 108017 1314522\nCACHE64 5952 108017 1412059\nCACHE64 6016 108017 1450481\nCACHE64 6080 108017 1454725\nCACHE64 6144 108017 1477355\nCACHE64 6208 108017 1484725\nCACHE64 6272 108017 1491110\nCACHE64 6336 108017 1500933\nCACHE64 6400 108017 1519774\nCACHE64 6464 108017 1523153\nCACHE64 6528 108017 1526030\nCACHE64 6592 108017 1533149\nCACHE64 6656 108017 1537363\nCACHE64 6720 108017 1548162\nCACHE64 6784 108017 1553231\nCACHE64 6848 108017 1576347\nCACHE64 6912 108017 1611833\nCACHE64 6976 108017 1648674\nCACHE64 7040 108017 1665438\nCACHE64 7104 108017 1670307\nCACHE64 7168 108017 1675147\nCACHE64 7232 108017 1693237\n"
+      },
+      "PREPARATION_PROGRESS.json": {
+        "state": "EXACT_ORIGINAL_FEATURES",
+        "done": 7232,
+        "total": 108017,
+        "seconds": 28.627774477005005,
+        "compressed_tokens": 1693237,
+        "test_opened": false
+      },
+      "EXACT_CACHE_PILOT.json": {
+        "state": "PASS",
+        "pilot_candidates": 20,
+        "seconds_including_jit": 12.72541093826294,
+        "estimated_flat_bytes": 20325861337.6,
+        "max_pilot_tokens": 31223,
+        "no_token_cap": true,
+        "test_opened": false
+      }
+    }
+  }
+]

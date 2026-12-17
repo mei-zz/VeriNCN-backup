@@ -1,0 +1,21 @@
+{
+  "state": "PASS",
+  "decoder_class": "CLASS_A_LINEAR_COLLAPSIBLE",
+  "audit_before_variant_implementation": true,
+  "R_RAW_shape": ["batch",32],
+  "Z_shape": ["batch",321],
+  "RAW_decoder": [353,64,32,1],
+  "SHARED_DUP_decoder": [385,64,32,1],
+  "activation": "ReLU after first and second Linear",
+  "bias": "one bias per Linear, no branch-specific bias",
+  "normalization": "B normalized in Z; no decoder normalization",
+  "dropout": false,
+  "branch_nonlinearity_before_merge": false,
+  "shared_duplicate_input": "concat(Z,R,R)",
+  "added_parameters": 2048,
+  "RAW_parameters": 28481,
+  "SHARED_DUP_parameters": 30529,
+  "algebraically_collapsible": true,
+  "floating_point_caveat": "collapsed GEMM reduction order differs; numerical equality and bit identity must be distinguished",
+  "test_opened": false
+}

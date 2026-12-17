@@ -1,0 +1,53 @@
+{
+  "state": "REGISTERED",
+  "workspace": "DCDLP-main",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "datasets": [
+    "cora",
+    "pubmed"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 5,
+  "arms": [
+    "Z",
+    "RAW",
+    "SHARED",
+    "CAPACITY",
+    "MEAN",
+    "MOM2",
+    "CONTEXT",
+    "SHUFFLE"
+  ],
+  "precheck_arms": [
+    "SHARED",
+    "CAPACITY",
+    "MOM2",
+    "SHUFFLE"
+  ],
+  "precheck_dataset_seed": [
+    "pubmed",
+    0
+  ],
+  "independent_replicates": 2,
+  "decoder": [
+    385,
+    58,
+    66,
+    1
+  ],
+  "psi": [
+    96,
+    4,
+    16
+  ],
+  "user_approved_exact_parameter_solution": true,
+  "trainable_parameters": 30529,
+  "workers": 6,
+  "threads_per_worker": 2,
+  "test_opened": false,
+  "no_rescue": true
+}

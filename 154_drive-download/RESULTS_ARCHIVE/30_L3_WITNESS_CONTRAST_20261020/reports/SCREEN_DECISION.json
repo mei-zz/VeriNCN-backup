@@ -1,0 +1,296 @@
+{
+  "decisions": [
+    {
+      "dataset": "cora",
+      "promote": true,
+      "qualifying_metrics": [
+        "ce",
+        "auc"
+      ],
+      "contrasts": [
+        {
+          "metric": "mrr",
+          "control": "NO_SOC",
+          "mean_delta": 0.01189670471430715,
+          "wins": 3,
+          "deltas": [
+            0.020780878891480503,
+            0.004796703085676701,
+            0.010112532165764243
+          ]
+        },
+        {
+          "metric": "mrr",
+          "control": "CAPACITY",
+          "mean_delta": -0.000968886953565895,
+          "wins": 2,
+          "deltas": [
+            0.0008777465358766889,
+            -0.004098014364173896,
+            0.00031360696759952233
+          ]
+        },
+        {
+          "metric": "hits10",
+          "control": "NO_SOC",
+          "mean_delta": 0.0038022813688213253,
+          "wins": 2,
+          "deltas": [
+            0.0038022813688213253,
+            0.0076045627376426506,
+            0.0
+          ]
+        },
+        {
+          "metric": "hits10",
+          "control": "CAPACITY",
+          "mean_delta": 0.0012674271229404417,
+          "wins": 1,
+          "deltas": [
+            0.0,
+            0.0038022813688213253,
+            0.0
+          ]
+        },
+        {
+          "metric": "hits20",
+          "control": "NO_SOC",
+          "mean_delta": 0.0,
+          "wins": 0,
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "metric": "hits20",
+          "control": "CAPACITY",
+          "mean_delta": 0.0,
+          "wins": 0,
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "metric": "ce",
+          "control": "NO_SOC",
+          "mean_delta": -0.010764609525866739,
+          "wins": 2,
+          "deltas": [
+            0.0008309498220028799,
+            -0.010104419891596605,
+            -0.02302035850800649
+          ]
+        },
+        {
+          "metric": "ce",
+          "control": "CAPACITY",
+          "mean_delta": -0.006897556531649714,
+          "wins": 2,
+          "deltas": [
+            0.0031208382613761576,
+            -0.007240233485932224,
+            -0.016573274370393076
+          ]
+        },
+        {
+          "metric": "auc",
+          "control": "NO_SOC",
+          "mean_delta": 0.0026611150467213593,
+          "wins": 3,
+          "deltas": [
+            0.002196793361187943,
+            0.0023377524613626965,
+            0.003448799317613438
+          ]
+        },
+        {
+          "metric": "auc",
+          "control": "CAPACITY",
+          "mean_delta": 0.00028456871334466466,
+          "wins": 3,
+          "deltas": [
+            0.00017565672483343953,
+            0.0005110670965317032,
+            0.00016698231866885127
+          ]
+        },
+        {
+          "metric": "ap",
+          "control": "NO_SOC",
+          "mean_delta": 0.015943164966682837,
+          "wins": 3,
+          "deltas": [
+            0.014543320588871644,
+            0.015176933443409535,
+            0.01810924086776733
+          ]
+        },
+        {
+          "metric": "ap",
+          "control": "CAPACITY",
+          "mean_delta": 0.0010215267162236863,
+          "wins": 1,
+          "deltas": [
+            -0.0008610019974875094,
+            0.004118774204992515,
+            -0.0001931920588339464
+          ]
+        }
+      ],
+      "rule": "same metric positive mean and >=2/3wins vs BOTH frozen NO_SOC and CAPACITY; no all-metric or significance requirement"
+    },
+    {
+      "dataset": "citeseer",
+      "promote": true,
+      "qualifying_metrics": [
+        "auc",
+        "ap"
+      ],
+      "contrasts": [
+        {
+          "metric": "mrr",
+          "control": "NO_SOC",
+          "mean_delta": -0.006663269363246275,
+          "wins": 1,
+          "deltas": [
+            -0.01817392940161333,
+            0.007807574217265745,
+            -0.009623452905391239
+          ]
+        },
+        {
+          "metric": "mrr",
+          "control": "CAPACITY",
+          "mean_delta": 0.0030847041512471383,
+          "wins": 1,
+          "deltas": [
+            -0.004031830678016712,
+            -0.0010679482045120592,
+            0.014353891336270186
+          ]
+        },
+        {
+          "metric": "hits10",
+          "control": "NO_SOC",
+          "mean_delta": 0.0,
+          "wins": 0,
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "metric": "hits10",
+          "control": "CAPACITY",
+          "mean_delta": -0.001468428781204123,
+          "wins": 0,
+          "deltas": [
+            0.0,
+            -0.004405286343612369,
+            0.0
+          ]
+        },
+        {
+          "metric": "hits20",
+          "control": "NO_SOC",
+          "mean_delta": 0.0,
+          "wins": 0,
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "metric": "hits20",
+          "control": "CAPACITY",
+          "mean_delta": 0.0,
+          "wins": 0,
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "metric": "ce",
+          "control": "NO_SOC",
+          "mean_delta": -0.003505696349971462,
+          "wins": 2,
+          "deltas": [
+            0.03104981912239152,
+            -0.012171128240316798,
+            -0.029395779931989108
+          ]
+        },
+        {
+          "metric": "ce",
+          "control": "CAPACITY",
+          "mean_delta": 0.007205813272840145,
+          "wins": 1,
+          "deltas": [
+            0.017866902658584788,
+            0.008051973392244727,
+            -0.0043014362323090805
+          ]
+        },
+        {
+          "metric": "auc",
+          "control": "NO_SOC",
+          "mean_delta": 7.164250551468705e-05,
+          "wins": 2,
+          "deltas": [
+            -0.0020643715189505585,
+            0.0018407110559103268,
+            0.00043858797958429285
+          ]
+        },
+        {
+          "metric": "auc",
+          "control": "CAPACITY",
+          "mean_delta": 0.0006234353470861246,
+          "wins": 2,
+          "deltas": [
+            0.00027460265093448566,
+            -4.900153311726552e-05,
+            0.0016447049234411537
+          ]
+        },
+        {
+          "metric": "ap",
+          "control": "NO_SOC",
+          "mean_delta": 0.001434592167456709,
+          "wins": 2,
+          "deltas": [
+            -0.004130217060761443,
+            0.005173113576565802,
+            0.003260879986565768
+          ]
+        },
+        {
+          "metric": "ap",
+          "control": "CAPACITY",
+          "mean_delta": 0.0031430367191018402,
+          "wins": 3,
+          "deltas": [
+            0.0005955539847910529,
+            0.0031235646775308323,
+            0.005709991494983635
+          ]
+        }
+      ],
+      "rule": "same metric positive mean and >=2/3wins vs BOTH frozen NO_SOC and CAPACITY; no all-metric or significance requirement"
+    }
+  ],
+  "promoted_datasets": [
+    "cora",
+    "citeseer"
+  ],
+  "protocol": "exploratory20epoch screen then same-trajectory100epoch continuation only; no temperature sweep",
+  "test_opened": false
+}

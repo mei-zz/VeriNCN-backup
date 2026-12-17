@@ -1,0 +1,1 @@
+R-HSPE incidence illustration. One shared support w with two endpoint-u and two endpoint-v incident hyperedges yields four hyperedge-pair tokens. Other members are omitted. This is a schematic of the frozen constructor, not independent native hypergraph observations. Reused without method changes from V3.1; native draw.io source retained.

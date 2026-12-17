@@ -1,0 +1,53 @@
+{
+  "innovation": "DSR",
+  "version": "V32 FINAL",
+  "status": "FROZEN",
+  "workspace": "DCDLP-main",
+  "git_commit": "5da7af3d282f4378b128a0ef8fb7f2e3503a9c74",
+  "experts": {
+    "R": {
+      "definition": "exact frozen R-HSPE",
+      "parameters": 75
+    },
+    "G": {
+      "definition": "target-masked V28 [log1p(lambda_G), lambda_G/max(1,min(masked endpoint degrees))]",
+      "parameters": 75
+    },
+    "P": {
+      "definition": "V30B PBD [log1p((D_u+D_v)/2), log1p(abs(D_u-D_v))]; D_x=P3^2/sum branch_count_x^2; zero for P3=0",
+      "parameters": 75
+    }
+  },
+  "router": {
+    "inputs": [
+      "log1p(R token count)",
+      "log1p(R support count)",
+      "log1p(P3)",
+      "log1p(P4)",
+      "log1p(masked degree sum)",
+      "log1p(masked degree imbalance)"
+    ],
+    "architecture": "Linear(6,8), ReLU, Linear(8,3), softmax",
+    "parameters": 83,
+    "initialization": "zero final layer, exact alpha=(1/3,1/3,1/3)",
+    "normalization": "five-epoch train-occurrence schedule only"
+  },
+  "full_added_parameters": 308,
+  "residual": "alpha_R*R+alpha_G*G+alpha_P*P added to NCNC logit",
+  "source": {
+    "path": "HYPERGRAPH_RESEARCH/DSR_V32/scripts/run32.py",
+    "sha256": "ebc70ac5a954019c5a67822c4e6274fcd8abf27f9936d4aaa5532918f16a21ed"
+  },
+  "dependencies": {
+    "HYPERGRAPH_RESEARCH/PBD_V30B/scripts/run30b.py": "0f2e5f5edcf8a6e20ac8c473e28359e6bae6718d63fdbed2c79a7be0927397f3",
+    "HYPERGRAPH_RESEARCH/PBD_V30B/scripts/features.py": "cb6c98c36b129ccd358151481d3f62a1742cbc76158b989b10020ed65f6263db",
+    "HYPERGRAPH_RESEARCH/DA_NBR_V30A/scripts/run30.py": "5cc6401f402a97b4c836a3370333cfcff62bcaa97cd752cac4699bb99405e170",
+    "HYPERGRAPH_RESEARCH/DA_NBR_V30A/scripts/paths.py": "e19c3981a923296355286fb70ce5d5263b4773f11af8471437b7db1eca5065e5",
+    "HYPERGRAPH_RESEARCH/DA_NBR_V30A/scripts/precheck.py": "b6bfb6e41a55906fb97d0767a95697867bdfd1497fbb5efafd99e520edc42c8d",
+    "HYPERGRAPH_RESEARCH/PAPER_SPRINT_01/scripts/sprint01.py": "8a8e002c51891679b8cad2fc6f55de3342e93af39b0221ffa50d5ecc4072534d",
+    "HYPERGRAPH_RESEARCH/R_HSPE_STRONG_BACKBONE_V17_4/scripts/strong174.py": "b0c47242f77ba3156d6267a1503d6adc0ec323000b4c7f69f8e46fcfc9f901f2",
+    "HYPERGRAPH_RESEARCH/R_HSPE_BENCHMARK_V17_3/scripts/benchmark173.py": "0a89c2028b6f374936c014cd681be58af5ba82af97db461fd360edf1dad5c770"
+  },
+  "historical_report_bug": "retrospective KeyError('A6'); prior integrity audit states all training finished and test was not opened",
+  "modified": false
+}

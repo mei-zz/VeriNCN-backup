@@ -1,0 +1,110 @@
+{
+  "STATUS.json": {
+    "state": "RUNNING",
+    "completed": 0,
+    "total": 9,
+    "active": [
+      {
+        "pid": 1949969,
+        "arm": "NCNC",
+        "seed": 0
+      },
+      {
+        "pid": 1950805,
+        "arm": "NCNC",
+        "seed": 1
+      }
+    ],
+    "pending": [
+      {
+        "arm": "NCNC",
+        "seed": 2
+      }
+    ],
+    "exact_features_pid": 1950803,
+    "buddy_preparation_pid": null,
+    "test_opened": false,
+    "linkmoe_stage": "SOURCE_PINNED_NEXT_STAGE_AFTER_THIS_SCREEN",
+    "adaptive_l3_implemented": false
+  },
+  "cache/INPUT_READY.json": {
+    "state": "COMPLETE",
+    "nodes": 235868,
+    "train_occurrences": 1179052,
+    "train_unique_edges": 967632,
+    "valid_positive": 60084,
+    "valid_global_negatives": 100000,
+    "all_cached_candidates": 4636534,
+    "input_hashes": {
+      "x": "6f333d73b071a13998c8b8dfd37618a936775eeed6c806001c44eb74b86d4b05",
+      "train": "1220454ed5fea49d033f7aedaa68fd74836b8a0df481228b7f04e9bef124367e",
+      "valid_pos": "93c4d425a4d4d1e98e92807180471955c581f2518656e42ecf746bbfa00dccf9",
+      "valid_neg": "a8d9a2abedd2300f2237566342f1993ac7ff24d80fa0e7e4e276ee1a0dfe8007"
+    },
+    "test_deserialized": false,
+    "official_time_split": true,
+    "weighted_graph": false,
+    "multigraph_collapsed_for_message_passing": true,
+    "negative_pool": "one uniform train-nonedge per train occurrence per seed; fixed across20epochs, paired across three methods; not filtered using heldout labels"
+  },
+  "cache/proposed_progress.json": {
+    "state": "PREPARING_EXACT_FEATURES",
+    "done": 73728,
+    "total": 4636534,
+    "seconds": 9.31904006190598,
+    "compressed_unique_tokens": 1844745,
+    "original_token_multiplicity": 147180406,
+    "test_opened": false
+  },
+  "reports/SANITY.json": {
+    "state": "PASS",
+    "candidate_checks": 196,
+    "token_multiset_exact": true,
+    "weighted_pooling_max_error": 2.384185791015625e-07,
+    "graph_exact": true,
+    "p3_p4_bruteforce": true,
+    "pbd_bruteforce": true,
+    "endpoint_swap_exact": true,
+    "test_opened": false
+  },
+  "reports/NCNC_SMOKE.json": {
+    "state": "PASS",
+    "loss": 1.4440076351165771,
+    "peak_gpu_mib": 1594.498046875,
+    "parameter_count": 38147,
+    "test_opened": false
+  },
+  "reports/FEATURE_SCALE_PILOT.json": {
+    "pairs": 4096,
+    "unique_tokens": 161050,
+    "multiplicity": 12790130,
+    "seconds": 1.1453897086903453,
+    "chunk_bytes": 1227098,
+    "estimated_compressed_cache_bytes": 1389033593.3427734,
+    "estimated_flat_bytes": 6445724055.96875,
+    "no_token_or_path_cap": true,
+    "storage": "RAM derived cache; dataset/checkpoints persistent"
+  },
+  "progress": {
+    "results/NCNC/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "NCNC",
+      "seed": 0,
+      "epoch": 3,
+      "epochs": 20,
+      "loss": 0.0840618358208583,
+      "seconds": 55.79219029750675,
+      "test_opened": false
+    }
+  },
+  "gpu": "100, 4920, 16384",
+  "free_bytes": 9428320256,
+  "tails": {
+    "NCNC_seed1.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "inputs.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "ncnc_smoke.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+    "NCNC_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nEPOCH NCNC 0 1 0.16673226612848002\nEPOCH NCNC 0 2 0.11061868055925503\nEPOCH NCNC 0 3 0.0840618358208583\n",
+    "sanity.log": "port pynvml  # type: ignore[import]\n/home/ubuntu/DCDLP-main/PAPER_OGBL_COLLAB_20261019/sanity.py:43: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n  err=float((x.mean(0)-weighted).abs().max());maxerror=max(maxerror,err);assert err<2e-6 and torch.allclose(x.max(0).values,compressed.max(0).values,atol=1e-7)\n{\"state\": \"PASS\", \"candidate_checks\": 196, \"token_multiset_exact\": true, \"weighted_pooling_max_error\": 2.384185791015625e-07, \"graph_exact\": true, \"p3_p4_bruteforce\": true, \"pbd_bruteforce\": true, \"endpoint_swap_exact\": true, \"test_opened\": false}\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n/home/ubuntu/DCDLP-main/PAPER_OGBL_COLLAB_20261019/sanity.py:43: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n  err=float((x.mean(0)-weighted).abs().max());maxerror=max(maxerror,err);assert err<2e-6 and torch.allclose(x.max(0).values,compressed.max(0).values,atol=1e-7)\n{\"state\": \"PASS\", \"candidate_checks\": 196, \"token_multiset_exact\": true, \"weighted_pooling_max_error\": 2.384185791015625e-07, \"graph_exact\": true, \"p3_p4_bruteforce\": true, \"pbd_bruteforce\": true, \"endpoint_swap_exact\": true, \"test_opened\": false}\n",
+    "features.log": "u/DCDLP-main/PAPER_OGBL_COLLAB_20261019/runner.py\", line 76, in prepare_proposed\n    chunks=HERE/'cache/proposed_chunks';chunks.mkdir(exist_ok=True);start=time.perf_counter();tot=0;unique=0\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/pathlib.py\", line 1116, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [Errno 17] File exists: '/home/ubuntu/DCDLP-main/PAPER_OGBL_COLLAB_20261019/cache/proposed_chunks'\n/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nFEATURE_CHUNK 4096 4636534 unique 161050 T 12790130\nFEATURE_CHUNK 8192 4636534 unique 225519 T 13656056\nFEATURE_CHUNK 12288 4636534 unique 360909 T 24022213\nFEATURE_CHUNK 16384 4636534 unique 435353 T 27583629\nFEATURE_CHUNK 20480 4636534 unique 485910 T 31914786\nFEATURE_CHUNK 24576 4636534 unique 771406 T 53320075\nFEATURE_CHUNK 28672 4636534 unique 823771 T 64274236\nFEATURE_CHUNK 32768 4636534 unique 877580 T 65938325\nFEATURE_CHUNK 36864 4636534 unique 944163 T 66927385\nFEATURE_CHUNK 40960 4636534 unique 1020887 T 68406010\nFEATURE_CHUNK 45056 4636534 unique 1087478 T 69206243\nFEATURE_CHUNK 49152 4636534 unique 1275845 T 77796115\nFEATURE_CHUNK 53248 4636534 unique 1338608 T 100514802\nFEATURE_CHUNK 57344 4636534 unique 1418695 T 102916012\nFEATURE_CHUNK 61440 4636534 unique 1469647 T 108192980\nFEATURE_CHUNK 65536 4636534 unique 1591548 T 124497928\nFEATURE_CHUNK 69632 4636534 unique 1799353 T 144746097\nFEATURE_CHUNK 73728 4636534 unique 1844745 T 147180406\n"
+  }
+}

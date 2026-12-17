@@ -1,0 +1,112 @@
+{
+  "state": "COMPLETE",
+  "dataset": "pubmed",
+  "seed": 1,
+  "arm": "B1",
+  "host": "NCN",
+  "epochs": 5,
+  "validation": {
+    "mrr": 0.9054507703988751,
+    "hits10": 0.9981949458483754,
+    "hits20": 1.0,
+    "ce": 0.1532639341651964,
+    "auc": 0.9861825283628093,
+    "ap": 0.8228141068467242
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.9558883176909553,
+      "seconds": 2.0933336773887277
+    },
+    {
+      "epoch": 2,
+      "loss": 0.534646737906668,
+      "seconds": 1.853624009527266
+    },
+    {
+      "epoch": 3,
+      "loss": 0.42234883540206486,
+      "seconds": 1.7650198237970471
+    },
+    {
+      "epoch": 4,
+      "loss": 0.37020354800754124,
+      "seconds": 1.539498400874436
+    },
+    {
+      "epoch": 5,
+      "loss": 0.3389663216140535,
+      "seconds": 1.9044490745291114
+    }
+  ],
+  "trace": [
+    {
+      "epoch": 1,
+      "negative_hash": "014b9cf77fb27f13cd75a851a86332fc15faf38d1df55ea34e2e4e5b79a0a586",
+      "permutation_hash": "2dc451a07b2d464f20e022b61670433c1746f84b7432a3a47e5212af6473bb1d",
+      "cpu_rng_hash": "2f9a5255e86799990e94bec88d3655361fb585e7b7d3628419b436547b2b8ad9",
+      "cuda_rng_hash": "0cc774b7d45a78f3d106e4c82ee1c21e93be6be0903917c1c84854fb082f0904"
+    },
+    {
+      "epoch": 2,
+      "negative_hash": "b0da73a0da558ed97281c0d421b84154881aafdbcd1da9a90be409bd69798bb3",
+      "permutation_hash": "eb3a7ec1a1d46f4d3c9d7a8cbdd1c10ab9f8fb478b26912a44c8aa72190e37a3",
+      "cpu_rng_hash": "2f9a5255e86799990e94bec88d3655361fb585e7b7d3628419b436547b2b8ad9",
+      "cuda_rng_hash": "66632fb5cdd4f378550a141bedd601cb7f376b256762c38713b7f916717319a6"
+    },
+    {
+      "epoch": 3,
+      "negative_hash": "30989ed2db49ddd0067a75b236894fb7bb01760f05c89222d68c2d094c02e461",
+      "permutation_hash": "456c2bc1d0f4f07a78460c60060f8bb55ce822189b90119475390f695539eb98",
+      "cpu_rng_hash": "2f9a5255e86799990e94bec88d3655361fb585e7b7d3628419b436547b2b8ad9",
+      "cuda_rng_hash": "394a7913bb9ac8487bea2d4c1a233555c0edab9dd31db00b8ecfe83b76359c8e"
+    },
+    {
+      "epoch": 4,
+      "negative_hash": "09dba4e0f349efcf5f62a811a37aad1e9ffedf94b8d4e948360350a3553f74c0",
+      "permutation_hash": "fcc8b37a2e154c1ed131635f703f330467d630aa2b0686f71596c3458dbd43fc",
+      "cpu_rng_hash": "2f9a5255e86799990e94bec88d3655361fb585e7b7d3628419b436547b2b8ad9",
+      "cuda_rng_hash": "70a85547715b09bffd8a46970f5fce37d83612ce5e03ecb072083514de0a3289"
+    },
+    {
+      "epoch": 5,
+      "negative_hash": "b079e516032b25f4da1c98c705f9fc06a4bb80b5a8a5894a3057041a2362a4eb",
+      "permutation_hash": "f72f95260d88adc3abc66ec73c742bc5768d18afca0c84c5670464d081b2e9ec",
+      "cpu_rng_hash": "2f9a5255e86799990e94bec88d3655361fb585e7b7d3628419b436547b2b8ad9",
+      "cuda_rng_hash": "d86cee06bc570f5ade50b859c7b4d675e311ebae1cc205ae169cef027f0fffbc"
+    }
+  ],
+  "parameter_audit": {
+    "base_arm": "A1",
+    "feature": null,
+    "host": "NCN",
+    "initial_backbone_hash": "a05dbf336d06e7c6e87554fb82ec196638c5923105241c883f6843541af58ccb",
+    "initial_base_model_hash": "2dc9d5ec9904bcf47440de2db5e68103b993c78b48b63be243effba86f648ea6",
+    "initial_full_model_hash": "2dc9d5ec9904bcf47440de2db5e68103b993c78b48b63be243effba86f648ea6",
+    "total_parameters": 525390,
+    "added_parameters": 75,
+    "base_parameters": 525315,
+    "slots": [
+      {
+        "kind": "R",
+        "slot": 0,
+        "sha256": "ffb3667d9c60f46402bd1b83dc2142b73678f036220ba8d922e89723fc71eec1"
+      }
+    ]
+  },
+  "train_seconds": 9.158482325263321,
+  "validation_seconds": 2.8508910313248634,
+  "wall_seconds": 12.050578367896378,
+  "peak_cpu_rss_mib": 1891.109375,
+  "peak_gpu_mib": 1031.056640625,
+  "checkpoint_sha256": "cdc89fd57a3b117fa2776c696483139666e7df89333d96cde6b2978ec32742bc",
+  "schedule_hash": "9e07c1739f5666e860e335ac19380cd460ca124d7a1079c5efbddb214ced1887",
+  "input_hashes": {
+    "x": "4f1804517a3fab22c6ae1df7674c6a194acefcd242dc843930da79ce9ea6f681",
+    "train": "ddc4018b501bdbadb891d8759d854e45b91926570bc7c95ebd4d42406191f1c8",
+    "valid_pos": "749f12b35b6512237bd319685040f98df63fcba9c67d447bb520e184d6540098",
+    "valid_neg": "2f75dfa7ecec8a8994c772f8e4df4f372f94e62b27e224b24c23fba362f1dacd"
+  },
+  "test_scored": false
+}

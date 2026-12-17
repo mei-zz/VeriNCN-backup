@@ -1,0 +1,12 @@
+# V27 mandatory data/masking audit, before HDP computation
+
+1. Target is an undirected citation-network node-pair link in Cora/PubMed, using the frozen canonical train/validation candidate populations. This is not prediction of an unknown native hyperedge ID.
+2. Actual available hypergraph is canonical training raw-star incidence: each active center c defines the sorted unique set {c and train neighbors}. It is derived from the training graph, not a new native hypergraph dataset. Hyperedge identity is the center ID even when member sets coincide.
+3. Canonical target masking reconstructs deletion of a training-visible candidate edge (u,v): remove v from u's star and u from v's star; stars disappear when the remaining center has no neighbor. Corresponding endpoint incident sets exclude the opposite center and degree1 own-center star. Every other star is unchanged.
+4. Validation positive links are absent from train; no hyperedge is created from held-out target existence. Other training-visible stars may contain both endpoints via observed common neighbors; this is indirect evidence, not insertion of a validation edge.
+5. HDP applies the same deletion to membership and incidence first, then additionally excludes every endpoint-side star still containing the other endpoint. It uses only endpoint-exclusive sets. The projected-graph control uses the full SAME masked hypergraph, including training-visible common stars, as required; no candidate's deleted training-edge membership contribution remains. Projection can still connect the endpoints through observed third-center co-membership.
+6. YES: adjacency, members and features use train only; masking tests train adjacency structurally, never labels. Same function for all candidates.
+7. SHARED-DUP uses the literal historical V22 implementation/initialization, original encoder/relation/decoder/trainer. Added residual variants keep this architecture, with canonical parameters trainable; frozen refers to architecture definition and NCNC backbone, not freezing SHARED's learned weights.
+8. Node->hyperedges and hyperedge->nodes are available via canonical incident/raw-star reconstruction. A candidate-masked unweighted2-section is computed locally by unioning member sets. No weighted projection or new upstream encoder is required.
+
+MASKING_AUDIT: PASS. Leakage-free local incidence applicable. Hyperedge resources may not be reused by matched paths; ordinary support nodes may be shared. No test access or CHRI token modification.

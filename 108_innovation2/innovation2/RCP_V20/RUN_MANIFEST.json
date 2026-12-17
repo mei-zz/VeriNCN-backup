@@ -1,0 +1,58 @@
+{
+  "state": "REGISTERED",
+  "created_at": 1791204419.516645,
+  "workspace": "DCDLP-main",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "precheck": {
+    "dataset": "pubmed",
+    "seed": 0,
+    "arms": [
+      "RCP",
+      "RANDOM",
+      "ABS"
+    ],
+    "replicates": 2,
+    "epochs": 5
+  },
+  "phase_A": {
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 5,
+    "arms": [
+      "Z",
+      "RAW",
+      "RCP",
+      "RANDOM",
+      "SINGLE",
+      "ABS"
+    ]
+  },
+  "retention_ratios": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "score": "single linear 16->1",
+  "pool": "segment sum / ceil ratio count",
+  "decoder": "449->64->32->1 for pyramid; SINGLE fills T25 and zeros other 80 dimensions",
+  "training": "canonical Adam, BCE, LR, batch, seed schedule; frozen evaluation backbone and canonical feature caches",
+  "hard_sort_gradient": "sort indices are non-differentiable; selected tokens remain differentiable; scorer receives no task gradient in standard torch.argsort",
+  "random_order": "SHA256(dataset,seed,oriented candidate endpoints,N), independent per candidate; produces a deterministic permutation of 0..N-1",
+  "ABS": "L2 norm sort; score_layer retained in module for matched implementation but is unused and receives no gradient",
+  "RAW_WIDE": {
+    "state": "NOT_RUN",
+    "reason": "Optional parameter-matched MLP branch adds an arbitrary comparator architecture; no simple fair match needed for mandatory controls."
+  },
+  "test_opened": false,
+  "citeseer_run": false,
+  "phase_B_run": false,
+  "innovation1_modified": false
+}

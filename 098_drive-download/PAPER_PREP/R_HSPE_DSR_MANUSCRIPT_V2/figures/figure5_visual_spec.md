@@ -1,0 +1,3 @@
+# Figure 5 visual specification
+
+Candidate and target-masked training-visible graph feed fixed R-HSPE, projected GRAPH and PBD feature construction. Three learned 75-parameter residual experts feed a soft weighted residual sum. A separate six-value symmetric state drives an 83-parameter 6→8→3 softmax router; the weights sum to one. The weighted residual and unchanged NCNC host score meet at an explicit addition node to form the final link score. No discrete expert selection or causal attribution is implied. Lavender indicates feature/state construction, coral learned modules, slate blue the existing host, green the output.

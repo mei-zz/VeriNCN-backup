@@ -1,0 +1,1 @@
+Matched33parameter semantic-head ablations on the DSR host. Test MRR means±sampleSD across10paired seeds. The full[c,r]head is predeclared. Removing endpoint cosine slightly increases PubMed mean MRR but decreases Cora/CiteSeer, so direct-cosine necessity is dataset-dependent. No variant is substituted for the main method after test inspection.

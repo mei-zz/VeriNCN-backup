@@ -1,0 +1,92 @@
+{
+  "state": "REGISTERED",
+  "task": "CHRI_V18",
+  "created_at": 1791183930.0598748,
+  "datasets": [
+    "cora",
+    "pubmed"
+  ],
+  "phase_a": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 5,
+    "arms": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ]
+  },
+  "phase_b": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 10,
+    "arms": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ]
+  },
+  "backbone": "frozen, seed-paired V17.4 C0 NCNC fixed-final-10 checkpoints; never optimized",
+  "matching": "train-only normalized B/P; block PCA; kNN32; candidate-key self exclusion; labels not used",
+  "hyperedge_encoder": [
+    33,
+    32,
+    16
+  ],
+  "relation_encoder": [
+    48,
+    32,
+    16
+  ],
+  "decoder": [
+    353,
+    64,
+    32,
+    1
+  ],
+  "module_z_decoder": [
+    321,
+    64,
+    32,
+    1
+  ],
+  "module_nuisance": [
+    321,
+    32,
+    32
+  ],
+  "module_correction": [
+    32,
+    32,
+    1
+  ],
+  "lambda_nuisance": 1.0,
+  "lambda_conditional_null": 1.0,
+  "permutations": 500,
+  "heuristic_subset": "closest one of original 20 negatives/query; lowest 25% matching distances; no replacement",
+  "heuristic_disappearance_epsilon_ce": 0.0001,
+  "heuristic_disappearance_epsilon_mrr": 0.0001,
+  "training": "official 1:1 sum log-sigmoid loss; official batch/floor iterator policy; fixed final epoch",
+  "primary_ce": "ordinary binary CE over frozen 1 positive+20 negatives/query; balanced CE also reported",
+  "auxiliary_optimizer": "Adam, canonical predictor learning rate per dataset, weight_decay=0",
+  "concurrency": {
+    "backbone_cache_workers": 2,
+    "auxiliary_training_workers": 3,
+    "matching_cpu_threads": 24
+  },
+  "test_accessed": false,
+  "innovation1": "FINAL_FROZEN",
+  "innovation3": "NOT_STARTED"
+}

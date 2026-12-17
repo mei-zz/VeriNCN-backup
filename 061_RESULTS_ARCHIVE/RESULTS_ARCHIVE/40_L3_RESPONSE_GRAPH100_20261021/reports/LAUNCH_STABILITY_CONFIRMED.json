@@ -1,0 +1,119 @@
+{
+  "state": "STABLE_FOREGROUND_STOP",
+  "verified_at_utc": "2026-10-21T12:37:08Z",
+  "workspace": "DCDLP-main",
+  "server": "10.16.126.245",
+  "environment": "mei_env",
+  "status": {
+    "state": "RUNNING",
+    "completed": 1,
+    "total": 12,
+    "pending": 5,
+    "active": [
+      {
+        "pid": 3073439,
+        "arm": "RG",
+        "seed": 0
+      },
+      {
+        "pid": 3073520,
+        "arm": "RAW_G",
+        "seed": 0
+      },
+      {
+        "pid": 3073604,
+        "arm": "RESP_SET",
+        "seed": 0
+      },
+      {
+        "pid": 3073691,
+        "arm": "M0",
+        "seed": 1
+      },
+      {
+        "pid": 3073772,
+        "arm": "RG",
+        "seed": 1
+      },
+      {
+        "pid": 3074821,
+        "arm": "RAW_G",
+        "seed": 1
+      }
+    ],
+    "max_workers": 6,
+    "epochs": 100,
+    "test_opened": false
+  },
+  "progress": {
+    "results/RESP_SET/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "RESP_SET",
+      "seed": 0,
+      "epoch": 79,
+      "epochs": 100,
+      "loss": 0.15356169119477273,
+      "test_opened": false
+    },
+    "results/RAW_G/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "RAW_G",
+      "seed": 1,
+      "epoch": 18,
+      "epochs": 100,
+      "loss": 0.2784701153635979,
+      "test_opened": false
+    },
+    "results/RAW_G/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "RAW_G",
+      "seed": 0,
+      "epoch": 85,
+      "epochs": 100,
+      "loss": 0.138703802973032,
+      "test_opened": false
+    },
+    "results/M0/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "M0",
+      "seed": 1,
+      "epoch": 94,
+      "epochs": 100,
+      "loss": 0.15959156155586243,
+      "test_opened": false
+    },
+    "results/M0/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 100,
+      "test_opened": false
+    },
+    "results/RG/seed1/progress.json": {
+      "state": "TRAINING",
+      "arm": "RG",
+      "seed": 1,
+      "epoch": 70,
+      "epochs": 100,
+      "loss": 0.14397803619503974,
+      "test_opened": false
+    },
+    "results/RG/seed0/progress.json": {
+      "state": "TRAINING",
+      "arm": "RG",
+      "seed": 0,
+      "epoch": 96,
+      "epochs": 100,
+      "loss": 0.13399454355239868,
+      "test_opened": false
+    }
+  },
+  "gpu": "99, 5148, 10997",
+  "disk_free": 3136491520,
+  "source_hashes_match": true,
+  "preflight_pass": true,
+  "batch_reference_pass": true,
+  "training_errors": {},
+  "initial_compatibility_fix": "Numba float(bool) replaced with explicit1/0 before any formal fit; backup infrastructure_revisions retained",
+  "test_opened": false,
+  "new_split": false,
+  "old_l3_reference_not_hard_gate": true
+}

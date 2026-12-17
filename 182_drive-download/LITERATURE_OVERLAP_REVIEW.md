@@ -1,0 +1,7 @@
+# Literature overlap review (primary full texts,2026-10-25)
+
+- [Linkless Link Prediction via Relational Distillation](https://arxiv.org/html/2210.05801v3), §3.1 Eq3 already describes supervised logit-matching KD; §3.3 Eq5/6 uses anchor-conditioned rank/distribution matching. Stage60 POINT is a standard logit-KD control; MARGIN is Bernoulli KL over existing scheduled positive/negative logit differences under train-graph dropout, not their hinge/anchor construction. This difference does not establish priority or independent method novelty.
+- [PREM-SEAL](https://link.springer.com/article/10.1007/s44443-026-00849-6), §1 and §4: target-removed local perturbation views, frozen SEAL encoders, edge-view aggregation and optional consistency. Stage60 preserves the existing full model and changes only training supervision, with single clean-graph inference. Multi-view/consistency/robustness alone cannot be called new.
+- Existing project V35A already investigated supervised N-pair and hard-negative weighting. Stage60 uses fixed teacher agreement, not a renamed hard-negative loss. No negative mining, extra representation, gate or attention is introduced.
+
+Conclusion: substantial general-method overlap risk. The experiment is justified by project performance evidence; a metric gain would first support a training improvement, not a new L3 structural mechanism. Further precise novelty review is conditional on useful results. No claim of universal or guaranteed improvement; no Q2/Q3 acceptance prediction.

@@ -1,0 +1,7 @@
+idea_id,family,closest_prior_art,structural_distinction,novelty_risk,precheck_status,decision
+I3-A,support-partitioned candidate tokens,"Deep Sets; Set Transformer; incidence hypergraph encoders; graph-derived hypergraph LP; SEAL","Preserve token-to-support assignment and cross-support organization beyond flat multiset",HIGH,REAL_VALIDATION_COVERAGE_ZERO; only one train-only Cora bucket (2/51168 pooled keys),REJECT_NO_TRAINING
+I3-B,candidate-local role quotient,"SEAL; ELPH/BUDDY; Neo-GNN; NCNC","Must add a defined operator beyond enclosing subgraph and structural sketches",HIGH,NOT_RUN,DEFER
+I3-C,structural consistency,"NCNC; classical heuristics; path interaction LP","Must not reduce algebraically to P3/PBD/BCR or previous CHRI family",HIGH,NOT_RUN,DEFER
+I3-D,redundancy-aware selection,"Link-MoE; LPFormer; DSR","Generic candidate routing is known",HIGH,NOT_RUN,DEFER
+I3-E1,exclusive-branch vertex-disjoint 3-hop packing,"Local Path/Katz; LEAP path aggregation; Sun et al. 2025 connectivity preference; Menger connectivity","Maximum matching in the exclusive-neighborhood cross-edge graph; toy distinguishes M from P3/PBD/BCR, branch-degree marginals and C4",HIGH,REAL_CANDIDATE_COVERAGE_AND_CONTROL_GATES_FAIL,REJECT_NO_TRAINING
+I3-E2,cross-support star-incidence concordance,"Higher-order graphlet/motif LP; hypergraph motif prediction; SEAL",Candidate-conditioned paired support-center overlap beyond R-HSPE token groups, HIGH,REAL_VALIDATION_IDENTIFIABILITY_ZERO_AND_COVERAGE_FAIL,REJECT_NO_TRAINING

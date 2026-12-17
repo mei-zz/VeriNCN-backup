@@ -1,0 +1,76 @@
+{
+  "state": "REGISTERED",
+  "created_at": 1791201896.908981,
+  "workspace": "DCDLP-main",
+  "server_checkout": "/home/ubuntu/lchr_v2",
+  "canonical_protocol": "CHRI_DETERMINISTIC_CANONICAL_PROTOCOL_V1",
+  "precheck": {
+    "dataset": "pubmed",
+    "seed": 0,
+    "arms": [
+      "FCI",
+      "DIRECT",
+      "SHUFFLE"
+    ],
+    "replicates": 2,
+    "epochs": 5
+  },
+  "phase_A": {
+    "datasets": [
+      "cora",
+      "pubmed"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "arms": [
+      "Z",
+      "RAW",
+      "FCI",
+      "DIRECT",
+      "SHUFFLE",
+      "FCI_U",
+      "FCI_V"
+    ],
+    "epochs": 5
+  },
+  "psi": [
+    16,
+    16,
+    16
+  ],
+  "FCI_pool": "mean,max,rms,valid: 49 dimensions",
+  "decoder": [
+    402,
+    64,
+    32,
+    1
+  ],
+  "decoder_initialization": "canonical RAW first353 columns/bias/later layers copied exactly; same seed19000 for added columns and psi across new arms; final layer zero",
+  "canonical_token_capture": "relation forward hook captures exact phi outputs used by verified RAW segment pooling; endpoints and RAW branch unchanged",
+  "shuffle": "SHA256 experiment seed plus oriented candidate IDs and field shape; deterministic full-cell permutation within candidate, not a row/column permutation; RAW tokens untouched",
+  "small_sets": "all new arms use identical m>=2,n>=2 validity; branch output49 exactly zero otherwise, including DIRECT and one-sided controls",
+  "A7_NULL": {
+    "state": "NOT_RUN",
+    "reason": "Zero branch output removes effective capacity; mandatory parameter-matched DIRECT is used."
+  },
+  "optimizer": "canonical Adam, weight_decay0",
+  "learning_rate": {
+    "cora": 0.0024,
+    "pubmed": 0.002
+  },
+  "batch_size": {
+    "cora": 1152,
+    "pubmed": 2048
+  },
+  "microbatch": 256,
+  "parallel_jobs": 6,
+  "threads_per_job": 2,
+  "ranking_neutral_tolerance": 1e-08,
+  "test_opened": false,
+  "innovation1_modified": false,
+  "historical_CHRI_modified": false,
+  "raw_encoder_policy": "canonical architecture, initialization and supervised end-to-end training; no representation replacement"
+}

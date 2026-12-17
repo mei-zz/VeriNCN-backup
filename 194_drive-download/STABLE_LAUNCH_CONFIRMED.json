@@ -1,0 +1,294 @@
+{
+  "confirmed_at": "2026-10-23T11:58:40.849405+08:00",
+  "state": "ALL_FOUR_SERVERS_FORMAL_TRAINING_VERIFIED",
+  "new_fit_budgets": {
+    "direction1": 18,
+    "direction2": 30,
+    "direction3": 24,
+    "direction4": 18
+  },
+  "total_new_fits": 90,
+  "test_opened": false,
+  "foreground_monitoring_stopped_after_confirmation": true,
+  "servers": {
+    "1": {
+      "task": "L3_FROZEN_HOST_DIAG_20261023",
+      "state": "RUNNING",
+      "progress": {
+        "cora/results/FROZEN_RESP/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "cora/results/FROZEN_RESP/seed1/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "cora/results/JOINT_RESP/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "cora/results/FROZEN_RAW/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "cora/results/FROZEN_RAW/seed1/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "pubmed/results/FROZEN_RESP/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "pubmed/results/FROZEN_RESP/seed1/progress.json": {
+          "state": "TRAINING",
+          "dataset": "pubmed",
+          "arm": "FROZEN_RESP",
+          "seed": 1,
+          "epoch": 1,
+          "epochs": 100,
+          "cumulative_epoch": 101,
+          "loss": 0.0705991948230399,
+          "test_opened": false
+        },
+        "pubmed/results/JOINT_RESP/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "pubmed/results/FROZEN_RAW/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "pubmed/results/FROZEN_RAW/seed1/progress.json": {
+          "state": "TRAINING",
+          "dataset": "pubmed",
+          "arm": "FROZEN_RAW",
+          "seed": 1,
+          "epoch": 93,
+          "epochs": 100,
+          "cumulative_epoch": 193,
+          "loss": 0.05930620307723681,
+          "test_opened": false
+        }
+      },
+      "status": {
+        "state": "RUNNING",
+        "pid": 412541,
+        "completed": 8,
+        "total": 18,
+        "running": [
+          {
+            "pid": 414164,
+            "job": [
+              "pubmed",
+              "FROZEN_RAW",
+              1
+            ]
+          },
+          {
+            "pid": 414853,
+            "job": [
+              "pubmed",
+              "FROZEN_RESP",
+              1
+            ]
+          }
+        ],
+        "queued": 8,
+        "gpu_free_mib": 12107,
+        "test_opened": false
+      }
+    },
+    "2": {
+      "task": "L3_MISSING_ADAPT_TRAIN_20261022",
+      "state": "TRAINING",
+      "progress": {
+        "results/cora/CLEAN_CAP/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "results/cora/AUG_CAP/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "results/pubmed/CLEAN_CAP/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "results/pubmed/AUG_CAP/seed0/progress.json": {
+          "state": "TRAINING",
+          "epoch": 99,
+          "epochs": 100,
+          "dataset": "pubmed",
+          "seed": 0,
+          "arm": "AUG_CAP",
+          "loss": 0.13347852850953737,
+          "elapsed_seconds": 569.3494638390839,
+          "test_opened": false
+        }
+      },
+      "status": {
+        "state": "TRAINING",
+        "controller_pid": 3809459,
+        "worker_pid": 3814864,
+        "job": [
+          "pubmed",
+          "AUG_CAP",
+          0
+        ],
+        "completed": [
+          [
+            "cora",
+            "CLEAN_CAP",
+            0
+          ],
+          [
+            "pubmed",
+            "CLEAN_CAP",
+            0
+          ],
+          [
+            "cora",
+            "AUG_CAP",
+            0
+          ]
+        ],
+        "total": 30,
+        "test_opened": false
+      }
+    },
+    "3": {
+      "task": "L3_GEOM_RESIDUAL_20261023",
+      "state": "RUNNING",
+      "progress": {
+        "pubmed/cache/progress.json": {
+          "stage": "RESIDUAL_CACHE",
+          "dataset": "pubmed",
+          "seed": 2,
+          "split": "valid",
+          "seconds": 531.2004053844139,
+          "test_opened": false
+        },
+        "pubmed/results/RESP_SET/seed0/progress.json": {
+          "state": "TRAINING",
+          "arm": "RESP_SET",
+          "seed": 0,
+          "epoch": 12,
+          "epochs": 100,
+          "loss": 0.2030807774927881,
+          "test_opened": false
+        },
+        "cora/cache/progress.json": {
+          "stage": "RESIDUAL_CACHE",
+          "dataset": "cora",
+          "seed": 2,
+          "split": "valid",
+          "seconds": 55.349414887838066,
+          "test_opened": false
+        },
+        "cora/results/RESP_SET/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "cora/results/RAW_SET/seed0/progress.json": {
+          "state": "TRAINING",
+          "arm": "RAW_SET",
+          "seed": 0,
+          "epoch": 12,
+          "epochs": 100,
+          "loss": 0.7457429965337118,
+          "test_opened": false
+        }
+      },
+      "status": {
+        "state": "RUNNING",
+        "pid": 1626595,
+        "total": 24,
+        "completed": 1,
+        "queued": 21,
+        "running": [
+          {
+            "pid": 1634612,
+            "job": [
+              "pubmed",
+              "RESP_SET",
+              0
+            ]
+          },
+          {
+            "pid": 1635632,
+            "job": [
+              "cora",
+              "RAW_SET",
+              0
+            ]
+          }
+        ],
+        "gpu_free_mib": 7678,
+        "test_opened": false
+      }
+    },
+    "4": {
+      "task": "L3_COALITION_COVERAGE_20261023",
+      "state": "TRAINING",
+      "progress": {
+        "citeseer/base_events/citeseer/cache/progress.json": {
+          "split": "valid",
+          "candidates_done": 4766,
+          "total": 4766,
+          "seconds": 17.997745239175856
+        },
+        "citeseer/results/FULL_EVENT/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "citeseer/results/ROLE_RANDOM/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "citeseer/results/COALITION/seed0/progress.json": {
+          "state": "COMPLETE",
+          "epoch": 100,
+          "test_opened": false
+        },
+        "citeseer/results/COALITION/seed1/progress.json": {
+          "state": "TRAINING",
+          "arm": "COALITION",
+          "seed": 1,
+          "epoch": 83,
+          "epochs": 100,
+          "loss": 0.14053679183125495,
+          "test_opened": false
+        }
+      },
+      "status": {
+        "state": "TRAINING",
+        "pid": 156425,
+        "worker_pid": 157651,
+        "script": "citation.py",
+        "args": [
+          "train",
+          "--arm",
+          "COALITION",
+          "--seed",
+          "1"
+        ],
+        "total": 18,
+        "test_opened": false
+      }
+    }
+  }
+}

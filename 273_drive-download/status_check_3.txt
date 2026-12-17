@@ -1,0 +1,1456 @@
+===== ps -eo pid,etime,cmd | grep -E 'BUDGET20|controller.py|runner.py' | grep -v grep =====
+ 789065       01:43 bash -c cd /home/ubuntu/DCDLP-main && OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 NUMBA_NUM_THREADS=8 nohup /home/ubuntu/anaconda3/envs/mei_env/bin/python -u BUDGET20_20261017/controller.py > BUDGET20_20261017/controller.log 2>&1 < /dev/null &
+ 789066       01:43 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u BUDGET20_20261017/controller.py
+ 789609       00:44 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/BUDGET20_20261017/runner.py train --dataset pubmed --seed 0 --arm D_CONTEXT
+ 789610       00:44 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/BUDGET20_20261017/runner.py train --dataset pubmed --seed 1 --arm D_CONTEXT
+ 789790       00:27 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/BUDGET20_20261017/runner.py train --dataset pubmed --seed 2 --arm D_CONTEXT
+ 789808       00:25 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/BUDGET20_20261017/runner.py train --dataset pubmed --seed 3 --arm D_CONTEXT
+ 789856       00:21 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/BUDGET20_20261017/runner.py train --dataset pubmed --seed 4 --arm D_CONTEXT
+ 789875       00:19 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u /home/ubuntu/DCDLP-main/BUDGET20_20261017/runner.py train --dataset pubmed --seed 5 --arm D_CONTEXT
+
+===== ls -la /home/ubuntu/DCDLP-main/BUDGET20_20261017 =====
+total 116
+drwxrwxr-x  9 ubuntu ubuntu  4096 10月 17 23:17 .
+drwxrwxr-x 21 ubuntu ubuntu  4096 10月 17 23:15 ..
+-rw-rw-r--  1 ubuntu ubuntu 26172 10月 17 23:15 budget20_common.py
+-rw-rw-r--  1 ubuntu ubuntu     0 10月 17 23:15 controller.log
+-rw-rw-r--  1 ubuntu ubuntu  7043 10月 17 23:15 controller.py
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:16 logs
+-rw-rw-r--  1 ubuntu ubuntu  5257 10月 17 23:15 PROTOCOL.md
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:15 __pycache__
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:15 references
+drwxrwxr-x  2 ubuntu ubuntu  4096 10月 17 23:15 reports
+-rw-rw-r--  1 ubuntu ubuntu   745 10月 17 23:15 runner.py
+drwxrwxr-x  5 ubuntu ubuntu  4096 10月 17 23:15 schedules
+drwxrwxr-x  3 ubuntu ubuntu  4096 10月 17 23:15 smoke
+-rw-rw-r--  1 ubuntu ubuntu   946 10月 17 23:15 SOURCE_FREEZE.json
+-rw-rw-r--  1 ubuntu ubuntu 27680 10月 17 23:17 STATUS.json
+drwxrwxr-x  4 ubuntu ubuntu  4096 10月 17 23:16 training
+
+===== cat /home/ubuntu/DCDLP-main/BUDGET20_20261017/STATUS.json 2>/dev/null =====
+{
+  "state": "RUNNING",
+  "pid": 789066,
+  "planned": 210,
+  "updated": 1792250226.2014556,
+  "test_accessed": false,
+  "new_split": false,
+  "seconds": 102.09053134918213,
+  "jobs": [
+    {
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789375,
+      "started": 1792250160.776161,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s0_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250183.2117796
+    },
+    {
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789376,
+      "started": 1792250160.7766986,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s1_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250183.211833
+    },
+    {
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789377,
+      "started": 1792250160.7772489,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s2_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250183.2118835
+    },
+    {
+      "dataset": "cora",
+      "seed": 3,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789378,
+      "started": 1792250160.7778358,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s3_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250183.2119327
+    },
+    {
+      "dataset": "cora",
+      "seed": 4,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789379,
+      "started": 1792250160.778398,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s4_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250183.211984
+    },
+    {
+      "dataset": "cora",
+      "seed": 5,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789380,
+      "started": 1792250160.7789965,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s5_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250181.1686852
+    },
+    {
+      "dataset": "cora",
+      "seed": 6,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789586,
+      "started": 1792250181.209882,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s6_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250199.5759046
+    },
+    {
+      "dataset": "cora",
+      "seed": 7,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789605,
+      "started": 1792250183.2493944,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s7_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250205.7128427
+    },
+    {
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789606,
+      "started": 1792250183.2499359,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s8_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250207.7556841
+    },
+    {
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "D_CONTEXT",
+      "state": "COMPLETE",
+      "pid": 789607,
+      "started": 1792250183.2504492,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/cora_s9_D_CONTEXT.log",
+      "returncode": 0,
+      "finished": 1792250201.632651
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "D_CONTEXT",
+      "state": "RUNNING",
+      "pid": 789609,
+      "started": 1792250183.2510712,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/pubmed_s0_D_CONTEXT.log"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "D_CONTEXT",
+      "state": "RUNNING",
+      "pid": 789610,
+      "started": 1792250183.251655,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/pubmed_s1_D_CONTEXT.log"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "D_CONTEXT",
+      "state": "RUNNING",
+      "pid": 789790,
+      "started": 1792250199.6308427,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/pubmed_s2_D_CONTEXT.log"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 3,
+      "arm": "D_CONTEXT",
+      "state": "RUNNING",
+      "pid": 789808,
+      "started": 1792250201.6711001,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/pubmed_s3_D_CONTEXT.log"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 4,
+      "arm": "D_CONTEXT",
+      "state": "RUNNING",
+      "pid": 789856,
+      "started": 1792250205.753818,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/pubmed_s4_D_CONTEXT.log"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 5,
+      "arm": "D_CONTEXT",
+      "state": "RUNNING",
+      "pid": 789875,
+      "started": 1792250207.7915378,
+      "log": "/home/ubuntu/DCDLP-main/BUDGET20_20261017/logs/pubmed_s5_D_CONTEXT.log"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 6,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 7,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 1,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 2,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 3,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 4,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 5,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 6,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 7,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 8,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 9,
+      "arm": "D_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 3,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 4,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 5,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 6,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 7,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 3,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 4,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 5,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 6,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 7,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 1,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 2,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 3,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 4,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 5,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 6,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 7,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 8,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 9,
+      "arm": "D_COS",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 3,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 4,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 5,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 6,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 7,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 3,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 4,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 5,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 6,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 7,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 1,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 2,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 3,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 4,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 5,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 6,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 7,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 8,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 9,
+      "arm": "B3",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 3,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 4,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 5,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 6,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 7,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 3,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 4,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 5,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 6,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 7,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 1,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 2,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 3,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 4,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 5,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 6,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 7,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 8,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 9,
+      "arm": "B0",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 3,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 4,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 5,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 6,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 7,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 3,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 4,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 5,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 6,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 7,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 1,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 2,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 3,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 4,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 5,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 6,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 7,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 8,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 9,
+      "arm": "N_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 3,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 4,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 5,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 6,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 7,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 3,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 4,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 5,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 6,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 7,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 1,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 2,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 3,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 4,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 5,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 6,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 7,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 8,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 9,
+      "arm": "FIXED_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 0,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 1,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 2,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 3,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 4,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 5,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 6,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 7,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 8,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "cora",
+      "seed": 9,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 0,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 1,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 2,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 3,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 4,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 5,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 6,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 7,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 8,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "pubmed",
+      "seed": 9,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 0,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 1,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 2,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 3,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 4,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 5,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 6,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 7,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 8,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    },
+    {
+      "dataset": "citeseer",
+      "seed": 9,
+      "arm": "COUNT_CONTEXT",
+      "state": "QUEUED"
+    }
+  ],
+  "active": 6,
+  "completed": 10,
+  "smoke": {
+    "D_CONTEXT": {
+      "reference_path": "PAPER_THREE_INNOVATIONS_FINAL_20261017/training/NCNC/cora/seed_0/D_CONTEXT/result.json",
+      "initial_hash_match": true,
+      "schedule_first5_match": true,
+      "first5_trace_match": true,
+      "first5_negative_permutation_rng_match": true,
+      "max_abs_loss_diff_first5": 0.0,
+      "validation_epoch5_abs_diff": {
+        "mrr": 0.0,
+        "hits10": 0.0,
+        "hits20": 0.0,
+        "ce": 0.0,
+        "auc": 0.0,
+        "ap": 0.0
+      },
+      "validation_epoch5_allclose": true,
+      "reference_validation": {
+        "mrr": 0.711149352112165,
+        "hits10": 0.9315589353612167,
+        "hits20": 1.0,
+        "ce": 0.7772714455636484,
+        "auc": 0.8964507221443133,
+        "ap": 0.5491923829088248
+      }
+    },
+    "FIXED_CONTEXT": {
+      "reference_path": "PAPER_MECHANISM_120_20261017/training/cora/seed_0/FIXED_FUSION/result.json",
+      "initial_hash_match": true,
+      "schedule_first5_match": true,
+      "first5_trace_match": true,
+      "first5_negative_permutation_rng_match": true,
+      "max_abs_loss_diff_first5": 0.0,
+      "validation_epoch5_abs_diff": {
+        "mrr": 0.0,
+        "hits10": 0.0,
+        "hits20": 0.0,
+        "ce": 0.0,
+        "auc": 0.0,
+        "ap": 0.0
+      },
+      "validation_epoch5_allclose": true,
+      "reference_validation": {
+        "mrr": 0.7187961624205723,
+        "hits10": 0.9315589353612167,
+        "hits20": 1.0,
+        "ce": 0.7786964931434451,
+        "auc": 0.8964304818632625,
+        "ap": 0.554830222624516
+      }
+    },
+    "COUNT_CONTEXT": {
+      "reference_path": "PAPER_MECHANISM_120_20261017/training/cora/seed_0/R_COUNT_ONLY/result.json",
+      "initial_hash_match": true,
+      "schedule_first5_match": true,
+      "first5_trace_match": true,
+      "first5_negative_permutation_rng_match": true,
+      "max_abs_loss_diff_first5": 0.0,
+      "validation_epoch5_abs_diff": {
+        "mrr": 0.0,
+        "hits10": 0.0,
+        "hits20": 0.0,
+        "ce": 0.0,
+        "auc": 0.0,
+        "ap": 0.0
+      },
+      "validation_epoch5_allclose": true,
+      "reference_validation": {
+        "mrr": 0.7233077702066448,
+        "hits10": 0.9163498098859315,
+        "hits20": 1.0,
+        "ce": 0.790633517190901,
+        "auc": 0.8935372059737743,
+        "ap": 0.5679685335667599
+      }
+    }
+  }
+}
+===== tail -60 /home/ubuntu/DCDLP-main/BUDGET20_20261017/controller.log 2>/dev/null =====
+
+===== nvidia-smi --query-gpu=memory.free,memory.used --format=csv,noheader,nounits =====
+5657, 10488
+
+===== df -h /home/ubuntu | tail -1 =====
+/dev/sda2       219G  203G  5.2G  98% /
+

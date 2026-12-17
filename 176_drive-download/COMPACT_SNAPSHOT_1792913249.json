@@ -1,0 +1,511 @@
+[
+  {
+    "server": "66",
+    "snapshot": {
+      "gpu": "9 MiB, 0 %",
+      "status": {
+        "state": "COMPLETE_WITH_FAILURES",
+        "pid": 499526,
+        "pending": [],
+        "running": [],
+        "done": [
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "exit": 0
+          },
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "exit": 0
+          },
+          {
+            "dataset": "cora",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "exit": 0
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 0,
+            "exit": 0
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 1,
+            "exit": 0
+          },
+          {
+            "dataset": "cora",
+            "arm": "HGNN_STAR",
+            "seed": 2,
+            "exit": 0
+          }
+        ],
+        "failed": [],
+        "blocked": [
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 0,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 1,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "citeseer",
+            "arm": "HGNN_STAR",
+            "seed": 2,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          },
+          {
+            "dataset": "collab",
+            "arm": "COS_CONTEXT",
+            "seed": 2,
+            "reason": "smoke failed; numerical/runtime/memory gate not passed"
+          }
+        ],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792913243.8055804
+      },
+      "errors": [
+        {
+          "path": "smokes/collab/COS_CONTEXT/seed0/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 197, in run\n    metric=evaluate(model,pred,data,a,ds,stores,dest,epoch,limit=64 if smoke else None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/utils/_contextlib.py\", line 120, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 176, in evaluate\n    result=metrics(p,n,ds,a)\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 160, in metrics\n    out.update(global_pool_mrr=float(np.mean(1/rank)),**{'hits%d'%k:float((p>np.partition(n,-k)[-k]).mean()) for k in [10,20,50,100]})\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 160, in <dictcomp>\n    out.update(global_pool_mrr=float(np.mean(1/rank)),**{'hits%d'%k:float((p>np.partition(n,-k)[-k]).mean()) for k in [10,20,50,100]})\n                                                                             ^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/core/fromnumeric.py\", line 771, in partition\n    a.partition(kth, axis=axis, kind=kind, order=order)\nValueError: kth(=-36) out of bounds (64)\n"
+        },
+        {
+          "path": "smokes/collab/COS_CONTEXT/seed2/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 197, in run\n    metric=evaluate(model,pred,data,a,ds,stores,dest,epoch,limit=64 if smoke else None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/utils/_contextlib.py\", line 120, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 176, in evaluate\n    result=metrics(p,n,ds,a)\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 160, in metrics\n    out.update(global_pool_mrr=float(np.mean(1/rank)),**{'hits%d'%k:float((p>np.partition(n,-k)[-k]).mean()) for k in [10,20,50,100]})\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 160, in <dictcomp>\n    out.update(global_pool_mrr=float(np.mean(1/rank)),**{'hits%d'%k:float((p>np.partition(n,-k)[-k]).mean()) for k in [10,20,50,100]})\n                                                                             ^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/core/fromnumeric.py\", line 771, in partition\n    a.partition(kth, axis=axis, kind=kind, order=order)\nValueError: kth(=-36) out of bounds (64)\n"
+        },
+        {
+          "path": "smokes/collab/COS_CONTEXT/seed1/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 197, in run\n    metric=evaluate(model,pred,data,a,ds,stores,dest,epoch,limit=64 if smoke else None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/utils/_contextlib.py\", line 120, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 176, in evaluate\n    result=metrics(p,n,ds,a)\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 160, in metrics\n    out.update(global_pool_mrr=float(np.mean(1/rank)),**{'hits%d'%k:float((p>np.partition(n,-k)[-k]).mean()) for k in [10,20,50,100]})\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 160, in <dictcomp>\n    out.update(global_pool_mrr=float(np.mean(1/rank)),**{'hits%d'%k:float((p>np.partition(n,-k)[-k]).mean()) for k in [10,20,50,100]})\n                                                                             ^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/core/fromnumeric.py\", line 771, in partition\n    a.partition(kth, axis=axis, kind=kind, order=order)\nValueError: kth(=-36) out of bounds (64)\n"
+        },
+        {
+          "path": "smokes/citeseer/COS_CONTEXT/seed0/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 184, in run\n    model,pred,opt,data,tr,scope,a,stores,audit=build_hgnn(ds,seed) if arm=='HGNN_STAR' else build_original(ds,seed,arm)\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 70, in build_original\n    v,model,pred,opt,data,tr,scope,a,stores,audit=k.make(ds,seed,'CONTRAST_JOINT')\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/L2_JOINT_OPTIMIZATION_20261019/runner.py\", line 143, in make\n    v,model,pred,opt,data,tr,scope,a,stores,audit=b.make(ds,seed,'D_CONTEXT')\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/BUDGET20_20261017/budget20_common.py\", line 204, in make\n    v, model, pred, opt, data, tr, scope, a, stores, audit = f.make(\n                                                             ^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/common.py\", line 137, in make\n    v=runtime(host);torch=v.torch;nn=v.nn;a=inputs('FINAL',ds);base_arm,feature=definitions(arm)\n                                            ^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/BUDGET20_20261017/budget20_common.py\", line 56, in sealed_inputs\n    return _original_inputs(phase, ds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/common.py\", line 67, in inputs\n    return _C.input_arrays('FINAL',ds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/HYPERGRAPH_RESEARCH/PAPER_FINAL_EXPERIMENTS/scripts/campaign.py\", line 103, in input_arrays\n    with __import__('numpy').load(OUT/'sealed_inputs/citeseer.npz') as z:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/zhoulihui/DCDLP-main/result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/sealed_inputs/citeseer.npz'\n"
+        },
+        {
+          "path": "smokes/citeseer/COS_CONTEXT/seed2/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 184, in run\n    model,pred,opt,data,tr,scope,a,stores,audit=build_hgnn(ds,seed) if arm=='HGNN_STAR' else build_original(ds,seed,arm)\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 70, in build_original\n    v,model,pred,opt,data,tr,scope,a,stores,audit=k.make(ds,seed,'CONTRAST_JOINT')\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/L2_JOINT_OPTIMIZATION_20261019/runner.py\", line 143, in make\n    v,model,pred,opt,data,tr,scope,a,stores,audit=b.make(ds,seed,'D_CONTEXT')\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/BUDGET20_20261017/budget20_common.py\", line 204, in make\n    v, model, pred, opt, data, tr, scope, a, stores, audit = f.make(\n                                                             ^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/common.py\", line 137, in make\n    v=runtime(host);torch=v.torch;nn=v.nn;a=inputs('FINAL',ds);base_arm,feature=definitions(arm)\n                                            ^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/BUDGET20_20261017/budget20_common.py\", line 56, in sealed_inputs\n    return _original_inputs(phase, ds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/common.py\", line 67, in inputs\n    return _C.input_arrays('FINAL',ds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/HYPERGRAPH_RESEARCH/PAPER_FINAL_EXPERIMENTS/scripts/campaign.py\", line 103, in input_arrays\n    with __import__('numpy').load(OUT/'sealed_inputs/citeseer.npz') as z:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/zhoulihui/DCDLP-main/result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/sealed_inputs/citeseer.npz'\n"
+        },
+        {
+          "path": "smokes/citeseer/COS_CONTEXT/seed1/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 184, in run\n    model,pred,opt,data,tr,scope,a,stores,audit=build_hgnn(ds,seed) if arm=='HGNN_STAR' else build_original(ds,seed,arm)\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 70, in build_original\n    v,model,pred,opt,data,tr,scope,a,stores,audit=k.make(ds,seed,'CONTRAST_JOINT')\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/L2_JOINT_OPTIMIZATION_20261019/runner.py\", line 143, in make\n    v,model,pred,opt,data,tr,scope,a,stores,audit=b.make(ds,seed,'D_CONTEXT')\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/BUDGET20_20261017/budget20_common.py\", line 204, in make\n    v, model, pred, opt, data, tr, scope, a, stores, audit = f.make(\n                                                             ^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/common.py\", line 137, in make\n    v=runtime(host);torch=v.torch;nn=v.nn;a=inputs('FINAL',ds);base_arm,feature=definitions(arm)\n                                            ^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/BUDGET20_20261017/budget20_common.py\", line 56, in sealed_inputs\n    return _original_inputs(phase, ds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/PAPER_THREE_INNOVATIONS_FINAL_20261017/common.py\", line 67, in inputs\n    return _C.input_arrays('FINAL',ds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/HYPERGRAPH_RESEARCH/PAPER_FINAL_EXPERIMENTS/scripts/campaign.py\", line 103, in input_arrays\n    with __import__('numpy').load(OUT/'sealed_inputs/citeseer.npz') as z:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/zhoulihui/DCDLP-main/result/PAPER_FINAL_EXPERIMENTS/runtime/dsr32/sealed_inputs/citeseer.npz'\n"
+        },
+        {
+          "path": "smokes/citeseer/HGNN_STAR/seed0/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 188, in run\n    neg=schedule(ds,seed,epoch);trace.append(dict(epoch=epoch,negative_hash=ah(neg)))\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 42, in schedule\n    path=ROOT/'BUDGET20_20261017/schedules'/ds/('negatives_seed%d.npy'%seed);return np.asarray(np.load(path,mmap_mode='r')[epoch-1])\n                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/zhoulihui/DCDLP-main/BUDGET20_20261017/schedules/citeseer/negatives_seed0.npy'\n"
+        },
+        {
+          "path": "smokes/citeseer/HGNN_STAR/seed2/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 188, in run\n    neg=schedule(ds,seed,epoch);trace.append(dict(epoch=epoch,negative_hash=ah(neg)))\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 42, in schedule\n    path=ROOT/'BUDGET20_20261017/schedules'/ds/('negatives_seed%d.npy'%seed);return np.asarray(np.load(path,mmap_mode='r')[epoch-1])\n                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/zhoulihui/DCDLP-main/BUDGET20_20261017/schedules/citeseer/negatives_seed2.npy'\n"
+        },
+        {
+          "path": "smokes/citeseer/HGNN_STAR/seed1/ERROR.json",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 204, in <module>\n    try:print(json.dumps(run(z.dataset,z.seed,z.arm,z.smoke)))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 188, in run\n    neg=schedule(ds,seed,epoch);trace.append(dict(epoch=epoch,negative_hash=ah(neg)))\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/DCDLP-main/FIXED_MODEL_CONVERGENCE_20261025/runner64.py\", line 42, in schedule\n    path=ROOT/'BUDGET20_20261017/schedules'/ds/('negatives_seed%d.npy'%seed);return np.asarray(np.load(path,mmap_mode='r')[epoch-1])\n                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhoulihui/anaconda3/envs/mei_env/lib/python3.11/site-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/zhoulihui/DCDLP-main/BUDGET20_20261017/schedules/citeseer/negatives_seed1.npy'\n"
+        }
+      ],
+      "progress": [
+        {
+          "state": "TRAINING",
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "epoch": 20,
+          "epochs": 20,
+          "loss": 0.5919695893923441,
+          "elapsed_seconds": 10.970571517944336,
+          "test_opened": false,
+          "result_complete": true
+        },
+        {
+          "state": "TRAINING",
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 2,
+          "epoch": 20,
+          "epochs": 20,
+          "loss": 0.5751468936602274,
+          "elapsed_seconds": 9.02533745765686,
+          "test_opened": false,
+          "result_complete": true
+        },
+        {
+          "state": "TRAINING",
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "seed": 1,
+          "epoch": 20,
+          "epochs": 20,
+          "loss": 0.5631345709164938,
+          "elapsed_seconds": 10.585856437683105,
+          "test_opened": false,
+          "result_complete": true
+        },
+        {
+          "state": "TRAINING",
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "seed": 0,
+          "epoch": 20,
+          "epochs": 20,
+          "loss": 0.8332756161689758,
+          "elapsed_seconds": 3.3021180629730225,
+          "test_opened": false,
+          "result_complete": true
+        },
+        {
+          "state": "TRAINING",
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "seed": 2,
+          "epoch": 20,
+          "epochs": 20,
+          "loss": 0.8127841154734293,
+          "elapsed_seconds": 2.958688259124756,
+          "test_opened": false,
+          "result_complete": true
+        },
+        {
+          "state": "TRAINING",
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "seed": 1,
+          "epoch": 20,
+          "epochs": 20,
+          "loss": 0.8424835999806722,
+          "elapsed_seconds": 3.3025052547454834,
+          "test_opened": false,
+          "result_complete": true
+        }
+      ],
+      "smokes": [
+        {
+          "dataset": "cora",
+          "arm": "COS_CONTEXT",
+          "state": "PASS",
+          "peak_gpu_mib": 273.9453125,
+          "seconds": 5.542086362838745
+        },
+        {
+          "dataset": "cora",
+          "arm": "HGNN_STAR",
+          "state": "PASS",
+          "peak_gpu_mib": 88.1669921875,
+          "seconds": 3.109098196029663
+        }
+      ]
+    }
+  },
+  {
+    "server": "78",
+    "snapshot": {
+      "gpu": "3645 MiB, 90 %",
+      "status": {
+        "state": "RUNNING",
+        "pid": 981309,
+        "pending": [
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 1
+          },
+          {
+            "dataset": "collab",
+            "arm": "COUNT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 0,
+            "pid": 981319
+          },
+          {
+            "dataset": "pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1,
+            "pid": 981321
+          }
+        ],
+        "done": [],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": null,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792913262.017692
+      },
+      "errors": [],
+      "progress": [
+        {
+          "state": "TRAINING",
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "seed": 0,
+          "epoch": 19,
+          "epochs": 20,
+          "loss": 0.18481670899523628,
+          "elapsed_seconds": 105.02021765708923,
+          "test_opened": false,
+          "result_complete": false
+        },
+        {
+          "state": "TRAINING",
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "seed": 1,
+          "epoch": 20,
+          "epochs": 20,
+          "loss": 0.18269910415013632,
+          "elapsed_seconds": 98.70470142364502,
+          "test_opened": false,
+          "result_complete": false
+        }
+      ],
+      "smokes": [
+        {
+          "dataset": "pubmed",
+          "arm": "COS_CONTEXT",
+          "state": "PASS",
+          "peak_gpu_mib": 1392.91796875,
+          "seconds": 21.931312322616577
+        }
+      ]
+    }
+  },
+  {
+    "server": "250",
+    "snapshot": {
+      "gpu": "5669 MiB, 100 %",
+      "status": {
+        "state": "RUNNING",
+        "pid": 318574,
+        "pending": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 0
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 1
+          },
+          {
+            "dataset": "collab",
+            "arm": "HGNN_STAR",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "FULL",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COUNT",
+            "seed": 2
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 0
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 1
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "COS_CONTEXT",
+            "seed": 2
+          }
+        ],
+        "running": [
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 0,
+            "pid": 318626
+          },
+          {
+            "dataset": "hgb_pubmed",
+            "arm": "NCNC",
+            "seed": 1,
+            "pid": 318628
+          }
+        ],
+        "done": [],
+        "failed": [],
+        "blocked": [],
+        "cache_pid": 318575,
+        "cache_exit": null,
+        "test_opened": false,
+        "updated_unix": 1792913282.99117
+      },
+      "errors": [],
+      "progress": [
+        {
+          "state": "TRAINING",
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "seed": 0,
+          "epoch": 2,
+          "epochs": 20,
+          "loss": 1.1759062239101954,
+          "elapsed_seconds": 84.18148398399353,
+          "test_opened": false,
+          "result_complete": false
+        },
+        {
+          "state": "TRAINING",
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "seed": 1,
+          "epoch": 3,
+          "epochs": 20,
+          "loss": 1.1528159465108598,
+          "elapsed_seconds": 123.8376395702362,
+          "test_opened": false,
+          "result_complete": false
+        }
+      ],
+      "smokes": [
+        {
+          "dataset": "hgb_pubmed",
+          "arm": "NCNC",
+          "state": "PASS",
+          "peak_gpu_mib": 994.4833984375,
+          "seconds": 4.288985013961792
+        }
+      ],
+      "PREPARATION_PROGRESS.json": {
+        "state": "EXACT_ORIGINAL_FEATURES",
+        "done": 55744,
+        "total": 108017,
+        "seconds": 131.25830674171448,
+        "compressed_tokens": 14095926,
+        "test_opened": false
+      },
+      "EXACT_CACHE_PILOT.json": {
+        "state": "PASS",
+        "pilot_candidates": 20,
+        "seconds_including_jit": 12.72541093826294,
+        "estimated_flat_bytes": 20325861337.6,
+        "max_pilot_tokens": 31223,
+        "no_token_cap": true,
+        "test_opened": false
+      }
+    }
+  }
+]

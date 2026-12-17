@@ -1,0 +1,67 @@
+\documentclass[preprint,3p,numbers,sort&compress]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{microtype}
+\usepackage{booktabs,multirow,threeparttable,makecell,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{Algorithm}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\journal{Knowledge-Based Systems}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{proposition}{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\vspace{4pt}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{VeriNCN: Mitigating Over-Completion Degradation in Neural Common Neighbor Link Prediction via 3-Hop Structural Anchoring and Bilateral Vector Verification}
+
+\author{Anonymous Authors}
+\address{Affiliation Withheld for Anonymous Review}
+
+\begin{abstract}
+Common Neighbor (CN) predictors and their neural completion extensions (NCNC) have become a leading paradigm for graph link prediction, grounded in the premise that predicting unobserved ``missing legs'' mitigates structural incompleteness and distribution shift in sparse graphs. However, through a systematic empirical investigation across nine benchmarks spanning citation networks, e-commerce co-purchase graphs, a large-scale co-authorship graph, and heterophilic networks, we uncover a counter-intuitive phenomenon overlooked by prior work---the \textbf{Over-Completion Degradation Paradox}: although vanilla NCNC outperforms the one-hop CN predictor (NCN) on sparse homophilic citation graphs, it systematically falls below completion-free NCN on dense hub-heavy co-purchase and co-authorship graphs (\texttt{Amazon-Computers} Hits@20 plunges from 41.76\% to 33.17\%; \texttt{Coauthor-CS} Hits@20 drops from 77.10\% to 66.98\%) as well as low-homophily heterophilic graphs (\texttt{Actor}, $h=0.220$, Hits@100 falls from 17.54\% to 15.17\%). Stratified analysis of intermediate tensors extracted from converged validation predictions reveals that this degradation stems from three coupled operator-level flaws inside vanilla NCNC: (i) the absence of 3-hop topological closure verification for virtual missing legs allows pure-attribute and high-degree noise without topological support to contaminate the completion pool; (ii) blind summation of observed CN vectors and left/right virtual completion vectors conflates bilaterally corroborated evidence with unilateral hub-overflow conflict; and (iii) completed neighborhood evidence acts solely on the linear aggregation branch without feeding back to refine endpoint pairwise representations.
+
+To resolve this paradox without altering the outer encoder or the linear-order sparse matrix multiplication (\texttt{spmm}) paradigm, we propose \textbf{VeriNCN} (Structure-Anchored and Bilaterally-Verified Neural Common Neighbor Architecture), a holistic reconstruction of NCNC's internal completion and decoding operators. First, at the \texttt{depth=0} recursive evaluation, \textbf{SALC} extracts 3-hop topological closure counts at zero extra graph-traversal cost and combines leave-one-out (LOO) propensity debiasing, a sign-constrained non-negative hub penalty, and a soft unilateral virtual mass cap to partition missing-leg weights into a 3-hop topologically anchored stream and an unanchored pure-attribute stream. Second, \textbf{TVD} introduces an anchor-verified bridging gate in vector space to decouple bilateral completions into an additive completion stream, an anchor-verified bilateral consonance stream, and a unilateral asymmetry/conflict stream. Third, \textbf{VETU} performs lightweight symmetric local writeback onto endpoint embeddings using cross-side virtual CN vectors. Fourth, \textbf{RAVD} adaptively modulates channel gains via an 8-dimensional permutation-invariant structural regime descriptor, paired with an in-batch cold-negative margin alignment objective to stabilize top-rank ordering. Under strictly identical splits, identical negative pools, and zero test-set leakage (\texttt{test=False}), across \textbf{2,047 validation-only runs} spanning nine benchmarks---including 351 unified-host evaluations, 135 leak-free 2024--2025 external strong-baseline reproductions under identical splits, 198 convergence control trials, a 432-run hyperparameter sensitivity grid, and \textbf{931 targeted mechanistic-hardening runs}---VeriNCN outperforms vanilla NCNC, HL-GNN, PULL, and OCN-Clean on 9/9 datasets and achieves statistically significant gains over MPLP+ (7/9 graphs, $p_t=1.14\times 10^{-3}$) and IECNC (7/9 graphs, $p_t=1.40\times 10^{-2}$). Under \textbf{10-seed paired testing}, VeriNCN achieves \textbf{10/10 wins} across all five non-saturated primary benchmarks ($p_t\le 10^{-4},\ p_W=0.00195$), completely reversing dense and heterophilic degradation (+12.49\,pp Hits@20 on \texttt{Amazon-Computers}, +9.60\,pp Hits@20 on \texttt{Coauthor-CS}, and +5.83\,pp Hits@100 on \texttt{Actor}). Furthermore, controlled single-graph edge-retention curves ($20\%\to 100\%$) reproduce the density-driven phase-transition inflection point of over-completion degradation; cross-backbone evaluations across GCN, GraphSAGE, and GAT achieve 20 wins, 1 tie, and 0 losses (+12.38\,pp / +7.44\,pp on \texttt{Actor} with GraphSAGE / GAT); descriptor-free \texttt{Pure-MLP} controls (reverting to vanilla NCNC) and pure-BCE ($\mu=0$) runs retaining 92\%--96\% of dense-graph gains jointly confirm architectural causality; and learned parameter distributions together with real subgraph case studies elucidate the full-chain mechanism from suppressing high-degree false positives to rescuing 3-hop-anchored cold positives.
+\end{abstract}
+
+\begin{highlights}
+\item We uncover Over-Completion Degradation in NCNC on dense and heterophilic graphs.
+\item 3-hop closure counts diagnose unverified missing-leg inflation across 9 graphs.
+\item VeriNCN combines 3-hop anchoring (SALC) with bilateral vector decoupling (TVD).
+\item Endpoint writeback (VETU) and regime modulation (RAVD) preserve O(spmm) speed.
+\item VeriNCN wins 10/10 paired seeds and reverses dense and Actor degradation.
+\end{highlights}
+
+\begin{keyword}
+Link prediction \sep Graph neural networks \sep Neural common neighbor \sep Over-completion degradation \sep 3-hop structural anchoring \sep Heterophilic graphs
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/part1_sec1_to_5}
+\input{sections/part2_sec6_to_7}
+\input{sections/part3_appendices}
+
+\end{document}

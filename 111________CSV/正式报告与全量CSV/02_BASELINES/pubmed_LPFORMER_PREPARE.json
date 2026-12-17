@@ -1,0 +1,80 @@
+{
+  "state": "COMPLETE",
+  "dataset": "pubmed",
+  "seconds": 207.16924087516963,
+  "schedules": {
+    "0": {
+      "first5_exact": true,
+      "full100_hash": "76b2dae1aaaf3356ca81eacad3f6d749d4e154f3cff379f2ba976b57a49b11e5"
+    },
+    "1": {
+      "first5_exact": true,
+      "full100_hash": "05c3be75b25cf36d5131462096aff2898ad77c7b0a61bddef9f50533a28802c6"
+    },
+    "2": {
+      "first5_exact": true,
+      "full100_hash": "8345a949adde14a64edbfd405cdce66fb2445a9ef336d90b575eb9564e1086be"
+    },
+    "3": {
+      "first5_exact": true,
+      "full100_hash": "6a9be877992bb43a4ba20fc9893ee79ce9cc99b6736b2bfa9b8f0eeca7a40336"
+    },
+    "4": {
+      "first5_exact": true,
+      "full100_hash": "6925d551f6970b882ee2a7c208f6fa49f66468a70e4c41242d67037e4f54253f"
+    },
+    "5": {
+      "first5_exact": true,
+      "full100_hash": "e92719bcf9e8196f517615efe61415572a861967e80fc5edce53f8b783b583a7"
+    },
+    "6": {
+      "first5_exact": true,
+      "full100_hash": "d95d2cd0a3f7e8b211bcb38f19b55b4797b0d3525a285a2b0bb536361653df26"
+    },
+    "7": {
+      "first5_exact": true,
+      "full100_hash": "1e6ed37cb3318abc5b7ab8d105b82fbbcfd002880e7365eca3297eb3b7b35baa"
+    },
+    "8": {
+      "first5_exact": true,
+      "full100_hash": "35b7dc2c9f0527d82189efe13e88a6310baf67a13ac093ab1d70caef86a1a77e"
+    },
+    "9": {
+      "first5_exact": true,
+      "full100_hash": "3d7e577250faee4572c8bc8997ba676f550cc52ba5af5dee9724ba118b4c2009"
+    }
+  },
+  "ppr": {
+    "state": "READY",
+    "seconds": 101.0751006603241,
+    "ppr_nnz": 48994136,
+    "ppr_file_bytes": 979884485,
+    "input_sha256": "8cb52fb27f1d3736dbed4028fc6ef963d337a9b98a4190b83ca39358b8ea2c1b",
+    "upstream_commit": "3ca80aba3bd1ba4903ec5c042608e4a034110c9f",
+    "test_opened": false,
+    "config": {
+      "dim": 256,
+      "num_heads": 1,
+      "gnn_layers": 1,
+      "trans_layers": 1,
+      "gcn_cache": false,
+      "residual": false,
+      "layer_norm": false,
+      "relu": false,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "dropout": 0.3,
+      "gnn_drop": 0.5,
+      "pred_dropout": 0.3,
+      "att_drop": 0.3,
+      "feat_drop": 0.3,
+      "thresh_cn": 0.0,
+      "thresh_1hop": 1.0,
+      "thresh_non1hop": 1.0,
+      "decay": 0.99,
+      "batch": 1024,
+      "eps": 1e-05
+    }
+  },
+  "adaptation": "official model/HeaRT config, shared fixed nonedges and batch propagation masking; global PPR unchanged"
+}

@@ -1,0 +1,37 @@
+{
+  "state": "VERIFIED",
+  "verified_at": 1791184283.7088766,
+  "server_status": {
+    "state": "COMPLETE",
+    "decision": "CHRI_KILL",
+    "reason": "CHRI_TRANSFER_WEAK: strict dual-dataset Phase A gate failed; no rescue or test.",
+    "ended_at": 1791184214.3379414,
+    "test_accessed": false,
+    "innovation1_unchanged": true
+  },
+  "completed_auxiliary_jobs": {
+    "A:cora": 12,
+    "A:pubmed": 12
+  },
+  "leakage_audit": "PASS",
+  "test_unsealed": false,
+  "execution_errors_present": false,
+  "v18_sources_unchanged": true,
+  "observed_training_gpu_utilization_percent": 94,
+  "interactive_monitoring": "stop after this startup verification",
+  "gpu_snapshot": "14 MiB, 0 %",
+  "synthetic_validation": {
+    "state": "PASS",
+    "device": "cuda",
+    "target_mask_oracle": "PASS",
+    "relation_repeat_max_abs_error": 1.4901161193847656e-08,
+    "checks": [
+      "degree-one removal",
+      "B excluded from R",
+      "independent P",
+      "permutation invariance",
+      "paired initialization",
+      "finite gradients"
+    ]
+  }
+}

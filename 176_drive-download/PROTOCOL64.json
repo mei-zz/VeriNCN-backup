@@ -1,0 +1,41 @@
+{
+  "task": "FIXED_MODEL_CONVERGENCE",
+  "model": "original scalar L3 with CONTRAST_JOINT20 / collab Proposed20",
+  "epochs": 20,
+  "paired_seeds": [
+    0,
+    1,
+    2
+  ],
+  "datasets": [
+    "cora",
+    "citeseer",
+    "pubmed",
+    "collab",
+    "hgb_pubmed"
+  ],
+  "methods": [
+    "NCNC",
+    "FULL",
+    "COUNT",
+    "COS_CONTEXT",
+    "HGNN_STAR"
+  ],
+  "primary": {
+    "citation": "MRR_1pos20neg",
+    "collab": "Hits@50 shared100000 negatives",
+    "hgb_pubmed": "native head-group MRR; single target r2"
+  },
+  "cos_control": "same-capacity endpoint cosine replaces r in BOTH gate context and independent33head; no added parameters",
+  "count": "reuse existing75parameter CountExpert replacement; active-function-class caveat retained",
+  "hypergraph_baseline": "HGNN normalized closed-neighborhood incidence, two64layers and symmetric LP decoder; original convolution adapted to LP, not official NSLR/DHGNN results",
+  "training_input_mask": "preserve historical per-minibatch masking for citation/collab; typed auxiliary training edges retained and all target/inverse copies masked for HGB",
+  "negative_schedules": "original frozen schedules on four historical datasets; approved prepared V2 schedules on HGB only",
+  "fitting_uses_validation_labels": false,
+  "test_opened": false,
+  "forbidden_server": ".245",
+  "historical_reused": 33,
+  "new_fits": 42,
+  "expected_cells": 75,
+  "stopping": "no new innovation modules or hyperparameter sweeps; record failures and adverse results; foreground stops after detached stability"
+}

@@ -1,0 +1,36 @@
+{
+  "task": "PAPER_BUDDY_BASELINE_20261018",
+  "workspace": "DCDLP-main",
+  "official_repository": "https://github.com/melifluos/subgraph-sketching",
+  "official_source_commit": "3562d94a07d1166faa0949030824bf75ad9bb2c4",
+  "datasets": ["cora", "pubmed", "citeseer"],
+  "seeds": [0,1,2,3,4,5,6,7,8,9],
+  "training_epochs": 100,
+  "fixed_checkpoints": [5,20,100],
+  "primary_budget": 20,
+  "long_budget_reference": 100,
+  "test_authorized": false,
+  "new_split": false,
+  "official_config": {
+    "hidden_channels": 1024,
+    "batch_size": 1024,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "use_feature": true,
+    "label_dropout": 0.5,
+    "sign_dropout": 0.5,
+    "sign_k": 0,
+    "propagate_embeddings": false,
+    "add_normed_features": false,
+    "use_RA": false,
+    "minhash_num_perm": 128,
+    "hll_p": 8,
+    "floor_sf": false,
+    "use_zero_one": false
+  },
+  "dataset_overrides": {
+    "cora": {"max_hash_hops": 2, "feature_dropout": 0.5},
+    "citeseer": {"max_hash_hops": 2, "feature_dropout": 0.5},
+    "pubmed": {"max_hash_hops": 3, "feature_dropout": 0.2}
+  }
+}

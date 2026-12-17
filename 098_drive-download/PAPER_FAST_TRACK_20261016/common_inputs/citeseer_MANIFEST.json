@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "dataset": "citeseer",
+  "split_seed": 20261016,
+  "dataset_offset": 2,
+  "source": "HYPERGRAPH_RESEARCH/DSR_V32/sealed_inputs/citeseer.npz",
+  "source_arrays_read": [
+    "x",
+    "train"
+  ],
+  "historical_validation_read": false,
+  "historical_test_read": false,
+  "source_hashes": {
+    "x": "cb9a425333dd8d1ae650e0eb4f3d65b14920aa6d5f0d4efa56d60f18f8d8c600",
+    "train": "fca0b81f4e5b52bbf3cbe062957d1cf243a0a96b829aea1a1daba6b2023499f7"
+  },
+  "nodes": 3327,
+  "feature_dim": 3703,
+  "source_unique_positives": 3870,
+  "inner_train": 3096,
+  "discovery_positive": 387,
+  "sealed_confirmation_positive": 387,
+  "evaluation_negatives_per_positive": 20,
+  "input_hashes": {
+    "x": "cb9a425333dd8d1ae650e0eb4f3d65b14920aa6d5f0d4efa56d60f18f8d8c600",
+    "train": "91726e5eac94d852708afee43ba25d2a0d149236bb792cc453168d1030942b49",
+    "valid_pos": "97c898a3787f5ea36fc373f0f4c14508b9b8a53ac0ed3adb564edef9a6932ba3",
+    "valid_neg": "f6cd5fb8b4e020ab0de1d6fa310a7563e3e617fcaf6bfa522db70d3bbd75b839"
+  },
+  "training_negative_hashes": {
+    "0": "b0c6abe37d6f3adc425656384de493afed82041ef0346347c01289f9de6c4082",
+    "1": "fad7abf92ed19ae33b2e852d1b56c8638ba1e65c0a5649f2603efb36da380d78",
+    "2": "423eb69fbf175f45efbad5b8f96cf657e9f51106727be39f17afda6791ff9ac0"
+  },
+  "negative_policy": "one per positive per epoch; train excludes inner_train only; evaluation excludes source train positives only",
+  "confirmation_policy": "created sealed; not scored or used for screen; same source graph, not independent graph",
+  "unknown_positive_limitation": "historical validation/test are not read to filter negatives; unknown real edges may remain",
+  "split_counts_are_floor_80_10_remainder": true
+}

@@ -1,0 +1,160 @@
+{
+  "verified_at_unix": 1792164630.7358453,
+  "workspace": "DCDLP-main",
+  "remote_root": "/home/ubuntu/DCDLP-main",
+  "controller_pid": 459267,
+  "controller_state": "RUNNING",
+  "complete_scheduler_jobs": 20,
+  "running": [
+    "host_prepare_pubmed",
+    "pubmed_seed0_LPFORMER",
+    "pubmed_seed1_LPFORMER",
+    "pubmed_seed2_LPFORMER"
+  ],
+  "failed": [],
+  "expected_training_trajectories": 45,
+  "actual_processes": [
+    " 459267       1       02:00 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u PAPER_FAST_TRACK_20261016/supervise.py",
+    " 459781  459267       00:43 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u PAPER_FAST_TRACK_20261016/lpformer/run.py train --dataset pubmed --seed 0 --epochs 20",
+    " 459806  459267       00:35 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u PAPER_FAST_TRACK_20261016/lpformer/run.py train --dataset pubmed --seed 1 --epochs 20",
+    " 459818  459267       00:31 /home/ubuntu/anaconda3/envs/mei_env/bin/python -u PAPER_FAST_TRACK_20261016/lpformer/run.py train --dataset pubmed --seed 2 --epochs 20",
+    " 459900  459898       00:00 bash -c cd /home/ubuntu/DCDLP-main && /home/ubuntu/anaconda3/envs/mei_env/bin/python - <<'PY' import json,pathlib,subprocess,time,hashlib,shutil,math r=pathlib.Path.cwd();t=r/'PAPER_FAST_TRACK_20261016';d=json.loads((t/'runtime/RUN_STATUS.json').read_text());g=subprocess.check_output(['nvidia-smi','--query-gpu=memory.total,memory.used,utilization.gpu','--format=csv,noheader,nounits'],text=True).strip();ps=subprocess.check_output(['ps','-eo','pid,ppid,etime,args'],text=True).splitlines();workers=[p for p in ps if 'PAPER_FAST_TRACK_20261016/' in p and ('supervise.py' in p or 'host_reference.py train' in p or 'lpformer/run.py train' in p or 'h_cos.py' in p)] progress={} for base in ('host_reference/training','lpformer/runtime/training'):  for p in (t/base).rglob('progress.json'):   x=json.loads(p.read_text());progress[str(p.relative_to(t))]={k:x.get(k) for k in ('state','epoch','loss','seconds','elapsed_seconds')} f=json.loads((t/'SOURCE_FREEZE.json').read_text());ok=all(hashlib.sha256((r/p).read_bytes()).hexdigest()==h for p,h in f['files'].items()) x={'verified_at_unix':time.time(),'workspace':'DCDLP-main','remote_root':str(r),'controller_pid':d['pid'],'controller_state':d['state'],'complete_scheduler_jobs':d.get('complete'),'running':d.get('running'),'failed':d.get('failed'),'expected_training_trajectories':45,'actual_processes':workers,'gpu_total_used_mib_util_percent':g,'progress':progress,'frozen_sources_still_match':ok,'disk_free_bytes':shutil.disk_usage(t).free,'test_opened':False,'i1_definition_modified':False,'i2_definition_modified':False,'semantic_joint_training':'NOT_RUN_GATE_FAIL','implicit_pool_numerical_gate':'PASS','implicit_real_efficiency_gain':'NOT_DEMONSTRATED'} print(json.dumps(x)) PY"
+  ],
+  "gpu_total_used_mib_util_percent": "16384, 7064, 100",
+  "progress": {
+    "host_reference/training/cora/seed_0/M3/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_0/H/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_0/M0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_0/M1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_1/M3/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_1/H/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_1/M0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_1/M1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_2/M3/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_2/H/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_2/M0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "host_reference/training/cora/seed_2/M1/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "loss": null,
+      "seconds": null,
+      "elapsed_seconds": null
+    },
+    "lpformer/runtime/training/cora/seed_0/progress.json": {
+      "state": "RUNNING",
+      "epoch": 20,
+      "loss": 0.04309401282807812,
+      "seconds": null,
+      "elapsed_seconds": 34.20096015930176
+    },
+    "lpformer/runtime/training/cora/seed_1/progress.json": {
+      "state": "RUNNING",
+      "epoch": 20,
+      "loss": 0.040400434751063585,
+      "seconds": null,
+      "elapsed_seconds": 34.13596963882446
+    },
+    "lpformer/runtime/training/cora/seed_2/progress.json": {
+      "state": "RUNNING",
+      "epoch": 20,
+      "loss": 0.048724826687248424,
+      "seconds": null,
+      "elapsed_seconds": 34.11497664451599
+    },
+    "lpformer/runtime/training/pubmed/seed_0/progress.json": {
+      "state": "RUNNING",
+      "epoch": 17,
+      "loss": 0.39943908154964447,
+      "seconds": null,
+      "elapsed_seconds": 31.872745513916016
+    },
+    "lpformer/runtime/training/pubmed/seed_1/progress.json": {
+      "state": "RUNNING",
+      "epoch": 8,
+      "loss": 0.4483449866374334,
+      "seconds": null,
+      "elapsed_seconds": 23.382710218429565
+    },
+    "lpformer/runtime/training/pubmed/seed_2/progress.json": {
+      "state": "RUNNING",
+      "epoch": 6,
+      "loss": 0.48348283072312676,
+      "seconds": null,
+      "elapsed_seconds": 20.515480041503906
+    }
+  },
+  "frozen_sources_still_match": true,
+  "disk_free_bytes": 14449192960,
+  "test_opened": false,
+  "i1_definition_modified": false,
+  "i2_definition_modified": false,
+  "semantic_joint_training": "NOT_RUN_GATE_FAIL",
+  "implicit_pool_numerical_gate": "PASS",
+  "implicit_real_efficiency_gain": "NOT_DEMONSTRATED"
+}

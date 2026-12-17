@@ -1,0 +1,22 @@
+﻿node,label,x,y,width,height
+input,"Training graph
++ node attributes
+Candidate (u, v)",15.0,225.0,200.0,95.0
+host,"NCNC host
+Base logit",270.0,25.0,230.0,75.0
+mask,"Delete candidate edge
+Auxiliary context",270.0,160.0,230.0,75.0
+R,"I1: R-HSPE
+Rank-pair encoder",555.0,130.0,240.0,68.0
+GP,"GRAPH and PBD
+Structural experts",555.0,230.0,240.0,68.0
+route,"I2: DSR
+6 → 8 → 3, softmax",835.0,170.0,235.0,78.0
+context,"I3: context contrast
+Cross minus self",270.0,380.0,280.0,90.0
+head,"[cosine, contrast]
+33-parameter head",625.0,385.0,245.0,80.0
+sum,"Sum
+logits",1100.0,245.0,82.0,105.0
+train,"Joint BCE training; zero-initialized residual heads
+Training-visible auxiliary inputs",555.0,505.0,570.0,60.0

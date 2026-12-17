@@ -1,0 +1,230 @@
+{
+  "status": {
+    "state": "RUNNING",
+    "phase": "screen",
+    "completed": 3,
+    "total": 24,
+    "pending": 19,
+    "active": [
+      {
+        "pid": 2553930,
+        "dataset": "cora",
+        "arm": "SHUFFLED_AXES",
+        "seed": 0
+      },
+      {
+        "pid": 2554070,
+        "dataset": "citeseer",
+        "arm": "WITNESS",
+        "seed": 0
+      }
+    ],
+    "test_opened": false
+  },
+  "gpu": "23, 736, 15409",
+  "disk_free": 4941987840,
+  "progress": {
+    "screen/cora/LINEAR_PAIR/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    },
+    "screen/cora/FOUR_LME/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    },
+    "screen/cora/WITNESS/seed0/progress.json": {
+      "state": "COMPLETE",
+      "epoch": 20,
+      "test_opened": false
+    },
+    "screen/cora/SHUFFLED_AXES/seed0/progress.json": {
+      "state": "TRAINING",
+      "dataset": "cora",
+      "arm": "SHUFFLED_AXES",
+      "seed": 0,
+      "epoch": 9,
+      "epochs": 20,
+      "phase": "screen",
+      "loss": 1.0210771163304646,
+      "seconds": 2.5091632176190615,
+      "test_opened": false
+    }
+  },
+  "preparation": {
+    "cache/citeseer/progress.json": {
+      "state": "EXACT_WITNESS_CACHE",
+      "split": "valid",
+      "done": 512,
+      "total": 4766,
+      "seconds": 18.657386088743806,
+      "test_opened": false
+    },
+    "cache/cora/progress.json": {
+      "state": "EXACT_WITNESS_CACHE",
+      "split": "valid",
+      "done": 512,
+      "total": 5523,
+      "seconds": 11.950364237651229,
+      "test_opened": false
+    }
+  },
+  "ready": {
+    "cache/citeseer/READY.json": {
+      "state": "COMPLETE",
+      "tau": 0.1415818988062463,
+      "tau_rule": "clip(std(unit-attribute cosine on unique training-visible edges),.02,.2); no sweep",
+      "training_edge_cosine_std": 0.1415818988062463,
+      "coordinate_permutation_seed": 20261023,
+      "diagnostics": {
+        "train": {
+          "candidates": 377857,
+          "nonempty_both": 0.8379836816573466,
+          "degree_ge2_both": 0.2681067176206872,
+          "new_std": [
+            0.10585278272628784,
+            0.13551926612854004
+          ],
+          "nonlinear_minus_linear_std": [
+            0.02773357927799225,
+            0.05101889371871948
+          ],
+          "shuffle_change_rate": 0.9910945145914989,
+          "corr_linear_mean": 0.9671754319241171,
+          "corr_soc_mean": 0.4836964115609384,
+          "corr_cosine": 0.12623928938452172,
+          "descriptive_feature_regression_residual_fraction": [
+            0.07289525376546087,
+            0.2639882119337685
+          ]
+        },
+        "valid": {
+          "candidates": 4766,
+          "nonempty_both": 0.8268988669744021,
+          "degree_ge2_both": 0.27339488040285354,
+          "new_std": [
+            0.10991132259368896,
+            0.13621579110622406
+          ],
+          "nonlinear_minus_linear_std": [
+            0.028886765241622925,
+            0.05497606471180916
+          ],
+          "shuffle_change_rate": 0.9897188417960554,
+          "corr_linear_mean": 0.9676861575250334,
+          "corr_soc_mean": 0.5192262159526533,
+          "corr_cosine": 0.2378668766136447,
+          "descriptive_feature_regression_residual_fraction": [
+            0.08550629504692282,
+            0.3365910034709483
+          ]
+        }
+      },
+      "seconds": 19.29435070976615,
+      "test_opened": false
+    },
+    "cache/cora/READY.json": {
+      "state": "COMPLETE",
+      "tau": 0.12704099355428689,
+      "tau_rule": "clip(std(unit-attribute cosine on unique training-visible edges),.02,.2); no sweep",
+      "training_edge_cosine_std": 0.12704099355428689,
+      "coordinate_permutation_seed": 20261023,
+      "diagnostics": {
+        "train": {
+          "candidates": 427269,
+          "nonempty_both": 0.935623693738605,
+          "degree_ge2_both": 0.5530661012149255,
+          "new_std": [
+            0.09625136852264404,
+            0.12867961823940277
+          ],
+          "nonlinear_minus_linear_std": [
+            0.03498871251940727,
+            0.06371311098337173
+          ],
+          "shuffle_change_rate": 0.9970229527534177,
+          "corr_linear_mean": 0.9380626981870388,
+          "corr_soc_mean": 0.6164228705013107,
+          "corr_cosine": 0.166712922619451,
+          "descriptive_feature_regression_residual_fraction": [
+            0.11565824344382913,
+            0.32490273305622863
+          ]
+        },
+        "valid": {
+          "candidates": 5523,
+          "nonempty_both": 0.9319210573963426,
+          "degree_ge2_both": 0.5594785442694188,
+          "new_std": [
+            0.09890756756067276,
+            0.13087518513202667
+          ],
+          "nonlinear_minus_linear_std": [
+            0.03505886346101761,
+            0.06409090012311935
+          ],
+          "shuffle_change_rate": 0.9961977186311787,
+          "corr_linear_mean": 0.9417700954472118,
+          "corr_soc_mean": 0.6220838128095684,
+          "corr_cosine": 0.227277219270393,
+          "descriptive_feature_regression_residual_fraction": [
+            0.11529776297340683,
+            0.3597625431117645
+          ]
+        }
+      },
+      "seconds": 12.55399860534817,
+      "test_opened": false
+    }
+  },
+  "preflight": {
+    "state": "PASS",
+    "exact_features": true,
+    "actual_gradients": 4,
+    "test_opened": false
+  },
+  "smoke": {
+    "smoke/cora/LINEAR_PAIR/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 274.98388671875,
+      "actual_gradient": true,
+      "test_opened": false
+    },
+    "smoke/cora/FOUR_LME/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 278.376953125,
+      "actual_gradient": true,
+      "test_opened": false
+    },
+    "smoke/cora/WITNESS/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 274.98388671875,
+      "actual_gradient": true,
+      "test_opened": false
+    },
+    "smoke/cora/SHUFFLED_AXES/seed0/SMOKE.json": {
+      "state": "PASS",
+      "loss": 1.393657922744751,
+      "parameters": 832026,
+      "peak_gpu_mib": 274.98388671875,
+      "actual_gradient": true,
+      "test_opened": false
+    }
+  },
+  "controller_tail": "",
+  "log_tails": {
+    "screen_citeseer_WITNESS_seed0.log": "",
+    "screen_cora_SHUFFLED_AXES_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 1 1.6987147331237793\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 2 1.6516193151474\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 3 1.310390830039978\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 4 1.264818787574768\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 5 1.1844500700632732\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 6 1.1557199557622273\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 7 1.1046862204869587\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 8 1.064541498819987\nWITNESS_EPOCH screen cora SHUFFLED_AXES 0 9 1.0210771163304646\n",
+    "screen_cora_FOUR_LME_seed0.log": "ntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH screen cora FOUR_LME 0 1 1.6978917916615803\nWITNESS_EPOCH screen cora FOUR_LME 0 2 1.6498120228449504\nWITNESS_EPOCH screen cora FOUR_LME 0 3 1.3101373116175334\nWITNESS_EPOCH screen cora FOUR_LME 0 4 1.2642602523167927\nWITNESS_EPOCH screen cora FOUR_LME 0 5 1.1841402848561604\nWITNESS_EPOCH screen cora FOUR_LME 0 6 1.155408223470052\nWITNESS_EPOCH screen cora FOUR_LME 0 7 1.104167381922404\nWITNESS_EPOCH screen cora FOUR_LME 0 8 1.0640198787053425\nWITNESS_EPOCH screen cora FOUR_LME 0 9 1.01999032497406\nWITNESS_EPOCH screen cora FOUR_LME 0 10 0.9684169093767802\nWITNESS_EPOCH screen cora FOUR_LME 0 11 0.8932063778241476\nWITNESS_EPOCH screen cora FOUR_LME 0 12 0.8231315215428671\nWITNESS_EPOCH screen cora FOUR_LME 0 13 0.7732132077217102\nWITNESS_EPOCH screen cora FOUR_LME 0 14 0.7311788002649943\nWITNESS_EPOCH screen cora FOUR_LME 0 15 0.6811561385790507\nWITNESS_EPOCH screen cora FOUR_LME 0 16 0.6658079822858175\nWITNESS_EPOCH screen cora FOUR_LME 0 17 0.6286883552869161\nWITNESS_EPOCH screen cora FOUR_LME 0 18 0.6082971493403116\nWITNESS_EPOCH screen cora FOUR_LME 0 19 0.6096034447352091\nWITNESS_EPOCH screen cora FOUR_LME 0 20 0.5716003775596619\n",
+    "screen_cora_LINEAR_PAIR_seed0.log": "cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 1 1.6954193115234375\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 2 1.6396095752716064\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 3 1.3015257517496746\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 4 1.2513704697291057\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 5 1.1701237360636394\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 6 1.139544129371643\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 7 1.0872565507888794\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 8 1.0420730312665303\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 9 0.9965826670328776\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 10 0.9435465534528097\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 11 0.8698229193687439\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 12 0.7987238764762878\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 13 0.7513554692268372\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 14 0.707996129989624\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 15 0.6525772412618002\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 16 0.6355387767155966\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 17 0.6066897312800089\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 18 0.5902231136957804\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 19 0.5907330314318339\nWITNESS_EPOCH screen cora LINEAR_PAIR 0 20 0.5502982338269552\n",
+    "screen_cora_WITNESS_seed0.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH screen cora WITNESS 0 1 1.6955828666687012\nWITNESS_EPOCH screen cora WITNESS 0 2 1.640181263287862\nWITNESS_EPOCH screen cora WITNESS 0 3 1.3024891217549641\nWITNESS_EPOCH screen cora WITNESS 0 4 1.2524516185124714\nWITNESS_EPOCH screen cora WITNESS 0 5 1.1717384258906047\nWITNESS_EPOCH screen cora WITNESS 0 6 1.1412811279296875\nWITNESS_EPOCH screen cora WITNESS 0 7 1.0888923803965251\nWITNESS_EPOCH screen cora WITNESS 0 8 1.0437935590744019\nWITNESS_EPOCH screen cora WITNESS 0 9 0.9985645016034445\nWITNESS_EPOCH screen cora WITNESS 0 10 0.9450936317443848\nWITNESS_EPOCH screen cora WITNESS 0 11 0.8711199959119161\nWITNESS_EPOCH screen cora WITNESS 0 12 0.7998313109079996\nWITNESS_EPOCH screen cora WITNESS 0 13 0.7528221805890402\nWITNESS_EPOCH screen cora WITNESS 0 14 0.7102924187978109\nWITNESS_EPOCH screen cora WITNESS 0 15 0.6538288394610087\nWITNESS_EPOCH screen cora WITNESS 0 16 0.6371711691220602\nWITNESS_EPOCH screen cora WITNESS 0 17 0.6077413757642111\nWITNESS_EPOCH screen cora WITNESS 0 18 0.5913163622220358\nWITNESS_EPOCH screen cora WITNESS 0 19 0.5913287798563639\nWITNESS_EPOCH screen cora WITNESS 0 20 0.5513161222139994\n",
+    "SMOKE_SHUFFLED_AXES.log": "/home/ubuntu/anaconda3/envs/mei_env/lib/python3.11/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\nWITNESS_EPOCH smoke cora SHUFFLED_AXES 0 1 1.393657922744751\n"
+  }
+}
